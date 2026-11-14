@@ -30,6 +30,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\check.ps1
 
 Scripts resolve paths from their own location and keep dependency/browser caches in `.cache/`. They do not change machine execution policy or require administrator rights. PowerShell 7 (`pwsh`) also works, including CI on Windows and Linux.
 
+The full check includes live OpenAPI and generated TypeScript drift checks plus a negative test proving an incompatible temporary schema fails. After an intentional reviewed API change, run `backend/.venv/Scripts/python.exe scripts/export_contract.py` from the project root, then `npm run generate:api` from `frontend`, inspect both diffs and rerun all gates. Do not hand-edit `frontend/src/api.generated.ts` or regenerate merely to conceal a regression.
+
 ## Local API
 
 `GET /api/health` and `/api/version` are public. `/api/workspace`, `/api/context-registry`, `/api/context-registry/{uuid}` and `/api/audit` require a bearer demo identity. The schema is available at <http://127.0.0.1:8000/openapi.json>. CDN-dependent API documentation UIs are disabled.

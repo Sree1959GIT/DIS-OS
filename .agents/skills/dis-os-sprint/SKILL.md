@@ -10,8 +10,10 @@ description: Execute scoped DIS-OS sprint work, including sprint fixes and closu
 Before coding, read these from the DIS-OS project root:
 
 - `AGENTS.md` and any applicable nested instructions.
-- `docs/planning/HANDOVER.md` (this project's HANDOVER.md).
-- `DIS_OS_REARCHITECTURE.md`.
+- `docs/DIS_OS_REARCHITECTURE.md`.
+- `docs/CODEX_SPRINT_PROMPTS.md` (requested sprint only).
+- `docs/DIS_OS_CODEX_OPERATING_GUIDE.md`.
+- `docs/planning/HANDOVER.md` (if present).
 - The requested sprint prompt, supplied in the current conversation or the named project prompt file. Read only the requested sprint section when a file contains several sprints.
 
 Resolve relative project paths from the repository root, not this skill directory. If a required input is missing, look in the named project locations and session context; ask for the missing path or text before dependent coding. Do not invent a sprint prompt. Reconcile the request with current handover status, prerequisites, founder feedback and explicit acceptance gates. Do not treat this skill's invocation as authorization to start a later sprint or as founder acceptance.
@@ -29,7 +31,7 @@ State the requested sprint, deliverables, exclusions and required checks. Implem
 
 ## Verify, hand over and stop
 
-Read `docs/testing/TEST_STRATEGY.md`, the sprint's test requirements and relevant setup/run instructions. Use the current documented checks rather than assuming old counts or commands remain valid. The foundation closure command is `check.bat` or `scripts/check.ps1` from the project root; it covers format, lint, types, unit, API-contract, RBAC-negative, browser smoke and build checks. A partial run such as `-SkipBrowser` cannot establish full sprint closure. Run additional sprint-specific gates when documented.
+Read `docs/testing/TEST_STRATEGY.md`, the sprint's test requirements and relevant setup/run instructions. Use the current documented checks rather than assuming old counts or commands remain valid. The foundation closure command is `scripts/check.ps1` from the project root; it covers format, lint, types, unit, API-contract, RBAC-negative, browser smoke and build checks. Partial or browser-omitting runs cannot establish full sprint closure; scripts/check.ps1 has no supported skip-gate mode. Run additional sprint-specific gates when documented.
 
 Record actual commands, environment, results and any failing or unrun checks. Fix in-scope failures and rerun affected checks, then the required closure checks. If an external blocker prevents completion, report it accurately; never relabel a skipped check as passed. Do not claim remote CI success or founder acceptance from local results.
 

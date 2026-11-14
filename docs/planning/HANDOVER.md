@@ -64,3 +64,60 @@ Founder acceptance pending. Review scope, limits, evidence and Windows steps. In
 Initialized local Git on `main` for the requested initial commit, `Sprint 0: tested DIS-OS foundation`, using the existing configured Git identity. Reviewed the 55 source/documentation/configuration/test/skill files selected for the commit and checked credential patterns without finding matches. Expanded `.gitignore` for private/secrets/environment files, dependency environments, generated builds/reports and local runtime data; safe environment examples remain eligible for tracking. Local `Initial Ref Docs` reference materials are preserved and excluded from Git. Removed excess blank lines at EOF in four instruction documents; application code is unchanged.
 
 Git setup validation: ignore/exemption checks and staged diff whitespace checks. Existing automated test evidence above is retained; application tests were not rerun for this source-control-only task. No remote was configured, no GitHub repository was created and nothing was pushed. Founder acceptance remains pending. Sprint 1 has not started.
+
+## Bounded Sprint 0 reconciliation — 2026-11-14
+
+Recovery baseline retained: 4029adc1f389b377b1f0de0b12b0b87231edd864. Starting Git status was clean; no unrelated changes were present. Scope is this reconciliation only, not Sprint 1. Original implementation was not copied or modified; Founder-OS/BOLT were not touched.
+
+### Founder-provided historical evidence
+
+The founder reported a successful earlier full gate: **46 backend tests, 5 frontend tests, 8 browser tests**, ending **`PASS: all Sprint 0 gates completed.`** This is founder-provided historical evidence, not a new reconciliation run. The keyboard skip-link manual check remained unresolved despite automated smoke passing. Earlier engineering evidence above is preserved and does not supersede that manual observation.
+
+### Changes and decisions
+
+- Fixed the shared factual-support policy to reject synthetic source kind, demo consent and synthetic:/demo:/fixture: reference schemes independently, plus illustrative/unassessed strength, regardless of approval or relabelled strength. All access/canonical/authority/approval/freshness checks remain. Shipped records are non-authoritative. Thirteen new regressions failed against the old policy before correction; isolated non-demo unit fixtures retain positive eligibility.
+- Added deterministic OpenAPI publication/check and generated frontend types consumed by client path/response declarations. Added a CLI drift gate and temporary incompatible-schema negative test; it requires rejection, then success against the intended schema, unchanged committed files and removal of temporary artifacts. Current schema/endpoints/layout retained; no incompatible original schema imported.
+- Corrected the project skill's real document paths/reading order and sole closure command scripts/check.ps1. Kept demo roles/permissions unchanged; specified future relationship target/version, case scope, consent traceability, authenticated approval and append-only authority history in DATA_SCHEMA.md. These are future design constraints, not implemented workflows. ADR 0002 records the bounded choices.
+- Confirmed a focus-visibility defect: main:focus removed the skip target outline. Replaced it with a keyboard-visible inset outline and clipped the offscreen link until focus. Browser coverage now checks visible/unobscured link geometry, Enter target focus/outline, then the next Tab's first-record destination. A founder manual recheck is still required; automated success alone is not manual acceptance.
+- Retained negative authorization/freshness checks; added privileged cross-tenant IDs, every role in the wrong workspace, and append/snapshot/foreign-tenant audit integrity checks. No permissions, routes, UI features or production capabilities added.
+
+### New verification
+
+Reconciliation engineering checks complete. Final full suite exited **0**, ending **`PASS: all Sprint 0 gates completed.`** This is a new run, separate from the founder-provided historical evidence above. No required gates were skipped, disabled or retried. Sprint 1 has not started; founder manual acceptance remains pending.
+
+Actual environment: Windows NT 10.0.26300.0, Windows PowerShell 5.1.26100.9818 for setup/check, Python 3.14.7, uv 0.11.31, **Node 24.22.3**, npm 11.6.2. Node 24 was downloaded only into `.cache/node24`; ignored `.cache/node24-tools` launchers invoke that binary with the existing npm CLI. PATH was changed only in the checking process, not system settings. npm debug metadata confirmed node v24.22.3. System Node 25.1.0 and system-wide tool installations were not modified. No pip installation was required: the uv-created environment intentionally has no pip module.
+
+Actually executed: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup.ps1` under the process-local Node 24 PATH (locked uv sync, npm ci, Chromium setup), then the entire `scripts/check.ps1` suite. After setting explicit LF checkout rules, removing duplicate attribute declarations and separating Playwright .spec.ts discovery from the separate Node contract test, the entire check suite was run on the final code/configuration. Only documentation/skill wording changed afterward; no application changes followed.
+
+| Final gate | Actual result |
+| --- | --- |
+| PowerShell setup regressions | PASS: five Node boundary cases and real native invocation |
+| Python format/lint/strict types | PASS: 13 Python source/test/tool files |
+| Backend unit/API-contract/RBAC | **67 passed**, 0 skipped; 32 authorization, 6 contract-file tests, 29 policy tests |
+| Live OpenAPI drift | PASS: current application equals the unchanged committed snapshot |
+| Frontend format/lint/types | PASS |
+| Generated TypeScript drift | PASS: exact deterministic output matches committed generated client |
+| Deliberate schema mismatch | **1 passed**: temporary VersionResponse.application type changed to integer; same CLI exited 1 with API client drift; intended schema then passed, source/client bytes unchanged, temporary file removed |
+| Frontend unit | **5 passed** |
+| Build | PASS: Vite 7.3.8, 30 modules |
+| Desktop/mobile Chromium | **8 passed**, including real keyboard navigation, axe A/AA, API failure/retry and denials |
+
+Full local final output: `.cache/reconciliation-node24-final.log` (ignored). Browser report/screenshots: `frontend/playwright-report/index.html`, `frontend/test-results/skip-focused-desktop.png`, `skip-target-desktop.png`, `skip-focused-mobile.png`, `skip-target-mobile.png`. Desktop link and mobile target screenshots were visually inspected: link is unobscured with a visible outline; main has an inset keyboard-focus outline. Both profiles passed keyboard tests. This is automated/browser inspection evidence, not founder manual or screen-reader acceptance.
+
+Windows checkout assumption corrected: local core.autocrlf is true. Explicit LF rules now cover frontend/generated files, Python, JSON, Markdown and YAML, preserving CRLF for PowerShell. `git check-attr eol` confirmed generated TS/client/schema LF and PowerShell CRLF. This prevents byte-comparison/formatter drift on subsequent Windows checkouts. Fresh clone/checkout behavior was not exercised on a separate machine.
+
+### Limitations and remaining acceptance
+
+- **Performed:** setup on this existing Windows workstation under Node 24, locked frontend reinstall, existing uv environment sync, all final gates, process-local demo/browser tests and visual focus screenshots. No system-wide tools changed.
+- **Not performed:** fresh-machine setup, a path-with-spaces checkout, remote CI, Linux execution, human screen-reader/zoom acceptance or the founder's renewed manual skip-link check. Neither local results nor the added CI step name claim these passed. The local Git checkpoint now exists; no remote run or push was made.
+- Installation emitted the existing ESLint 9 support warning; browser workers emitted the inherited NO_COLOR/FORCE_COLOR notice. Neither was suppressed. The generator installation reported zero npm advisories; that is a point-in-time package-manager result, not a security certification.
+- Still synthetic, loopback-only and non-durable. Source metadata and approval objects are not authenticated; rejecting known provenance markers cannot detect complete malicious forgery. Future writes must enforce the documented provenance/consent/approver constraints. No real data, production identity, persistence, promotion, case workflows, research, agents or new UI features were introduced.
+- Recovery checkpoint remains an ancestor. Create only the requested local reconciliation commit after verification; do not rewrite the baseline or push. The final response supplies the resulting commit ID; `git log -1 --oneline` identifies it locally.
+
+### Exact founder recheck
+
+1. Open a fresh Windows PowerShell terminal at `C:\DIS-OS`. Confirm `node --version` is v24.x, `uv --version`, and Python 3.14. On this workstation only, the ignored test runtime can be selected without changing the system: `$env:Path = 'C:\DIS-OS\.cache\node24-tools;C:\DIS-OS\.cache\node24\node_modules\node\bin;' + $env:Path`. Those cache files are not distributed with Git; use an approved Node 24 installation for fresh-machine acceptance.
+2. With servers stopped, run `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1`, then `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check.ps1`. Expect 67 backend, 1 contract-drift, 5 frontend and 8 browser tests, no skipped required gate, and the final PASS line. Do not substitute the historical counts for these results.
+3. Start `scripts/run.ps1 api` and `scripts/run.ps1 web` in separate terminals; open `http://127.0.0.1:5173`. Click the browser address bar, navigate/reload, press Tab once: Skip to workspace must appear at the top-left with a visible focus outline. Press Enter: main receives focus, scrolls into view and shows its inset outline. Press Tab again: the first sample record receives focus. Enter opens its source details. Repeat at narrow width/200% zoom, then record pass/failure and browser/version.
+4. Confirm three viewer-visible synthetic records, no restricted/foreign record, visible sample disclaimer and source/owner/dates/version. API consumers must see no shipped authoritative record. Viewer audit must return 403; a foreign record ID returns concealed 404. Stewards/auditors retain their existing permitted audit access; no roles were added.
+5. Stop API/reload for error, restart/retry for recovery. Stop both servers with Ctrl+C. Record manual skip-link, zoom and screen-reader results before declaring founder acceptance. Run fresh-machine/path-with-spaces and remote CI acceptance separately when authorized and available; do not start Sprint 1 automatically.

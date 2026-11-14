@@ -119,7 +119,7 @@ def seed_adapters(at: datetime) -> tuple[DemoIdentity, InMemoryRegistry, InMemor
                 access_class=AccessClass.RESTRICTED if restricted else AccessClass.INTERNAL,
                 allowed_roles=tuple(role for role in Role if not restricted or role != Role.VIEWER),
                 lifecycle=state,
-                authority=Authority.AUTHORITATIVE if canonical else Authority.UNVERIFIED,
+                authority=Authority.REVIEWED if canonical else Authority.UNVERIFIED,
                 owner_id=OWNER,
                 owner_name="Demo evidence steward",
                 freshness=Freshness(

@@ -1,46 +1,20 @@
-// HTTP boundary is checked against the committed OpenAPI contract in backend tests.
-export type Role = 'viewer' | 'analyst' | 'steward' | 'auditor';
-export type Domain =
-  | 'case_context'
-  | 'canonical_evidence'
-  | 'quantitative_lineage'
-  | 'domain_policy'
-  | 'risk_dissent'
-  | 'decision_outcome_history';
-export type Lifecycle =
-  'draft' | 'extracted' | 'validated' | 'canonical' | 'expired' | 'retired';
-export interface ContextRecord {
-  id: string;
-  title: string;
-  domain: Domain;
-  lifecycle: Lifecycle;
-  authority: 'unverified' | 'reviewed' | 'authoritative';
-  version: number;
-  owner_id: string;
-  owner_name: string;
-  source: { title: string; reference: string; kind: string };
-  freshness: {
-    created_at: string;
-    effective_at: string;
-    review_at: string;
-    expires_at: string;
-  };
-  access_class: 'internal' | 'restricted';
-}
-export interface Workspace {
-  tenant_id: string;
-  workspace_id: string;
-  name: string;
-  role: Role;
-  demo: true;
-}
-export interface Registry {
-  schema_version: '1.0';
-  records: ContextRecord[];
-}
+import type { components, paths } from './api.generated';
 
-async function get<T>(path: string, signal: AbortSignal): Promise<T> {
-  const response = await fetch(`/api/${path}`, {
+export type Role = components['schemas']['Role'];
+export type Domain = components['schemas']['ContextDomain'];
+export type Lifecycle = components['schemas']['Lifecycle'];
+export type ContextRecord = components['schemas']['ContextRecord'];
+export type Workspace = components['schemas']['WorkspaceResponse'];
+export type Registry = components['schemas']['RegistryResponse'];
+type WorkspacePath = '/api/workspace' | '/api/context-registry';
+type ResponseFor<P extends WorkspacePath> =
+  paths[P]['get']['responses'][200]['content']['application/json'];
+
+async function get<P extends WorkspacePath>(
+  path: P,
+  signal: AbortSignal,
+): Promise<ResponseFor<P>> {
+  const response = await fetch(path, {
     signal,
     headers: { Authorization: 'Bearer demo-viewer' },
   });
@@ -54,13 +28,13 @@ async function get<T>(path: string, signal: AbortSignal): Promise<T> {
       'The workspace is unavailable. Check that the local API is running.',
     );
   }
-  return (await response.json()) as T;
+  return (await response.json()) as ResponseFor<P>;
 }
 
 export async function loadWorkspace(signal: AbortSignal) {
   const [workspace, registry] = await Promise.all([
-    get<Workspace>('workspace', signal),
-    get<Registry>('context-registry', signal),
+    get('/api/workspace', signal),
+    get('/api/context-registry', signal),
   ]);
   return { workspace, registry };
 }

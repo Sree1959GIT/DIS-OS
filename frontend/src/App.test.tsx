@@ -8,7 +8,7 @@ const record = {
   title: 'Demo workspace brief',
   domain: 'case_context',
   lifecycle: 'canonical',
-  authority: 'authoritative',
+  authority: 'reviewed',
   version: 1,
   owner_id: 'synthetic-owner',
   owner_name: 'Demo evidence steward',

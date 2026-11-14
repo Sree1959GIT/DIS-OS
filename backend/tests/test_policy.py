@@ -6,6 +6,7 @@ from pydantic import ValidationError
 
 from dis_os.api import Services
 from dis_os.contracts import (
+    AuditEvent,
     Authority,
     CalculationLineage,
     ContextRecord,
@@ -18,9 +19,58 @@ from tests.conftest import NOW
 
 
 def sample(services: Services) -> ContextRecord:
+    """Isolated non-demo evidence; never installed in the shipped registry."""
     principal = services.identity.authenticate("demo-steward")
     assert principal is not None
-    return services.registry.visible(principal)[0]
+    payload = services.registry.visible(principal)[0].model_dump()
+    payload.update(
+        source={"kind": "human", "reference": "local:approved-brief", "title": "Owner brief"},
+        consent={"basis": "user_supplied", "purpose": "Internal decision support"},
+        evidence_strength="documented",
+        authority=Authority.AUTHORITATIVE,
+    )
+    return ContextRecord.model_validate(payload)
+
+
+@pytest.mark.parametrize("strength", ["documented", "corroborated"])
+@pytest.mark.parametrize("marker", ["source_kind", "consent", "synthetic:", "demo:", "fixture:"])
+def test_demo_provenance_cannot_be_relabelled_into_real_evidence(
+    services: Services, marker: str, strength: str
+) -> None:
+    principal = services.identity.authenticate("demo-viewer")
+    assert principal is not None
+    payload = sample(services).model_dump()
+    payload["evidence_strength"] = strength
+    if marker == "source_kind":
+        payload["source"]["kind"] = "synthetic"
+    elif marker == "consent":
+        payload["consent"]["basis"] = "synthetic_demo"
+    else:
+        payload["source"]["reference"] = f"  {marker.upper()}seed/1"
+    record = ContextRecord.model_validate(payload)
+    assert record.approval is not None
+    assert not supports_authoritative_claim(principal, record, NOW)
+
+
+@pytest.mark.parametrize("strength", ["illustrative", "unassessed"])
+def test_unusable_strength_rejected_even_for_approved_human_source(
+    services: Services, strength: str
+) -> None:
+    principal = services.identity.authenticate("demo-viewer")
+    assert principal is not None
+    record = ContextRecord.model_validate(
+        sample(services).model_dump() | {"evidence_strength": strength}
+    )
+    assert not supports_authoritative_claim(principal, record, NOW)
+
+
+def test_all_shipped_demo_records_are_non_authoritative(services: Services) -> None:
+    for token in ("demo-steward", "demo-other-tenant"):
+        principal = services.identity.authenticate(token)
+        assert principal is not None
+        for record in services.registry.visible(principal):
+            assert record.authority != Authority.AUTHORITATIVE
+            assert not supports_authoritative_claim(principal, record, NOW)
 
 
 def test_only_authorized_current_canonical_evidence_is_eligible(services: Services) -> None:
@@ -132,3 +182,18 @@ def test_calculation_contract_requires_complete_finite_lineage() -> None:
     ):
         with pytest.raises(ValidationError):
             CalculationLineage.model_validate(payload | override)
+
+
+def test_audit_append_preserves_snapshots_and_foreign_tenant_isolation(services: Services) -> None:
+    actor = services.identity.authenticate("demo-auditor")
+    other = services.identity.authenticate("demo-other-tenant")
+    assert actor is not None and other is not None
+    snapshot = services.audit.read(actor)
+    added = AuditEvent.model_validate(snapshot[0].model_dump() | {"id": UUID(int=9999)})
+    services.audit.append(added)
+    assert services.audit.read(actor) == snapshot + (added,)
+    assert len(snapshot) == 4
+    other_auditor = type(other).model_validate(other.model_dump() | {"role": "auditor"})
+    events = services.audit.read(other_auditor)
+    assert len(events) == 1
+    assert all(event.tenant_id == other.tenant_id for event in events)

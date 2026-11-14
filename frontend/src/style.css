@@ -34,9 +34,11 @@ button {
   background: #fff;
   z-index: 10;
   padding: 1rem;
+  clip-path: inset(50%);
 }
 .skip-link:focus {
   top: 1rem;
+  clip-path: none;
 }
 .app {
   min-height: 100vh;
@@ -152,8 +154,9 @@ main {
   margin: auto;
   padding: 44px 44px 22px;
 }
-main:focus {
-  outline: none;
+main:focus-visible {
+  outline: 3px solid #986007;
+  outline-offset: -3px;
 }
 .eyebrow {
   letter-spacing: 0.13em;

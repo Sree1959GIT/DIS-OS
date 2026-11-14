@@ -56,6 +56,25 @@ def test_caller_cannot_override_role_tenant_or_workspace(client: TestClient) -> 
     assert client.get("/api/audit", headers=headers).status_code == 403
 
 
+@pytest.mark.parametrize("role", ["analyst", "steward", "auditor"])
+def test_privileged_roles_cannot_read_foreign_tenant_record(client: TestClient, role: str) -> None:
+    assert client.get(f"/api/context-registry/{UUID(int=5)}", headers=auth(role)).status_code == 404
+
+
+@pytest.mark.parametrize("role", list(Role))
+def test_wrong_workspace_has_no_role_bypass(services: Services, role: Role) -> None:
+    principal = Principal(
+        subject_id=UUID(int=999), tenant_id=DEMO_TENANT, workspace_id=UUID(int=999), role=role
+    )
+    assert services.registry.visible(principal) == ()
+    assert services.registry.get_visible(principal, UUID(int=1)) is None
+    if role in (Role.STEWARD, Role.AUDITOR):
+        assert services.audit.read(principal) == ()
+    else:
+        with pytest.raises(PermissionError):
+            services.audit.read(principal)
+
+
 @pytest.mark.parametrize("role", ["viewer", "analyst", "other-tenant"])
 def test_audit_role_denial_is_logged(client: TestClient, role: str) -> None:
     assert client.get("/api/audit", headers=auth(role)).status_code == 403

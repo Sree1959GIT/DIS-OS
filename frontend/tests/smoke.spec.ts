@@ -32,13 +32,39 @@ test('passes automated accessibility and keyboard navigation smoke', async ({
   await page.goto('/');
   await expect(page.getByText('Demo workspace brief')).toBeVisible();
   await page.keyboard.press('Tab');
-  await expect(
-    page.getByRole('link', { name: 'Skip to workspace' }),
-  ).toBeFocused();
+  const skip = page.getByRole('link', { name: 'Skip to workspace' });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport({ ratio: 1 });
+  expect(
+    await skip.evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(
+        box.x + box.width / 2,
+        box.y + box.height / 2,
+      );
+      return hit === el || el.contains(hit);
+    }),
+  ).toBe(true);
+  await page.screenshot({
+    path: `test-results/skip-focused-${test.info().project.name}.png`,
+  });
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
+  await expect(page.getByRole('main')).toBeInViewport();
+  expect(
+    await page.getByRole('main').evaluate((el) => {
+      const style = getComputedStyle(el);
+      return (
+        style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0
+      );
+    }),
+  ).toBe(true);
+  await page.screenshot({
+    path: `test-results/skip-target-${test.info().project.name}.png`,
+  });
   const summary = page.locator('summary').first();
-  await summary.focus();
+  await page.keyboard.press('Tab');
+  await expect(summary).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.getByText('synthetic:seed/1')).toBeVisible();
   const results = await new AxeBuilder({ page })
