@@ -1,0 +1,64 @@
+# Secrets and machine-local configuration
+.private/
+.secrets/
+secrets/
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+
+# Python environments and generated caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.cache/
+
+# JavaScript dependencies and generated builds
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+
+# Generated test reports
+coverage/
+.coverage
+.coverage.*
+htmlcov/
+playwright-report/
+test-results/
+
+# Local runtime data and generated artifacts
+*.log
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.duckdb
+*.duckdb.wal
+/runtime/
+/data/
+/uploads/
+/backups/
+/logs/
+/outputs/
+/work/
+
+# Local reference materials; preserve outside source history
+/Initial Ref Docs/

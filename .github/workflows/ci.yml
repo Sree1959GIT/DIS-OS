@@ -1,0 +1,43 @@
+name: Sprint gates
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  foundation:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.11.31'
+          enable-cache: false
+      - name: Install locked dependencies and browser
+        run: ./scripts/setup.ps1
+      - name: Install Chromium OS libraries
+        if: runner.os == 'Linux'
+        working-directory: frontend
+        run: npx --no-install playwright install-deps chromium
+      - name: All required checks
+        run: ./scripts/check.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence-${{ matrix.os }}
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+          retention-days: 7

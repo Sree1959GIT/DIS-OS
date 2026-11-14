@@ -1,0 +1,203 @@
+"""Versioned, immutable boundary contracts for governed Decision Memory."""
+
+from datetime import UTC, datetime
+from enum import StrEnum
+from typing import Annotated, Final, Literal, Self
+from uuid import UUID
+
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
+
+SCHEMA_VERSION: Final[Literal["1.0"]] = "1.0"
+NonEmpty = Annotated[str, Field(min_length=1, max_length=500)]
+type AuditAction = Literal[
+    "demo_seeded", "registry_read", "record_read", "audit_read", "access_denied"
+]
+
+
+class Contract(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+
+class ContextDomain(StrEnum):
+    CASE_CONTEXT = "case_context"
+    CANONICAL_EVIDENCE = "canonical_evidence"
+    QUANTITATIVE_LINEAGE = "quantitative_lineage"
+    DOMAIN_POLICY = "domain_policy"
+    RISK_DISSENT = "risk_dissent"
+    DECISION_OUTCOME_HISTORY = "decision_outcome_history"
+
+
+class Lifecycle(StrEnum):
+    DRAFT = "draft"
+    EXTRACTED = "extracted"
+    VALIDATED = "validated"
+    CANONICAL = "canonical"
+    EXPIRED = "expired"
+    RETIRED = "retired"
+
+
+class Authority(StrEnum):
+    UNVERIFIED = "unverified"
+    REVIEWED = "reviewed"
+    AUTHORITATIVE = "authoritative"
+
+
+class Role(StrEnum):
+    VIEWER = "viewer"
+    ANALYST = "analyst"
+    STEWARD = "steward"
+    AUDITOR = "auditor"
+
+
+class AccessClass(StrEnum):
+    INTERNAL = "internal"
+    RESTRICTED = "restricted"
+
+
+class SourceKind(StrEnum):
+    HUMAN = "human"
+    SYNTHETIC = "synthetic"
+    RESEARCH = "research"
+    AGENT = "agent"
+
+
+class Principal(Contract):
+    subject_id: UUID
+    tenant_id: UUID
+    workspace_id: UUID
+    role: Role
+
+
+class Source(Contract):
+    reference: NonEmpty
+    kind: SourceKind
+    title: NonEmpty
+
+
+class Freshness(Contract):
+    created_at: AwareDatetime
+    effective_at: AwareDatetime
+    review_at: AwareDatetime
+    expires_at: AwareDatetime
+
+    @model_validator(mode="after")
+    def ordered_dates(self) -> Self:
+        if not self.created_at <= self.effective_at <= self.review_at <= self.expires_at:
+            raise ValueError("Freshness dates must follow created/effective/review/expiry order")
+        return self
+
+    def current(self, at: datetime) -> bool:
+        return self.effective_at <= at < self.review_at and at < self.expires_at
+
+
+class Consent(Contract):
+    purpose: NonEmpty
+    basis: Literal["synthetic_demo", "user_supplied"]
+    external_processing_allowed: Literal[False] = False
+
+
+class Approval(Contract):
+    approved_by: UUID
+    approved_at: AwareDatetime
+    policy_version: NonEmpty
+
+
+class ContextRecord(Contract):
+    schema_version: Literal["1.0"] = SCHEMA_VERSION
+    id: UUID
+    tenant_id: UUID
+    workspace_id: UUID
+    domain: ContextDomain
+    title: NonEmpty
+    source: Source
+    access_class: AccessClass
+    allowed_roles: tuple[Role, ...] = Field(min_length=1)
+    lifecycle: Lifecycle
+    authority: Authority
+    owner_id: UUID
+    owner_name: NonEmpty
+    freshness: Freshness
+    evidence_strength: Literal["unassessed", "illustrative", "documented", "corroborated"]
+    related_record_ids: tuple[UUID, ...] = ()
+    version: int = Field(ge=1)
+    audit_event_ids: tuple[UUID, ...] = Field(min_length=1)
+    consent: Consent
+    retention_basis: NonEmpty
+    approval: Approval | None = None
+
+    @model_validator(mode="after")
+    def consistent_authority(self) -> Self:
+        if self.authority == Authority.AUTHORITATIVE:
+            if self.lifecycle != Lifecycle.CANONICAL or self.approval is None:
+                raise ValueError("Authoritative records require canonical state and human approval")
+        if self.lifecycle == Lifecycle.CANONICAL and self.approval is None:
+            raise ValueError("Canonical records require accountable human approval")
+        if self.access_class == AccessClass.RESTRICTED and Role.VIEWER in self.allowed_roles:
+            raise ValueError("Restricted records cannot grant viewer access")
+        return self
+
+
+class AuditEvent(Contract):
+    schema_version: Literal["1.0"] = SCHEMA_VERSION
+    id: UUID
+    tenant_id: UUID
+    workspace_id: UUID
+    actor_id: UUID
+    occurred_at: AwareDatetime
+    action: AuditAction
+    resource_id: UUID | None = None
+    outcome: Literal["allowed", "denied"]
+    resource_version: int | None = Field(default=None, ge=1)
+    policy_version: Literal["business-1.0"] = "business-1.0"
+
+
+class CalculationLineage(Contract):
+    """Future calculation envelope; Sprint 0 has no calculation engine."""
+
+    tenant_id: UUID
+    workspace_id: UUID
+    id: UUID
+    input_record_ids: tuple[UUID, ...] = Field(min_length=1)
+    input_versions: tuple[int, ...] = Field(min_length=1)
+    units: NonEmpty
+    formula: NonEmpty
+    model_version: NonEmpty
+    calculated_at: AwareDatetime
+    seed: int | None
+    output: Annotated[float, Field(allow_inf_nan=False)]
+
+    @model_validator(mode="after")
+    def matched_inputs(self) -> Self:
+        if len(self.input_record_ids) != len(self.input_versions):
+            raise ValueError("Each input requires a matching version")
+        if any(version < 1 for version in self.input_versions):
+            raise ValueError("Input versions must be positive")
+        return self
+
+
+class RegistryResponse(Contract):
+    schema_version: Literal["1.0"] = SCHEMA_VERSION
+    records: tuple[ContextRecord, ...]
+
+
+class WorkspaceResponse(Contract):
+    tenant_id: UUID
+    workspace_id: UUID
+    name: str
+    role: Role
+    demo: Literal[True] = True
+
+
+class HealthResponse(Contract):
+    status: Literal["ok"] = "ok"
+    mode: Literal["local_demo"] = "local_demo"
+
+
+class VersionResponse(Contract):
+    application: str
+    api: Literal["1"] = "1"
+    memory_schema: Literal["1.0"] = SCHEMA_VERSION
+
+
+def utc_now() -> datetime:
+    return datetime.now(UTC)
