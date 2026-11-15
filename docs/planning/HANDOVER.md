@@ -17,20 +17,20 @@ powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1
 powershell -ExecutionPolicy Bypass -File .\scripts\check.ps1
 ```
 
-| Gate | Actual result |
-| --- | --- |
-| Locked Windows setup | PASS: uv sync, npm ci and local Chromium installation |
-| Documented run scripts | PASS: API launched from `frontend/`, web launched from `backend/`; health `ok`, version `0.1.0`, page HTTP 200 and proxied viewer registry returned 3 records; both servers stopped afterward |
-| PowerShell regression | PASS: five supported/unsupported Node boundaries and actual native invocation |
-| Python format/lint | PASS: Ruff, 12 Python files |
-| Python strict typing | PASS: mypy, 12 source/test files |
-| Backend tests | 46 passed in 0.88 s: 25 authorization-negative, 5 marked API/OpenAPI contracts, 16 other unit/contract-invariant tests |
-| Frontend format/lint/types | PASS: Prettier, ESLint including hooks/a11y, strict TypeScript |
-| Frontend unit | 5 passed in 4.39 s |
-| Production asset build | PASS: Vite, 30 transformed modules |
-| Browser | 8 passed in 12.1 s: desktop/mobile Chromium, real local API |
-| Accessibility | Zero axe WCAG A/AA violations in both browser profiles; skip link and native details keyboard checks passed |
-| Dependency audit | npm audit: zero vulnerabilities after scoped minimatch 11.0.1 override |
+| Gate                       | Actual result                                                                                                                                                                                 |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Locked Windows setup       | PASS: uv sync, npm ci and local Chromium installation                                                                                                                                         |
+| Documented run scripts     | PASS: API launched from `frontend/`, web launched from `backend/`; health `ok`, version `0.1.0`, page HTTP 200 and proxied viewer registry returned 3 records; both servers stopped afterward |
+| PowerShell regression      | PASS: five supported/unsupported Node boundaries and actual native invocation                                                                                                                 |
+| Python format/lint         | PASS: Ruff, 12 Python files                                                                                                                                                                   |
+| Python strict typing       | PASS: mypy, 12 source/test files                                                                                                                                                              |
+| Backend tests              | 46 passed in 0.88 s: 25 authorization-negative, 5 marked API/OpenAPI contracts, 16 other unit/contract-invariant tests                                                                        |
+| Frontend format/lint/types | PASS: Prettier, ESLint including hooks/a11y, strict TypeScript                                                                                                                                |
+| Frontend unit              | 5 passed in 4.39 s                                                                                                                                                                            |
+| Production asset build     | PASS: Vite, 30 transformed modules                                                                                                                                                            |
+| Browser                    | 8 passed in 12.1 s: desktop/mobile Chromium, real local API                                                                                                                                   |
+| Accessibility              | Zero axe WCAG A/AA violations in both browser profiles; skip link and native details keyboard checks passed                                                                                   |
+| Dependency audit           | npm audit: zero vulnerabilities after scoped minimatch 11.0.1 override                                                                                                                        |
 
 The complete check command exited 0 with `PASS: all Sprint 0 gates completed.` No tests were skipped, disabled or retried. Browser coverage includes hidden tenant/restricted records, direct-ID denial, audit denial, no horizontal overflow, no browser page errors, and API failure/retry. Desktop/mobile screenshots were visually inspected. Reusable local evidence: `frontend/playwright-report/index.html`, `frontend/test-results/workspace-desktop.png`, `frontend/test-results/workspace-mobile.png`; these generated artifacts are ignored by Git and regenerated by checks. CI uploads browser evidence when connected.
 
@@ -89,18 +89,18 @@ Actual environment: Windows NT 10.0.26300.0, Windows PowerShell 5.1.26100.9818 f
 
 Actually executed: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup.ps1` under the process-local Node 24 PATH (locked uv sync, npm ci, Chromium setup), then the entire `scripts/check.ps1` suite. After setting explicit LF checkout rules, removing duplicate attribute declarations and separating Playwright .spec.ts discovery from the separate Node contract test, the entire check suite was run on the final code/configuration. Only documentation/skill wording changed afterward; no application changes followed.
 
-| Final gate | Actual result |
-| --- | --- |
-| PowerShell setup regressions | PASS: five Node boundary cases and real native invocation |
-| Python format/lint/strict types | PASS: 13 Python source/test/tool files |
-| Backend unit/API-contract/RBAC | **67 passed**, 0 skipped; 32 authorization, 6 contract-file tests, 29 policy tests |
-| Live OpenAPI drift | PASS: current application equals the unchanged committed snapshot |
-| Frontend format/lint/types | PASS |
-| Generated TypeScript drift | PASS: exact deterministic output matches committed generated client |
-| Deliberate schema mismatch | **1 passed**: temporary VersionResponse.application type changed to integer; same CLI exited 1 with API client drift; intended schema then passed, source/client bytes unchanged, temporary file removed |
-| Frontend unit | **5 passed** |
-| Build | PASS: Vite 7.3.8, 30 modules |
-| Desktop/mobile Chromium | **8 passed**, including real keyboard navigation, axe A/AA, API failure/retry and denials |
+| Final gate                      | Actual result                                                                                                                                                                                            |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PowerShell setup regressions    | PASS: five Node boundary cases and real native invocation                                                                                                                                                |
+| Python format/lint/strict types | PASS: 13 Python source/test/tool files                                                                                                                                                                   |
+| Backend unit/API-contract/RBAC  | **67 passed**, 0 skipped; 32 authorization, 6 contract-file tests, 29 policy tests                                                                                                                       |
+| Live OpenAPI drift              | PASS: current application equals the unchanged committed snapshot                                                                                                                                        |
+| Frontend format/lint/types      | PASS                                                                                                                                                                                                     |
+| Generated TypeScript drift      | PASS: exact deterministic output matches committed generated client                                                                                                                                      |
+| Deliberate schema mismatch      | **1 passed**: temporary VersionResponse.application type changed to integer; same CLI exited 1 with API client drift; intended schema then passed, source/client bytes unchanged, temporary file removed |
+| Frontend unit                   | **5 passed**                                                                                                                                                                                             |
+| Build                           | PASS: Vite 7.3.8, 30 modules                                                                                                                                                                             |
+| Desktop/mobile Chromium         | **8 passed**, including real keyboard navigation, axe A/AA, API failure/retry and denials                                                                                                                |
 
 Full local final output: `.cache/reconciliation-node24-final.log` (ignored). Browser report/screenshots: `frontend/playwright-report/index.html`, `frontend/test-results/skip-focused-desktop.png`, `skip-target-desktop.png`, `skip-focused-mobile.png`, `skip-target-mobile.png`. Desktop link and mobile target screenshots were visually inspected: link is unobscured with a visible outline; main has an inset keyboard-focus outline. Both profiles passed keyboard tests. This is automated/browser inspection evidence, not founder manual or screen-reader acceptance.
 
@@ -121,3 +121,16 @@ Windows checkout assumption corrected: local core.autocrlf is true. Explicit LF 
 3. Start `scripts/run.ps1 api` and `scripts/run.ps1 web` in separate terminals; open `http://127.0.0.1:5173`. Click the browser address bar, navigate/reload, press Tab once: Skip to workspace must appear at the top-left with a visible focus outline. Press Enter: main receives focus, scrolls into view and shows its inset outline. Press Tab again: the first sample record receives focus. Enter opens its source details. Repeat at narrow width/200% zoom, then record pass/failure and browser/version.
 4. Confirm three viewer-visible synthetic records, no restricted/foreign record, visible sample disclaimer and source/owner/dates/version. API consumers must see no shipped authoritative record. Viewer audit must return 403; a foreign record ID returns concealed 404. Stewards/auditors retain their existing permitted audit access; no roles were added.
 5. Stop API/reload for error, restart/retry for recovery. Stop both servers with Ctrl+C. Record manual skip-link, zoom and screen-reader results before declaring founder acceptance. Run fresh-machine/path-with-spaces and remote CI acceptance separately when authorized and available; do not start Sprint 1 automatically.
+
+## Founder-provided manual keyboard acceptance — 15 November 2026
+
+The founder reported the following successful manual keyboard checks on 15 November 2026 (Asia/Calcutta), following reconciliation commit deea2f6cc1047ee80d796e0b8f6bf6998ab77b9d:
+
+- First Tab reveals “Skip to workspace”.
+- Enter focuses main content with a visible outline.
+- Next Tab focuses the first sample record.
+- Enter expands its source, owner and dates.
+
+This is founder-provided manual acceptance of that keyboard sequence, not a new automated run or a claim of complete accessibility conformance. It resolves the previously pending manual skip-link sequence only. Screen-reader, fresh-machine and path-with-spaces checks remain unverified; zoom and remote Windows/Linux CI acceptance are not established by this report. Sprint 1 has not started.
+
+Publication preflight on 15 November 2026: local main contained the reconciliation commit and the starting working tree was clean, with no remote configured. GitHub repository metadata for Sree1959GIT/DIS-OS reported visibility public, contrary to the requested private destination. No visibility change was authorized or made. The destination branch listing was empty. Origin addition and push are withheld until the destination is confirmed private; no CI result is claimed from this blocked publication. Pre-push review covered 60 tracked filenames/current committed files and 83 reachable historical blobs: no suspected credential-pattern matches or tracked generated local data were found, and no secret values were printed. This bounded review is not a security certification. Only this documentation changed; application tests were not rerun for the acceptance record.
