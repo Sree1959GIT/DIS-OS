@@ -1,4 +1,12 @@
-# DIS-OS
+# DIS-OS — Sprint 1
+
+Manual, governed Business decision cases now live at <http://127.0.0.1:5173/?view=cases> (or select Decision cases). Create/revisit a case, define options/constraints, register inert source references, capture excerpts, link explicit assumptions, and switch to the public steward demo session for reasoned lifecycle review and case audit. Viewer/auditor cannot write; analyst prepares; steward reviews. Roles and tenant/workspace membership are resolved server-side. This is a local demo, not production authentication.
+
+All entered data, source provenance, versions and audit history are **in memory and reset on API restart**. Do not enter confidential data. Manual human-labelled sources remain demo-only: canonical review never makes them real factual evidence. Unsupported factual claims are rejected with guidance to save an assumption. No URL fetching, uploads, models, quantitative engines or research are enabled.
+
+Case browser tests use their own loopback ports **18000/15173** and fail rather than reusing an existing test server. They leave normal demo services at 8000/5173 untouched. Process-local Vite overrides DIS_OS_API_PORT/DIS_OS_WEB_PORT and a validated exact loopback DIS_OS_WEB_ORIGIN support this isolation; defaults remain unchanged. An existing demo must be restarted to load new Sprint 1 code; its old in-memory data will reset.
+
+Current policy/schema: docs/governance/DOMAIN_POLICY.md, EVIDENCE_POLICY.md and docs/architecture/DATA_SCHEMA.md; actual acceptance evidence is in docs/planning/HANDOVER.md. Historical Sprint 0 notes below describe the preserved overview and compatibility endpoints.
 
 Sprint 0 local Business workspace: React/Vite and a FastAPI modular monolith with governed Decision Memory contracts. All data is synthetic and held in memory. Restarting the API resets records and audit events.
 
@@ -22,7 +30,7 @@ Open two PowerShell terminals:
 .\scripts\run.ps1 web
 ```
 
-Open <http://127.0.0.1:5173>. Stop each server with Ctrl+C. Run every gate with both servers stopped:
+Open <http://127.0.0.1:5173>. Stop each server with Ctrl+C when finished. Run every gate with test ports 18000/15173 free:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\check.ps1
@@ -41,7 +49,7 @@ $headers = @{ Authorization = 'Bearer demo-viewer' }
 Invoke-RestMethod http://127.0.0.1:8000/api/context-registry -Headers $headers
 ```
 
-Public synthetic identities: `demo-viewer`, `demo-analyst`, `demo-steward`, `demo-auditor`, `demo-other-tenant`. These are fake local sessions, not secrets or production authentication. The browser always uses the viewer. Tenant/workspace/role are resolved server-side; caller headers cannot override them. Audit access is limited to auditor/steward. Direct access to hidden records returns the same 404 as missing records.
+Public synthetic identities: `demo-viewer`, `demo-analyst`, `demo-steward`, `demo-auditor`, `demo-other-tenant`. These are fake local sessions, not secrets or production authentication. The overview uses viewer; Decision cases defaults to analyst with an explicit demo-session selector. Tenant/workspace/role are resolved server-side; caller headers cannot override them. Audit access is limited to auditor/steward. Direct access to hidden records returns the same 404 as missing records.
 
 Only loopback clients and hosts are accepted. Do not expose this demo through a reverse proxy, tunnel or LAN binding, or put real data in it. There is no production mode; setting `DIS_OS_MODE` to any other value fails startup. Vite proxies `/api` to loopback; no permissive CORS is enabled.
 
@@ -54,4 +62,4 @@ Only loopback clients and hosts are accepted. Do not expose this demo through a 
 - `docs/architecture`, `docs/governance`, `docs/testing`, `adr`: design and acceptance contracts.
 - `docs/planning/HANDOVER.md`: current completion evidence, limitations and founder acceptance steps.
 
-No case editing, promotion workflow, calculations, generation, vector retrieval, graph infrastructure, research, voice or autonomous agents are implemented. Founder-OS and BOLT remain untouched references. Sprint 1 needs a separate request.
+Calculations, generation, vector retrieval, graph infrastructure, research, voice and autonomous agents remain deferred. Founder-OS, BOLT and the original Sprint 0 folder remain untouched references. Sprint 2 needs a separate request.

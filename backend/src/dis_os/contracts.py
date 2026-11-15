@@ -10,7 +10,20 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validato
 SCHEMA_VERSION: Final[Literal["1.0"]] = "1.0"
 NonEmpty = Annotated[str, Field(min_length=1, max_length=500)]
 type AuditAction = Literal[
-    "demo_seeded", "registry_read", "record_read", "audit_read", "access_denied"
+    "demo_seeded",
+    "registry_read",
+    "record_read",
+    "audit_read",
+    "access_denied",
+    "case_created",
+    "case_updated",
+    "case_read",
+    "source_added",
+    "excerpt_added",
+    "memory_updated",
+    "lifecycle_changed",
+    "claim_added",
+    "claim_updated",
 ]
 
 
@@ -148,7 +161,12 @@ class AuditEvent(Contract):
     resource_id: UUID | None = None
     outcome: Literal["allowed", "denied"]
     resource_version: int | None = Field(default=None, ge=1)
-    policy_version: Literal["business-1.0"] = "business-1.0"
+    policy_version: Literal["business-1.0", "business-1.1"] = "business-1.0"
+    case_id: UUID | None = None
+    reason: NonEmpty | None = None
+    previous_version: int | None = Field(default=None, ge=1)
+    from_lifecycle: Lifecycle | None = None
+    to_lifecycle: Lifecycle | None = None
 
 
 class CalculationLineage(Contract):

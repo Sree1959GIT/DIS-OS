@@ -1,6 +1,7 @@
 """Process-local fake adapters. No durable or production authentication claims."""
 
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
+from contextlib import contextmanager
 from threading import RLock
 from uuid import UUID
 
@@ -32,6 +33,11 @@ class InMemoryAudit:
     def __init__(self, events: tuple[AuditEvent, ...] = ()) -> None:
         self._events = list(events)
         self._lock = RLock()
+
+    @contextmanager
+    def transaction(self) -> Iterator[None]:
+        with self._lock:
+            yield
 
     def append(self, event: AuditEvent) -> None:
         with self._lock:

@@ -1,13 +1,28 @@
-# Business policy — business-1.0
+# Business policy — business-1.1 (Sprint 1)
+
+Current policy permits manual Business decision cases, options, constraints, source/excerpt records, explicitly classified claims/assumptions, governed review actions and scoped audit inspection. Local fake identities and reset-on-restart storage remain explicit; this does not authorize confidential real-data use or production deployment.
+
+| Role    | Scoped reads                                           | Case/content writes                                                                    | Lifecycle                                                | Case audit          |
+| ------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------- | -------------------------------------------------------- | ------------------- |
+| Viewer  | Case/record ACL; no restricted material                | Denied                                                                                 | Denied                                                   | Denied              |
+| Analyst | Case/record ACL                                        | Create/revise cases, manual sources/excerpts and claims; edit draft/extracted metadata | Draft → extracted only                                   | Denied              |
+| Steward | Case/record ACL                                        | Same manual preparation rights                                                         | Explicit permitted transitions and delegated case review | Allowed within case |
+| Auditor | Case/record ACL, including allowed restricted material | Denied                                                                                 | Denied                                                   | Allowed within case |
+
+The underlying read/audit matrix is retained: auditor is not audit-only, steward can inspect audit, and no admin role exists. New write privileges apply only to this sprint's analyst/steward manual workflows. No role bypasses ACL, tenant, workspace or case scope. Internal cases/records allow all four roles; restricted ones exclude viewer. Case access is immutable after creation. Excerpts cannot broaden source access. Relationships require target visibility and compatible ACLs; claims with hidden references are hidden too. No cross-case links are permitted.
+
+Within a permitted demo case, stewards are explicitly delegated human reviewers for analyst/steward-owned entries. Approval is generated server-side with the actual session subject, exact case/record/version, time and business-1.1 policy. The permission is simulated local membership, not verified production identity or external source ownership. No caller can provide approval or factual authority. No automatic promotion or background review exists. See EVIDENCE_POLICY.md and DATA_SCHEMA.md for transition prerequisites and future production blockers.
+
+## Historical business-1.0 scaffold policy
 
 Sprint 0 permits a local read-only shell, synthetic Business workspace, Context Registry contracts, tenant-aware fake adapters, health/version, scoped audit and policy checks. No real ingestion, advice generation or external action.
 
-| Role | Registry | Audit | Writes/promotion |
-| --- | --- | --- | --- |
-| Viewer | Matching scope/ACL; no restricted items | Denied | No routes |
-| Analyst | Matching scope/ACL | Denied | No routes |
-| Steward | Matching scope/ACL | Matching tenant/workspace | No routes |
-| Auditor | Matching scope/ACL | Matching tenant/workspace | No routes |
+| Role    | Registry                                | Audit                     | Writes/promotion |
+| ------- | --------------------------------------- | ------------------------- | ---------------- |
+| Viewer  | Matching scope/ACL; no restricted items | Denied                    | No routes        |
+| Analyst | Matching scope/ACL                      | Denied                    | No routes        |
+| Steward | Matching scope/ACL                      | Matching tenant/workspace | No routes        |
+| Auditor | Matching scope/ACL                      | Matching tenant/workspace | No routes        |
 
 No role bypasses record ACL or tenant/workspace scope. Anonymous/unknown sessions get 401. Hidden/missing IDs get identical 404. Caller tenant/workspace/role metadata is ignored. Only the server identity provider creates principals. Future generation/export/audit must authorize before data access.
 

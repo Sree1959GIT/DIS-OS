@@ -1,4 +1,32 @@
-# Sprint 0 architecture
+# DIS-OS architecture — Sprint 1
+
+Current scope adds manual case workflows to the foundation below. Business only; one FastAPI modular monolith and React/Vite shell. Storage remains process-local because Sprint 1 does not require persistence. All entered material is demo-only; no real factual claim is established by a public demo identity.
+
+`case_routes.py` adapts typed HTTP requests to `CaseService`; `case_contracts.py` defines cases, sources/excerpts, references, claims and review views; `CaseRepository` in `case_store.py` is the tenant/workspace/case-scoped port with an `InMemoryCases` adapter. The composition root accepts an injected repository and clock. The existing identity, governed ContextRecord, evidence policy and AuditStore boundaries remain in use. This is one governed data model with typed projections, not independent agent stores.
+
+Browser entry: Decision cases in the established shell (`/?view=cases`); `case=<uuid>` revisits a case. The demo session selector sends public fixed bearer identities, never tenant/role request-body grants. Changing sessions remounts the case view and aborts pending initial reads so prior-role content/audit is not retained. Backend authorization remains authoritative.
+
+| Route                                           | Behavior                                                                              |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------- |
+| GET/POST `/api/cases`                           | List permitted cases / analyst or steward creation                                    |
+| GET/PUT `/api/cases/{case}`                     | Scoped workspace / versioned case revision                                            |
+| POST `.../sources`, `.../excerpts`              | Manual provenance/excerpt capture; no fetching or uploads                             |
+| GET/PUT `.../memory/{record}`                   | Authorized metadata (optional exact historical version) / draft or extracted revision |
+| POST `.../memory/{record}/transitions`          | Explicit authorized action, expected version and reason                               |
+| POST `.../claims`, GET/PUT `.../claims/{claim}` | Versioned evidence links and explicit classification                                  |
+| GET `.../audit`                                 | Case-scoped steward/auditor history                                                   |
+
+Every case operation resolves server identity, tenant/workspace, case ACL and record ACL before returning or mutating data. Cross-case IDs/references are rejected even if the actor can read both cases separately. Hidden and missing direct IDs return the same 404. Input identity/owner/approval/authority fields are forbidden. Case access class cannot change after creation; source/excerpt ACL and provenance cannot be edited away. Claims with unreadable references are omitted/concealed. Relationships cannot disclose a more restricted target. The legacy workspace registry contains only Sprint 0 examples; workspace audit excludes case events so it cannot bypass case-scoped audit access.
+
+All writes append immutable revisions with compare-and-swap checks inside a shared repository/audit lock. Audit append failure prevents the resource revision; successful changes include actor, case/resource/version, reason and timestamp. Transitions additionally record previous version/from/to state. Duplicate audit IDs and mismatched commit events fail. Reads and relevant authenticated denials are audited; inaccessible case IDs are omitted from denial events. Validation denials record only a generic reason, not submitted content. This is process-level atomicity, not durable transactional storage or crash recovery.
+
+Metadata visibility does not establish evidence eligibility. Demo consent is assigned server-side on manual entry and inherited by excerpts; review can make a record canonical but never authoritative in this local demo. Claims marked factual require exact current eligible excerpt/source versions; otherwise creation/update fails with guidance to save an explicit assumption. Reads recompute support and label unsupported statements as assumptions. Review dates, expiry, retirement and source-version changes invalidate support without rewriting history. See governance policies and ADR 0003.
+
+Normal run ports stay 8000/5173. Browser tests own 18000/15173, keep `reuseExistingServer=false`, and set an exact HTTP loopback-only `DIS_OS_WEB_ORIGIN`. Vite's test port/proxy are process-environment overrides. No existing demo server is stopped or reused by tests; external origins/clients remain denied.
+
+Still deferred: engines, synthesis, external research, uploads, voice, agents, graph infrastructure, production authentication, persistence and Sprint 2. Founder screen-reader, fresh-machine, path-with-spaces and manual zoom acceptance are not implied by automated tests.
+
+## Historical Sprint 0 foundation
 
 Local foundation, Business only. Governing amendment: `../DIS_OS_REARCHITECTURE.md`. Decision: `../../adr/0001-local-modular-monolith.md`.
 
@@ -15,14 +43,14 @@ Browser (React + Vite, viewer demo session)
 
 The Context Registry holds all six context domains in one record model. Domains describe typed views, not separate stores, models or agents. Inspection may show draft/expired metadata with explicit status. Inspection never grants eligibility to support claims. Authority policy separately requires access, canonical state, explicit authority, human approval and current dates.
 
-| GET route | Access | Purpose |
-| --- | --- | --- |
-| `/api/health` | Public loopback | Process health and mode |
-| `/api/version` | Public loopback | Application/API/memory versions |
-| `/api/workspace` | Authenticated | Server-derived tenant/workspace/role |
-| `/api/context-registry` | Authenticated, record ACL | Visible synthetic metadata |
-| `/api/context-registry/{uuid}` | Authenticated, record ACL | Visible record or concealed 404 |
-| `/api/audit` | Auditor/steward, scoped | Immutable event snapshots |
+| GET route                      | Access                    | Purpose                              |
+| ------------------------------ | ------------------------- | ------------------------------------ |
+| `/api/health`                  | Public loopback           | Process health and mode              |
+| `/api/version`                 | Public loopback           | Application/API/memory versions      |
+| `/api/workspace`               | Authenticated             | Server-derived tenant/workspace/role |
+| `/api/context-registry`        | Authenticated, record ACL | Visible synthetic metadata           |
+| `/api/context-registry/{uuid}` | Authenticated, record ACL | Visible record or concealed 404      |
+| `/api/audit`                   | Auditor/steward, scoped   | Immutable event snapshots            |
 
 API v1, memory schema 1.0, application 0.1.0. `backend/tests/openapi.json` is compared with the full generated schema. No mutation, generation, export or workflow endpoints exist. Authentication precedes registry access; adapters also enforce scope. Audit authorization precedes audit reading. Registry/record/audit reads and authenticated denials append events. Anonymous failures have no tenant and are rejected without a tenant event. Health/version and workspace identity lookups are not record-access events.
 

@@ -1,4 +1,4 @@
-# All gates are mandatory. Stop development servers before running.
+# All gates are mandatory. Browser tests require their isolated ports to be free.
 . (Join-Path $PSScriptRoot 'common.ps1')
 & (Join-Path $PSScriptRoot 'test-scripts.ps1')
 $python = Get-ProjectPython
@@ -16,4 +16,4 @@ try {
         Invoke-Checked 'npm' @('run', $gate)
     }
 } finally { Pop-Location }
-Write-Output 'PASS: all Sprint 0 gates completed.'
+Write-Output 'PASS: all required DIS-OS gates completed.'

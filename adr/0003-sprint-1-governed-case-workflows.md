@@ -1,0 +1,13 @@
+# ADR 0003: Governed manual case workflows over in-memory ports
+
+Date: 2026-11-15. Status: accepted for the requested Sprint 1 only. Recovery baseline: 6469301d7295bf3f154e4ad686852a6decb4def1.
+
+Sprint 1 requires complete manual browser/API cases and evidence governance, but specifies no persistence technology. Keep one FastAPI modular monolith, the existing identity/context/audit boundaries and in-memory reset behavior. Add a scoped CaseRepository port, immutable version histories and CaseService policy. Serialize mutations with the audit store's lock: audit failure leaves the resource unchanged; expected-version checks reject concurrent stale writers. This is local process atomicity, not durable storage.
+
+Use mandatory case IDs for every new record/reference/claim/event. Resolve tenant/workspace/role from server demo identities, case/record ACLs in the scoped adapter, and lifecycle permissions in the service. Keep the established read/audit roles; grant analyst preparation and steward review only within permitted cases. Case access and source provenance are immutable this sprint. The legacy workspace projections contain only their original examples, not case records/events.
+
+Manual source entry never fetches URLs or processes uploads. Every HTTP-created record keeps server-assigned demo provenance/consent, so even an explicitly reviewed canonical record cannot support real factual claims. Claims must either pass current exact-version eligibility or be saved as labelled assumptions. Positive eligibility uses isolated non-demo test fixtures only. External ownership, genuine approvals, consent revocation and production identity remain unverified deployment blockers.
+
+Forward-only lifecycle, reason/actor/time/version audit, immutable reviewed records, exact source/excerpt/relationship versions and separate computed factual status prevent raw/stale evidence or silent promotion from becoming fact. Any source revision requires a new excerpt before further review; no reference is silently rebound. Current correction workflows register a new record with a typed relationship. No models, engines, synthesis, live research, voice, agents, graph infrastructure or decision/outcome workflows are introduced.
+
+Keep the visual shell and add an accessible case workspace, explicit local session selector, manual forms, review controls, status/error/retry/denied states and case audit. Separate test ports from normal demo ports after finding an existing demo listener; never stop or reuse another server. An additional web origin is accepted only when it is an exact HTTP loopback origin. Full local gates and Windows/Linux CI must pass; pending human accessibility/fresh-machine checks remain pending.

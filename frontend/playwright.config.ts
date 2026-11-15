@@ -5,6 +5,9 @@ const python = path.resolve(
   '../backend/.venv',
   process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python',
 );
+const apiPort = 18000;
+const webPort = 15173;
+const baseURL = `http://127.0.0.1:${webPort}`;
 
 export default defineConfig({
   testDir: './tests',
@@ -13,7 +16,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: 0,
   reporter: [['list'], ['html', { open: 'never' }]],
-  use: { baseURL: 'http://127.0.0.1:5173', trace: 'retain-on-failure' },
+  use: { baseURL, trace: 'retain-on-failure' },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     {
@@ -23,14 +26,19 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: `"${python}" -m uvicorn dis_os.api:create_app --factory --host 127.0.0.1 --port 8000`,
+      command: `"${python}" -m uvicorn dis_os.api:create_app --factory --host 127.0.0.1 --port ${apiPort}`,
+      env: { DIS_OS_WEB_ORIGIN: baseURL },
       cwd: '../backend',
-      url: 'http://127.0.0.1:8000/api/health',
+      url: `http://127.0.0.1:${apiPort}/api/health`,
       reuseExistingServer: false,
     },
     {
       command: 'npm run dev',
-      url: 'http://127.0.0.1:5173',
+      env: {
+        DIS_OS_API_PORT: String(apiPort),
+        DIS_OS_WEB_PORT: String(webPort),
+      },
+      url: baseURL,
       reuseExistingServer: false,
     },
   ],

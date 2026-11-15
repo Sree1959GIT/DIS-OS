@@ -17,6 +17,163 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/cases': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Cases */
+    get: operations['cases_api_cases_get'];
+    put?: never;
+    /** Create Case */
+    post: operations['create_case_api_cases_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Case Workspace */
+    get: operations['case_workspace_api_cases__case_id__get'];
+    /** Update Case */
+    put: operations['update_case_api_cases__case_id__put'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/audit': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Case Audit */
+    get: operations['case_audit_api_cases__case_id__audit_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/claims': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Claim */
+    post: operations['claim_api_cases__case_id__claims_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/claims/{claim_id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Claim */
+    get: operations['get_claim_api_cases__case_id__claims__claim_id__get'];
+    /** Update Claim */
+    put: operations['update_claim_api_cases__case_id__claims__claim_id__put'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/excerpts': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Excerpt */
+    post: operations['excerpt_api_cases__case_id__excerpts_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/memory/{record_id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Memory */
+    get: operations['memory_api_cases__case_id__memory__record_id__get'];
+    /** Update Memory */
+    put: operations['update_memory_api_cases__case_id__memory__record_id__put'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/memory/{record_id}/transitions': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Transition */
+    post: operations['transition_api_cases__case_id__memory__record_id__transitions_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/sources': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Source */
+    post: operations['source_api_cases__case_id__sources_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/context-registry': {
     parameters: {
       query?: never;
@@ -132,7 +289,16 @@ export interface components {
       | 'registry_read'
       | 'record_read'
       | 'audit_read'
-      | 'access_denied';
+      | 'access_denied'
+      | 'case_created'
+      | 'case_updated'
+      | 'case_read'
+      | 'source_added'
+      | 'excerpt_added'
+      | 'memory_updated'
+      | 'lifecycle_changed'
+      | 'claim_added'
+      | 'claim_updated';
     /** AuditEvent */
     AuditEvent: {
       action: components['schemas']['AuditAction'];
@@ -141,6 +307,9 @@ export interface components {
        * Format: uuid
        */
       actor_id: string;
+      /** Case Id */
+      case_id?: string | null;
+      from_lifecycle?: components['schemas']['Lifecycle'] | null;
       /**
        * Id
        * Format: uuid
@@ -159,9 +328,13 @@ export interface components {
       /**
        * Policy Version
        * @default business-1.0
-       * @constant
+       * @enum {string}
        */
-      policy_version: 'business-1.0';
+      policy_version: 'business-1.0' | 'business-1.1';
+      /** Previous Version */
+      previous_version?: number | null;
+      /** Reason */
+      reason?: string | null;
       /** Resource Id */
       resource_id?: string | null;
       /** Resource Version */
@@ -177,6 +350,7 @@ export interface components {
        * Format: uuid
        */
       tenant_id: string;
+      to_lifecycle?: components['schemas']['Lifecycle'] | null;
       /**
        * Workspace Id
        * Format: uuid
@@ -188,6 +362,306 @@ export interface components {
      * @enum {string}
      */
     Authority: 'unverified' | 'reviewed' | 'authoritative';
+    /** CaseApproval */
+    CaseApproval: {
+      /**
+       * Approved At
+       * Format: date-time
+       */
+      approved_at: string;
+      /**
+       * Approved By
+       * Format: uuid
+       */
+      approved_by: string;
+      /**
+       * Case Id
+       * Format: uuid
+       */
+      case_id: string;
+      /** Policy Version */
+      policy_version: string;
+      /**
+       * Record Id
+       * Format: uuid
+       */
+      record_id: string;
+      /** Record Version */
+      record_version: number;
+    };
+    /** CaseClaim */
+    CaseClaim: {
+      /** Audit Event Ids */
+      audit_event_ids: string[];
+      /**
+       * Case Id
+       * Format: uuid
+       */
+      case_id: string;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Evidence
+       * @default []
+       */
+      evidence: components['schemas']['EvidenceReference'][];
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: 'assumption' | 'factual';
+      /**
+       * Owner Id
+       * Format: uuid
+       */
+      owner_id: string;
+      /**
+       * Tenant Id
+       * Format: uuid
+       */
+      tenant_id: string;
+      /** Text */
+      text: string;
+      /** Version */
+      version: number;
+      /**
+       * Workspace Id
+       * Format: uuid
+       */
+      workspace_id: string;
+    };
+    /** CaseConsent */
+    CaseConsent: {
+      /**
+       * Actor Id
+       * Format: uuid
+       */
+      actor_id: string;
+      /**
+       * Basis
+       * @enum {string}
+       */
+      basis: 'synthetic_demo' | 'user_supplied';
+      /**
+       * External Processing Allowed
+       * @default false
+       * @constant
+       */
+      external_processing_allowed: false;
+      /** Purpose */
+      purpose: string;
+      /**
+       * Recorded At
+       * Format: date-time
+       */
+      recorded_at: string;
+      /** Reference */
+      reference: string;
+    };
+    /**
+     * CaseError
+     * @description Document both semantic workflow failures and FastAPI field diagnostics.
+     */
+    CaseError: {
+      /** Detail */
+      detail:
+        | string
+        | {
+            [key: string]: unknown;
+          }[];
+    };
+    /** CaseInput */
+    CaseInput: {
+      /** @default internal */
+      access_class: components['schemas']['AccessClass'];
+      /**
+       * Constraints
+       * @default []
+       */
+      constraints: string[];
+      /**
+       * Options
+       * @default []
+       */
+      options: string[];
+      /** Question */
+      question: string;
+      /** Title */
+      title: string;
+    };
+    /** CaseMemory */
+    CaseMemory: {
+      access_class: components['schemas']['AccessClass'];
+      /** Allowed Roles */
+      allowed_roles: components['schemas']['Role'][];
+      approval?: components['schemas']['CaseApproval'] | null;
+      /** Audit Event Ids */
+      audit_event_ids: string[];
+      authority: components['schemas']['Authority'];
+      /**
+       * Case Id
+       * Format: uuid
+       */
+      case_id: string;
+      consent: components['schemas']['CaseConsent'];
+      domain: components['schemas']['ContextDomain'];
+      /**
+       * Evidence Strength
+       * @enum {string}
+       */
+      evidence_strength:
+        'unassessed' | 'illustrative' | 'documented' | 'corroborated';
+      /** Excerpt */
+      excerpt?: string | null;
+      freshness: components['schemas']['Freshness'];
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      lifecycle: components['schemas']['Lifecycle'];
+      /** Locator */
+      locator?: string | null;
+      /**
+       * Owner Id
+       * Format: uuid
+       */
+      owner_id: string;
+      /** Owner Name */
+      owner_name: string;
+      /**
+       * Record Type
+       * @enum {string}
+       */
+      record_type: 'source' | 'excerpt';
+      /**
+       * Related Record Ids
+       * @default []
+       */
+      related_record_ids: string[];
+      /**
+       * Relationships
+       * @default []
+       */
+      relationships: components['schemas']['Relationship'][];
+      /** Retention Basis */
+      retention_basis: string;
+      /**
+       * Schema Version
+       * @default 1.0
+       * @constant
+       */
+      schema_version: '1.0';
+      source: components['schemas']['Source'];
+      source_record?: components['schemas']['EvidenceReference'] | null;
+      /**
+       * Tenant Id
+       * Format: uuid
+       */
+      tenant_id: string;
+      /** Title */
+      title: string;
+      /** Version */
+      version: number;
+      /**
+       * Workspace Id
+       * Format: uuid
+       */
+      workspace_id: string;
+    };
+    /** CaseUpdate */
+    CaseUpdate: {
+      /** @default internal */
+      access_class: components['schemas']['AccessClass'];
+      /**
+       * Constraints
+       * @default []
+       */
+      constraints: string[];
+      /** Expected Version */
+      expected_version: number;
+      /**
+       * Options
+       * @default []
+       */
+      options: string[];
+      /** Question */
+      question: string;
+      /** Reason */
+      reason: string;
+      /** Title */
+      title: string;
+    };
+    /** CaseWorkspace */
+    CaseWorkspace: {
+      /** Can Audit */
+      can_audit: boolean;
+      /** Can Edit */
+      can_edit: boolean;
+      case: components['schemas']['DecisionCase'];
+      /** Claims */
+      claims: components['schemas']['ClaimView'][];
+      /** Memory */
+      memory: components['schemas']['MemoryView'][];
+      /** Missing Information */
+      missing_information: string[];
+      /**
+       * Schema Version
+       * @default 1.1
+       * @constant
+       */
+      schema_version: '1.1';
+    };
+    /** ClaimInput */
+    ClaimInput: {
+      /**
+       * Evidence
+       * @default []
+       */
+      evidence: components['schemas']['EvidenceReference'][];
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: 'assumption' | 'factual';
+      /** Text */
+      text: string;
+    };
+    /** ClaimUpdate */
+    ClaimUpdate: {
+      /**
+       * Evidence
+       * @default []
+       */
+      evidence: components['schemas']['EvidenceReference'][];
+      /** Expected Version */
+      expected_version: number;
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: 'assumption' | 'factual';
+      /** Reason */
+      reason: string;
+      /** Text */
+      text: string;
+    };
+    /** ClaimView */
+    ClaimView: {
+      claim: components['schemas']['CaseClaim'];
+      /** Display Label */
+      display_label: string;
+      /** Factual Support Eligible */
+      factual_support_eligible: boolean;
+    };
     /** Consent */
     Consent: {
       /**
@@ -275,6 +749,83 @@ export interface components {
        */
       workspace_id: string;
     };
+    /** DecisionCase */
+    DecisionCase: {
+      /** @default internal */
+      access_class: components['schemas']['AccessClass'];
+      /** Allowed Roles */
+      allowed_roles: components['schemas']['Role'][];
+      /** Audit Event Ids */
+      audit_event_ids: string[];
+      /**
+       * Constraints
+       * @default []
+       */
+      constraints: string[];
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /**
+       * Options
+       * @default []
+       */
+      options: string[];
+      /**
+       * Owner Id
+       * Format: uuid
+       */
+      owner_id: string;
+      /** Question */
+      question: string;
+      /**
+       * Tenant Id
+       * Format: uuid
+       */
+      tenant_id: string;
+      /** Title */
+      title: string;
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+      /** Version */
+      version: number;
+      /**
+       * Workspace Id
+       * Format: uuid
+       */
+      workspace_id: string;
+    };
+    /** EvidenceReference */
+    EvidenceReference: {
+      /**
+       * Record Id
+       * Format: uuid
+       */
+      record_id: string;
+      /** Version */
+      version: number;
+    };
+    /** ExcerptInput */
+    ExcerptInput: {
+      /** @default internal */
+      access_class: components['schemas']['AccessClass'];
+      /** Excerpt */
+      excerpt: string;
+      /** Locator */
+      locator: string;
+      source_record: components['schemas']['EvidenceReference'];
+      /** Title */
+      title: string;
+    };
     /** Freshness */
     Freshness: {
       /**
@@ -324,6 +875,39 @@ export interface components {
      */
     Lifecycle:
       'draft' | 'extracted' | 'validated' | 'canonical' | 'expired' | 'retired';
+    /** MemoryUpdate */
+    MemoryUpdate: {
+      /** Excerpt */
+      excerpt?: string | null;
+      /** Expected Version */
+      expected_version: number;
+      /** Locator */
+      locator?: string | null;
+      /** Reason */
+      reason: string;
+      /**
+       * Relationships
+       * @default []
+       */
+      relationships: components['schemas']['Relationship'][];
+      /** Title */
+      title: string;
+    };
+    /** MemoryView */
+    MemoryView: {
+      /** Available Transitions */
+      available_transitions: components['schemas']['Lifecycle'][];
+      /** Factual Support Eligible */
+      factual_support_eligible: boolean;
+      /**
+       * Freshness
+       * @enum {string}
+       */
+      freshness: 'not_effective' | 'current' | 'review_due' | 'expired';
+      /** Next Action */
+      next_action: string;
+      record: components['schemas']['CaseMemory'];
+    };
     /** RegistryResponse */
     RegistryResponse: {
       /** Records */
@@ -334,6 +918,21 @@ export interface components {
        * @constant
        */
       schema_version: '1.0';
+    };
+    /** Relationship */
+    Relationship: {
+      /**
+       * Record Id
+       * Format: uuid
+       */
+      record_id: string;
+      /**
+       * Relation
+       * @enum {string}
+       */
+      relation: 'supports' | 'supersedes' | 'derived_from' | 'contradicts';
+      /** Version */
+      version: number;
     };
     /**
      * Role
@@ -348,11 +947,46 @@ export interface components {
       /** Title */
       title: string;
     };
+    /** SourceInput */
+    SourceInput: {
+      /** @default internal */
+      access_class: components['schemas']['AccessClass'];
+      /** Consent Reference */
+      consent_reference: string;
+      /**
+       * Expires At
+       * Format: date-time
+       */
+      expires_at: string;
+      /**
+       * Kind
+       * @default human
+       * @enum {string}
+       */
+      kind: 'human' | 'synthetic';
+      /** Reference */
+      reference: string;
+      /**
+       * Review At
+       * Format: date-time
+       */
+      review_at: string;
+      /** Title */
+      title: string;
+    };
     /**
      * SourceKind
      * @enum {string}
      */
     SourceKind: 'human' | 'synthetic' | 'research' | 'agent';
+    /** TransitionInput */
+    TransitionInput: {
+      /** Expected Version */
+      expected_version: number;
+      /** Reason */
+      reason: string;
+      target: components['schemas']['Lifecycle'];
+    };
     /** ValidationError */
     ValidationError: {
       /** Context */
@@ -430,6 +1064,912 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['AuditEvent'][];
+        };
+      };
+    };
+  };
+  cases_api_cases_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DecisionCase'][];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  create_case_api_cases_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CaseInput'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DecisionCase'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  case_workspace_api_cases__case_id__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseWorkspace'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  update_case_api_cases__case_id__put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CaseUpdate'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DecisionCase'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  case_audit_api_cases__case_id__audit_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AuditEvent'][];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  claim_api_cases__case_id__claims_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ClaimInput'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ClaimView'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  get_claim_api_cases__case_id__claims__claim_id__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+        claim_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ClaimView'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  update_claim_api_cases__case_id__claims__claim_id__put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+        claim_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ClaimUpdate'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ClaimView'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  excerpt_api_cases__case_id__excerpts_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ExcerptInput'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MemoryView'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  memory_api_cases__case_id__memory__record_id__get: {
+    parameters: {
+      query?: {
+        version?: number | null;
+      };
+      header?: never;
+      path: {
+        case_id: string;
+        record_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MemoryView'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  update_memory_api_cases__case_id__memory__record_id__put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+        record_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MemoryUpdate'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MemoryView'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  transition_api_cases__case_id__memory__record_id__transitions_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+        record_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['TransitionInput'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MemoryView'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  source_api_cases__case_id__sources_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SourceInput'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MemoryView'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
         };
       };
     };

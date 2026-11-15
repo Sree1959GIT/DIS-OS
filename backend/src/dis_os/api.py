@@ -1,4 +1,4 @@
-"""Read-only Sprint 0 HTTP boundary and composition root."""
+"""Local governed workspace and case-workflow composition root."""
 
 import os
 from collections.abc import Awaitable, Callable
@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from ipaddress import ip_address
 from typing import Annotated
+from urllib.parse import urlparse
 from uuid import UUID, uuid4
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
@@ -14,6 +15,9 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from dis_os import __version__
+from dis_os.case_routes import register_case_routes
+from dis_os.case_service import CaseService
+from dis_os.case_store import CaseRepository, InMemoryCases
 from dis_os.contracts import (
     AuditAction,
     AuditEvent,
@@ -36,15 +40,34 @@ class Services:
     registry: ContextRegistry
     audit: AuditStore
     clock: Callable[[], datetime] = utc_now
+    cases: CaseRepository | None = None
 
 
 def create_app(services: Services | None = None) -> FastAPI:
     if os.environ.get("DIS_OS_MODE", "local_demo") != "local_demo":
-        raise RuntimeError("Sprint 0 supports local_demo mode only")
+        raise RuntimeError("DIS-OS supports local_demo mode only")
     if services is None:
         identity_adapter, registry_adapter, audit_adapter = seed_adapters(utc_now())
         services = Services(identity_adapter, registry_adapter, audit_adapter)
     dependencies = services
+    allowed_origins = {"http://localhost:5173", "http://127.0.0.1:5173"}
+    extra_origin = os.environ.get("DIS_OS_WEB_ORIGIN")
+    if extra_origin:
+        parsed = urlparse(extra_origin)
+        if (
+            parsed.scheme != "http"
+            or parsed.hostname not in {"localhost", "127.0.0.1", "::1"}
+            or parsed.path
+            or parsed.query
+            or parsed.fragment
+            or parsed.username
+            or parsed.password
+            or parsed.port is None
+        ):
+            raise RuntimeError(
+                "DIS_OS_WEB_ORIGIN must be an exact HTTP loopback origin with a port"
+            )
+        allowed_origins.add(extra_origin)
     app = FastAPI(title="DIS-OS local demo", version=__version__, docs_url=None, redoc_url=None)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "[::1]"])
 
@@ -58,7 +81,6 @@ def create_app(services: Services | None = None) -> FastAPI:
         except ValueError:
             is_local = False
         origin = request.headers.get("origin")
-        allowed_origins = {"http://localhost:5173", "http://127.0.0.1:5173"}
         if not is_local or (origin is not None and origin not in allowed_origins):
             return JSONResponse(status_code=403, content={"detail": "Local demo access only"})
         response = await call_next(request)
@@ -70,6 +92,7 @@ def create_app(services: Services | None = None) -> FastAPI:
     bearer = HTTPBearer(auto_error=False)
 
     def principal(
+        request: Request,
         credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
     ) -> Principal:
         identity = (
@@ -79,6 +102,7 @@ def create_app(services: Services | None = None) -> FastAPI:
             raise HTTPException(
                 401, "Demo sign-in required", headers={"WWW-Authenticate": "Bearer"}
             )
+        request.state.principal = identity
         return identity
 
     def record_event(
@@ -141,6 +165,16 @@ def create_app(services: Services | None = None) -> FastAPI:
             record_event(actor, "access_denied")
             raise HTTPException(403, "Audit access requires an auditor or steward")
         record_event(actor, "audit_read")
-        return dependencies.audit.read(actor)
+        return tuple(event for event in dependencies.audit.read(actor) if event.case_id is None)
+
+    register_case_routes(
+        app,
+        CaseService(
+            dependencies.cases or InMemoryCases(dependencies.audit),
+            dependencies.audit,
+            dependencies.clock,
+        ),
+        principal,
+    )
 
     return app

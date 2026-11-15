@@ -1,23 +1,33 @@
-# Sprint 0 test strategy
+# Sprint 1 test strategy
 
-Run `scripts/setup.ps1` once, then `scripts/check.ps1` with servers stopped. Setup downloads locked packages/Chromium. Tests use synthetic local fixtures, injected clocks, in-memory adapters and loopback HTTP. No cloud, Docker, models, GPU, microphone or live research.
+The same full scripts/check.ps1 command is mandatory, with no skip-gate mode. The suite retains Sprint 0/reconciliation regressions and adds case workflow checks in backend/tests/test_case_workflows.py, frontend/src/case-api.test.ts and frontend/tests/cases.spec.ts. Tests use injected clocks and fake memberships in other tenants/workspaces. No cloud, uploads, real research or external runtime dependency is introduced.
 
-| Gate | Command (backend venv or frontend folder) |
-| --- | --- |
-| Windows setup regression | `scripts/test-scripts.ps1` (project root) |
-| Python format | `python -m ruff format --check .` |
-| Python lint | `python -m ruff check .` |
-| Python strict types | `python -m mypy src tests` |
-| Unit/API/RBAC | `python -m pytest` |
-| Live OpenAPI drift | `python ../scripts/export_contract.py --check` (backend) |
-| Generated client drift | `npm run check:api` |
-| Negative contract gate | `npm run test:contracts` |
-| Frontend format | `npm run format:check` |
-| Frontend lint | `npm run lint` |
-| Frontend strict types | `npm run typecheck` |
-| Frontend unit | `npm test` |
-| Production asset build | `npm run build` |
-| Desktop/mobile browser | `npm run test:e2e` |
+New coverage: browser-to-API case creation/revisit/edit, manual sources, exact-version excerpts, factual rejection and assumption linking, analyst/steward review, scoped audit and role-change clearing. Every retained role is denied foreign-workspace data, privileged roles are denied foreign IDs, cross-case references fail, protected record/claim IDs are concealed, identity fields are rejected, transition actor/reason/version/freshness and source prerequisites are checked, and concurrent stale updates fail. Audit failure injection leaves no resource commit; event binding and immutable historical snapshots are tested. Validated loopback origins have positive/foreign-origin negative checks. Positive genuine-evidence tests are isolated non-demo fixtures; the shipped/API-created demo cannot establish real facts.
+
+Browser checks include desktop/mobile axe, keyboard case creation and skip-link focus, required/denied/retry states, no horizontal overflow, no external source requests and no page errors. Case tests use dedicated loopback API/web ports 18000/15173 and refuse existing listeners, so existing demo processes remain untouched. Normal app ports remain 8000/5173. Test-origin configuration cannot admit an external host or a non-HTTP origin. Contract drift and its temporary mismatch negative test remain required.
+
+User-provided and automated historical evidence must not be relabelled as a new run. Screen-reader, founder fresh-machine, path-with-spaces and manual zoom acceptance stay pending unless actually observed. Remote Windows/Linux CI results must refer to the pushed commit and its run links, not prior Sprint 0 runs.
+
+## Retained foundation gates
+
+Run `scripts/setup.ps1` once, then `scripts/check.ps1` with test ports 18000/15173 free. Setup downloads locked packages/Chromium. Tests use synthetic local fixtures, injected clocks, in-memory adapters and loopback HTTP. No cloud, Docker, models, GPU, microphone or live research.
+
+| Gate                     | Command (backend venv or frontend folder)                |
+| ------------------------ | -------------------------------------------------------- |
+| Windows setup regression | `scripts/test-scripts.ps1` (project root)                |
+| Python format            | `python -m ruff format --check .`                        |
+| Python lint              | `python -m ruff check .`                                 |
+| Python strict types      | `python -m mypy src tests`                               |
+| Unit/API/RBAC            | `python -m pytest`                                       |
+| Live OpenAPI drift       | `python ../scripts/export_contract.py --check` (backend) |
+| Generated client drift   | `npm run check:api`                                      |
+| Negative contract gate   | `npm run test:contracts`                                 |
+| Frontend format          | `npm run format:check`                                   |
+| Frontend lint            | `npm run lint`                                           |
+| Frontend strict types    | `npm run typecheck`                                      |
+| Frontend unit            | `npm test`                                               |
+| Production asset build   | `npm run build`                                          |
+| Desktop/mobile browser   | `npm run test:e2e`                                       |
 
 Full OpenAPI is compared to `backend/tests/openapi.json`. `scripts/export_contract.py --check` independently checks the live schema. Frontend types in `src/api.generated.ts` are generated by the locked openapi-typescript/Prettier toolchain from this schema; client paths/responses reference generated types. `npm run check:api` fails on drift. `npm run test:contracts` invokes the same CLI against a temporary incompatible VersionResponse schema, requires exit 1 with a drift diagnostic, then requires the real schema to pass and both committed files to remain byte-identical. Temporary files are removed. These checks run in the full local/CI suite.
 
@@ -29,6 +39,6 @@ Policy checks: canonical/authority/approval, source self-promotion, effective/re
 
 Reconciliation regressions reject each independent synthetic provenance marker even with documented/corroborated strength and approval, reject illustrative/unassessed human evidence, and retain an isolated eligible non-demo fixture. Isolation tests cover privileged cross-tenant IDs and every role in the wrong workspace; audit append tests check preserved snapshots and foreign-tenant scope. Keyboard smoke now checks that Tab reveals an unobscured skip link entirely in the viewport, Enter moves to a visibly outlined main target, and the next Tab reaches the first record without a programmatic focus shortcut. Saved skip-focused/skip-target screenshots support inspection; founder manual acceptance remains separate.
 
-CI runs the same scripts on Windows/Linux with Python 3.14/Node 24, saving browser evidence. No retries/skips/weakened assertions. Every defect requires a regression test. CI cannot run remotely until DIS-OS has a Git repository/remote.
+CI runs the same scripts on Windows/Linux with Python 3.14/Node 24, saving browser evidence. No retries/skips/weakened assertions. Every defect requires a regression test. The existing private DIS-OS remote runs this workflow on pushes; HANDOVER records actual run links and results.
 
 Follow HANDOVER for human Windows, keyboard, screen-reader, zoom and error recovery acceptance. Axe is not proof of full WCAG conformance.

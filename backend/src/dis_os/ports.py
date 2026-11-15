@@ -1,5 +1,6 @@
 """Tenant-scoped ports; concrete adapters cannot be selected by a client."""
 
+from contextlib import AbstractContextManager
 from typing import Protocol
 from uuid import UUID
 
@@ -17,6 +18,8 @@ class ContextRegistry(Protocol):
 
 
 class AuditStore(Protocol):
+    def transaction(self) -> AbstractContextManager[None]: ...
+
     def append(self, event: AuditEvent) -> None: ...
 
     def read(self, principal: Principal) -> tuple[AuditEvent, ...]: ...
