@@ -1,19 +1,36 @@
-# Sprint 0 threat model
+# Sprint 1 threat model
+
+Current assets include case questions/options/constraints, manual sources/excerpts, classified claims, consent references, immutable versions and scoped audit. The local browser and public demo identities remain trusted for demonstration only. Never enter real/confidential data or expose the app through a proxy, tunnel or LAN binding.
+
+| Threat                                               | Sprint 1 control and evidence                                                                                                                                               | Remaining risk                                                                                                 |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Foreign tenant/workspace/case or direct-ID access    | Server identity, scoped repository, case/record ACL, concealed 404; negative tests for every role and cross-case references                                                 | Process-local isolation is not database or production identity isolation                                       |
+| Caller grants itself authority or reviewer status    | Identity/owner/approval fields forbidden; server role and explicit transition prerequisites; stale-version rejection                                                        | Anyone local can choose public demo sessions; real reviewer/owner verification remains blocked                 |
+| Demo/raw/stale evidence presented as factual support | Immutable demo consent, inherited provenance, exact-version source/excerpt eligibility and shared synthetic safeguards; factual writes rejected and read support recomputed | Removing markers cannot authenticate a wholly forged external source; HTTP demo never grants factual authority |
+| Evidence editing erases reviewed history             | Reviewed records immutable; corrections use new records/relationships; explicit reasons and immutable revisions                                                             | Relationship labels alone do not retire a target; operator must explicitly act                                 |
+| Concurrent edits or audit/content mismatch           | Shared process locks, expected versions, event binding, append-before-resource commit; conflict/failure-injection tests                                                     | No durability, crash recovery, retention enforcement or external tamper detection                              |
+| Restricted target or audit leaked via related views  | Compatible relationship ACLs, hidden claim references, case-scoped audit; legacy workspace audit excludes case events                                                       | No per-person assignments or cross-case sharing this sprint                                                    |
+| Browser injection, arbitrary source fetch or uploads | Escaped inert text, no HTML sinks, fetching or upload processing; browser external-request regression                                                                       | Production CSP and hostile content/security review remain future gates                                         |
+| Unbounded local memory use                           | Bounded input text/collection sizes, loopback-only access, no upload/execution                                                                                              | Case/event counts still grow until restart; no quotas/rate limits; not suitable for hostile or long-lived use  |
+
+Denied authenticated workflow actions and validation record generic scoped events without input content; anonymous requests have no trusted tenant audit scope. Expected-version conflicts require reload, not silent overwrite. Canonical approval records the actual simulated session/case/record/version/time/policy and never establishes verified production approval. Test ports accept only a configured exact HTTP loopback origin. Screen-reader, founder fresh-machine, path-with-spaces and manual zoom acceptance remain independent pending checks.
+
+## Historical Sprint 0 threat model
 
 Assets: scoped metadata, roles, authority/freshness, audit integrity and future privacy. Boundaries: browser → HTTP → server identity/policy → adapters. Dependency installation/CI is a separate supply-chain boundary. All seeded data is synthetic.
 
-| Threat | Control and test | Remaining risk |
-| --- | --- | --- |
-| Tenant/workspace escape | Scoped list/get, concealed 404, negative HTTP/adapter/browser tests | No durable database isolation yet |
-| Role escalation/audit disclosure | Server principals, record ACL, two audit gates, spoofing/role tests | Public demo sessions selectable locally |
-| Stale/draft support for claims | Separate eligibility policy, date-boundary tests, UI labels | No claim-generation verifier yet |
-| Self-promotion/fake approval | Canonical approval invariant, frozen models, no writes | Real approver/reference verification belongs to Sprint 1 |
-| Audit overwrite | Frozen events, snapshots, unique IDs, append-only tests | Reset on restart; not durable/tamper-evident |
-| Remote demo access | Loopback client/host/bind, foreign-origin denial, no CORS/production mode | Local processes trusted; tunnels/proxies prohibited |
-| Browser injection | React text escaping, no HTML sinks or external assets | Production CSP pending; no ingestion yet |
-| Secret/privacy leakage | No provider credentials/connectors, no token/content logs, no-store | Uvicorn logs paths; never put sensitive data in URLs |
-| Supply-chain compromise | uv/npm locks, read-only CI token, repeatable setup; patched nested minimatch override, zero npm advisories at sprint close | Action major tags need immutable pins before release; reassess override and ESLint 9 support before release |
-| Resource exhaustion | Tiny fixed data, no writes/uploads/execution, localhost only | Read events grow in memory; unsuitable for hostile/long-lived use |
+| Threat                           | Control and test                                                                                                           | Remaining risk                                                                                              |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Tenant/workspace escape          | Scoped list/get, concealed 404, negative HTTP/adapter/browser tests                                                        | No durable database isolation yet                                                                           |
+| Role escalation/audit disclosure | Server principals, record ACL, two audit gates, spoofing/role tests                                                        | Public demo sessions selectable locally                                                                     |
+| Stale/draft support for claims   | Separate eligibility policy, date-boundary tests, UI labels                                                                | No claim-generation verifier yet                                                                            |
+| Self-promotion/fake approval     | Canonical approval invariant, frozen models, no writes                                                                     | Real approver/reference verification belongs to Sprint 1                                                    |
+| Audit overwrite                  | Frozen events, snapshots, unique IDs, append-only tests                                                                    | Reset on restart; not durable/tamper-evident                                                                |
+| Remote demo access               | Loopback client/host/bind, foreign-origin denial, no CORS/production mode                                                  | Local processes trusted; tunnels/proxies prohibited                                                         |
+| Browser injection                | React text escaping, no HTML sinks or external assets                                                                      | Production CSP pending; no ingestion yet                                                                    |
+| Secret/privacy leakage           | No provider credentials/connectors, no token/content logs, no-store                                                        | Uvicorn logs paths; never put sensitive data in URLs                                                        |
+| Supply-chain compromise          | uv/npm locks, read-only CI token, repeatable setup; patched nested minimatch override, zero npm advisories at sprint close | Action major tags need immutable pins before release; reassess override and ESLint 9 support before release |
+| Resource exhaustion              | Tiny fixed data, no writes/uploads/execution, localhost only                                                               | Read events grow in memory; unsuitable for hostile/long-lived use                                           |
 
 No runtime external calls, generation, export, research or autonomous actions exist. New capabilities need threat review. Anonymous failures lack a tenant identity and do not create tenant audit events; future security logging must avoid tokens/content.
 

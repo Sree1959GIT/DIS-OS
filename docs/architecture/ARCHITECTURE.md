@@ -4,7 +4,7 @@ Current scope adds manual case workflows to the foundation below. Business only;
 
 `case_routes.py` adapts typed HTTP requests to `CaseService`; `case_contracts.py` defines cases, sources/excerpts, references, claims and review views; `CaseRepository` in `case_store.py` is the tenant/workspace/case-scoped port with an `InMemoryCases` adapter. The composition root accepts an injected repository and clock. The existing identity, governed ContextRecord, evidence policy and AuditStore boundaries remain in use. This is one governed data model with typed projections, not independent agent stores.
 
-Browser entry: Decision cases in the established shell (`/?view=cases`); `case=<uuid>` revisits a case. The demo session selector sends public fixed bearer identities, never tenant/role request-body grants. Changing sessions remounts the case view and aborts pending initial reads so prior-role content/audit is not retained. Backend authorization remains authoritative.
+Browser entry: Decision cases in the established shell (`/?view=cases`); `case=<uuid>` revisits a case. The demo session selector sends public fixed bearer identities, never tenant/role request-body grants. Changing sessions remounts the case view and aborts pending initial reads so prior-role content/audit is not retained. Case changes/refresh/unmount cancel pending audit requests; response updates additionally require the selected case to match. Backend authorization remains authoritative.
 
 | Route                                           | Behavior                                                                              |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------- |

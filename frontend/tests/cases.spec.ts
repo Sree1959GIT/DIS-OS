@@ -1,4 +1,10 @@
-import { test, expect, type Locator, type Page } from '@playwright/test';
+import {
+  test,
+  expect,
+  type Locator,
+  type Page,
+  type Route,
+} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 async function tabTo(page: Page, target: Locator) {
@@ -8,6 +14,58 @@ async function tabTo(page: Page, target: Locator) {
   }
   await expect(target).toBeFocused();
 }
+
+test('switching cases cancels pending audit so old events cannot appear under the new case', async ({
+  page,
+}) => {
+  await page.goto('/?view=cases');
+  await page.getByLabel('Local demo session').selectOption('steward');
+  async function create(title: string) {
+    await page.getByText('Create a decision case', { exact: true }).click();
+    const form = page.getByRole('form', { name: 'Create case', exact: true });
+    await form.getByLabel('Case title', { exact: true }).fill(title);
+    await form
+      .getByLabel('Decision question')
+      .fill('Which option should be reviewed?');
+    await form
+      .getByRole('button', { name: 'Create case', exact: true })
+      .click();
+    await expect(
+      page.getByRole('heading', { name: title, exact: true }),
+    ).toBeVisible();
+  }
+  await create(`Audit first ${test.info().project.name}`);
+  let held: Route | undefined;
+  await page.route('**/api/cases/*/audit', (route) => {
+    held = route;
+  });
+  await page.getByRole('button', { name: 'Load case audit' }).click();
+  await expect.poll(() => !!held).toBe(true);
+  await create(`Audit second ${test.info().project.name}`);
+  await expect
+    .poll(() => held?.request().failure()?.errorText ?? '')
+    .toMatch(/abort|failed/i);
+  await held?.fulfill({
+    status: 200,
+    json: [
+      {
+        id: 'old',
+        action: 'case_created',
+        reason: 'Delayed old case audit',
+        occurred_at: new Date().toISOString(),
+        actor_id: 'old actor',
+      },
+    ],
+  });
+  await expect(page.locator('.audit-list')).toHaveCount(0);
+  await expect(page.getByText('Delayed old case audit')).toHaveCount(0);
+  await page.unroute('**/api/cases/*/audit');
+  await page.getByRole('button', { name: 'Load case audit' }).click();
+  await expect(page.locator('.audit-list')).toContainText(
+    'Created decision case',
+  );
+  await expect(page.getByText('Delayed old case audit')).toHaveCount(0);
+});
 
 test('creates and revisits a case, links an assumption, reviews evidence and inspects scoped audit', async ({
   page,

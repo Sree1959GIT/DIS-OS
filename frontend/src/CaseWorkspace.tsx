@@ -486,6 +486,8 @@ function CaseSession({ role }: { role: Role }) {
   const [denied, setDenied] = useState(false);
   const [audit, setAudit] = useState<Audit[] | null>(null);
   const [auditError, setAuditError] = useState('');
+  const [auditLoading, setAuditLoading] = useState(false);
+  const auditRequest = useRef<AbortController | null>(null);
   const [attempt, setAttempt] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
   const focusAfterOpen = useRef(false);
@@ -494,6 +496,9 @@ function CaseSession({ role }: { role: Role }) {
   );
   const canCreate = role === 'analyst' || role === 'steward';
   async function open(id: string) {
+    auditRequest.current?.abort();
+    setAuditLoading(false);
+    setAuditError('');
     focusAfterOpen.current = true;
     setLoading(true);
     setCurrent(null);
@@ -514,6 +519,9 @@ function CaseSession({ role }: { role: Role }) {
     }
   }
   async function refresh() {
+    auditRequest.current?.abort();
+    setAuditLoading(false);
+    setAuditError('');
     const [list, detail] = await Promise.all([
       casesApi.list(role),
       selected.current
@@ -549,7 +557,10 @@ function CaseSession({ role }: { role: Role }) {
         }
       },
     );
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+      auditRequest.current?.abort();
+    };
   }, [role, attempt]);
   useEffect(() => {
     if (!loading && current && focusAfterOpen.current) {
@@ -973,19 +984,46 @@ function CaseSession({ role }: { role: Role }) {
                     <>
                       <button
                         className="secondary"
+                        disabled={auditLoading}
                         onClick={async () => {
+                          auditRequest.current?.abort();
+                          const controller = new AbortController();
+                          auditRequest.current = controller;
+                          const caseId = current.case.id;
+                          setAuditLoading(true);
                           setAuditError('');
                           try {
-                            setAudit(
-                              await casesApi.audit(role, current.case.id),
+                            const events = await casesApi.audit(
+                              role,
+                              caseId,
+                              controller.signal,
                             );
+                            if (
+                              !controller.signal.aborted &&
+                              selected.current === caseId
+                            ) {
+                              setAudit(events);
+                            }
                           } catch (cause) {
-                            setAuditError(message(cause));
+                            if (
+                              !controller.signal.aborted &&
+                              selected.current === caseId
+                            ) {
+                              setAuditError(message(cause));
+                            }
+                          } finally {
+                            if (
+                              !controller.signal.aborted &&
+                              selected.current === caseId
+                            ) {
+                              setAuditLoading(false);
+                            }
                           }
                         }}
                       >
                         Load case audit
                       </button>
+                      {auditLoading && <p role="status">Loading case audit…</p>}
                       {auditError && (
                         <p role="alert">
                           {auditError} Use Load case audit to retry.
