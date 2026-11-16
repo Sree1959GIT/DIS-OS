@@ -1,0 +1,234 @@
+{
+  "observed_at": "2026-11-16T16:33:43.901Z",
+  "application_commit": "30dac1a82d0f147cc726ddd1348caa2132807454",
+  "repository": "Sree1959GIT/DIS-OS",
+  "repository_visibility": "private",
+  "run_id": 43908101425,
+  "run_url": "https://github.com/Sree1959GIT/DIS-OS/actions/runs/43908101425",
+  "conclusion": "success",
+  "environment": {
+    "python": "3.14.10",
+    "node": "24.22.2"
+  },
+  "required_gate_counts": {
+    "backend": 177,
+    "frontend_unit": 13,
+    "temporary_schema_drift_negative": 1,
+    "browser": 32,
+    "skipped_required_gates": 0
+  },
+  "jobs": [
+    {
+      "id": 133442317972,
+      "name": "foundation (ubuntu-latest)",
+      "conclusion": "success",
+      "url": "https://github.com/Sree1959GIT/DIS-OS/actions/runs/43908101425/job/133442317972",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install locked dependencies and browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install Chromium OS libraries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "All required checks including API and client drift",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ],
+      "observed_output": [
+        "2026-11-16T16:29:51.0345080Z Successfully set up CPython (3.14.10)",
+        "2026-11-16T16:29:51.8631230Z node: v24.22.2",
+        "2026-11-16T16:30:42.4663159Z ============================= 177 passed in 9.02s ==============================",
+        "2026-11-16T16:30:52.6281667Z ℹ tests 1",
+        "2026-11-16T16:30:52.6283466Z ℹ fail 0",
+        "2026-11-16T16:30:52.6284673Z ℹ skipped 0",
+        "2026-11-16T16:30:59.8487047Z       Tests  13 passed (13)",
+        "2026-11-16T16:32:18.7285406Z   32 passed (1.2m)",
+        "2026-11-16T16:32:18.7997232Z PASS: all required DIS-OS gates completed."
+      ]
+    },
+    {
+      "id": 133442318449,
+      "name": "foundation (windows-latest)",
+      "conclusion": "success",
+      "url": "https://github.com/Sree1959GIT/DIS-OS/actions/runs/43908101425/job/133442318449",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install locked dependencies and browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install Chromium OS libraries",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "All required checks including API and client drift",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ],
+      "observed_output": [
+        "2026-11-16T16:29:54.4445001Z Successfully set up CPython (3.14.10)",
+        "2026-11-16T16:29:58.9828270Z node: v24.22.2",
+        "2026-11-16T16:30:48.9850926Z ============================= 177 passed in 6.48s =============================",
+        "2026-11-16T16:31:04.6481418Z ℹ tests 1",
+        "2026-11-16T16:31:04.6482369Z ℹ fail 0",
+        "2026-11-16T16:31:04.6498448Z ℹ skipped 0",
+        "2026-11-16T16:31:11.8317861Z       Tests  13 passed (13)",
+        "2026-11-16T16:32:23.3228918Z   32 passed (1.1m)",
+        "2026-11-16T16:32:23.4702578Z PASS: all required DIS-OS gates completed."
+      ]
+    }
+  ],
+  "notes": [
+    "Both jobs performed locked setup, all mandatory gates and browser evidence upload.",
+    "The Linux-only Chromium OS library install is inapplicable on Windows; it is not a skipped test gate.",
+    "Closing documentation records verified application-commit results. Final documentation-commit CI is reported separately in the closing response.",
+    "Hosted clean-runner setup does not establish founder fresh-machine or path-with-spaces acceptance."
+  ]
+}

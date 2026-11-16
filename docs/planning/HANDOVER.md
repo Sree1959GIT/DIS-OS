@@ -295,6 +295,17 @@ Browser flows exercise each engine from case creation through save/run/reload an
 
 Preliminary full-suite native-zoom failures occurred in Chromium context closure after assertions passed. Two-worker concurrency bounds process/disk contention; all four retained native-zoom tests then passed together. Existing timeouts, assertions and zero retries are unchanged. Screenshot review corrected shared inspection wording to “saved link” for calculation use and added a regression; the closing full gate covers it. Existing NO_COLOR/FORCE_COLOR notices remain unsuppressed. These preliminary failures are not closure evidence.
 
+### Observed Sprint 2 hosted CI
+
+Application commit **30dac1a82d0f147cc726ddd1348caa2132807454** was pushed normally to the existing private DIS-OS origin/main. [Run 43908101425](https://github.com/Sree1959GIT/DIS-OS/actions/runs/43908101425) completed successfully. Both jobs performed locked setup, every required gate and evidence upload, with **177 backend, 13 frontend, 1 contract-drift and 32 browser tests**, and the final PASS line. Hosted versions: Python **3.14.10**, Node **24.22.2**. No hosted failure/retry or scope expansion was needed.
+
+| Hosted job                                                                                                  | Observed result                                                |
+| ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| [Windows / windows-latest](https://github.com/Sree1959GIT/DIS-OS/actions/runs/43908101425/job/133442318449) | Success, including all native-zoom/keyboard/history cases      |
+| [Linux / ubuntu-latest](https://github.com/Sree1959GIT/DIS-OS/actions/runs/43908101425/job/133442317972)    | Success, including Chromium OS libraries and all browser cases |
+
+Durable `ci-results.json` records job steps and selected observed logs. The Linux-only library install is inapplicable on Windows, not a skipped test gate. Existing action-runtime deprecation notices are unchanged. Hosted clean-runner setup is verified; founder fresh-machine/path-with-spaces acceptance remains separate. The closing documentation commit adds only these observed results; its final SHA and CI outcome are reported in the closing response. No application code changed after the verified application commit. Sprint 2 engineering implementation is complete; founder acceptance remains pending. Stop before Sprint 3.
+
 ### Simple Windows founder acceptance
 
 1. Preserve any demo information you need before intentionally restarting services: **all in-memory data/history resets on API restart**. With Python 3.14, uv and Node 24 available, run `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check.ps1` with 18000/15173 free. Expect the counts above and final PASS. Then start current API/web through the existing run scripts when ready; use only fictional data.
