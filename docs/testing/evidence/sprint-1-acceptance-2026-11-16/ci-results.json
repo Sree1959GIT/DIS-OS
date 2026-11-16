@@ -1,0 +1,33 @@
+{
+  "source_commit": "f6f3f0dce4d3956a4c53e761268433f2e07a0146",
+  "run_id": 43890409299,
+  "run_url": "https://github.com/Sree1959GIT/DIS-OS/actions/runs/43890409299",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "os": "windows-latest",
+      "job_id": 133379754166,
+      "url": "https://github.com/Sree1959GIT/DIS-OS/actions/runs/43890409299/job/133379754166",
+      "conclusion": "success"
+    },
+    {
+      "os": "ubuntu-latest",
+      "job_id": 133379753991,
+      "url": "https://github.com/Sree1959GIT/DIS-OS/actions/runs/43890409299/job/133379753991",
+      "conclusion": "success"
+    }
+  ],
+  "observed_in_both_jobs": {
+    "node": "24.22.2",
+    "python": "3.14.10",
+    "backend_tests_passed": 114,
+    "frontend_tests_passed": 9,
+    "contract_drift_tests_passed": 1,
+    "browser_tests_passed": 20,
+    "native_zoom_checks": "passed",
+    "final_line": "PASS: all required DIS-OS gates completed.",
+    "required_gates_skipped": false,
+    "retries": 0
+  },
+  "scope": "Application commit verification; this is not human screen-reader or founder manual acceptance."
+}
