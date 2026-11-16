@@ -52,7 +52,11 @@
           "memory_updated",
           "lifecycle_changed",
           "claim_added",
-          "claim_updated"
+          "claim_updated",
+          "quantitative_input_created",
+          "quantitative_input_revised",
+          "calculation_run",
+          "calculation_read"
         ],
         "type": "string"
       },
@@ -121,7 +125,8 @@
             "default": "business-1.0",
             "enum": [
               "business-1.0",
-              "business-1.1"
+              "business-1.1",
+              "business-1.2"
             ],
             "title": "Policy Version",
             "type": "string"
@@ -222,6 +227,298 @@
         ],
         "title": "Authority",
         "type": "string"
+      },
+      "BayesianSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "alpha": {
+            "anyOf": [
+              {
+                "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alpha"
+          },
+          "beta": {
+            "anyOf": [
+              {
+                "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Beta"
+          },
+          "context": {
+            "$ref": "#/components/schemas/Units"
+          },
+          "engine": {
+            "const": "bayesian",
+            "title": "Engine",
+            "type": "string"
+          },
+          "likelihood_if_false": {
+            "anyOf": [
+              {
+                "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Likelihood If False"
+          },
+          "likelihood_if_true": {
+            "anyOf": [
+              {
+                "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Likelihood If True"
+          },
+          "model": {
+            "enum": [
+              "binary_likelihood",
+              "beta_binomial"
+            ],
+            "title": "Model",
+            "type": "string"
+          },
+          "prior": {
+            "anyOf": [
+              {
+                "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prior"
+          },
+          "successes": {
+            "anyOf": [
+              {
+                "maximum": 1000000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Successes"
+          },
+          "trials": {
+            "anyOf": [
+              {
+                "maximum": 1000000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trials"
+          }
+        },
+        "required": [
+          "engine",
+          "context",
+          "model"
+        ],
+        "title": "BayesianSpec",
+        "type": "object"
+      },
+      "CalculationResult": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "audit_event_id": {
+            "format": "uuid",
+            "title": "Audit Event Id",
+            "type": "string"
+          },
+          "case_id": {
+            "format": "uuid",
+            "title": "Case Id",
+            "type": "string"
+          },
+          "case_reference": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "domain": {
+            "const": "quantitative_lineage",
+            "default": "quantitative_lineage",
+            "title": "Domain",
+            "type": "string"
+          },
+          "evidence_snapshots": {
+            "items": {
+              "$ref": "#/components/schemas/LinkedEvidenceView"
+            },
+            "title": "Evidence Snapshots",
+            "type": "array"
+          },
+          "factual_support_eligible": {
+            "const": false,
+            "default": false,
+            "title": "Factual Support Eligible",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "illustrative": {
+            "const": true,
+            "default": true,
+            "title": "Illustrative",
+            "type": "boolean"
+          },
+          "input_reference": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "input_snapshot": {
+            "$ref": "#/components/schemas/QuantitativeInput"
+          },
+          "output": {
+            "$ref": "#/components/schemas/EngineOutput"
+          },
+          "reproducibility": {
+            "$ref": "#/components/schemas/Reproducibility"
+          },
+          "schema_version": {
+            "const": "2.0",
+            "default": "2.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "tenant_id": {
+            "format": "uuid",
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "version": {
+            "const": 1,
+            "default": 1,
+            "title": "Version",
+            "type": "integer"
+          },
+          "workspace_id": {
+            "format": "uuid",
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tenant_id",
+          "workspace_id",
+          "case_id",
+          "created_at",
+          "actor_id",
+          "input_reference",
+          "case_reference",
+          "input_snapshot",
+          "evidence_snapshots",
+          "reproducibility",
+          "output",
+          "audit_event_id"
+        ],
+        "title": "CalculationResult",
+        "type": "object"
+      },
+      "CalculationRun": {
+        "additionalProperties": false,
+        "properties": {
+          "input": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "input",
+          "reason"
+        ],
+        "title": "CalculationRun",
+        "type": "object"
+      },
+      "CalculationSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "engine": {
+            "title": "Engine",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "illustrative": {
+            "const": true,
+            "default": true,
+            "title": "Illustrative",
+            "type": "boolean"
+          },
+          "input_reference": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/Metric"
+            },
+            "title": "Metrics",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "engine",
+          "created_at",
+          "input_reference",
+          "metrics"
+        ],
+        "title": "CalculationSummary",
+        "type": "object"
       },
       "CaseApproval": {
         "additionalProperties": false,
@@ -1116,6 +1413,28 @@
         "title": "ContextRecord",
         "type": "object"
       },
+      "Criterion": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "weight": {
+            "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+            "title": "Weight",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "weight"
+        ],
+        "title": "Criterion",
+        "type": "object"
+      },
       "DecisionCase": {
         "additionalProperties": false,
         "properties": {
@@ -1222,6 +1541,145 @@
           "audit_event_ids"
         ],
         "title": "DecisionCase",
+        "type": "object"
+      },
+      "DecisionNode-Input": {
+        "additionalProperties": false,
+        "properties": {
+          "branches": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/TreeBranch-Input"
+            },
+            "maxItems": 8,
+            "title": "Branches",
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "terminal",
+              "chance",
+              "decision"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "payoff": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Measure"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "name"
+        ],
+        "title": "DecisionNode",
+        "type": "object"
+      },
+      "DecisionNode-Output": {
+        "additionalProperties": false,
+        "properties": {
+          "branches": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/TreeBranch-Output"
+            },
+            "maxItems": 8,
+            "title": "Branches",
+            "type": "array"
+          },
+          "kind": {
+            "enum": [
+              "terminal",
+              "chance",
+              "decision"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "payoff": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Measure"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "name"
+        ],
+        "title": "DecisionNode",
+        "type": "object"
+      },
+      "EngineOutput": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "items": {
+              "$ref": "#/components/schemas/Metric"
+            },
+            "title": "Details",
+            "type": "array"
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/Metric"
+            },
+            "title": "Metrics",
+            "type": "array"
+          },
+          "sensitivity": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sensitivity",
+            "type": "array"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "what_would_change": {
+            "items": {
+              "type": "string"
+            },
+            "title": "What Would Change",
+            "type": "array"
+          }
+        },
+        "required": [
+          "metrics",
+          "details",
+          "sensitivity",
+          "warnings",
+          "what_would_change"
+        ],
+        "title": "EngineOutput",
         "type": "object"
       },
       "EvidenceReference": {
@@ -1389,6 +1847,25 @@
         "title": "LinkedEvidenceView",
         "type": "object"
       },
+      "Measure": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/Units"
+          },
+          "value": {
+            "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "context"
+        ],
+        "title": "Measure",
+        "type": "object"
+      },
       "MemoryUpdate": {
         "additionalProperties": false,
         "properties": {
@@ -1504,6 +1981,537 @@
         "title": "MemoryView",
         "type": "object"
       },
+      "Metric": {
+        "additionalProperties": false,
+        "properties": {
+          "display": {
+            "title": "Display",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "value",
+          "display",
+          "unit"
+        ],
+        "title": "Metric",
+        "type": "object"
+      },
+      "MonteCarloSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/Units"
+          },
+          "engine": {
+            "const": "monte_carlo",
+            "title": "Engine",
+            "type": "string"
+          },
+          "model": {
+            "const": "independent_sum",
+            "title": "Model",
+            "type": "string"
+          },
+          "samples": {
+            "maximum": 20000.0,
+            "minimum": 100.0,
+            "title": "Samples",
+            "type": "integer"
+          },
+          "seed": {
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "variables": {
+            "items": {
+              "$ref": "#/components/schemas/RandomVariable"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Variables",
+            "type": "array"
+          }
+        },
+        "required": [
+          "engine",
+          "context",
+          "model",
+          "variables",
+          "samples",
+          "seed"
+        ],
+        "title": "MonteCarloSpec",
+        "type": "object"
+      },
+      "QuantInputData-Input": {
+        "additionalProperties": false,
+        "properties": {
+          "access_class": {
+            "$ref": "#/components/schemas/AccessClass",
+            "default": "internal"
+          },
+          "assumption_statement": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Assumption Statement",
+            "type": "string"
+          },
+          "assumptions_acknowledged": {
+            "const": true,
+            "title": "Assumptions Acknowledged",
+            "type": "boolean"
+          },
+          "evidence": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "maxItems": 20,
+            "title": "Evidence",
+            "type": "array"
+          },
+          "specification": {
+            "discriminator": {
+              "mapping": {
+                "bayesian": "#/components/schemas/BayesianSpec",
+                "decision_tree": "#/components/schemas/TreeSpec-Input",
+                "monte_carlo": "#/components/schemas/MonteCarloSpec",
+                "weighted": "#/components/schemas/WeightedSpec"
+              },
+              "propertyName": "engine"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/WeightedSpec"
+              },
+              {
+                "$ref": "#/components/schemas/TreeSpec-Input"
+              },
+              {
+                "$ref": "#/components/schemas/MonteCarloSpec"
+              },
+              {
+                "$ref": "#/components/schemas/BayesianSpec"
+              }
+            ],
+            "title": "Specification"
+          },
+          "title": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "assumption_statement",
+          "assumptions_acknowledged",
+          "specification"
+        ],
+        "title": "QuantInputData",
+        "type": "object"
+      },
+      "QuantInputData-Output": {
+        "additionalProperties": false,
+        "properties": {
+          "access_class": {
+            "$ref": "#/components/schemas/AccessClass",
+            "default": "internal"
+          },
+          "assumption_statement": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Assumption Statement",
+            "type": "string"
+          },
+          "assumptions_acknowledged": {
+            "const": true,
+            "title": "Assumptions Acknowledged",
+            "type": "boolean"
+          },
+          "evidence": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "maxItems": 20,
+            "title": "Evidence",
+            "type": "array"
+          },
+          "specification": {
+            "discriminator": {
+              "mapping": {
+                "bayesian": "#/components/schemas/BayesianSpec",
+                "decision_tree": "#/components/schemas/TreeSpec-Output",
+                "monte_carlo": "#/components/schemas/MonteCarloSpec",
+                "weighted": "#/components/schemas/WeightedSpec"
+              },
+              "propertyName": "engine"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/WeightedSpec"
+              },
+              {
+                "$ref": "#/components/schemas/TreeSpec-Output"
+              },
+              {
+                "$ref": "#/components/schemas/MonteCarloSpec"
+              },
+              {
+                "$ref": "#/components/schemas/BayesianSpec"
+              }
+            ],
+            "title": "Specification"
+          },
+          "title": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "assumption_statement",
+          "assumptions_acknowledged",
+          "specification"
+        ],
+        "title": "QuantInputData",
+        "type": "object"
+      },
+      "QuantInputUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "access_class": {
+            "$ref": "#/components/schemas/AccessClass",
+            "default": "internal"
+          },
+          "assumption_statement": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Assumption Statement",
+            "type": "string"
+          },
+          "assumptions_acknowledged": {
+            "const": true,
+            "title": "Assumptions Acknowledged",
+            "type": "boolean"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "maxItems": 20,
+            "title": "Evidence",
+            "type": "array"
+          },
+          "expected_version": {
+            "minimum": 1.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "specification": {
+            "discriminator": {
+              "mapping": {
+                "bayesian": "#/components/schemas/BayesianSpec",
+                "decision_tree": "#/components/schemas/TreeSpec-Input",
+                "monte_carlo": "#/components/schemas/MonteCarloSpec",
+                "weighted": "#/components/schemas/WeightedSpec"
+              },
+              "propertyName": "engine"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/WeightedSpec"
+              },
+              {
+                "$ref": "#/components/schemas/TreeSpec-Input"
+              },
+              {
+                "$ref": "#/components/schemas/MonteCarloSpec"
+              },
+              {
+                "$ref": "#/components/schemas/BayesianSpec"
+              }
+            ],
+            "title": "Specification"
+          },
+          "title": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "assumption_statement",
+          "assumptions_acknowledged",
+          "specification",
+          "evidence",
+          "expected_version",
+          "reason"
+        ],
+        "title": "QuantInputUpdate",
+        "type": "object"
+      },
+      "QuantitativeInput": {
+        "additionalProperties": false,
+        "properties": {
+          "access_class": {
+            "$ref": "#/components/schemas/AccessClass"
+          },
+          "allowed_roles": {
+            "items": {
+              "$ref": "#/components/schemas/Role"
+            },
+            "minItems": 1,
+            "title": "Allowed Roles",
+            "type": "array"
+          },
+          "approval": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Approval"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "audit_event_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Audit Event Ids",
+            "type": "array"
+          },
+          "authority": {
+            "$ref": "#/components/schemas/Authority"
+          },
+          "case_id": {
+            "format": "uuid",
+            "title": "Case Id",
+            "type": "string"
+          },
+          "case_snapshot": {
+            "$ref": "#/components/schemas/DecisionCase"
+          },
+          "consent": {
+            "$ref": "#/components/schemas/CaseConsent"
+          },
+          "data": {
+            "$ref": "#/components/schemas/QuantInputData-Output"
+          },
+          "domain": {
+            "const": "quantitative_lineage",
+            "default": "quantitative_lineage",
+            "title": "Domain",
+            "type": "string"
+          },
+          "evidence_strength": {
+            "enum": [
+              "unassessed",
+              "illustrative",
+              "documented",
+              "corroborated"
+            ],
+            "title": "Evidence Strength",
+            "type": "string"
+          },
+          "freshness": {
+            "$ref": "#/components/schemas/Freshness"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "lifecycle": {
+            "$ref": "#/components/schemas/Lifecycle"
+          },
+          "owner_id": {
+            "format": "uuid",
+            "title": "Owner Id",
+            "type": "string"
+          },
+          "owner_name": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Owner Name",
+            "type": "string"
+          },
+          "record_type": {
+            "const": "quantitative_input",
+            "default": "quantitative_input",
+            "title": "Record Type",
+            "type": "string"
+          },
+          "related_record_ids": {
+            "default": [],
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Related Record Ids",
+            "type": "array"
+          },
+          "retention_basis": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Retention Basis",
+            "type": "string"
+          },
+          "revised_at": {
+            "format": "date-time",
+            "title": "Revised At",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          },
+          "tenant_id": {
+            "format": "uuid",
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          },
+          "workspace_id": {
+            "format": "uuid",
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tenant_id",
+          "workspace_id",
+          "title",
+          "source",
+          "access_class",
+          "allowed_roles",
+          "lifecycle",
+          "authority",
+          "owner_id",
+          "owner_name",
+          "freshness",
+          "evidence_strength",
+          "version",
+          "audit_event_ids",
+          "consent",
+          "retention_basis",
+          "case_id",
+          "data",
+          "case_snapshot",
+          "revised_at"
+        ],
+        "title": "QuantitativeInput",
+        "type": "object"
+      },
+      "RandomVariable": {
+        "additionalProperties": false,
+        "properties": {
+          "coefficient": {
+            "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+            "title": "Coefficient",
+            "type": "string"
+          },
+          "distribution": {
+            "enum": [
+              "uniform",
+              "triangular",
+              "bernoulli"
+            ],
+            "title": "Distribution",
+            "type": "string"
+          },
+          "high": {
+            "$ref": "#/components/schemas/Measure"
+          },
+          "low": {
+            "$ref": "#/components/schemas/Measure"
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Measure"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "probability": {
+            "anyOf": [
+              {
+                "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Probability"
+          }
+        },
+        "required": [
+          "name",
+          "distribution",
+          "low",
+          "high",
+          "coefficient"
+        ],
+        "title": "RandomVariable",
+        "type": "object"
+      },
       "RegistryResponse": {
         "additionalProperties": false,
         "properties": {
@@ -1559,6 +2567,105 @@
         "title": "Relationship",
         "type": "object"
       },
+      "Reproducibility": {
+        "additionalProperties": false,
+        "properties": {
+          "arithmetic": {
+            "title": "Arithmetic",
+            "type": "string"
+          },
+          "configuration_sha256": {
+            "title": "Configuration Sha256",
+            "type": "string"
+          },
+          "engine_version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Engine Version",
+            "type": "string"
+          },
+          "formula_version": {
+            "title": "Formula Version",
+            "type": "string"
+          },
+          "library": {
+            "title": "Library",
+            "type": "string"
+          },
+          "library_version": {
+            "title": "Library Version",
+            "type": "string"
+          },
+          "percentile_method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percentile Method"
+          },
+          "random_generator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Random Generator"
+          },
+          "runtime": {
+            "title": "Runtime",
+            "type": "string"
+          },
+          "sample_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample Count"
+          },
+          "schema_version": {
+            "const": "2.0",
+            "default": "2.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed"
+          }
+        },
+        "required": [
+          "formula_version",
+          "arithmetic",
+          "runtime",
+          "random_generator",
+          "library",
+          "library_version",
+          "sample_count",
+          "seed",
+          "percentile_method",
+          "configuration_sha256"
+        ],
+        "title": "Reproducibility",
+        "type": "object"
+      },
       "Role": {
         "enum": [
           "viewer",
@@ -1568,6 +2675,33 @@
         ],
         "title": "Role",
         "type": "string"
+      },
+      "ScoredOption": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "scores": {
+            "items": {
+              "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Scores",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "scores"
+        ],
+        "title": "ScoredOption",
+        "type": "object"
       },
       "Source": {
         "additionalProperties": false,
@@ -1687,6 +2821,155 @@
         "title": "TransitionInput",
         "type": "object"
       },
+      "TreeBranch-Input": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "node": {
+            "$ref": "#/components/schemas/DecisionNode-Input"
+          },
+          "probability": {
+            "anyOf": [
+              {
+                "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Probability"
+          }
+        },
+        "required": [
+          "label",
+          "node"
+        ],
+        "title": "TreeBranch",
+        "type": "object"
+      },
+      "TreeBranch-Output": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "node": {
+            "$ref": "#/components/schemas/DecisionNode-Output"
+          },
+          "probability": {
+            "anyOf": [
+              {
+                "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Probability"
+          }
+        },
+        "required": [
+          "label",
+          "node"
+        ],
+        "title": "TreeBranch",
+        "type": "object"
+      },
+      "TreeSpec-Input": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/Units"
+          },
+          "engine": {
+            "const": "decision_tree",
+            "title": "Engine",
+            "type": "string"
+          },
+          "root": {
+            "$ref": "#/components/schemas/DecisionNode-Input"
+          }
+        },
+        "required": [
+          "engine",
+          "context",
+          "root"
+        ],
+        "title": "TreeSpec",
+        "type": "object"
+      },
+      "TreeSpec-Output": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/Units"
+          },
+          "engine": {
+            "const": "decision_tree",
+            "title": "Engine",
+            "type": "string"
+          },
+          "root": {
+            "$ref": "#/components/schemas/DecisionNode-Output"
+          }
+        },
+        "required": [
+          "engine",
+          "context",
+          "root"
+        ],
+        "title": "TreeSpec",
+        "type": "object"
+      },
+      "Units": {
+        "additionalProperties": false,
+        "properties": {
+          "currency": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z]{3}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
+          "horizon_months": {
+            "maximum": 1200.0,
+            "minimum": 1.0,
+            "title": "Horizon Months",
+            "type": "integer"
+          },
+          "unit": {
+            "enum": [
+              "score",
+              "currency",
+              "count",
+              "probability"
+            ],
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "unit",
+          "horizon_months"
+        ],
+        "title": "Units",
+        "type": "object"
+      },
       "ValidationError": {
         "properties": {
           "ctx": {
@@ -1751,6 +3034,50 @@
           "application"
         ],
         "title": "VersionResponse",
+        "type": "object"
+      },
+      "WeightedSpec": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/Units"
+          },
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/Criterion"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Criteria",
+            "type": "array"
+          },
+          "engine": {
+            "const": "weighted",
+            "title": "Engine",
+            "type": "string"
+          },
+          "normalize_weights": {
+            "default": false,
+            "title": "Normalize Weights",
+            "type": "boolean"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/ScoredOption"
+            },
+            "maxItems": 20,
+            "minItems": 2,
+            "title": "Options",
+            "type": "array"
+          }
+        },
+        "required": [
+          "engine",
+          "context",
+          "criteria",
+          "options"
+        ],
+        "title": "WeightedSpec",
         "type": "object"
       },
       "WorkspaceResponse": {
@@ -2253,6 +3580,398 @@
           }
         ],
         "summary": "Case Audit"
+      }
+    },
+    "/api/cases/{case_id}/calculations": {
+      "get": {
+        "operationId": "calculations_api_cases__case_id__calculations_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CalculationSummary"
+                  },
+                  "title": "Response Calculations Api Cases  Case Id  Calculations Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Calculations"
+      },
+      "post": {
+        "operationId": "run_api_cases__case_id__calculations_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalculationRun"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalculationResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Run"
+      }
+    },
+    "/api/cases/{case_id}/calculations/{result_id}": {
+      "get": {
+        "operationId": "result_api_cases__case_id__calculations__result_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "result_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Result Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalculationResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Result"
+      }
+    },
+    "/api/cases/{case_id}/calculations/{result_id}/evidence/{record_id}": {
+      "get": {
+        "operationId": "evidence_api_cases__case_id__calculations__result_id__evidence__record_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "result_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Result Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "record_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Record Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "minimum": 1,
+              "title": "Version",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinkedEvidenceView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Evidence"
       }
     },
     "/api/cases/{case_id}/claims": {
@@ -3076,6 +4795,403 @@
           }
         ],
         "summary": "Transition"
+      }
+    },
+    "/api/cases/{case_id}/quantitative-inputs": {
+      "get": {
+        "operationId": "inputs_api_cases__case_id__quantitative_inputs_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/QuantitativeInput"
+                  },
+                  "title": "Response Inputs Api Cases  Case Id  Quantitative Inputs Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Inputs"
+      },
+      "post": {
+        "operationId": "create_input_api_cases__case_id__quantitative_inputs_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuantInputData-Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuantitativeInput"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Input"
+      }
+    },
+    "/api/cases/{case_id}/quantitative-inputs/{record_id}": {
+      "get": {
+        "operationId": "input_version_api_cases__case_id__quantitative_inputs__record_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "record_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Record Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "version",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Version"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuantitativeInput"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Input Version"
+      },
+      "put": {
+        "operationId": "revise_input_api_cases__case_id__quantitative_inputs__record_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "record_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Record Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuantInputUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuantitativeInput"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Revise Input"
       }
     },
     "/api/cases/{case_id}/sources": {

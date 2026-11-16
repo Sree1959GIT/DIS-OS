@@ -1,0 +1,61 @@
+import { chromium, expect, test } from '@playwright/test';
+import { mkdir, writeFile } from 'node:fs/promises';
+
+type ZoomAPI = {
+  tabs: {
+    query: (query: object) => Promise<{ id: number; url?: string }[]>;
+    setZoom: (id: number, factor: number) => Promise<void>;
+    getZoom: (id: number) => Promise<number>;
+  };
+};
+
+export async function nativeZoomWindow(url: string) {
+  const extension = test.info().outputPath('quant-zoom-extension');
+  await mkdir(extension, { recursive: true });
+  await writeFile(
+    `${extension}/manifest.json`,
+    JSON.stringify({
+      manifest_version: 3,
+      name: 'Local quantitative acceptance zoom',
+      version: '1.0',
+      permissions: ['tabs'],
+      background: { service_worker: 'worker.js' },
+    }),
+  );
+  await writeFile(
+    `${extension}/worker.js`,
+    'chrome.runtime.onInstalled.addListener(() => {});',
+  );
+  const context = await chromium.launchPersistentContext(
+    test.info().outputPath('quant-zoom-profile'),
+    {
+      headless: true,
+      executablePath: chromium.executablePath(),
+      isMobile: false,
+      hasTouch: false,
+      deviceScaleFactor: 1,
+      viewport: { width: 1280, height: 900 },
+      args: [
+        `--disable-extensions-except=${extension}`,
+        `--load-extension=${extension}`,
+      ],
+    },
+  );
+  const worker =
+    context.serviceWorkers()[0] ??
+    (await context.waitForEvent('serviceworker'));
+  const page = context.pages()[0];
+  await page.goto(url);
+  const factor = await worker.evaluate(async () => {
+    const chrome = (globalThis as unknown as { chrome: ZoomAPI }).chrome;
+    const tab = (await chrome.tabs.query({})).find((t) =>
+      t.url?.startsWith('http://127.0.0.1:'),
+    );
+    if (!tab) throw new Error('Acceptance tab not found');
+    await chrome.tabs.setZoom(tab.id, 2);
+    return chrome.tabs.getZoom(tab.id);
+  });
+  expect(factor).toBe(2);
+  await expect.poll(() => page.evaluate(() => innerWidth)).toBe(640);
+  return { context, page, factor };
+}

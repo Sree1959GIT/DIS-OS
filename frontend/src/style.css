@@ -765,6 +765,113 @@ h3 {
 .evidence-inspection h4 {
   margin-top: 0;
 }
+.quant-panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.quant-panel label {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.quant-panel select,
+.quant-panel input {
+  max-width: 100%;
+  min-width: 0;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #8d9d8d;
+  border-radius: 4px;
+  font: inherit;
+  background: #fff;
+  color: #233b36;
+}
+.quant-form fieldset {
+  min-width: 0;
+}
+.quant-panel .check-label {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+}
+.quant-panel .check-label input {
+  width: auto;
+  margin-top: 4px;
+}
+.quant-input,
+.quant-result {
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid #cbd6c4;
+  border-radius: 6px;
+  background: #f9fbf4;
+  overflow-wrap: anywhere;
+}
+.quant-result h3:focus {
+  outline: 3px solid #986007;
+  outline-offset: 4px;
+}
+.quant-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  table-layout: fixed;
+}
+.quant-table caption {
+  text-align: left;
+  margin: 12px 0;
+  font-weight: 650;
+}
+.quant-table th,
+.quant-table td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #dce3d6;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.quant-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+.quant-metrics > div {
+  background: #fff;
+  padding: 12px;
+  border: 1px solid #dde3d8;
+  border-radius: 5px;
+}
+.quant-metrics dt {
+  font-size: 12px;
+}
+.quant-metrics dd {
+  margin: 7px 0 0;
+  font-size: 20px;
+}
+.quant-metrics small {
+  display: block;
+  font-size: 12px;
+}
+.quant-history {
+  padding-left: 20px;
+}
+.quant-history small {
+  display: block;
+  font-size: 12px;
+  margin: 6px 0 14px;
+}
+@media (max-width: 650px) {
+  .quant-metrics {
+    grid-template-columns: 1fr;
+  }
+  .quant-form fieldset {
+    padding: 10px;
+  }
+  .quant-form fieldset fieldset {
+    padding: 8px 4px;
+  }
+}
 .case-memory li > button {
   margin: 8px 0;
 }

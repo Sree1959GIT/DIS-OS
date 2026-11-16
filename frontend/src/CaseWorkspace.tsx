@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { QuantitativeWorkspace } from './QuantitativeWorkspace';
 import {
   EvidencePicker,
   LinkedEvidence,
@@ -494,8 +495,9 @@ function CaseSession({ role }: { role: Role }) {
     setAudit(null);
     setError('');
     setDenied(false);
-    selected.current = id;
     const url = new URL(window.location.href);
+    if (selected.current !== id) url.searchParams.delete('calculation');
+    selected.current = id;
     url.searchParams.set('case', id);
     window.history.replaceState(null, '', url);
     try {
@@ -747,6 +749,7 @@ function CaseSession({ role }: { role: Role }) {
                     </ActionForm>
                   </details>
                 )}
+                <QuantitativeWorkspace workspace={current} role={role} />
                 <section className="section" aria-label="Sources and evidence">
                   <h2>Sources & evidence</h2>
                   <p className="hint">
@@ -1073,7 +1076,7 @@ export function CaseWorkspace() {
     <>
       <div className="section-heading">
         <div>
-          <p className="eyebrow">BUSINESS DECISIONS · SPRINT 1</p>
+          <p className="eyebrow">BUSINESS DECISIONS · SPRINT 2</p>
           <h1>Decision cases</h1>
         </div>
         <label className="session-picker">

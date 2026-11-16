@@ -1,4 +1,10 @@
-# Sprint 1 threat model
+# Sprint 2 threat model additions
+
+Quantitative risks: false precision, silent parameter invention, wrong dimensions, stale/rebound inputs, unauthorized result history, unbounded trees/simulations, nondeterministic replay and audit/result mismatch. Controls: explicit decimal strings and acknowledgement; strict probability/weight and shared currency/horizon validation; frozen input/case/evidence snapshots and new IDs per run; current/historical scope checks; bounded payload/tree/sample/draw/storage sizes; private Decimal contexts and isolated seeded RNG; captured runtime/formula/configuration metadata; atomic audit/result commits. Negative/known-answer/property/replay/browser tests verify these controls. No external model, data fetch, FX service or production identity/storage is added.
+
+Remaining risks: users can provide unjustified assumptions or physically implausible bounds; the engine cannot validate the world. Public demo sessions are selectable; local stores are non-durable, not tamper-proof or hostile multi-user isolation. Resource caps bound individual scenarios, not production rate limiting. Numeric precision and simulation percentiles do not establish evidential confidence. Future runtime changes require versioned replay validation. The existing human/environment acceptance gaps remain.
+
+## Retained Sprint 1 threat model
 
 Current assets include case questions/options/constraints, manual sources/excerpts, classified claims, consent references, immutable versions and scoped audit. The local browser and public demo identities remain trusted for demonstration only. Never enter real/confidential data or expose the app through a proxy, tunnel or LAN binding.
 

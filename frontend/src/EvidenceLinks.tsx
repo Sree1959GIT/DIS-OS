@@ -79,12 +79,14 @@ export function LinkedEvidence({
   claimId,
   reference,
   title,
+  loadEvidence,
 }: {
   role: Role;
   caseId: string;
   claimId: string;
   reference: EvidenceReference;
   title: string;
+  loadEvidence?: (signal: AbortSignal) => Promise<LinkedEvidenceView>;
 }) {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -107,13 +109,15 @@ export function LinkedEvidence({
     setData(null);
     setError('');
     try {
-      const response = await casesApi.inspectEvidence(
-        role,
-        caseId,
-        claimId,
-        reference,
-        controller.signal,
-      );
+      const response = loadEvidence
+        ? await loadEvidence(controller.signal)
+        : await casesApi.inspectEvidence(
+            role,
+            caseId,
+            claimId,
+            reference,
+            controller.signal,
+          );
       if (!controller.signal.aborted) setData(response);
     } catch (cause) {
       if (!controller.signal.aborted)
@@ -181,7 +185,7 @@ export function LinkedEvidence({
               </h4>
               <p>
                 Current excerpt version: {data.current_excerpt_version}. Viewing
-                this saved version does not change the claim link or grant
+                this saved version does not change the saved link or grant
                 factual support.
               </p>
               <blockquote>{data.excerpt.record.excerpt}</blockquote>

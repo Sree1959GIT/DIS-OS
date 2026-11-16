@@ -1,4 +1,8 @@
-# Evidence policy — business-1.1 (Sprint 1)
+# Evidence policy — Sprint 2 quantitative addition
+
+Quantitative calculations are conditional on explicit acknowledged numeric assumptions and documented model applicability. No number, weight, prior, distribution or FX rate is inferred from a source or an absent field. Exact evidence references provide provenance/context only; raw/extracted/stale/demo material cannot establish factual authority through a successful calculation. Quantitative inputs remain synthetic draft/unverified; results declare illustrative=true/factual_support_eligible=false. Stored statements, units/horizon, original values/versions and warnings travel with every result. A re-run appends a new result; it never rewrites earlier assumptions or outputs. Inspection of historical linked data applies current/historical ACLs and never substitutes latest content. Numeric reproducibility is distinct from evidential validity or real-world confidence.
+
+## Preserved business-1.1 evidence rules
 
 Current case workflows retain all reconciled provenance safeguards below. Manual source input records text references only and never fetches a URL. The server assigns synthetic_demo consent to every local-demo source, irrespective of a human/synthetic source-origin label; excerpts inherit the immutable source origin, reference and consent. Demo review never grants authoritative status. Positive factual-support tests use isolated non-demo fixtures, never shipped records or HTTP-created material.
 
@@ -28,6 +32,6 @@ Draft/extracted/validated/expired/retired metadata may be inspected where permit
 
 Human/research/agent sources all require accountable human approval for canonical status. Research/agent outputs start draft/extracted and cannot self-promote. Sprint 0 has no write/promotion routes. Sprint 1 must bind approval to authorized stewards and verify scoped references on transitions; an approval-shaped object is not proof of authorization.
 
-Calculations require input references/versions, units, formula/model version, timestamp and seed when applicable. No engine is enabled. Synthetic samples are labelled illustrative and never support real claims. No generic decision-accuracy improvement is claimed.
+Calculations require input references/versions, units, formula/model version, timestamp and seed when applicable. Sprint 2 implements only the four documented conditional engines. Synthetic samples and quantitative results are labelled illustrative and never support real claims. No generic decision-accuracy improvement is claimed.
 
 Cloud/research remain disabled. Future activation requires explicit consent, redaction, allow-lists, budgets and audit under its sprint gate. Show concise evidence, assumptions, uncertainty, dissent, calculation summaries and status; never hidden reasoning.

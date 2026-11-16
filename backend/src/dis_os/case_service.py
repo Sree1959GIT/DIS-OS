@@ -83,6 +83,7 @@ class CaseService:
         target: Lifecycle | None = None,
         evidence_change: ClaimEvidenceChange | None = None,
         previous_version: int | None = None,
+        policy_version: Literal["business-1.1", "business-1.2"] = "business-1.1",
     ) -> AuditEvent:
         return AuditEvent(
             id=uuid4(),
@@ -96,7 +97,7 @@ class CaseService:
             case_id=case_id,
             reason=reason,
             outcome="denied" if action == "access_denied" else "allowed",
-            policy_version=CASE_POLICY,
+            policy_version=policy_version,
             previous_version=previous.version if previous else previous_version,
             from_lifecycle=previous.lifecycle if previous else None,
             to_lifecycle=target,
@@ -508,6 +509,13 @@ class CaseService:
             reference = EvidenceReference(record_id=record_id, version=version)
             if claim is None or reference not in claim.evidence:
                 self.fail(actor, case_id, 404, "Linked evidence not found")
+            return self.inspect_reference(actor, case_id, reference)
+
+    def inspect_reference(
+        self, actor: Principal, case_id: UUID, reference: EvidenceReference
+    ) -> LinkedEvidenceView:
+        with self.store.transaction():
+            record_id, version = reference.record_id, reference.version
             excerpt = self.require_memory(actor, case_id, record_id, version)
             if excerpt.record_type != "excerpt" or excerpt.source_record is None:
                 self.fail(actor, case_id, 404, "Linked evidence not found")

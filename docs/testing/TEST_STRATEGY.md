@@ -1,4 +1,16 @@
-# Sprint 1 test strategy
+# Sprint 2 test strategy additions
+
+Mandatory closure remains the entire scripts/check.ps1 suite, with no skip mode and all previous regressions retained. New pure engine tests in backend/tests/test_engines.py cover independently known arithmetic, weight/probability sums and explicit normalization, non-finite/missing/extreme/negative/zero values, dimensions/currency/horizon mismatch (decline rather than conversion), half-even rounding, monotonicity/sensitivity, replay and bounded draws/tree sizes. API tests in test_quant_workflows.py cover exact immutable input/case/evidence lineage, reruns, historical inspection after input/source changes, role and tenant/workspace/case/direct-ID denial, malformed identity fields and atomic audit failure/append-only storage.
+
+The generated frontend client remains derived only from this application's OpenAPI. Local and CI gates compare live/snapshot/client contracts and require rejection of an intentionally incompatible temporary schema. Frontend unit tests check exact version/string/seed-zero transport, applicability messages without input echo and conflict diagnostics.
+
+Browser tests in frontend/tests/calculations.spec.ts exercise every engine through real browser preparation/save/run/revisit, known-answer displays, explicit assumption acknowledgement, bad weights/recovery, read-only result access, 320px forms/results and axe. Independent retained-v1/v2 tests show source/input edits cannot rewrite earlier results and exact linked history remains inspectable. A separate real-Chromium native-zoom/keyboard scenario uses a disposable profile, factor 2, 640px CSS viewport at a 1280px physical window, devicePixelRatio 2 and uncropped CDP capture. No retries, timeout relaxation, hidden focus shortcuts or assertion reductions. All browser servers use 18000/15173 and refuse reuse; founder services/data remain untouched.
+
+Durable Sprint 2 functional evidence belongs in `docs/testing/evidence/sprint-2/`: concise actual results/environment, worked examples, screenshots/zoom measurements and CI links. Ignored .cache/HTML/traces and expiring Actions artifacts are supplemental only. This is functional model validation, not the later blinded decision-accuracy evaluation under evals/. Human screen-reader, founder fresh-machine, path-with-spaces and manual accessibility/zoom acceptance remain separate and unverified unless actually observed.
+
+Playwright uses two workers to bound concurrent full-Chromium native-zoom process/disk load. All test cases, assertions, the existing timeout and zero retries remain unchanged. Private Decimal-context, concurrent seed-zero replay, exact seeded percentiles, maximum draw workload and independent tree depth/breadth limits are covered. A clock-driven API regression checks the exact review boundary, expiry warning, changed-case warning and preserved earlier result.
+
+## Retained Sprint 1 test strategy
 
 The same full scripts/check.ps1 command is mandatory, with no skip-gate mode. The suite retains Sprint 0/reconciliation regressions and adds case workflow checks in backend/tests/test_case_workflows.py, frontend/src/case-api.test.ts and frontend/tests/cases.spec.ts. Tests use injected clocks and fake memberships in other tenants/workspaces. No cloud, uploads, real research or external runtime dependency is introduced.
 

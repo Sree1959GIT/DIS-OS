@@ -70,6 +70,58 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/cases/{case_id}/calculations': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Calculations */
+    get: operations['calculations_api_cases__case_id__calculations_get'];
+    put?: never;
+    /** Run */
+    post: operations['run_api_cases__case_id__calculations_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/calculations/{result_id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Result */
+    get: operations['result_api_cases__case_id__calculations__result_id__get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/calculations/{result_id}/evidence/{record_id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Evidence */
+    get: operations['evidence_api_cases__case_id__calculations__result_id__evidence__record_id__get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/cases/{case_id}/claims': {
     parameters: {
       query?: never;
@@ -168,6 +220,42 @@ export interface paths {
     put?: never;
     /** Transition */
     post: operations['transition_api_cases__case_id__memory__record_id__transitions_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/quantitative-inputs': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Inputs */
+    get: operations['inputs_api_cases__case_id__quantitative_inputs_get'];
+    put?: never;
+    /** Create Input */
+    post: operations['create_input_api_cases__case_id__quantitative_inputs_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/quantitative-inputs/{record_id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Input Version */
+    get: operations['input_version_api_cases__case_id__quantitative_inputs__record_id__get'];
+    /** Revise Input */
+    put: operations['revise_input_api_cases__case_id__quantitative_inputs__record_id__put'];
+    post?: never;
     delete?: never;
     options?: never;
     head?: never;
@@ -315,7 +403,11 @@ export interface components {
       | 'memory_updated'
       | 'lifecycle_changed'
       | 'claim_added'
-      | 'claim_updated';
+      | 'claim_updated'
+      | 'quantitative_input_created'
+      | 'quantitative_input_revised'
+      | 'calculation_run'
+      | 'calculation_read';
     /** AuditEvent */
     AuditEvent: {
       action: components['schemas']['AuditAction'];
@@ -348,7 +440,7 @@ export interface components {
        * @default business-1.0
        * @enum {string}
        */
-      policy_version: 'business-1.0' | 'business-1.1';
+      policy_version: 'business-1.0' | 'business-1.1' | 'business-1.2';
       /** Previous Version */
       previous_version?: number | null;
       /** Reason */
@@ -380,6 +472,141 @@ export interface components {
      * @enum {string}
      */
     Authority: 'unverified' | 'reviewed' | 'authoritative';
+    /** BayesianSpec */
+    BayesianSpec: {
+      /** Alpha */
+      alpha?: string | null;
+      /** Beta */
+      beta?: string | null;
+      context: components['schemas']['Units'];
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      engine: 'bayesian';
+      /** Likelihood If False */
+      likelihood_if_false?: string | null;
+      /** Likelihood If True */
+      likelihood_if_true?: string | null;
+      /**
+       * Model
+       * @enum {string}
+       */
+      model: 'binary_likelihood' | 'beta_binomial';
+      /** Prior */
+      prior?: string | null;
+      /** Successes */
+      successes?: number | null;
+      /** Trials */
+      trials?: number | null;
+    };
+    /** CalculationResult */
+    CalculationResult: {
+      /**
+       * Actor Id
+       * Format: uuid
+       */
+      actor_id: string;
+      /**
+       * Audit Event Id
+       * Format: uuid
+       */
+      audit_event_id: string;
+      /**
+       * Case Id
+       * Format: uuid
+       */
+      case_id: string;
+      case_reference: components['schemas']['EvidenceReference'];
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Domain
+       * @default quantitative_lineage
+       * @constant
+       */
+      domain: 'quantitative_lineage';
+      /** Evidence Snapshots */
+      evidence_snapshots: components['schemas']['LinkedEvidenceView'][];
+      /**
+       * Factual Support Eligible
+       * @default false
+       * @constant
+       */
+      factual_support_eligible: false;
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /**
+       * Illustrative
+       * @default true
+       * @constant
+       */
+      illustrative: true;
+      input_reference: components['schemas']['EvidenceReference'];
+      input_snapshot: components['schemas']['QuantitativeInput'];
+      output: components['schemas']['EngineOutput'];
+      reproducibility: components['schemas']['Reproducibility'];
+      /**
+       * Schema Version
+       * @default 2.0
+       * @constant
+       */
+      schema_version: '2.0';
+      /**
+       * Tenant Id
+       * Format: uuid
+       */
+      tenant_id: string;
+      /**
+       * Version
+       * @default 1
+       * @constant
+       */
+      version: 1;
+      /**
+       * Workspace Id
+       * Format: uuid
+       */
+      workspace_id: string;
+    };
+    /** CalculationRun */
+    CalculationRun: {
+      input: components['schemas']['EvidenceReference'];
+      /** Reason */
+      reason: string;
+    };
+    /** CalculationSummary */
+    CalculationSummary: {
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Engine */
+      engine: string;
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /**
+       * Illustrative
+       * @default true
+       * @constant
+       */
+      illustrative: true;
+      input_reference: components['schemas']['EvidenceReference'];
+      /** Metrics */
+      metrics: components['schemas']['Metric'][];
+      /** Title */
+      title: string;
+    };
     /** CaseApproval */
     CaseApproval: {
       /**
@@ -776,6 +1003,13 @@ export interface components {
        */
       workspace_id: string;
     };
+    /** Criterion */
+    Criterion: {
+      /** Name */
+      name: string;
+      /** Weight */
+      weight: string;
+    };
     /** DecisionCase */
     DecisionCase: {
       /** @default internal */
@@ -830,6 +1064,51 @@ export interface components {
        * Format: uuid
        */
       workspace_id: string;
+    };
+    /** DecisionNode */
+    'DecisionNode-Input': {
+      /**
+       * Branches
+       * @default []
+       */
+      branches: components['schemas']['TreeBranch-Input'][];
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: 'terminal' | 'chance' | 'decision';
+      /** Name */
+      name: string;
+      payoff?: components['schemas']['Measure'] | null;
+    };
+    /** DecisionNode */
+    'DecisionNode-Output': {
+      /**
+       * Branches
+       * @default []
+       */
+      branches: components['schemas']['TreeBranch-Output'][];
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: 'terminal' | 'chance' | 'decision';
+      /** Name */
+      name: string;
+      payoff?: components['schemas']['Measure'] | null;
+    };
+    /** EngineOutput */
+    EngineOutput: {
+      /** Details */
+      details: components['schemas']['Metric'][];
+      /** Metrics */
+      metrics: components['schemas']['Metric'][];
+      /** Sensitivity */
+      sensitivity: string[];
+      /** Warnings */
+      warnings: string[];
+      /** What Would Change */
+      what_would_change: string[];
     };
     /** EvidenceReference */
     EvidenceReference: {
@@ -911,6 +1190,12 @@ export interface components {
       current_source_version: number;
       excerpt: components['schemas']['MemoryView'];
     };
+    /** Measure */
+    Measure: {
+      context: components['schemas']['Units'];
+      /** Value */
+      value: string;
+    };
     /** MemoryUpdate */
     MemoryUpdate: {
       /** Excerpt */
@@ -949,6 +1234,213 @@ export interface components {
       next_action: string;
       record: components['schemas']['CaseMemory'];
     };
+    /** Metric */
+    Metric: {
+      /** Display */
+      display: string;
+      /** Name */
+      name: string;
+      /** Unit */
+      unit: string;
+      /** Value */
+      value: string;
+    };
+    /** MonteCarloSpec */
+    MonteCarloSpec: {
+      context: components['schemas']['Units'];
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      engine: 'monte_carlo';
+      /**
+       * Model
+       * @constant
+       */
+      model: 'independent_sum';
+      /** Samples */
+      samples: number;
+      /** Seed */
+      seed: number;
+      /** Variables */
+      variables: components['schemas']['RandomVariable'][];
+    };
+    /** QuantInputData */
+    'QuantInputData-Input': {
+      /** @default internal */
+      access_class: components['schemas']['AccessClass'];
+      /** Assumption Statement */
+      assumption_statement: string;
+      /**
+       * Assumptions Acknowledged
+       * @constant
+       */
+      assumptions_acknowledged: true;
+      /**
+       * Evidence
+       * @default []
+       */
+      evidence: components['schemas']['EvidenceReference'][];
+      /** Specification */
+      specification:
+        | components['schemas']['WeightedSpec']
+        | components['schemas']['TreeSpec-Input']
+        | components['schemas']['MonteCarloSpec']
+        | components['schemas']['BayesianSpec'];
+      /** Title */
+      title: string;
+    };
+    /** QuantInputData */
+    'QuantInputData-Output': {
+      /** @default internal */
+      access_class: components['schemas']['AccessClass'];
+      /** Assumption Statement */
+      assumption_statement: string;
+      /**
+       * Assumptions Acknowledged
+       * @constant
+       */
+      assumptions_acknowledged: true;
+      /**
+       * Evidence
+       * @default []
+       */
+      evidence: components['schemas']['EvidenceReference'][];
+      /** Specification */
+      specification:
+        | components['schemas']['WeightedSpec']
+        | components['schemas']['TreeSpec-Output']
+        | components['schemas']['MonteCarloSpec']
+        | components['schemas']['BayesianSpec'];
+      /** Title */
+      title: string;
+    };
+    /** QuantInputUpdate */
+    QuantInputUpdate: {
+      /** @default internal */
+      access_class: components['schemas']['AccessClass'];
+      /** Assumption Statement */
+      assumption_statement: string;
+      /**
+       * Assumptions Acknowledged
+       * @constant
+       */
+      assumptions_acknowledged: true;
+      /** Evidence */
+      evidence: components['schemas']['EvidenceReference'][];
+      /** Expected Version */
+      expected_version: number;
+      /** Reason */
+      reason: string;
+      /** Specification */
+      specification:
+        | components['schemas']['WeightedSpec']
+        | components['schemas']['TreeSpec-Input']
+        | components['schemas']['MonteCarloSpec']
+        | components['schemas']['BayesianSpec'];
+      /** Title */
+      title: string;
+    };
+    /** QuantitativeInput */
+    QuantitativeInput: {
+      access_class: components['schemas']['AccessClass'];
+      /** Allowed Roles */
+      allowed_roles: components['schemas']['Role'][];
+      approval?: components['schemas']['Approval'] | null;
+      /** Audit Event Ids */
+      audit_event_ids: string[];
+      authority: components['schemas']['Authority'];
+      /**
+       * Case Id
+       * Format: uuid
+       */
+      case_id: string;
+      case_snapshot: components['schemas']['DecisionCase'];
+      consent: components['schemas']['CaseConsent'];
+      data: components['schemas']['QuantInputData-Output'];
+      /**
+       * Domain
+       * @default quantitative_lineage
+       * @constant
+       */
+      domain: 'quantitative_lineage';
+      /**
+       * Evidence Strength
+       * @enum {string}
+       */
+      evidence_strength:
+        'unassessed' | 'illustrative' | 'documented' | 'corroborated';
+      freshness: components['schemas']['Freshness'];
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      lifecycle: components['schemas']['Lifecycle'];
+      /**
+       * Owner Id
+       * Format: uuid
+       */
+      owner_id: string;
+      /** Owner Name */
+      owner_name: string;
+      /**
+       * Record Type
+       * @default quantitative_input
+       * @constant
+       */
+      record_type: 'quantitative_input';
+      /**
+       * Related Record Ids
+       * @default []
+       */
+      related_record_ids: string[];
+      /** Retention Basis */
+      retention_basis: string;
+      /**
+       * Revised At
+       * Format: date-time
+       */
+      revised_at: string;
+      /**
+       * Schema Version
+       * @default 1.0
+       * @constant
+       */
+      schema_version: '1.0';
+      source: components['schemas']['Source'];
+      /**
+       * Tenant Id
+       * Format: uuid
+       */
+      tenant_id: string;
+      /** Title */
+      title: string;
+      /** Version */
+      version: number;
+      /**
+       * Workspace Id
+       * Format: uuid
+       */
+      workspace_id: string;
+    };
+    /** RandomVariable */
+    RandomVariable: {
+      /** Coefficient */
+      coefficient: string;
+      /**
+       * Distribution
+       * @enum {string}
+       */
+      distribution: 'uniform' | 'triangular' | 'bernoulli';
+      high: components['schemas']['Measure'];
+      low: components['schemas']['Measure'];
+      mode?: components['schemas']['Measure'] | null;
+      /** Name */
+      name: string;
+      /** Probability */
+      probability?: string | null;
+    };
     /** RegistryResponse */
     RegistryResponse: {
       /** Records */
@@ -975,11 +1467,53 @@ export interface components {
       /** Version */
       version: number;
     };
+    /** Reproducibility */
+    Reproducibility: {
+      /** Arithmetic */
+      arithmetic: string;
+      /** Configuration Sha256 */
+      configuration_sha256: string;
+      /**
+       * Engine Version
+       * @default 1.0
+       * @constant
+       */
+      engine_version: '1.0';
+      /** Formula Version */
+      formula_version: string;
+      /** Library */
+      library: string;
+      /** Library Version */
+      library_version: string;
+      /** Percentile Method */
+      percentile_method: string | null;
+      /** Random Generator */
+      random_generator: string | null;
+      /** Runtime */
+      runtime: string;
+      /** Sample Count */
+      sample_count: number | null;
+      /**
+       * Schema Version
+       * @default 2.0
+       * @constant
+       */
+      schema_version: '2.0';
+      /** Seed */
+      seed: number | null;
+    };
     /**
      * Role
      * @enum {string}
      */
     Role: 'viewer' | 'analyst' | 'steward' | 'auditor';
+    /** ScoredOption */
+    ScoredOption: {
+      /** Name */
+      name: string;
+      /** Scores */
+      scores: string[];
+    };
     /** Source */
     Source: {
       kind: components['schemas']['SourceKind'];
@@ -1028,6 +1562,54 @@ export interface components {
       reason: string;
       target: components['schemas']['Lifecycle'];
     };
+    /** TreeBranch */
+    'TreeBranch-Input': {
+      /** Label */
+      label: string;
+      node: components['schemas']['DecisionNode-Input'];
+      /** Probability */
+      probability?: string | null;
+    };
+    /** TreeBranch */
+    'TreeBranch-Output': {
+      /** Label */
+      label: string;
+      node: components['schemas']['DecisionNode-Output'];
+      /** Probability */
+      probability?: string | null;
+    };
+    /** TreeSpec */
+    'TreeSpec-Input': {
+      context: components['schemas']['Units'];
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      engine: 'decision_tree';
+      root: components['schemas']['DecisionNode-Input'];
+    };
+    /** TreeSpec */
+    'TreeSpec-Output': {
+      context: components['schemas']['Units'];
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      engine: 'decision_tree';
+      root: components['schemas']['DecisionNode-Output'];
+    };
+    /** Units */
+    Units: {
+      /** Currency */
+      currency?: string | null;
+      /** Horizon Months */
+      horizon_months: number;
+      /**
+       * Unit
+       * @enum {string}
+       */
+      unit: 'score' | 'currency' | 'count' | 'probability';
+    };
     /** ValidationError */
     ValidationError: {
       /** Context */
@@ -1057,6 +1639,24 @@ export interface components {
        * @constant
        */
       memory_schema: '1.0';
+    };
+    /** WeightedSpec */
+    WeightedSpec: {
+      context: components['schemas']['Units'];
+      /** Criteria */
+      criteria: components['schemas']['Criterion'][];
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      engine: 'weighted';
+      /**
+       * Normalize Weights
+       * @default false
+       */
+      normalize_weights: boolean;
+      /** Options */
+      options: components['schemas']['ScoredOption'][];
     };
     /** WorkspaceResponse */
     WorkspaceResponse: {
@@ -1399,6 +1999,283 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['AuditEvent'][];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  calculations_api_cases__case_id__calculations_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CalculationSummary'][];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  run_api_cases__case_id__calculations_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CalculationRun'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CalculationResult'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  result_api_cases__case_id__calculations__result_id__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+        result_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CalculationResult'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  evidence_api_cases__case_id__calculations__result_id__evidence__record_id__get: {
+    parameters: {
+      query: {
+        version: number;
+      };
+      header?: never;
+      path: {
+        case_id: string;
+        record_id: string;
+        result_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LinkedEvidenceView'];
         };
       };
       /** @description Unauthorized */
@@ -1966,6 +2843,286 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['MemoryView'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  inputs_api_cases__case_id__quantitative_inputs_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['QuantitativeInput'][];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  create_input_api_cases__case_id__quantitative_inputs_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['QuantInputData-Input'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['QuantitativeInput'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  input_version_api_cases__case_id__quantitative_inputs__record_id__get: {
+    parameters: {
+      query?: {
+        version?: number | null;
+      };
+      header?: never;
+      path: {
+        case_id: string;
+        record_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['QuantitativeInput'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  revise_input_api_cases__case_id__quantitative_inputs__record_id__put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+        record_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['QuantInputUpdate'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['QuantitativeInput'];
         };
       };
       /** @description Unauthorized */

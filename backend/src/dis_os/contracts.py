@@ -24,6 +24,10 @@ type AuditAction = Literal[
     "lifecycle_changed",
     "claim_added",
     "claim_updated",
+    "quantitative_input_created",
+    "quantitative_input_revised",
+    "calculation_run",
+    "calculation_read",
 ]
 
 
@@ -173,7 +177,7 @@ class AuditEvent(Contract):
     resource_id: UUID | None = None
     outcome: Literal["allowed", "denied"]
     resource_version: int | None = Field(default=None, ge=1)
-    policy_version: Literal["business-1.0", "business-1.1"] = "business-1.0"
+    policy_version: Literal["business-1.0", "business-1.1", "business-1.2"] = "business-1.0"
     case_id: UUID | None = None
     reason: NonEmpty | None = None
     previous_version: int | None = Field(default=None, ge=1)

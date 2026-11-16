@@ -1,0 +1,88 @@
+{
+  "observed_at": "2026-11-16T16:29:29.667308+00:00",
+  "recovery_baseline": "bb996a8975b71d9ded71efba4acf34cbc684efe9",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check.ps1",
+  "exit_code": 0,
+  "environment": {
+    "os": "Windows NT 10.0.26300.0",
+    "checking_powershell": "5.1.26100.9818",
+    "automation_host_powershell": "7.6.9",
+    "python": "3.14.7",
+    "uv": "0.11.31",
+    "node": "24.22.3",
+    "npm": "11.6.2",
+    "playwright": "1.65.0",
+    "chromium": "158.0.8127.18",
+    "decimal": "1.70",
+    "libmpdec": "4.0.0"
+  },
+  "counts": {
+    "backend": 177,
+    "frontend_unit": 13,
+    "temporary_schema_drift_negative": 1,
+    "browser": 32,
+    "skipped_required_gates": 0,
+    "automatic_retries": 0
+  },
+  "observed_output": [
+    "PASS: PowerShell setup regression checks (five boundaries and native invocation).",
+    "25 files already formatted",
+    "Success: no issues found in 25 source files",
+    "============================ 177 passed in 35.34s =============================",
+    "PASS: live OpenAPI matches committed schema.",
+    "PASS: generated API client matches OpenAPI.",
+    "\u2139 tests 1",
+    "\u2139 fail 0",
+    "\u2139 skipped 0",
+    "Tests  13 passed (13)",
+    "\u2713 36 modules transformed.",
+    "32 passed (2.8m)",
+    "PASS: all required DIS-OS gates completed."
+  ],
+  "browser_workers": 2,
+  "tests_are": "Automated browser/keyboard/axe/native-zoom functional acceptance; not human screen-reader sign-off.",
+  "unverified": [
+    "human screen reader",
+    "founder fresh machine",
+    "path with spaces",
+    "founder manual accessibility/zoom acceptance"
+  ],
+  "artifacts": [
+    {
+      "filename": "calculation-weighted-desktop.png",
+      "sha256": "a50a67959b65ddeb742af39162be4a80f9450633f8b84e77d48d28de437d9f37"
+    },
+    {
+      "filename": "calculation-decision_tree-desktop.png",
+      "sha256": "a8f3b8911133edf2269af03e9175ccd1a36908da18079fbe282129bafde871bf"
+    },
+    {
+      "filename": "calculation-monte_carlo-desktop.png",
+      "sha256": "299d81b7e9ce17a43b677fe5091bbb06e1ed4bb5851f8a6c2b65781fb899a26d"
+    },
+    {
+      "filename": "calculation-bayesian-desktop.png",
+      "sha256": "e43c98f310bdd7df914af384b98c637f9cc7936455adc5856018160247cec034"
+    },
+    {
+      "filename": "calculation-evidence-history-desktop.png",
+      "sha256": "86f17d047ac8f5bed21ce97c781da5b6a3418712d2ba45f25c59f6fc0e40a854"
+    },
+    {
+      "filename": "calculation-native-200-desktop.png",
+      "sha256": "c542372165a44e6e2d72d7a08052bd3d6d939bca189cfed4cf1f616a22b8ba0a"
+    },
+    {
+      "filename": "calculation-native-200-desktop.json",
+      "sha256": "af605a7dd9d8cad3b6ce3093f88bec114edec7d795a41d5c12991680d99d5c06"
+    },
+    {
+      "filename": "calculation-native-200-mobile.png",
+      "sha256": "fd1ab7bf8807aa4397393bdc531a69e1a219c5a29feaaddb32cc404706ddb00d"
+    },
+    {
+      "filename": "calculation-native-200-mobile.json",
+      "sha256": "af605a7dd9d8cad3b6ce3093f88bec114edec7d795a41d5c12991680d99d5c06"
+    }
+  ]
+}

@@ -1,4 +1,24 @@
-# DIS-OS architecture — Sprint 1
+# DIS-OS architecture — Sprint 2
+
+Sprint 2 adds deterministic quantitative scenarios inside the same FastAPI modular monolith and case shell. No persistence requirement was approved; identity, cases, inputs, results and audit remain local/demo/reset-on-restart. See ADR 0005 and docs/models/QUANTITATIVE_ENGINES.md for applicability, formula, precision/replay and resource contracts. Earlier Sprint 1 implementation details below remain applicable to case/evidence workflows.
+
+`quant_contracts.py` defines the discriminated explicit engine specifications, versioned QuantitativeInput (a governed ContextRecord specialization), CalculationRun/Result and reproducibility metadata. `engines.py` is pure bounded Decimal arithmetic with a fresh seeded stdlib RNG for each simulation. `quant_service.py` authorizes before selecting exact input/evidence snapshots or executing; `QuantitativeStore`/`InMemoryQuantitative` in quant_store.py append immutable revisions/results under the existing case/audit lock boundary. There is no independent agent memory, external service, background promotion or new backend tree.
+
+| Case-scoped route                                           | Behavior                                                                                             |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| GET/POST `/api/cases/{case}/quantitative-inputs`            | Permitted latest input list / explicit analyst-steward preparation                                   |
+| GET/PUT `.../quantitative-inputs/{input}`                   | Exact optional version / compare-and-swap new input revision with reason and explicit evidence array |
+| GET/POST `.../calculations`                                 | Scoped result history summaries / new result from an exact input ID/version and reason               |
+| GET `.../calculations/{result}`                             | Immutable full lineage, retained assumptions/parameters and outputs                                  |
+| GET `.../calculations/{result}/evidence/{record}?version=N` | Only an exact input-linked excerpt and captured source, with current/historical ACL enforcement      |
+
+Analyst/steward prepare/revise/run; Viewer/Auditor only read permitted metadata/results. No role bypasses current case, input, historical or evidence ACLs. Hidden/missing IDs are concealed 404; stale input revisions fail 409. Results have no update/delete route. Audit/source-snapshot binding precedes commit; audit failure leaves no result. Run/read/history/input events are case-scoped and synthetic results never support factual claims. Case audit retains its steward/auditor boundary; the legacy workspace audit cannot disclose case calculation events.
+
+The browser's case-level Quantitative analysis section lazily loads its own scoped data. QuantitativeEditor offers empty manual fields, clearly labelled optional fictional worked examples, explicit acknowledgement, parameter validation and separate save/run actions. QuantitativeWorkspace selects exact input versions and revisits immutable results via `calculation=<uuid>`; case changes clear unrelated result selection. Results show retained values, ranges, contribution/sensitivity statements, assumptions, warnings, mathematical “what would change this,” runtime/configuration lineage and exact evidence inspection. No UI confidence gauge, FX lookup or inferred model parameter exists. Role/case remounts and aborted reads clear stale contents.
+
+Still deferred: production identity/storage, engines outside these four bounded families, LLM synthesis, agents, research, voice, graph infrastructure, game theory, ABM and Sprint 3. Quantitative arithmetic is illustrative, not a decision-accuracy evaluation.
+
+## Retained Sprint 1 architecture
 
 Current scope adds manual case workflows to the foundation below. Business only; one FastAPI modular monolith and React/Vite shell. Storage remains process-local because Sprint 1 does not require persistence. All entered material is demo-only; no real factual claim is established by a public demo identity.
 

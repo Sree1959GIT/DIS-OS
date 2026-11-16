@@ -1,0 +1,581 @@
+{
+  "observed_at": "2026-11-16T16:12:44.044540+00:00",
+  "method": "Pure engine execution using fictional known-answer regression fixtures; not production or real-world evidence.",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.7"
+  },
+  "examples": [
+    {
+      "name": "weighted",
+      "specification": {
+        "engine": "weighted",
+        "context": {
+          "unit": "score",
+          "currency": null,
+          "horizon_months": 12
+        },
+        "criteria": [
+          {
+            "name": "Value",
+            "weight": "0.6"
+          },
+          {
+            "name": "Ease",
+            "weight": "0.4"
+          }
+        ],
+        "options": [
+          {
+            "name": "A",
+            "scores": ["80", "50"]
+          },
+          {
+            "name": "B",
+            "scores": ["60", "90"]
+          }
+        ],
+        "normalize_weights": false
+      },
+      "output": {
+        "metrics": [
+          {
+            "name": "B",
+            "value": "72.000000",
+            "display": "72.000000",
+            "unit": "score"
+          },
+          {
+            "name": "A",
+            "value": "68.000000",
+            "display": "68.000000",
+            "unit": "score"
+          }
+        ],
+        "details": [
+          {
+            "name": "Normalized weight: Value",
+            "value": "0.600000",
+            "display": "0.600000",
+            "unit": "weight"
+          },
+          {
+            "name": "Normalized weight: Ease",
+            "value": "0.400000",
+            "display": "0.400000",
+            "unit": "weight"
+          },
+          {
+            "name": "A / Value contribution",
+            "value": "48.000000",
+            "display": "48.000000",
+            "unit": "score"
+          },
+          {
+            "name": "A / Ease contribution",
+            "value": "20.000000",
+            "display": "20.000000",
+            "unit": "score"
+          },
+          {
+            "name": "A criterion score minimum",
+            "value": "50.000000",
+            "display": "50.000000",
+            "unit": "score"
+          },
+          {
+            "name": "A criterion score maximum",
+            "value": "80.000000",
+            "display": "80.000000",
+            "unit": "score"
+          },
+          {
+            "name": "B / Value contribution",
+            "value": "36.000000",
+            "display": "36.000000",
+            "unit": "score"
+          },
+          {
+            "name": "B / Ease contribution",
+            "value": "36.000000",
+            "display": "36.000000",
+            "unit": "score"
+          },
+          {
+            "name": "B criterion score minimum",
+            "value": "60.000000",
+            "display": "60.000000",
+            "unit": "score"
+          },
+          {
+            "name": "B criterion score maximum",
+            "value": "90.000000",
+            "display": "90.000000",
+            "unit": "score"
+          }
+        ],
+        "sensitivity": [
+          "Value: one rating point changes its option total by 0.600000 points; other inputs fixed.",
+          "Ease: one rating point changes its option total by 0.400000 points; other inputs fixed."
+        ],
+        "warnings": [
+          "Illustrative calculation conditional on explicit user assumptions; not a real-world fact.",
+          "Displayed precision is numerical rounding, not measurement accuracy or confidence.",
+          "Weighted scores express preferences, not probabilities or measured confidence.",
+          "Ranking uses unrounded totals; rounded displays can tie."
+        ],
+        "what_would_change": [
+          "Top-two gap: 4.000000. Different explicit ratings/weights can change the ordering.",
+          "Use comparable benefit-oriented 0\u2013100 scores; costs need an explicit user-defined rating transformation."
+        ]
+      },
+      "reproducibility": {
+        "engine_version": "1.0",
+        "formula_version": "weighted-1.0",
+        "schema_version": "2.0",
+        "arithmetic": "Decimal precision 40; final scale 6 HALF_EVEN; currency display scale 2",
+        "runtime": "CPython 3.14.7",
+        "random_generator": null,
+        "library": "Python stdlib decimal",
+        "library_version": "Python 3.14.7; decimal 1.70; libmpdec 4.0.0",
+        "sample_count": null,
+        "seed": null,
+        "percentile_method": null,
+        "configuration_sha256": "1c83e25d51d66a06eeaefdcef5bcee0e6e9abfc286f0e7f45ba823dcb5d89a76"
+      }
+    },
+    {
+      "name": "decision_tree",
+      "specification": {
+        "engine": "decision_tree",
+        "context": {
+          "unit": "currency",
+          "currency": "USD",
+          "horizon_months": 12
+        },
+        "root": {
+          "kind": "decision",
+          "name": "Choice",
+          "payoff": null,
+          "branches": [
+            {
+              "label": "Risky",
+              "probability": null,
+              "node": {
+                "kind": "chance",
+                "name": "Outcome",
+                "payoff": null,
+                "branches": [
+                  {
+                    "label": "High",
+                    "probability": "0.25",
+                    "node": {
+                      "kind": "terminal",
+                      "name": "High payoff",
+                      "payoff": {
+                        "value": "100",
+                        "context": {
+                          "unit": "currency",
+                          "currency": "USD",
+                          "horizon_months": 12
+                        }
+                      },
+                      "branches": []
+                    }
+                  },
+                  {
+                    "label": "Low",
+                    "probability": "0.75",
+                    "node": {
+                      "kind": "terminal",
+                      "name": "Loss",
+                      "payoff": {
+                        "value": "-20",
+                        "context": {
+                          "unit": "currency",
+                          "currency": "USD",
+                          "horizon_months": 12
+                        }
+                      },
+                      "branches": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Safe",
+              "probability": null,
+              "node": {
+                "kind": "terminal",
+                "name": "Safe payoff",
+                "payoff": {
+                  "value": "15",
+                  "context": {
+                    "unit": "currency",
+                    "currency": "USD",
+                    "horizon_months": 12
+                  }
+                },
+                "branches": []
+              }
+            }
+          ]
+        }
+      },
+      "output": {
+        "metrics": [
+          {
+            "name": "Expected monetary value",
+            "value": "15.000000",
+            "display": "15.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "All specified terminal payoffs: minimum",
+            "value": "-20.000000",
+            "display": "-20.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "All specified terminal payoffs: maximum",
+            "value": "100.000000",
+            "display": "100.00",
+            "unit": "currency USD"
+          }
+        ],
+        "details": [
+          {
+            "name": "Choice / Risky / High",
+            "value": "100.000000",
+            "display": "100.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Choice / Risky / Low",
+            "value": "-20.000000",
+            "display": "-20.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Choice / Risky",
+            "value": "10.000000",
+            "display": "10.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Choice / Safe",
+            "value": "15.000000",
+            "display": "15.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Choice",
+            "value": "15.000000",
+            "display": "15.00",
+            "unit": "currency USD"
+          }
+        ],
+        "sensitivity": [
+          "Choice / Risky: shifting 0.01 probability from lowest to highest child changes EMV by 1.200000, if feasible. Counterfactual only, not a probability estimate.",
+          "Choice: risk-neutral choice Safe; alternative EMVs: Risky=10.000000, Safe=15.000000"
+        ],
+        "warnings": [
+          "Illustrative calculation conditional on explicit user assumptions; not a real-world fact.",
+          "Displayed precision is numerical rounding, not measurement accuracy or confidence.",
+          "EMV is risk-neutral; it does not describe risk tolerance or a guaranteed payoff.",
+          "Terminal bounds include unchosen/zero-probability leaves. No discounting, FX or automatic normalization."
+        ],
+        "what_would_change": [
+          "Different explicit probabilities/payoffs or branches can change the preferred policy.",
+          "Currency/time horizon must match at every leaf. Supply comparable net payoffs."
+        ]
+      },
+      "reproducibility": {
+        "engine_version": "1.0",
+        "formula_version": "decision_tree-1.0",
+        "schema_version": "2.0",
+        "arithmetic": "Decimal precision 40; final scale 6 HALF_EVEN; currency display scale 2",
+        "runtime": "CPython 3.14.7",
+        "random_generator": null,
+        "library": "Python stdlib decimal",
+        "library_version": "Python 3.14.7; decimal 1.70; libmpdec 4.0.0",
+        "sample_count": null,
+        "seed": null,
+        "percentile_method": null,
+        "configuration_sha256": "98aa1f5a9ef2658897c2d43ae7a0a54a5c8c25811691abf37dd2c586d40b81e7"
+      }
+    },
+    {
+      "name": "monte_carlo",
+      "specification": {
+        "engine": "monte_carlo",
+        "context": {
+          "unit": "currency",
+          "currency": "USD",
+          "horizon_months": 12
+        },
+        "model": "independent_sum",
+        "variables": [
+          {
+            "name": "Return",
+            "distribution": "uniform",
+            "low": {
+              "value": "0",
+              "context": {
+                "unit": "currency",
+                "currency": "USD",
+                "horizon_months": 12
+              }
+            },
+            "high": {
+              "value": "100",
+              "context": {
+                "unit": "currency",
+                "currency": "USD",
+                "horizon_months": 12
+              }
+            },
+            "mode": null,
+            "probability": null,
+            "coefficient": "1"
+          }
+        ],
+        "samples": 1000,
+        "seed": 42
+      },
+      "output": {
+        "metrics": [
+          {
+            "name": "p05",
+            "value": "5.452602",
+            "display": "5.45",
+            "unit": "currency USD"
+          },
+          {
+            "name": "p50",
+            "value": "48.754994",
+            "display": "48.75",
+            "unit": "currency USD"
+          },
+          {
+            "name": "p95",
+            "value": "94.418782",
+            "display": "94.42",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Sample mean",
+            "value": "49.930168",
+            "display": "49.93",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Model support minimum",
+            "value": "0.000000",
+            "display": "0.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Model support maximum",
+            "value": "100.000000",
+            "display": "100.00",
+            "unit": "currency USD"
+          }
+        ],
+        "details": [
+          {
+            "name": "Sample minimum",
+            "value": "0.115107",
+            "display": "0.12",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Sample maximum",
+            "value": "99.937357",
+            "display": "99.94",
+            "unit": "currency USD"
+          }
+        ],
+        "sensitivity": [
+          "Return: output changes by 1 per unit change; independent additive model."
+        ],
+        "warnings": [
+          "Illustrative calculation conditional on explicit user assumptions; not a real-world fact.",
+          "Displayed precision is numerical rounding, not measurement accuracy or confidence.",
+          "Percentiles describe the supplied model, not measured real-world confidence.",
+          "Variables are independent. Correlations, tails outside the supplied bounds and model uncertainty are not estimated.",
+          "Percentiles vary with sample count/seed; no confidence interval is claimed."
+        ],
+        "what_would_change": [
+          "Different explicit distribution parameters and coefficients change the modeled range.",
+          "Rerun with an explicit seed/sample count to examine sampling variation. Every run is a new retained result."
+        ]
+      },
+      "reproducibility": {
+        "engine_version": "1.0",
+        "formula_version": "monte_carlo-1.0",
+        "schema_version": "2.0",
+        "arithmetic": "Decimal precision 40; final scale 6 HALF_EVEN; currency display scale 2",
+        "runtime": "CPython 3.14.7",
+        "random_generator": "MT19937 / random.Random(integer seed) / getrandbits(64)",
+        "library": "Python stdlib random + decimal",
+        "library_version": "Python 3.14.7; decimal 1.70; libmpdec 4.0.0",
+        "sample_count": 1000,
+        "seed": 42,
+        "percentile_method": "nearest-rank ceil(p*N), p05/p50/p95",
+        "configuration_sha256": "9f1a749606003de57579c2e7f0afd482348a75a0908f43acd8b88ed790e68472"
+      }
+    },
+    {
+      "name": "binary_likelihood",
+      "specification": {
+        "engine": "bayesian",
+        "context": {
+          "unit": "probability",
+          "currency": null,
+          "horizon_months": 12
+        },
+        "model": "binary_likelihood",
+        "prior": "0.2",
+        "likelihood_if_true": "0.8",
+        "likelihood_if_false": "0.1",
+        "alpha": null,
+        "beta": null,
+        "successes": null,
+        "trials": null
+      },
+      "output": {
+        "metrics": [
+          {
+            "name": "Posterior probability",
+            "value": "0.666667",
+            "display": "0.666667",
+            "unit": "probability"
+          }
+        ],
+        "details": [
+          {
+            "name": "Prior probability",
+            "value": "0.200000",
+            "display": "0.200000",
+            "unit": "probability"
+          },
+          {
+            "name": "Modeled event probability",
+            "value": "0.240000",
+            "display": "0.240000",
+            "unit": "probability"
+          },
+          {
+            "name": "Posterior if the event were absent",
+            "value": "0.052632",
+            "display": "0.052632",
+            "unit": "probability"
+          }
+        ],
+        "sensitivity": ["Prior derivative: 1.388889; likelihoods fixed."],
+        "warnings": [
+          "Illustrative calculation conditional on explicit user assumptions; not a real-world fact.",
+          "Displayed precision is numerical rounding, not measurement accuracy or confidence.",
+          "Binary model assumes an exhaustive true/false hypothesis and the observed event with explicit likelihoods.",
+          "The posterior is conditional on the supplied prior/model/data, not measured real-world confidence."
+        ],
+        "what_would_change": [
+          "Change the explicit prior, likelihoods or counts to examine a different model.",
+          "Biased samples, dependence or changed event definitions invalidate model assumptions."
+        ]
+      },
+      "reproducibility": {
+        "engine_version": "1.0",
+        "formula_version": "bayesian-1.0",
+        "schema_version": "2.0",
+        "arithmetic": "Decimal precision 40; final scale 6 HALF_EVEN; currency display scale 2",
+        "runtime": "CPython 3.14.7",
+        "random_generator": null,
+        "library": "Python stdlib decimal",
+        "library_version": "Python 3.14.7; decimal 1.70; libmpdec 4.0.0",
+        "sample_count": null,
+        "seed": null,
+        "percentile_method": null,
+        "configuration_sha256": "9bf6b1180bdbdf734ed3e7eb2af7a544de76c6c5af910463a7777c18abf5cf19"
+      }
+    },
+    {
+      "name": "beta_binomial",
+      "specification": {
+        "engine": "bayesian",
+        "context": {
+          "unit": "probability",
+          "currency": null,
+          "horizon_months": 12
+        },
+        "model": "beta_binomial",
+        "prior": null,
+        "likelihood_if_true": null,
+        "likelihood_if_false": null,
+        "alpha": "2",
+        "beta": "2",
+        "successes": 3,
+        "trials": 4
+      },
+      "output": {
+        "metrics": [
+          {
+            "name": "Posterior probability",
+            "value": "0.625000",
+            "display": "0.625000",
+            "unit": "probability"
+          }
+        ],
+        "details": [
+          {
+            "name": "Posterior alpha",
+            "value": "5.000000",
+            "display": "5.000000",
+            "unit": "count"
+          },
+          {
+            "name": "Posterior beta",
+            "value": "3.000000",
+            "display": "3.000000",
+            "unit": "count"
+          },
+          {
+            "name": "Next-trial success probability under model",
+            "value": "0.625000",
+            "display": "0.625000",
+            "unit": "probability"
+          }
+        ],
+        "sensitivity": [
+          "Next success: mean 0.666667; next failure: mean 0.555556. Conditional scenarios only."
+        ],
+        "warnings": [
+          "Illustrative calculation conditional on explicit user assumptions; not a real-world fact.",
+          "Displayed precision is numerical rounding, not measurement accuracy or confidence.",
+          "Beta-binomial assumes exchangeable independent Bernoulli trials, a fixed probability and explicit positive alpha/beta. No credible interval is computed.",
+          "The posterior is conditional on the supplied prior/model/data, not measured real-world confidence."
+        ],
+        "what_would_change": [
+          "Change the explicit prior, likelihoods or counts to examine a different model.",
+          "Biased samples, dependence or changed event definitions invalidate model assumptions."
+        ]
+      },
+      "reproducibility": {
+        "engine_version": "1.0",
+        "formula_version": "bayesian-1.0",
+        "schema_version": "2.0",
+        "arithmetic": "Decimal precision 40; final scale 6 HALF_EVEN; currency display scale 2",
+        "runtime": "CPython 3.14.7",
+        "random_generator": null,
+        "library": "Python stdlib decimal",
+        "library_version": "Python 3.14.7; decimal 1.70; libmpdec 4.0.0",
+        "sample_count": null,
+        "seed": null,
+        "percentile_method": null,
+        "configuration_sha256": "60b163f2db88c134823c1b4ca32ce41a0818057c1a37b455db81b12ee649c130"
+      }
+    }
+  ]
+}

@@ -13,6 +13,9 @@ export default defineConfig({
   testDir: './tests',
   testMatch: '**/*.spec.ts',
   fullyParallel: true,
+  // Native-zoom checks launch an additional full Chromium window. Bound local
+  // process/disk contention while retaining every assertion and timeout.
+  workers: 2,
   forbidOnly: !!process.env.CI,
   retries: 0,
   reporter: [['list'], ['html', { open: 'never' }]],

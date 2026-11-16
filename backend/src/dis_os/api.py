@@ -31,6 +31,9 @@ from dis_os.contracts import (
 )
 from dis_os.policy import can_audit
 from dis_os.ports import AuditStore, ContextRegistry, IdentityProvider
+from dis_os.quant_routes import register_quant_routes
+from dis_os.quant_service import QuantitativeService
+from dis_os.quant_store import InMemoryQuantitative, QuantitativeStore
 from dis_os.seed import seed_adapters
 
 
@@ -41,6 +44,7 @@ class Services:
     audit: AuditStore
     clock: Callable[[], datetime] = utc_now
     cases: CaseRepository | None = None
+    quantitative: QuantitativeStore | None = None
 
 
 def create_app(services: Services | None = None) -> FastAPI:
@@ -167,12 +171,14 @@ def create_app(services: Services | None = None) -> FastAPI:
         record_event(actor, "audit_read")
         return tuple(event for event in dependencies.audit.read(actor) if event.case_id is None)
 
-    register_case_routes(
+    cases = dependencies.cases or InMemoryCases(dependencies.audit)
+    case_service = CaseService(cases, dependencies.audit, dependencies.clock)
+    register_case_routes(app, case_service, principal)
+    register_quant_routes(
         app,
-        CaseService(
-            dependencies.cases or InMemoryCases(dependencies.audit),
-            dependencies.audit,
-            dependencies.clock,
+        QuantitativeService(
+            case_service,
+            dependencies.quantitative or InMemoryQuantitative(cases, dependencies.audit),
         ),
         principal,
     )

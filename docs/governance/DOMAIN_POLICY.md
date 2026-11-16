@@ -1,4 +1,12 @@
-# Business policy — business-1.1 (Sprint 1)
+# Business policy — business-1.2 (Sprint 2)
+
+Sprint 2 adds only the four bounded quantitative families documented in docs/models/. Numeric inputs are explicitly acknowledged conditional assumptions, not automatic extraction or verified facts. Analyst/steward may prepare/revise inputs and run an exact authorized revision; Viewer/Auditor may inspect authorized inputs/results/history only. All prior case/evidence read, review and audit permissions below remain unchanged. There is no admin or role bypass.
+
+Authorize tenant/workspace/case, quantitative input current/historical ACL and exact linked evidence/captured source before storage, compute, history/result reads or inspection. Restricted evidence requires restricted input access. Frozen prior input/results are retained but do not override present access denial. Successful arithmetic never promotes an input/evidence lifecycle, supplies an approval or supports an authoritative claim. Calculations always remain illustrative and reset on API restart. Different currency/time horizons are declined rather than guessed/converted.
+
+Quantitative mutations/read/history events append scoped audit using business-1.2; source/case lifecycle approvals continue under business-1.1. Compare-and-swap input updates require a reason; results are append-only new objects and have no edit/delete workflow. Resource caps and model applicability are mandatory. Further engines or model assumptions require a new version/model-card decision, not an inferred permission to expand scope.
+
+## Retained business-1.1 case/evidence policy
 
 Current policy permits manual Business decision cases, options, constraints, source/excerpt records, explicitly classified claims/assumptions, governed review actions and scoped audit inspection. Local fake identities and reset-on-restart storage remain explicit; this does not authorize confidential real-data use or production deployment.
 

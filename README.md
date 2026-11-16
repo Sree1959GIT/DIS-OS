@@ -1,4 +1,8 @@
-# DIS-OS — Sprint 1
+# DIS-OS — Sprint 2
+
+Each decision case now includes **Quantitative analysis**: save explicit versioned assumptions, select the exact revision, run a bounded engine and revisit immutable calculation lineage. Available engines are weighted preference scores, risk-neutral EMV/decision trees, seeded independent-sum Monte Carlo and documented binary/beta-binomial updates. Empty fields stay empty; fictional worked examples load only after an explicit action. Model cards and worked examples: [quantitative contracts](docs/models/QUANTITATIVE_ENGINES.md).
+
+Numeric outputs are conditional illustrative scenarios, not factual authority or real-world confidence. Identical validated values/seed/model/runtime reproduce numeric outputs; timestamps/IDs are new on each run. Input, evidence or case changes never rewrite earlier results. History and all demo data still reset when the API restarts. Read-only roles can inspect permitted inputs/results but cannot run or revise them. Durable Sprint 2 checks are recorded under docs/testing/evidence/sprint-2/ and HANDOVER.
 
 Manual, governed Business decision cases now live at <http://127.0.0.1:5173/?view=cases> (or select Decision cases). Create/revisit a case, define options/constraints, register inert source references, capture excerpts, link explicit assumptions, and switch to the public steward demo session for reasoned lifecycle review and case audit. Viewer/auditor cannot write; analyst prepares; steward reviews. Roles and tenant/workspace membership are resolved server-side. This is a local demo, not production authentication.
 
