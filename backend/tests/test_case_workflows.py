@@ -17,6 +17,7 @@ from dis_os.case_contracts import (
     CaseMemory,
     CaseWorkspace,
     ClaimInput,
+    ClaimUpdate,
     ClaimView,
     DecisionCase,
     EvidenceReference,
@@ -69,6 +70,169 @@ def browser_api(environment: tuple[Services, Clock]) -> Iterator[TestClient]:
 
 def headers(token: str = "demo-analyst") -> dict[str, str]:
     return {"Authorization": f"Bearer {token}"}
+
+
+def test_claim_wording_preserves_exact_links_and_explicit_replacement_is_audited(
+    browser_api: TestClient,
+) -> None:
+    c = browser_api
+    case = new_case(c)
+    source = canonical(c, case, new_source(c, case))
+    excerpt = new_excerpt(c, case, source)
+    original = [{"record_id": str(excerpt.record.id), "version": 1}]
+    claim = c.post(
+        f"/api/cases/{case.id}/claims",
+        headers=headers(),
+        json={"text": "An explicit assumption", "kind": "assumption", "evidence": original},
+    ).json()["claim"]
+    canonical(c, case, excerpt)
+    path = f"/api/cases/{case.id}/claims/{claim['id']}"
+    wording = {
+        "text": "Reworded assumption",
+        "kind": "assumption",
+        "expected_version": 1,
+        "reason": "Wording only",
+    }
+    revised = c.put(path, headers=headers(), json=wording)
+    assert revised.status_code == 200
+    assert revised.json()["claim"]["evidence"] == original
+    assert c.put(path, headers=headers(), json=wording).status_code == 409
+    assert c.get(path, headers=headers()).json()["claim"]["evidence"] == original
+    assert (
+        c.get(f"/api/cases/{case.id}", headers=headers()).json()["claims"][0]["claim"]["evidence"]
+        == original
+    )
+    replacement = [{"record_id": str(excerpt.record.id), "version": 4}]
+    change = {"previous": original, "replacement": replacement}
+    explicit = c.put(
+        path,
+        headers=headers(),
+        json=wording
+        | {
+            "expected_version": 2,
+            "reason": "Explicitly select excerpt v4",
+            "evidence_change": change,
+        },
+    )
+    assert explicit.status_code == 200
+    assert explicit.json()["claim"]["evidence"] == replacement
+    events = c.get(f"/api/cases/{case.id}/audit", headers=headers("demo-steward")).json()
+    revisions = [e for e in events if e["action"] == "claim_updated"]
+    assert revisions[0]["evidence_change"] is None
+    assert revisions[1]["evidence_change"] == change
+    assert revisions[1]["previous_version"] == 2 and revisions[1]["resource_version"] == 3
+    assert revisions[1]["reason"] == "Explicitly select excerpt v4"
+    # Legacy replacement arrays cannot accidentally clear or upgrade links.
+    assert (
+        c.put(
+            path,
+            headers=headers(),
+            json=wording
+            | {
+                "expected_version": 3,
+                "evidence": [],
+            },
+        ).status_code
+        == 422
+    )
+    assert (
+        c.put(
+            path,
+            headers=headers(),
+            json=wording
+            | {
+                "expected_version": 3,
+                "evidence_change": {"previous": original, "replacement": []},
+            },
+        ).status_code
+        == 409
+    )
+    assert c.get(path, headers=headers()).json()["claim"]["evidence"] == replacement
+    cleared = c.put(
+        path,
+        headers=headers(),
+        json=wording
+        | {
+            "expected_version": 3,
+            "evidence_change": {"previous": replacement, "replacement": []},
+        },
+    )
+    assert cleared.status_code == 200 and cleared.json()["claim"]["evidence"] == []
+
+
+def test_linked_history_returns_exact_excerpt_and_captured_source(browser_api: TestClient) -> None:
+    c = browser_api
+    case = new_case(c)
+    source = canonical(c, case, new_source(c, case))
+    excerpt = new_excerpt(c, case, source)
+    claim = c.post(
+        f"/api/cases/{case.id}/claims",
+        headers=headers(),
+        json={
+            "text": "Historical assumption",
+            "kind": "assumption",
+            "evidence": [{"record_id": str(excerpt.record.id), "version": 1}],
+        },
+    ).json()["claim"]
+    canonical(c, case, excerpt)
+    transition(c, case, source, "retired")
+    path = f"/api/cases/{case.id}/claims/{claim['id']}/evidence/{excerpt.record.id}?version=1"
+    response = c.get(path, headers=headers("demo-viewer"))
+    assert response.status_code == 200
+    data = response.json()
+    assert data["excerpt"]["record"]["version"] == 1
+    assert data["excerpt"]["record"]["excerpt"] == excerpt.record.excerpt
+    assert data["excerpt"]["record"]["source_record"]["version"] == 4
+    assert data["captured_source"]["record"]["version"] == 4
+    assert (
+        data["captured_source"]["record"]["source"]["reference"] == source.record.source.reference
+    )
+    assert data["current_excerpt_version"] == 4 and data["current_source_version"] == 5
+    assert data["excerpt"]["available_transitions"] == []
+    assert data["captured_source"]["available_transitions"] == []
+    # A claim cannot be used as a handle for inspecting an unlinked version or record.
+    assert c.get(path.replace("version=1", "version=4"), headers=headers()).status_code == 404
+    assert (
+        c.get(
+            path.replace(str(excerpt.record.id), str(source.record.id)), headers=headers()
+        ).status_code
+        == 404
+    )
+    assert c.get(path).status_code == 401
+    for scope in ("foreign", "elsewhere"):
+        for role in Role:
+            denied = c.get(path, headers=headers(f"{scope}-{role}"))
+            assert denied.status_code == 404
+            assert excerpt.record.excerpt is not None
+            assert excerpt.record.excerpt not in denied.text
+            assert source.record.source.reference not in denied.text
+    other_case = new_case(c)
+    assert (
+        c.get(path.replace(str(case.id), str(other_case.id)), headers=headers()).status_code == 404
+    )
+
+
+def test_canonical_retirement_guidance_is_separate_from_expiry(
+    browser_api: TestClient,
+    environment: tuple[Services, Clock],
+) -> None:
+    c = browser_api
+    case = new_case(c)
+    source = canonical(c, case, new_source(c, case))
+    assert source.model_dump()["expiry_status"] == "not_due"
+    assert source.available_transitions == (Lifecycle.RETIRED,)
+    assert "retire" in source.next_action.lower()
+    assert "Expiry date has not been reached" not in source.next_action
+    viewer = c.get(
+        f"/api/cases/{case.id}/memory/{source.record.id}", headers=headers("demo-viewer")
+    ).json()
+    assert "must review" not in viewer["next_action"]
+    environment[1].value = NOW + timedelta(days=10)
+    due = c.get(
+        f"/api/cases/{case.id}/memory/{source.record.id}", headers=headers("demo-steward")
+    ).json()
+    assert due["expiry_status"] == "due"
+    assert set(due["available_transitions"]) == {"expired", "retired"}
 
 
 @pytest.mark.parametrize("record_type", ["source", "excerpt"])
@@ -218,7 +382,6 @@ def test_complete_case_evidence_claim_review_and_audit(browser_api: TestClient) 
         json={
             "text": "Expansion might help; verify demand first",
             "kind": "assumption",
-            "evidence": evidence,
             "expected_version": 1,
             "reason": "Record uncertainty explicitly",
         },
@@ -722,9 +885,144 @@ def test_isolated_genuine_evidence_support_and_retirement(
         ),
     )
     assert claim.factual_support_eligible
+    revised_claim = service.update_claim(
+        actor,
+        case.id,
+        claim.claim.id,
+        ClaimUpdate(
+            text="Reworded unit-supported statement",
+            kind="factual",
+            expected_version=1,
+            reason="Wording only; retain genuine evidence",
+        ),
+    )
+    assert revised_claim.factual_support_eligible
+    assert revised_claim.claim.evidence == claim.claim.evidence
     clock.value = NOW + timedelta(days=7)
     stale = service.get_claim(actor, case.id, claim.claim.id)
     assert not stale.factual_support_eligible and "Assumption" in stale.display_label
+
+
+@pytest.mark.parametrize("restrict", ["case", "excerpt", "excerpt_historical", "source_current"])
+def test_linked_history_denies_restricted_snapshots_without_partial_content(
+    browser_api: TestClient,
+    environment: tuple[Services, Clock],
+    restrict: str,
+) -> None:
+    c = browser_api
+    case = new_case(c, restricted=restrict == "case")
+    source = new_source(c, case, restricted=restrict in ("excerpt", "excerpt_historical"))
+    excerpt = new_excerpt(c, case, source)
+    claim = c.post(
+        f"/api/cases/{case.id}/claims",
+        headers=headers(),
+        json={
+            "text": "Protected history",
+            "kind": "assumption",
+            "evidence": [{"record_id": str(excerpt.record.id), "version": 1}],
+        },
+    ).json()["claim"]
+    if restrict in ("source_current", "excerpt_historical"):
+        services, clock = environment
+        actor = services.identity.authenticate("demo-steward")
+        assert actor is not None and services.cases is not None
+        service = CaseService(services.cases, services.audit, clock)
+        # Trusted fixtures vary current versus historical ACLs independently.
+        # No ACL-change route is introduced by this sprint.
+        fixture_record = source.record if restrict == "source_current" else excerpt.record
+        changed = CaseMemory.model_validate(
+            fixture_record.model_dump()
+            | {
+                "version": 2,
+                "access_class": "restricted" if restrict == "source_current" else "internal",
+                "allowed_roles": (Role.STEWARD,) if restrict == "source_current" else tuple(Role),
+            }
+        )
+        services.cases.save_memory(
+            actor,
+            changed,
+            service.event(
+                actor,
+                "memory_updated",
+                case.id,
+                fixture_record.id,
+                2,
+                "Fixture ACL change",
+            ),
+        )
+    path = f"/api/cases/{case.id}/claims/{claim['id']}/evidence/{excerpt.record.id}?version=1"
+    response = c.get(path, headers=headers("demo-viewer"))
+    assert response.status_code == 404
+    assert source.record.source.reference not in response.text
+    assert excerpt.record.excerpt is not None and excerpt.record.excerpt not in response.text
+
+
+def test_claim_replacement_rejects_cross_case_unknown_and_raw_references(
+    browser_api: TestClient,
+) -> None:
+    c = browser_api
+    case, foreign_case = new_case(c), new_case(c)
+    source = new_source(c, case)
+    excerpt = new_excerpt(c, case, source)
+    foreign_excerpt = new_excerpt(c, foreign_case, new_source(c, foreign_case))
+    original = [{"record_id": str(excerpt.record.id), "version": 1}]
+    claim = c.post(
+        f"/api/cases/{case.id}/claims",
+        headers=headers(),
+        json={
+            "text": "Keep scoped links",
+            "kind": "assumption",
+            "evidence": original,
+        },
+    ).json()["claim"]
+    path = f"/api/cases/{case.id}/claims/{claim['id']}"
+    for ref, status in [
+        ({"record_id": str(foreign_excerpt.record.id), "version": 1}, 404),
+        ({"record_id": str(excerpt.record.id), "version": 999}, 404),
+        ({"record_id": str(source.record.id), "version": 1}, 422),
+    ]:
+        payload = {
+            "text": "No unsafe replacement",
+            "kind": "assumption",
+            "reason": "Attempt",
+            "expected_version": 1,
+            "evidence_change": {"previous": original, "replacement": [ref]},
+        }
+        assert c.put(path, headers=headers(), json=payload).status_code == status
+        for role in ("viewer", "auditor"):
+            assert c.put(path, headers=headers(f"demo-{role}"), json=payload).status_code == 403
+    assert c.get(path, headers=headers()).json()["claim"]["evidence"] == original
+
+
+def test_claim_store_rejects_incorrect_evidence_delta(environment: tuple[Services, Clock]) -> None:
+    services, clock = environment
+    actor = services.identity.authenticate("demo-steward")
+    assert actor is not None and services.cases is not None
+    service = CaseService(services.cases, services.audit, clock)
+    case = service.create_case(
+        actor, CaseInput(title="Delta audit", question="Is the audit bound?")
+    )
+    claim = service.add_claim(
+        actor, case.id, ClaimInput(text="Unlinked assumption", kind="assumption")
+    ).claim
+    # Even a no-op link edit must not claim a fictitious audit delta.
+    revised = type(claim).model_validate(claim.model_dump() | {"version": 2, "text": "New wording"})
+    from dis_os.contracts import ClaimEvidenceChange
+
+    bad = service.event(
+        actor,
+        "claim_updated",
+        case.id,
+        claim.id,
+        2,
+        "Mismatched delta",
+        evidence_change=ClaimEvidenceChange(previous=(), replacement=()),
+    )
+    before = services.audit.read(actor)
+    with pytest.raises(ValueError, match="evidence change"):
+        services.cases.save_claim(actor, revised, bad)
+    assert services.cases.claim(actor, case.id, claim.id) == claim
+    assert services.audit.read(actor) == before
 
 
 def test_source_creation_time_and_denial_audit_scope(

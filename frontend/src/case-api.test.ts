@@ -3,6 +3,42 @@ import { casesApi } from './case-api';
 
 afterEach(() => vi.unstubAllGlobals());
 
+it('uses explicit evidence replacement and exact versioned history routes', async () => {
+  const fetcher = vi.fn<typeof fetch>(
+    async () => new Response('{}', { status: 200 }),
+  );
+  vi.stubGlobal('fetch', fetcher);
+  const original = [{ record_id: 'excerpt', version: 1 }];
+  const revised = [{ record_id: 'excerpt', version: 4 }];
+  await casesApi.updateClaim('analyst', 'case', 'claim', {
+    text: 'Wording only',
+    kind: 'assumption',
+    expected_version: 1,
+    reason: 'Clarify',
+    evidence_change: null,
+  });
+  expect(JSON.parse(fetcher.mock.calls[0][1]?.body as string)).toMatchObject({
+    evidence_change: null,
+  });
+  expect(
+    JSON.parse(fetcher.mock.calls[0][1]?.body as string),
+  ).not.toHaveProperty('evidence');
+  await casesApi.updateClaim('analyst', 'case', 'claim', {
+    text: 'Explicit selection',
+    kind: 'assumption',
+    expected_version: 2,
+    reason: 'Select v4',
+    evidence_change: { previous: original, replacement: revised },
+  });
+  expect(
+    JSON.parse(fetcher.mock.calls[1][1]?.body as string).evidence_change,
+  ).toEqual({ previous: original, replacement: revised });
+  await casesApi.inspectEvidence('viewer', 'case', 'claim', original[0]);
+  expect(fetcher.mock.calls[2][0]).toBe(
+    '/api/cases/case/claims/claim/evidence/excerpt?version=1',
+  );
+});
+
 it('sends case revisions and server-resolved demo identity without tenant/role body fields', async () => {
   const fetcher = vi.fn<typeof fetch>(
     async () => new Response('{}', { status: 200 }),

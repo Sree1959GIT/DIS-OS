@@ -7,7 +7,7 @@ from typing import Protocol
 from uuid import UUID
 
 from dis_os.case_contracts import CaseClaim, CaseMemory, DecisionCase
-from dis_os.contracts import AuditEvent, Principal, Role
+from dis_os.contracts import AuditEvent, ClaimEvidenceChange, Principal, Role
 from dis_os.policy import can_read
 from dis_os.ports import AuditStore
 
@@ -162,6 +162,13 @@ class InMemoryCases:
                 raise PermissionError("Claim access denied")
             if claim.version != len(versions) + 1:
                 raise ValueError("Version conflict")
+            expected_change = (
+                ClaimEvidenceChange(previous=versions[-1].evidence, replacement=claim.evidence)
+                if versions and versions[-1].evidence != claim.evidence
+                else None
+            )
+            if event.evidence_change != expected_change:
+                raise ValueError("Audit evidence change does not match the claim commit")
             self._event_matches(actor, event, claim.case_id, claim.id, claim.version)
             self._audit.append(event)
             self._claims[claim.id] = versions + (claim,)

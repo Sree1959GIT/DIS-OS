@@ -79,6 +79,16 @@
             ],
             "title": "Case Id"
           },
+          "evidence_change": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClaimEvidenceChange"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "from_lifecycle": {
             "anyOf": [
               {
@@ -769,8 +779,8 @@
             "type": "array"
           },
           "schema_version": {
-            "const": "1.1",
-            "default": "1.1",
+            "const": "1.2",
+            "default": "1.2",
             "title": "Schema Version",
             "type": "string"
           }
@@ -784,6 +794,34 @@
           "can_audit"
         ],
         "title": "CaseWorkspace",
+        "type": "object"
+      },
+      "ClaimEvidenceChange": {
+        "additionalProperties": false,
+        "description": "Explicit compare-and-replace of exact links, never a latest-version lookup.",
+        "properties": {
+          "previous": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "maxItems": 30,
+            "title": "Previous",
+            "type": "array"
+          },
+          "replacement": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "maxItems": 30,
+            "title": "Replacement",
+            "type": "array"
+          }
+        },
+        "required": [
+          "previous",
+          "replacement"
+        ],
+        "title": "ClaimEvidenceChange",
         "type": "object"
       },
       "ClaimInput": {
@@ -822,15 +860,17 @@
       },
       "ClaimUpdate": {
         "additionalProperties": false,
+        "description": "Omitted/null evidence_change retains all stored IDs and versions exactly.",
         "properties": {
-          "evidence": {
-            "default": [],
-            "items": {
-              "$ref": "#/components/schemas/EvidenceReference"
-            },
-            "maxItems": 30,
-            "title": "Evidence",
-            "type": "array"
+          "evidence_change": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClaimEvidenceChange"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "expected_version": {
             "minimum": 1.0,
@@ -1320,6 +1360,35 @@
         "title": "Lifecycle",
         "type": "string"
       },
+      "LinkedEvidenceView": {
+        "additionalProperties": false,
+        "properties": {
+          "captured_source": {
+            "$ref": "#/components/schemas/MemoryView"
+          },
+          "current_excerpt_version": {
+            "minimum": 1.0,
+            "title": "Current Excerpt Version",
+            "type": "integer"
+          },
+          "current_source_version": {
+            "minimum": 1.0,
+            "title": "Current Source Version",
+            "type": "integer"
+          },
+          "excerpt": {
+            "$ref": "#/components/schemas/MemoryView"
+          }
+        },
+        "required": [
+          "excerpt",
+          "captured_source",
+          "current_excerpt_version",
+          "current_source_version"
+        ],
+        "title": "LinkedEvidenceView",
+        "type": "object"
+      },
       "MemoryUpdate": {
         "additionalProperties": false,
         "properties": {
@@ -1394,6 +1463,14 @@
             "title": "Available Transitions",
             "type": "array"
           },
+          "expiry_status": {
+            "enum": [
+              "not_due",
+              "due"
+            ],
+            "title": "Expiry Status",
+            "type": "string"
+          },
           "factual_support_eligible": {
             "title": "Factual Support Eligible",
             "type": "boolean"
@@ -1420,6 +1497,7 @@
           "record",
           "factual_support_eligible",
           "freshness",
+          "expiry_status",
           "available_transitions",
           "next_action"
         ],
@@ -2468,6 +2546,121 @@
           }
         ],
         "summary": "Update Claim"
+      }
+    },
+    "/api/cases/{case_id}/claims/{claim_id}/evidence/{record_id}": {
+      "get": {
+        "operationId": "inspect_evidence_api_cases__case_id__claims__claim_id__evidence__record_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "claim_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Claim Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "record_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Record Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "minimum": 1,
+              "title": "Version",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinkedEvidenceView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Inspect Evidence"
       }
     },
     "/api/cases/{case_id}/excerpts": {

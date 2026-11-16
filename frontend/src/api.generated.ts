@@ -105,6 +105,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/cases/{case_id}/claims/{claim_id}/evidence/{record_id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Inspect Evidence */
+    get: operations['inspect_evidence_api_cases__case_id__claims__claim_id__evidence__record_id__get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/cases/{case_id}/excerpts': {
     parameters: {
       query?: never;
@@ -309,6 +326,7 @@ export interface components {
       actor_id: string;
       /** Case Id */
       case_id?: string | null;
+      evidence_change?: components['schemas']['ClaimEvidenceChange'] | null;
       from_lifecycle?: components['schemas']['Lifecycle'] | null;
       /**
        * Id
@@ -615,10 +633,20 @@ export interface components {
       missing_information: string[];
       /**
        * Schema Version
-       * @default 1.1
+       * @default 1.2
        * @constant
        */
-      schema_version: '1.1';
+      schema_version: '1.2';
+    };
+    /**
+     * ClaimEvidenceChange
+     * @description Explicit compare-and-replace of exact links, never a latest-version lookup.
+     */
+    ClaimEvidenceChange: {
+      /** Previous */
+      previous: components['schemas']['EvidenceReference'][];
+      /** Replacement */
+      replacement: components['schemas']['EvidenceReference'][];
     };
     /** ClaimInput */
     ClaimInput: {
@@ -635,13 +663,12 @@ export interface components {
       /** Text */
       text: string;
     };
-    /** ClaimUpdate */
+    /**
+     * ClaimUpdate
+     * @description Omitted/null evidence_change retains all stored IDs and versions exactly.
+     */
     ClaimUpdate: {
-      /**
-       * Evidence
-       * @default []
-       */
-      evidence: components['schemas']['EvidenceReference'][];
+      evidence_change?: components['schemas']['ClaimEvidenceChange'] | null;
       /** Expected Version */
       expected_version: number;
       /**
@@ -875,6 +902,15 @@ export interface components {
      */
     Lifecycle:
       'draft' | 'extracted' | 'validated' | 'canonical' | 'expired' | 'retired';
+    /** LinkedEvidenceView */
+    LinkedEvidenceView: {
+      captured_source: components['schemas']['MemoryView'];
+      /** Current Excerpt Version */
+      current_excerpt_version: number;
+      /** Current Source Version */
+      current_source_version: number;
+      excerpt: components['schemas']['MemoryView'];
+    };
     /** MemoryUpdate */
     MemoryUpdate: {
       /** Excerpt */
@@ -897,6 +933,11 @@ export interface components {
     MemoryView: {
       /** Available Transitions */
       available_transitions: components['schemas']['Lifecycle'][];
+      /**
+       * Expiry Status
+       * @enum {string}
+       */
+      expiry_status: 'not_due' | 'due';
       /** Factual Support Eligible */
       factual_support_eligible: boolean;
       /**
@@ -1569,6 +1610,77 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['ClaimView'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  inspect_evidence_api_cases__case_id__claims__claim_id__evidence__record_id__get: {
+    parameters: {
+      query: {
+        version: number;
+      };
+      header?: never;
+      path: {
+        case_id: string;
+        claim_id: string;
+        record_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LinkedEvidenceView'];
         };
       };
       /** @description Unauthorized */

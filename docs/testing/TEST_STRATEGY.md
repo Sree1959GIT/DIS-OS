@@ -8,6 +8,12 @@ Browser checks include desktop/mobile axe, keyboard case creation and skip-link 
 
 User-provided and automated historical evidence must not be relabelled as a new run. Screen-reader, founder fresh-machine, path-with-spaces and manual zoom acceptance stay pending unless actually observed. Remote Windows/Linux CI results must refer to the pushed commit and its run links, not prior Sprint 0 runs.
 
+### Durable Sprint 1 acceptance evidence
+
+Repository evidence location: `docs/testing/evidence/sprint-1-acceptance-2026-11-16/`. Commit a concise report, actual environment/results, fictional screenshots and CI links there. `.cache/`, Playwright HTML/traces and expiring Actions artifacts are supplemental, not the sole acceptance record. Do not commit browser profiles, public-session request headers, real data or bulky raw logs. This evidence is functional acceptance, not decision-accuracy evaluation under evals/.
+
+The acceptance regression in frontend/tests/evidence-history.spec.ts creates an assumption linked to excerpt v1, advances the excerpt to v4 with distinct content, changes wording only, saves/reloads and requires v1. It opens the exact historical excerpt/captured source with the keyboard; checks denied-content clearing/retry; explicitly selects v4, saves/reloads and verifies the old/new audit links; then inspects as Viewer and at 320px. Backend tests independently enforce preserve/null/explicit clear, prior-link/version conflicts, scoped targets, genuine positive support, combined history authorization and audit-delta binding. Expiry/retirement messaging is checked without changing transition permissions. The regression also launches a disposable Chromium profile with a test-only zoom extension, verifies native zoom factor 2, CSS viewport 640 at a physical 1280 window and devicePixelRatio 2, then inspects historical content using the keyboard and saves an uncropped CDP viewport screenshot. This is true browser zoom, not reduced viewport/CSS scaling; it runs in the full local/CI browser gate. Automated axe/keyboard/zoom results are not human screen-reader sign-off.
+
 ## Retained foundation gates
 
 Run `scripts/setup.ps1` once, then `scripts/check.ps1` with test ports 18000/15173 free. Setup downloads locked packages/Chromium. Tests use synthetic local fixtures, injected clocks, in-memory adapters and loopback HTTP. No cloud, Docker, models, GPU, microphone or live research.

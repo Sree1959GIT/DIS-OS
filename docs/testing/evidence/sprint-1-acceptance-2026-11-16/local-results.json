@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-16 Asia/Calcutta",
+  "recovery_baseline": "004ff6c9c96d0dd6379262c1b7d8e563e058c20f",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check.ps1",
+  "exit_code": 0,
+  "environment": {
+    "os": "Windows NT 10.0.26300.0",
+    "powershell": "5.1.26100.9818",
+    "python": "3.14.7",
+    "uv": "0.11.31",
+    "node": "24.22.3",
+    "npm": "11.6.2",
+    "playwright": "1.65.0",
+    "chromium": "158.0.8127.18"
+  },
+  "observed_output": [
+    "PASS: PowerShell setup regression checks (five boundaries and native invocation).",
+    "18 files already formatted",
+    "Success: no issues found in 18 source files",
+    "============================= 114 passed in 8.38s =============================",
+    "PASS: live OpenAPI matches committed schema.",
+    "PASS: generated API client matches OpenAPI.",
+    "\u2139 tests 1",
+    "      Tests  9 passed (9)",
+    "\u2713 33 modules transformed.",
+    "  20 passed (1.0m)",
+    "PASS: all required DIS-OS gates completed."
+  ],
+  "required_gates_skipped": false,
+  "human_screen_reader": "not performed",
+  "founder_services": "Preserved PIDs 23056/4124, ports 8000/5173; tests use separate 18000/15173"
+}

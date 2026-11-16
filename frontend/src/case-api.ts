@@ -14,6 +14,8 @@ export type MemoryUpdate = components['schemas']['MemoryUpdate'];
 export type Transition = components['schemas']['TransitionInput'];
 export type ClaimInput = components['schemas']['ClaimInput'];
 export type ClaimUpdate = components['schemas']['ClaimUpdate'];
+export type EvidenceReference = components['schemas']['EvidenceReference'];
+export type LinkedEvidenceView = components['schemas']['LinkedEvidenceView'];
 
 export class ApiError extends Error {
   constructor(
@@ -102,6 +104,20 @@ export const casesApi = {
       `${casePath(id)}/claims/${encodeURIComponent(claim)}`,
       'PUT',
       data,
+    ),
+  inspectEvidence: (
+    role: Role,
+    id: string,
+    claim: string,
+    reference: EvidenceReference,
+    signal?: AbortSignal,
+  ) =>
+    request<LinkedEvidenceView>(
+      role,
+      `${casePath(id)}/claims/${encodeURIComponent(claim)}/evidence/${encodeURIComponent(reference.record_id)}?version=${reference.version}`,
+      'GET',
+      undefined,
+      signal,
     ),
   audit: (role: Role, id: string, signal?: AbortSignal) =>
     request<Audit[]>(role, `${casePath(id)}/audit`, 'GET', undefined, signal),

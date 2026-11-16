@@ -19,6 +19,7 @@ from dis_os.case_contracts import (
     DecisionCase,
     EvidenceReference,
     ExcerptInput,
+    LinkedEvidenceView,
     MemoryUpdate,
     MemoryView,
     SourceInput,
@@ -30,6 +31,7 @@ from dis_os.contracts import (
     AuditAction,
     AuditEvent,
     Authority,
+    ClaimEvidenceChange,
     ContextDomain,
     Freshness,
     Lifecycle,
@@ -79,6 +81,8 @@ class CaseService:
         reason: str = "Manual workspace action",
         previous: CaseMemory | None = None,
         target: Lifecycle | None = None,
+        evidence_change: ClaimEvidenceChange | None = None,
+        previous_version: int | None = None,
     ) -> AuditEvent:
         return AuditEvent(
             id=uuid4(),
@@ -93,9 +97,10 @@ class CaseService:
             reason=reason,
             outcome="denied" if action == "access_denied" else "allowed",
             policy_version=CASE_POLICY,
-            previous_version=previous.version if previous else None,
+            previous_version=previous.version if previous else previous_version,
             from_lifecycle=previous.lifecycle if previous else None,
             to_lifecycle=target,
+            evidence_change=evidence_change,
         )
 
     def fail(
@@ -444,18 +449,25 @@ class CaseService:
         )
         forward = next((t for t in TRANSITIONS[record.lifecycle] if t != Lifecycle.RETIRED), None)
         requirement = self.transition_problem(actor, record, forward) if forward else None
+        if actions == (Lifecycle.RETIRED,):
+            guidance = "Retirement is available; enter a review reason to retire this record"
+            if forward is not None and forward != Lifecycle.EXPIRED and requirement:
+                guidance = f"To mark {forward.value}: {requirement}. {guidance}"
+        elif actions:
+            guidance = "Choose an available lifecycle action and enter a review reason"
+        elif record.lifecycle == Lifecycle.RETIRED:
+            guidance = "Record is retired; corrections require a new source or excerpt"
+        elif actor.role in (Role.VIEWER, Role.AUDITOR):
+            guidance = "Read access; lifecycle changes require an authorized analyst or steward"
+        else:
+            guidance = requirement or "No lifecycle actions are available to this demo session"
         return MemoryView(
             record=record,
             factual_support_eligible=self.eligible(actor, record),
             freshness=freshness,
+            expiry_status="due" if now >= record.freshness.expires_at else "not_due",
             available_transitions=actions,
-            next_action=requirement or "Choose an action and enter a review reason"
-            if actions
-            else (
-                "Record is closed; corrections require a new source or excerpt"
-                if record.lifecycle in (Lifecycle.RETIRED, Lifecycle.EXPIRED)
-                else "A steward must review this record, its source version and dates"
-            ),
+            next_action=guidance,
         )
 
     def record_view(
@@ -486,6 +498,33 @@ class CaseService:
                 actor, case_id, 422, "Claims must link to excerpts with locators, not raw sources"
             )
         return records
+
+    def inspect_linked_evidence(
+        self, actor: Principal, case_id: UUID, claim_id: UUID, record_id: UUID, version: int
+    ) -> LinkedEvidenceView:
+        with self.store.transaction():
+            self.require_case(actor, case_id)
+            claim = self.store.claim(actor, case_id, claim_id)
+            reference = EvidenceReference(record_id=record_id, version=version)
+            if claim is None or reference not in claim.evidence:
+                self.fail(actor, case_id, 404, "Linked evidence not found")
+            excerpt = self.require_memory(actor, case_id, record_id, version)
+            if excerpt.record_type != "excerpt" or excerpt.source_record is None:
+                self.fail(actor, case_id, 404, "Linked evidence not found")
+            captured = self.require_memory(
+                actor, case_id, excerpt.source_record.record_id, excerpt.source_record.version
+            )
+            if captured.record_type != "source":
+                self.fail(actor, case_id, 404, "Linked evidence not found")
+            # Authorize BOTH exact snapshots and their current ACLs before returning either.
+            current_excerpt = self.require_memory(actor, case_id, record_id)
+            current_source = self.require_memory(actor, case_id, captured.id)
+            return LinkedEvidenceView(
+                excerpt=self.record_view(actor, case_id, record_id, version),
+                captured_source=self.record_view(actor, case_id, captured.id, captured.version),
+                current_excerpt_version=current_excerpt.version,
+                current_source_version=current_source.version,
+            )
 
     def supported(
         self, actor: Principal, case_id: UUID, refs: tuple[EvidenceReference, ...]
@@ -531,7 +570,18 @@ class CaseService:
             new_id = old.id if old else uuid4()
             version = old.version + 1 if old else 1
             event = self.event(
-                actor, "claim_updated" if old else "claim_added", case_id, new_id, version, reason
+                actor,
+                "claim_updated" if old else "claim_added",
+                case_id,
+                new_id,
+                version,
+                reason,
+                previous_version=old.version if old else None,
+                evidence_change=ClaimEvidenceChange(
+                    previous=old.evidence, replacement=data.evidence
+                )
+                if old and old.evidence != data.evidence
+                else None,
             )
             claim = CaseClaim(
                 **data.model_dump(),
@@ -550,14 +600,28 @@ class CaseService:
     def update_claim(
         self, actor: Principal, case_id: UUID, claim_id: UUID, data: ClaimUpdate
     ) -> ClaimView:
-        return self.add_claim(
-            actor,
-            case_id,
-            ClaimInput.model_validate(data.model_dump(exclude={"expected_version", "reason"})),
-            claim_id,
-            data.expected_version,
-            data.reason,
-        )
+        with self.store.transaction():
+            self.require_case(actor, case_id)
+            self.require_write(actor, case_id)
+            old = self.store.claim(actor, case_id, claim_id)
+            if old is None:
+                self.fail(actor, case_id, 404, "Claim not found")
+            self.check_version(actor, case_id, data.expected_version, old.version)
+            evidence = old.evidence
+            if data.evidence_change is not None:
+                if data.evidence_change.previous != old.evidence:
+                    self.fail(
+                        actor, case_id, 409, "Evidence links changed. Reload before replacing them"
+                    )
+                evidence = data.evidence_change.replacement
+            return self.add_claim(
+                actor,
+                case_id,
+                ClaimInput(text=data.text, kind=data.kind, evidence=evidence),
+                claim_id,
+                data.expected_version,
+                data.reason,
+            )
 
     def claim_view(self, actor: Principal, claim: CaseClaim) -> ClaimView:
         supported = claim.kind == "factual" and self.supported(actor, claim.case_id, claim.evidence)

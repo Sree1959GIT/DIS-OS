@@ -150,6 +150,18 @@ class ContextRecord(Contract):
         return self
 
 
+class EvidenceReference(Contract):
+    record_id: UUID
+    version: int = Field(ge=1)
+
+
+class ClaimEvidenceChange(Contract):
+    """Explicit compare-and-replace of exact links, never a latest-version lookup."""
+
+    previous: tuple[EvidenceReference, ...] = Field(max_length=30)
+    replacement: tuple[EvidenceReference, ...] = Field(max_length=30)
+
+
 class AuditEvent(Contract):
     schema_version: Literal["1.0"] = SCHEMA_VERSION
     id: UUID
@@ -167,6 +179,7 @@ class AuditEvent(Contract):
     previous_version: int | None = Field(default=None, ge=1)
     from_lifecycle: Lifecycle | None = None
     to_lifecycle: Lifecycle | None = None
+    evidence_change: ClaimEvidenceChange | None = None
 
 
 class CalculationLineage(Contract):

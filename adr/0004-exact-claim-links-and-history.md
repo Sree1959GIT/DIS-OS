@@ -1,0 +1,15 @@
+# ADR 0004: Preserve exact claim evidence links and inspect retained snapshots
+
+Date: 2026-11-16. Status: accepted for the requested Sprint 1 acceptance fixes. Recovery baseline: 004ff6c9c96d0dd6379262c1b7d8e563e058c20f.
+
+Acceptance reproduced a claim editor selecting an excerpt's current version instead of its saved version. The old update contract also treated an omitted evidence array as an empty replacement. Preserve identity and version together in the API and browser, rather than attempting to hide the issue in display copy.
+
+Claim creation retains its existing exact evidence array. ClaimUpdate now has an optional/null evidence_change: absent/null preserves the stored tuple unchanged. An intentional replacement supplies previous and replacement exact ID/version tuples, plus the existing expected claim version and reason. Both compare checks run under the existing shared lock. The previous links must match; no lookup selects the latest excerpt. Legacy evidence arrays on updates fail validation instead of silently clearing/upgrading links. Clients must regenerate from the reviewed OpenAPI change; CaseWorkspace projection advances to 1.2 while API major remains 1 for this local demo. This is an intentional request-contract revision, not a compatibility claim for old clients.
+
+The editor retains composite ID/version values, includes saved historical options alongside current options, and sends a replacement only after an explicit selection change. Claim update audit records previous/replacement references and previous/new claim versions. The adapter validates the evidence delta against the immutable old/new snapshots before committing; a mismatched audit cannot accompany a mutation.
+
+The existing in-memory adapter already retains immutable source/excerpt versions. Add a claim-bound read endpoint requiring a version actually linked by the current authorized claim. Authorize tenant/workspace/case/role, the claim, both exact snapshots and both records' current ACLs before returning either excerpt or captured source. Reads never substitute current content when historical content is unavailable. Historical source/reference/version and current-version labels are explicit. The inspector is read-only, keyboard accessible, aborts abandoned requests and clears content on failure or role/case changes. No permission, persistence or promotion workflow is added.
+
+Separate computed expiry_status from available-action guidance. A premature expiry is still rejected, while permitted retirement has its own reasoned action. Read-only sessions are told they have read access rather than that an already canonical record needs review.
+
+All histories, links and audit remain process-local and reset together on API restart. Demo provenance never supports real factual claims. Store durable fictional acceptance screenshots/results under docs/testing/evidence/, documented in TEST_STRATEGY.md; ignored caches and expiring CI artifacts are supplemental only. Human screen-reader, fresh-machine, path-with-spaces and manual accessibility acceptance remain separate gates.

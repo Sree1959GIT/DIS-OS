@@ -8,6 +8,8 @@ Case browser tests use their own loopback ports **18000/15173** and fail rather 
 
 Current policy/schema: docs/governance/DOMAIN_POLICY.md, EVIDENCE_POLICY.md and docs/architecture/DATA_SCHEMA.md; actual acceptance evidence is in docs/planning/HANDOVER.md. Historical Sprint 0 notes below describe the preserved overview and compatibility endpoints.
 
+Sprint 1 acceptance corrections: claim editors retain saved excerpt IDs/versions until an explicit evidence selection changes them. Inspect a saved link to read its exact historical excerpt and captured source version; histories reset with the API. Claim-update clients must use the new explicit evidence_change contract rather than legacy evidence arrays (projection 1.2). Durable fictional acceptance evidence is under `docs/testing/evidence/sprint-1-acceptance-2026-11-16/`.
+
 Sprint 0 local Business workspace: React/Vite and a FastAPI modular monolith with governed Decision Memory contracts. All data is synthetic and held in memory. Restarting the API resets records and audit events.
 
 ## Windows quick start

@@ -19,6 +19,7 @@ from dis_os.case_contracts import (
     ClaimView,
     DecisionCase,
     ExcerptInput,
+    LinkedEvidenceView,
     MemoryUpdate,
     MemoryView,
     SourceInput,
@@ -142,6 +143,19 @@ def register_case_routes(
         actor: Annotated[Principal, Depends(authenticate)],
     ) -> ClaimView:
         return service.update_claim(actor, case_id, claim_id, data)
+
+    @router.get(
+        "/api/cases/{case_id}/claims/{claim_id}/evidence/{record_id}",
+        response_model=LinkedEvidenceView,
+    )
+    def inspect_evidence(
+        case_id: UUID,
+        claim_id: UUID,
+        record_id: UUID,
+        actor: Annotated[Principal, Depends(authenticate)],
+        version: Annotated[int, Query(ge=1)],
+    ) -> LinkedEvidenceView:
+        return service.inspect_linked_evidence(actor, case_id, claim_id, record_id, version)
 
     @router.get("/api/cases/{case_id}/audit", response_model=tuple[AuditEvent, ...])
     def case_audit(

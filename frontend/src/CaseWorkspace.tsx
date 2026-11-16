@@ -1,5 +1,10 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import {
+  EvidencePicker,
+  LinkedEvidence,
+  readEvidenceSelection,
+} from './EvidenceLinks';
+import {
   casesApi,
   ApiError,
   type Case,
@@ -145,38 +150,6 @@ function CaseFields({ value }: { value?: Case }) {
   );
 }
 
-function EvidencePicker({
-  memory,
-  selected = [],
-}: {
-  memory: MemoryView[];
-  selected?: string[];
-}) {
-  return (
-    <label>
-      Evidence excerpts (optional for an assumption)
-      <select
-        name="evidence"
-        multiple
-        defaultValue={selected}
-        size={Math.min(5, Math.max(2, memory.length))}
-      >
-        {memory
-          .filter((m) => m.record.record_type === 'excerpt')
-          .map((m) => (
-            <option value={m.record.id} key={m.record.id}>
-              {m.record.title} · v{m.record.version}
-            </option>
-          ))}
-      </select>
-      <small>
-        Links retain the version you select. Use Ctrl or Command for multiple
-        excerpts.
-      </small>
-    </label>
-  );
-}
-
 function MemoryCard({
   item,
   workspace,
@@ -213,6 +186,9 @@ function MemoryCard({
             : 'Not eligible for factual support'}
         </strong>{' '}
         · {item.freshness.replace('_', ' ')}
+      </p>
+      <p className="hint">
+        Expiry: {item.expiry_status === 'due' ? 'date reached' : 'not yet due'}.
       </p>
       <p className="hint">{item.next_action}</p>
       <details>
@@ -403,6 +379,7 @@ function ClaimCard({
   refresh: () => Promise<void>;
 }) {
   const c = item.claim;
+  const [evidenceChanged, setEvidenceChanged] = useState(false);
   return (
     <article className="case-memory">
       <h3>{item.display_label}</h3>
@@ -413,10 +390,17 @@ function ClaimCard({
       {c.evidence.length > 0 && (
         <ul>
           {c.evidence.map((ref) => (
-            <li key={ref.record_id}>
-              {workspace.memory.find((m) => m.record.id === ref.record_id)
-                ?.record.title ?? 'Evidence'}{' '}
-              · linked version {ref.version}
+            <li key={`${ref.record_id}:${ref.version}`}>
+              <LinkedEvidence
+                role={role}
+                caseId={workspace.case.id}
+                claimId={c.id}
+                reference={ref}
+                title={
+                  workspace.memory.find((m) => m.record.id === ref.record_id)
+                    ?.record.title ?? 'Evidence'
+                }
+              />
             </li>
           ))}
         </ul>
@@ -432,12 +416,16 @@ function ClaimCard({
                 text: text(data, 'text'),
                 kind:
                   text(data, 'kind') === 'factual' ? 'factual' : 'assumption',
-                evidence: workspace.memory
-                  .filter((m) => data.getAll('evidence').includes(m.record.id))
-                  .map((m) => ({
-                    record_id: m.record.id,
-                    version: m.record.version,
-                  })),
+                evidence_change: evidenceChanged
+                  ? {
+                      previous: c.evidence,
+                      replacement: readEvidenceSelection(
+                        data,
+                        workspace.memory,
+                        c.evidence,
+                      ),
+                    }
+                  : null,
                 expected_version: c.version,
                 reason: text(data, 'reason'),
               });
@@ -461,7 +449,8 @@ function ClaimCard({
             </label>
             <EvidencePicker
               memory={workspace.memory}
-              selected={c.evidence.map((e) => e.record_id)}
+              selected={c.evidence}
+              onChange={() => setEvidenceChanged(true)}
             />
             <Field label="Change reason" name="reason" />
           </ActionForm>
@@ -929,14 +918,10 @@ function CaseSession({ role }: { role: Role }) {
                               text(data, 'kind') === 'factual'
                                 ? 'factual'
                                 : 'assumption',
-                            evidence: current.memory
-                              .filter((m) =>
-                                data.getAll('evidence').includes(m.record.id),
-                              )
-                              .map((m) => ({
-                                record_id: m.record.id,
-                                version: m.record.version,
-                              })),
+                            evidence: readEvidenceSelection(
+                              data,
+                              current.memory,
+                            ),
                           });
                           await refresh();
                         }}
@@ -1038,6 +1023,25 @@ function CaseSession({ role }: { role: Role }) {
                                 ? `v${e.resource_version}`
                                 : 'access'}
                               <p>{e.reason}</p>
+                              {e.evidence_change && (
+                                <p>
+                                  Evidence links changed from{' '}
+                                  {e.evidence_change.previous
+                                    .map(
+                                      (ref) =>
+                                        `${ref.record_id} v${ref.version}`,
+                                    )
+                                    .join(', ') || 'none'}{' '}
+                                  to{' '}
+                                  {e.evidence_change.replacement
+                                    .map(
+                                      (ref) =>
+                                        `${ref.record_id} v${ref.version}`,
+                                    )
+                                    .join(', ') || 'none'}
+                                  .
+                                </p>
+                              )}
                               <small>
                                 {date(e.occurred_at)} · actor {e.actor_id}
                                 {e.from_lifecycle &&

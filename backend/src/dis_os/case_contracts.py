@@ -8,12 +8,16 @@ from pydantic import AwareDatetime, Field, StringConstraints, model_validator
 from dis_os.contracts import (
     AccessClass,
     Approval,
+    ClaimEvidenceChange,
     Consent,
     ContextRecord,
     Contract,
     Lifecycle,
     Role,
     SourceKind,
+)
+from dis_os.contracts import (
+    EvidenceReference as EvidenceReference,
 )
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
@@ -46,11 +50,6 @@ class DecisionCase(CaseInput):
     updated_at: AwareDatetime
     version: Version
     audit_event_ids: tuple[UUID, ...]
-
-
-class EvidenceReference(Contract):
-    record_id: UUID
-    version: Version
 
 
 class Relationship(EvidenceReference):
@@ -137,6 +136,7 @@ class MemoryView(Contract):
     record: CaseMemory
     factual_support_eligible: bool
     freshness: Literal["not_effective", "current", "review_due", "expired"]
+    expiry_status: Literal["not_due", "due"]
     available_transitions: tuple[Lifecycle, ...]
     next_action: str
 
@@ -147,9 +147,14 @@ class ClaimInput(Contract):
     evidence: tuple[EvidenceReference, ...] = Field(default=(), max_length=30)
 
 
-class ClaimUpdate(ClaimInput):
+class ClaimUpdate(Contract):
+    """Omitted/null evidence_change retains all stored IDs and versions exactly."""
+
+    text: Text
+    kind: Literal["assumption", "factual"]
     expected_version: Version
     reason: Text
+    evidence_change: ClaimEvidenceChange | None = None
 
 
 class CaseClaim(ClaimInput):
@@ -169,8 +174,15 @@ class ClaimView(Contract):
     display_label: str
 
 
+class LinkedEvidenceView(Contract):
+    excerpt: MemoryView
+    captured_source: MemoryView
+    current_excerpt_version: Version
+    current_source_version: Version
+
+
 class CaseWorkspace(Contract):
-    schema_version: Literal["1.1"] = "1.1"
+    schema_version: Literal["1.2"] = "1.2"
     case: DecisionCase
     memory: tuple[MemoryView, ...]
     claims: tuple[ClaimView, ...]

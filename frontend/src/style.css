@@ -750,6 +750,24 @@ h3 {
 .audit-list small {
   display: block;
 }
+.evidence-inspection {
+  margin: 14px 0;
+  padding: 16px;
+  border: 1px solid #8d9d8d;
+  border-radius: 6px;
+  background: #f9fbf4;
+  overflow-wrap: anywhere;
+}
+.evidence-inspection:focus {
+  outline: 3px solid #986007;
+  outline-offset: 3px;
+}
+.evidence-inspection h4 {
+  margin-top: 0;
+}
+.case-memory li > button {
+  margin: 8px 0;
+}
 @media (max-width: 1050px) {
   .case-layout {
     grid-template-columns: 1fr;
