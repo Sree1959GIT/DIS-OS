@@ -21,6 +21,8 @@ from dis_os.council_contracts import (
     CouncilSnapshot,
     ProposalInput,
     RoleActivity,
+    RoundFeedback,
+    RunLimits,
     Specialist,
     SpecialistInput,
     SpecialistOutput,
@@ -34,7 +36,14 @@ from dis_os.council_contracts import (
 from dis_os.council_store import TERMINAL, CouncilStore, RunState
 from dis_os.council_verifier import execution_status, report, verify_output
 from dis_os.quant_service import QuantitativeService
-from dis_os.specialists import DEFINITIONS, REGISTRY, proposed_members, validate_members
+from dis_os.review_schedule import schedule_review
+from dis_os.specialists import (
+    ADAPTIVE_REGISTRY,
+    DEFINITIONS,
+    REGISTRY,
+    proposed_members,
+    validate_members,
+)
 
 
 def units(value: Any) -> int:
@@ -50,9 +59,9 @@ class CouncilService:
     ) -> None:
         self.cases, self.quantitative, self.store = cases, quantitative, store
 
-    def registry(self, actor: Principal, case_id: UUID) -> CouncilRegistry:
+    def registry(self, actor: Principal, case_id: UUID, adaptive: bool = False) -> CouncilRegistry:
         self.cases.require_case(actor, case_id)
-        return REGISTRY
+        return ADAPTIVE_REGISTRY if adaptive else REGISTRY
 
     def authorize_snapshot(self, actor: Principal, snapshot: CouncilSnapshot) -> None:
         case_id = snapshot.case.id
@@ -143,6 +152,20 @@ class CouncilService:
                     422,
                     "Snapshot exceeds twenty thousand UTF-8 bytes; select less context",
                 )
+            members = proposed_members(
+                request.adaptive,
+                has_evidence=bool(snapshot.evidence),
+                has_calculations=bool(snapshot.calculations),
+            )
+            limits = request.adaptive.limits if request.adaptive else RunLimits()
+            try:
+                schedule = (
+                    schedule_review(request.adaptive, members, limits, snapshot)
+                    if request.adaptive
+                    else None
+                )
+            except ValueError as error:
+                self.cases.fail(actor, case_id, 422, str(error))
             plan_id = uuid4()
             event = self.cases.event(
                 actor,
@@ -161,7 +184,12 @@ class CouncilService:
                 owner_id=actor.subject_id,
                 created_at=event.occurred_at,
                 version=1,
-                members=proposed_members(),
+                members=members,
+                schema_version="4.0" if request.adaptive else "3.0",
+                registry_version="1.1" if request.adaptive else "1.0",
+                adaptive=request.adaptive,
+                schedule=schedule,
+                limits=limits,
                 snapshot=snapshot,
                 previous_run_id=request.previous_run_id,
                 reason=request.reason,
@@ -187,7 +215,16 @@ class CouncilService:
             if old.version >= 20:
                 self.cases.fail(actor, case_id, 422, "Demo limit: twenty team revisions")
             try:
-                validate_members(request.members)
+                if bool(old.adaptive) != bool(request.adaptive):
+                    raise ValueError(
+                        "Adaptive configuration must be retained; edits need a new exact approval"
+                    )
+                validate_members(request.members, old.registry_version, request.adaptive)
+                schedule = (
+                    schedule_review(request.adaptive, request.members, request.limits, old.snapshot)
+                    if request.adaptive
+                    else None
+                )
             except ValueError as error:
                 self.cases.fail(actor, case_id, 422, str(error))
             event = self.cases.event(
@@ -204,6 +241,8 @@ class CouncilService:
                 update={
                     "version": old.version + 1,
                     "members": request.members,
+                    "adaptive": request.adaptive,
+                    "schedule": schedule,
                     "limits": request.limits,
                     "reason": request.reason,
                     "audit_event_id": event.id,
@@ -230,13 +269,29 @@ class CouncilService:
             at = self.cases.clock()
             checking = CaseService(self.cases.store, self.cases.audit, lambda: at)
             issues: list[VerificationIssue] = []
-            for output in record.outputs:
+            for output in record.outputs + tuple(
+                o for r in record.round_results for o in r.outputs
+            ):
                 _, found = verify_output(
                     checking,
                     actor,
                     record.team.snapshot,
                     output.specialist,
                     output.model_dump(mode="json"),
+                    registry_version=record.team.registry_version,
+                )
+                issues.extend(found)
+            for round_result in record.round_results:
+                if round_result.advisor is None:
+                    continue
+                _, found = verify_output(
+                    checking,
+                    actor,
+                    record.team.snapshot,
+                    Specialist.ADVISOR,
+                    round_result.advisor.model_dump(mode="json"),
+                    round_result.outputs,
+                    registry_version=record.team.registry_version,
                 )
                 issues.extend(found)
             if record.advisor:
@@ -247,6 +302,7 @@ class CouncilService:
                     Specialist.ADVISOR,
                     record.advisor.model_dump(mode="json"),
                     record.outputs,
+                    registry_version=record.team.registry_version,
                 )
                 issues.extend(found)
             if audit:
@@ -266,7 +322,16 @@ class CouncilService:
             return CouncilRunView(
                 run=record
                 if allowed
-                else record.model_copy(update={"outputs": (), "advisor": None}),
+                else record.model_copy(
+                    update={
+                        "outputs": (),
+                        "advisor": None,
+                        "round_results": tuple(
+                            r.model_copy(update={"outputs": (), "advisor": None})
+                            for r in record.round_results
+                        ),
+                    }
+                ),
                 disclosure_allowed=allowed,
                 current_verification=current,
                 execution_verification_status=execution,
@@ -314,6 +379,11 @@ class CouncilService:
                 plan.snapshot.case.version,
                 self.cases.require_case(actor, case_id).version,
             )
+            if plan.adaptive:
+                try:
+                    schedule_review(plan.adaptive, plan.members, plan.limits, plan.snapshot)
+                except ValueError as error:
+                    self.cases.fail(actor, case_id, 422, str(error))
             if self.store.approved(plan):
                 self.cases.fail(
                     actor,
@@ -356,7 +426,12 @@ class CouncilService:
                 created_at=event.occurred_at,
                 reason=request.reason,
                 verification_status="not_started",
-                activities=tuple(RoleActivity(specialist=m.specialist) for m in plan.members),
+                schema_version="4.0" if plan.adaptive else "3.1",
+                activities=tuple(
+                    RoleActivity(specialist=m.specialist, round_number=n)
+                    for n in range(1, (plan.adaptive.rounds if plan.adaptive else 1) + 1)
+                    for m in plan.members
+                ),
                 events=(first,),
             )
             state = RunState(record)
@@ -397,9 +472,14 @@ class CouncilService:
                 status=activity.status if activity else str(updates.get("status", old.status)),
                 message=message,
                 audit_event_id=event.id,
+                round_number=old.current_round,
             )
             activities = tuple(
-                activity if activity and a.specialist == activity.specialist else a
+                activity
+                if activity
+                and a.specialist == activity.specialist
+                and a.round_number == activity.round_number
+                else a
                 for a in old.activities
             )
             record = old.model_copy(
@@ -495,6 +575,11 @@ class CouncilService:
         reference: EvidenceReference | None = None,
     ) -> CaseContext | tuple[LinkedEvidenceView, ...] | tuple[CalculationContext, ...]:
         self.state(actor, state.record.case_id, state.record.id)
+        self.cases.require_write(actor, state.record.case_id)
+        if actor.subject_id != state.record.actor_id:
+            self.cases.fail(
+                actor, state.record.case_id, 403, "Tool use requires the approved run actor"
+            )
         if (
             tool not in DEFINITIONS[member.specialist].tools
             or member not in state.record.team.members
@@ -554,9 +639,24 @@ class CouncilService:
         peers: tuple[SpecialistOutput, ...] = (),
     ) -> SpecialistInput:
         self.state(actor, state.record.case_id, state.record.id)
+        if (
+            member not in state.record.team.members
+            or attempt < 1
+            or attempt > member.limits.retries + 1
+            or actor.subject_id != state.record.actor_id
+        ):
+            self.cases.fail(
+                actor,
+                state.record.case_id,
+                403,
+                "Provider input must match the approved actor, member and attempt",
+            )
+        self.cases.require_write(actor, state.record.case_id)
         tools = DEFINITIONS[member.specialist].tools
         request = SpecialistInput(
             run_id=state.record.id,
+            provider_contract_version="1.2" if state.record.team.adaptive else "1.1",
+            round_number=state.record.current_round,
             member=member,
             attempt=attempt,
             case=self.tool(actor, state, member, Tool.CASE) if Tool.CASE in tools else None,
@@ -571,6 +671,18 @@ class CouncilService:
                 for c in state.record.team.snapshot.user_assumptions
             )
             if Tool.CASE in tools
+            else (),
+            prior_round_feedback=tuple(
+                RoundFeedback(
+                    round_number=r.round_number,
+                    specialist=o.specialist,
+                    uncertainties=o.uncertainties,
+                    counterarguments=o.counterarguments,
+                )
+                for r in state.record.round_results[-1:]
+                for o in r.outputs
+            )
+            if member.specialist == Specialist.RISK and state.record.current_round > 1
             else (),
             peer_outputs=peers
             if member.specialist in (Specialist.VERIFIER, Specialist.ADVISOR)

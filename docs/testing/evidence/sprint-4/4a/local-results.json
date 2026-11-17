@@ -1,0 +1,75 @@
+{
+  "stage": "Sprint 4 Stage 4A only",
+  "recorded_at": "2026-11-17T23:11:28.959899+05:30",
+  "recovery_checkpoint": "a9c67f86490fd028404ec2e708ccbf0e345c5bd9",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\check.ps1",
+  "exit_code": 0,
+  "environment": {
+    "os": "Windows NT 10.0.26300.0",
+    "host_powershell": "7.6.9",
+    "gate_powershell": "5.1.26100.9818",
+    "python": "3.14.7",
+    "uv": "0.11.31",
+    "node": "24.22.3",
+    "npm": "11.6.2",
+    "playwright": "1.65.0",
+    "chromium": "158.0.8127.18"
+  },
+  "results": {
+    "backend": 259,
+    "frontend_unit": 35,
+    "contract_drift_negative": 1,
+    "browser": 60,
+    "browser_projects": ["desktop", "mobile"],
+    "retries": 0,
+    "workers": 2,
+    "skipped_required_gates": 0,
+    "format_lint_types": "passed",
+    "openapi_client_drift": "passed",
+    "build": "passed",
+    "powershell_setup_regressions": "passed",
+    "targeted_stage4a_backend": 34
+  },
+  "isolation": {
+    "api_port": 18000,
+    "web_port": 15173,
+    "reuse_existing_server": false,
+    "founder_services_restarted": false,
+    "system_tools_changed": false,
+    "data": "fictional per isolated API process; no live provider or source fetching"
+  },
+  "browser_observations": [
+    "Standard selected initially; actual two-round schedule and corrected team reapproval exercised",
+    "All-option comparison recommends Stay; explicit separate user choice Expand retained",
+    "Not-estimable forecast has plan/owner/review and no invented point",
+    "Independent toy oracle: a constant Uniform(12,12) sum has p50 exactly12; saved point12.000000",
+    "After explicit excerpt/input/case revisions and new99 calculation, original forecast record remains exactly equal",
+    "Viewer can inspect permitted history; write/run controls absent",
+    "Keyboard approval/save/inspection and native200% lineage disclosure exercised",
+    "320px no horizontal overflow; native200% factor2, CSSwidth640, dpr2, scrollWidth640",
+    "503/403 transport fixtures demonstrate client clearing/retry, separately from real API denial tests"
+  ],
+  "artifacts": [
+    "stage4a-exact-historical-forecast-desktop.png",
+    "stage4a-exact-historical-forecast-mobile.png",
+    "stage4a-native-200-desktop.json",
+    "stage4a-native-200-desktop.png",
+    "stage4a-native-200-mobile.json",
+    "stage4a-native-200-mobile.png",
+    "stage4a-before-approval-schedule-desktop.png",
+    "stage4a-viewer-forecast-320-desktop.png",
+    "stage4a-before-approval-schedule-mobile.png",
+    "stage4a-viewer-forecast-320-mobile.png"
+  ],
+  "not_verified": [
+    "human screen-reader/comprehension",
+    "founder manual Stage4A/zoom acceptance",
+    "fresh-machine setup",
+    "path-with-spaces setup",
+    "live provider expertise/semantic truth",
+    "provider billing/hard cancellation",
+    "durable longitudinal outcomes/accuracy",
+    "Stage4B/4C"
+  ],
+  "ci": "recorded separately after push"
+}

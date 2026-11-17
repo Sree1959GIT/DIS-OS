@@ -47,7 +47,15 @@ function safeView(view: RunView): RunView {
   };
   return releasable(normalized)
     ? normalized
-    : { ...normalized, run: { ...normalized.run, outputs: [], advisor: null } };
+    : {
+        ...normalized,
+        run: {
+          ...normalized.run,
+          outputs: [],
+          advisor: null,
+          round_results: [],
+        },
+      };
 }
 
 export function useCouncilHistory(role: Role, caseId: string) {
@@ -90,7 +98,12 @@ export function useCouncilHistory(role: Role, caseId: string) {
               disclosure_allowed: false,
               current_eligibility: 'not_assessed',
               current_verification: null,
-              run: { ...old.run, outputs: [], advisor: null },
+              run: {
+                ...old.run,
+                outputs: [],
+                advisor: null,
+                round_results: [],
+              },
             }
           : null,
       );

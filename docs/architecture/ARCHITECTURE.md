@@ -1,6 +1,6 @@
 # DIS-OS implementation architecture
 
-Current implemented milestone: Sprint3 council with the four acceptance corrections. It composes the existing FastAPI modular monolith and React/Vite case shell using council contracts/service/runtime/verifier and in-memory scoped adapters. [Specialist Registry](SPECIALIST_REGISTRY.md) and [schema](DATA_SCHEMA.md) describe current run3.1/provider1.1 and retained historical versions. [Governed architecture](../DIS_OS_REARCHITECTURE.md) and [ADR0009](../../adr/0009-adaptive-review-and-longitudinal-decision-contracts.md) specify the approved future Sprint4 direction; this checkpoint adds no runtime module, endpoint, dependency, storage or permission.
+Current implemented milestone: Sprint4 Stage4A, detailed in the final section and ADR0010. The following Sprint3 paragraph is historical: Sprint3 council with the four acceptance corrections. It composes the existing FastAPI modular monolith and React/Vite case shell using council contracts/service/runtime/verifier and in-memory scoped adapters. [Specialist Registry](SPECIALIST_REGISTRY.md) and [schema](DATA_SCHEMA.md) describe current run3.1/provider1.1 and retained historical versions. [Governed architecture](../DIS_OS_REARCHITECTURE.md) and [ADR0009](../../adr/0009-adaptive-review-and-longitudinal-decision-contracts.md) specify the approved future Sprint4 direction; this checkpoint adds no runtime module, endpoint, dependency, storage or permission.
 
 The following Sprint2/Sprint1/foundation sections preserve implementation history; their then-deferred capabilities are not statements that later Sprint3 work is absent. Use the current registry/schema for later superseding behavior.
 
@@ -89,3 +89,11 @@ Five public fixed demo sessions resolve server-side; UI uses `demo-viewer`. Head
 Accessibility: semantic landmarks, one main heading, skip link, visible focus, keyboard-native details, textual statuses, loading/error/retry/empty states and responsive layout. Desktop/mobile Chromium smoke includes axe WCAG A/AA checks; human screen-reader acceptance remains necessary.
 
 Deferred: durable storage, real identity, creation/promotion workflows, claims verifier, engines, decision/outcome workflows, council, research/models, voice, vectors, graph and deployment. There are no placeholder routes for these capabilities.
+
+## Stage 4A implementation
+
+`review_schedule.py` performs deterministic routing/work preflight; `specialists.py` retains registry1.0 and adds adaptive1.1. The coordinator executes explicit rounds against one shared reservation/deadline, preserving cancellation, current-release verification and global concurrency. Each round records immutable completed output/verification snapshots; unsuccessful whole runs release no output, even if an earlier round passed.
+
+`decision_contracts.py`, `decision_service.py`, `decision_store.py` and `decision_routes.py` use existing tenant-aware case/council/quantitative boundaries. Lock order is decision → council → quantitative → case → audit. The adapter validates retained council/snapshot/lineage identities and append-only IDs, binds audit before writes and rejects duplicate/conflicting keys. No new storage service/tree or dependencies. Browser panels use generated OpenAPI types; request ownership and immediate clearing prevent late responses or revoked access restoring old commitment content. Authorized user history exposes full captured lineage; specialist payloads remain recursively projected and filtered.
+
+Decision Memory is still one governed model: new comparison/selection/forecast specializations inherit ContextRecord and expose Decision History, not a competing truth store. Restart clears all histories and audit. See ADR0010, schema and Stage4A evidence for the precise demo boundary.

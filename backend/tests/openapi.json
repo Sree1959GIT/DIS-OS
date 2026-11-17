@@ -9,6 +9,84 @@
         "title": "AccessClass",
         "type": "string"
       },
+      "AdaptiveReview": {
+        "additionalProperties": false,
+        "properties": {
+          "attempt_timeout_ms": {
+            "default": 1000,
+            "maximum": 1000.0,
+            "minimum": 50.0,
+            "title": "Attempt Timeout Ms",
+            "type": "integer"
+          },
+          "characteristics": {
+            "$ref": "#/components/schemas/ReviewCharacteristics",
+            "default": {
+              "adversarial": "unknown",
+              "domain_sme": "unknown",
+              "geopolitical": "unknown",
+              "impact": "unknown",
+              "impact_reason": "Impact has not been assessed",
+              "neutral_supplied_sources_only": true,
+              "preferences": "No preference supplied",
+              "reversibility": "unknown",
+              "review_emphasis": "balanced",
+              "subject": "Unknown business subject",
+              "time_cost_constraints": "Provider duration and cost are unknown",
+              "uncertainty": "unknown"
+            }
+          },
+          "depth": {
+            "default": "standard",
+            "enum": [
+              "quick",
+              "standard",
+              "deep"
+            ],
+            "title": "Depth",
+            "type": "string"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/RunLimits",
+            "default": {
+              "concurrency": 2,
+              "cost_microusd": 40000,
+              "duration_ms": 10000,
+              "token_units": 32768
+            }
+          },
+          "preparation_units": {
+            "default": 768,
+            "maximum": 4096.0,
+            "minimum": 128.0,
+            "title": "Preparation Units",
+            "type": "integer"
+          },
+          "risk_units": {
+            "default": 1536,
+            "maximum": 4096.0,
+            "minimum": 128.0,
+            "title": "Risk Units",
+            "type": "integer"
+          },
+          "rounds": {
+            "default": 2,
+            "maximum": 3.0,
+            "minimum": 1.0,
+            "title": "Rounds",
+            "type": "integer"
+          },
+          "verification_units": {
+            "default": 2560,
+            "maximum": 4096.0,
+            "minimum": 128.0,
+            "title": "Verification Units",
+            "type": "integer"
+          }
+        },
+        "title": "AdaptiveReview",
+        "type": "object"
+      },
       "Approval": {
         "additionalProperties": false,
         "properties": {
@@ -35,6 +113,42 @@
           "policy_version"
         ],
         "title": "Approval",
+        "type": "object"
+      },
+      "AssumedValue": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "const": "explicit_user_assumption",
+            "default": "explicit_user_assumption",
+            "title": "Label",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "unit": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "value",
+          "unit"
+        ],
+        "title": "AssumedValue",
         "type": "object"
       },
       "AuditAction": {
@@ -64,6 +178,11 @@
           "council_run_cancelled",
           "specialist_attempt",
           "council_verified",
+          "council_round_finished",
+          "comparison_committed",
+          "decision_selected",
+          "forecast_committed",
+          "decision_history_read",
           "council_run_finished"
         ],
         "type": "string"
@@ -135,7 +254,8 @@
               "business-1.0",
               "business-1.1",
               "business-1.2",
-              "business-1.3"
+              "business-1.3",
+              "business-1.4"
             ],
             "title": "Policy Version",
             "type": "string"
@@ -1305,6 +1425,552 @@
         "title": "ClaimView",
         "type": "object"
       },
+      "CommitmentLineage": {
+        "additionalProperties": false,
+        "properties": {
+          "calculations": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "title": "Calculations",
+            "type": "array"
+          },
+          "case": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "council_run": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "quantitative_inputs": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "title": "Quantitative Inputs",
+            "type": "array"
+          },
+          "user_assumptions": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "title": "User Assumptions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "case",
+          "council_run",
+          "evidence",
+          "calculations",
+          "quantitative_inputs",
+          "user_assumptions"
+        ],
+        "title": "CommitmentLineage",
+        "type": "object"
+      },
+      "CommitmentSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "case_version": {
+            "title": "Case Version",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "comparison",
+              "selection",
+              "forecast"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "version": {
+            "const": 1,
+            "default": 1,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "created_at",
+          "case_version"
+        ],
+        "title": "CommitmentSummary",
+        "type": "object"
+      },
+      "CommitmentView": {
+        "additionalProperties": false,
+        "properties": {
+          "checked_at": {
+            "format": "date-time",
+            "title": "Checked At",
+            "type": "string"
+          },
+          "comparison": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ComparisonRecord"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "current_content_eligibility": {
+            "enum": [
+              "eligible",
+              "withheld",
+              "not_assessed"
+            ],
+            "title": "Current Content Eligibility",
+            "type": "string"
+          },
+          "historical_execution": {
+            "$ref": "#/components/schemas/ExecutionVerificationStatus"
+          },
+          "notice": {
+            "title": "Notice",
+            "type": "string"
+          },
+          "record": {
+            "anyOf": [
+              {
+                "discriminator": {
+                  "mapping": {
+                    "comparison": "#/components/schemas/ComparisonRecord",
+                    "forecast": "#/components/schemas/ForecastRecord",
+                    "selection": "#/components/schemas/SelectionRecord"
+                  },
+                  "propertyName": "kind"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/ComparisonRecord"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SelectionRecord"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ForecastRecord"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/CommitmentSummary"
+          }
+        },
+        "required": [
+          "summary",
+          "record",
+          "comparison",
+          "historical_execution",
+          "current_content_eligibility",
+          "checked_at",
+          "notice"
+        ],
+        "title": "CommitmentView",
+        "type": "object"
+      },
+      "ComparisonCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "council_run_id": {
+            "format": "uuid",
+            "title": "Council Run Id",
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ComparisonData"
+          },
+          "expected_case_version": {
+            "minimum": 1.0,
+            "title": "Expected Case Version",
+            "type": "integer"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "previous_comparison": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_case_version",
+          "council_run_id",
+          "data",
+          "reason",
+          "idempotency_key"
+        ],
+        "title": "ComparisonCreate",
+        "type": "object"
+      },
+      "ComparisonData": {
+        "additionalProperties": false,
+        "properties": {
+          "acknowledged_illustrative": {
+            "const": true,
+            "title": "Acknowledged Illustrative",
+            "type": "boolean"
+          },
+          "assumptions": {
+            "items": {
+              "$ref": "#/components/schemas/AssumedValue"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Assumptions",
+            "type": "array"
+          },
+          "change_triggers": {
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Change Triggers",
+            "type": "array"
+          },
+          "dissent": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Dissent",
+            "type": "string"
+          },
+          "leading_indicators": {
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Leading Indicators",
+            "type": "array"
+          },
+          "objective": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Objective",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/OptionAssessment"
+            },
+            "maxItems": 20,
+            "minItems": 2,
+            "title": "Options",
+            "type": "array"
+          },
+          "recommendation_reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Recommendation Reason",
+            "type": "string"
+          },
+          "recommended_option": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recommended Option"
+          },
+          "review_at": {
+            "format": "date-time",
+            "title": "Review At",
+            "type": "string"
+          },
+          "uncertainty": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Uncertainty",
+            "type": "string"
+          }
+        },
+        "required": [
+          "objective",
+          "options",
+          "recommended_option",
+          "recommendation_reason",
+          "dissent",
+          "uncertainty",
+          "leading_indicators",
+          "review_at",
+          "change_triggers",
+          "assumptions",
+          "acknowledged_illustrative"
+        ],
+        "title": "ComparisonData",
+        "type": "object"
+      },
+      "ComparisonRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "access_class": {
+            "$ref": "#/components/schemas/AccessClass"
+          },
+          "allowed_roles": {
+            "items": {
+              "$ref": "#/components/schemas/Role"
+            },
+            "minItems": 1,
+            "title": "Allowed Roles",
+            "type": "array"
+          },
+          "approval": {
+            "title": "Approval",
+            "type": "null"
+          },
+          "assembled_by": {
+            "const": "documentation_steward_deterministic_v1",
+            "default": "documentation_steward_deterministic_v1",
+            "title": "Assembled By",
+            "type": "string"
+          },
+          "audit_event_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Audit Event Ids",
+            "type": "array"
+          },
+          "authority": {
+            "const": "unverified",
+            "default": "unverified",
+            "title": "Authority",
+            "type": "string"
+          },
+          "case_id": {
+            "format": "uuid",
+            "title": "Case Id",
+            "type": "string"
+          },
+          "consent": {
+            "$ref": "#/components/schemas/CaseConsent"
+          },
+          "council_status": {
+            "enum": [
+              "completed",
+              "partial"
+            ],
+            "title": "Council Status",
+            "type": "string"
+          },
+          "coverage_limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Coverage Limitations",
+            "type": "array"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ComparisonData"
+          },
+          "domain": {
+            "const": "decision_outcome_history",
+            "default": "decision_outcome_history",
+            "title": "Domain",
+            "type": "string"
+          },
+          "evidence_strength": {
+            "const": "illustrative",
+            "default": "illustrative",
+            "title": "Evidence Strength",
+            "type": "string"
+          },
+          "execution_verified_at": {
+            "format": "date-time",
+            "title": "Execution Verified At",
+            "type": "string"
+          },
+          "factual_support_eligible": {
+            "const": false,
+            "default": false,
+            "title": "Factual Support Eligible",
+            "type": "boolean"
+          },
+          "freshness": {
+            "$ref": "#/components/schemas/Freshness"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "const": "comparison",
+            "default": "comparison",
+            "title": "Kind",
+            "type": "string"
+          },
+          "lifecycle": {
+            "const": "draft",
+            "default": "draft",
+            "title": "Lifecycle",
+            "type": "string"
+          },
+          "lineage": {
+            "$ref": "#/components/schemas/CommitmentLineage"
+          },
+          "owner_id": {
+            "format": "uuid",
+            "title": "Owner Id",
+            "type": "string"
+          },
+          "owner_name": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Owner Name",
+            "type": "string"
+          },
+          "previous_comparison": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "projection_version": {
+            "const": "4a-1.0",
+            "default": "4a-1.0",
+            "title": "Projection Version",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "related_record_ids": {
+            "default": [],
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Related Record Ids",
+            "type": "array"
+          },
+          "retention_basis": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Retention Basis",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "snapshot": {
+            "$ref": "#/components/schemas/CouncilSnapshot"
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          },
+          "tenant_id": {
+            "format": "uuid",
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "const": 1,
+            "default": 1,
+            "title": "Version",
+            "type": "integer"
+          },
+          "workspace_id": {
+            "format": "uuid",
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tenant_id",
+          "workspace_id",
+          "title",
+          "source",
+          "access_class",
+          "allowed_roles",
+          "owner_id",
+          "owner_name",
+          "freshness",
+          "audit_event_ids",
+          "consent",
+          "retention_basis",
+          "case_id",
+          "lineage",
+          "reason",
+          "previous_comparison",
+          "data",
+          "snapshot",
+          "execution_verified_at",
+          "council_status",
+          "coverage_limitations"
+        ],
+        "title": "ComparisonRecord",
+        "type": "object"
+      },
       "Consent": {
         "additionalProperties": false,
         "properties": {
@@ -1508,6 +2174,11 @@
             "title": "Occurred At",
             "type": "string"
           },
+          "round_number": {
+            "default": 1,
+            "title": "Round Number",
+            "type": "integer"
+          },
           "sequence": {
             "title": "Sequence",
             "type": "integer"
@@ -1608,14 +2279,26 @@
             "type": "string"
           },
           "provider_contract_version": {
-            "const": "1.1",
             "default": "1.1",
+            "enum": [
+              "1.1",
+              "1.2"
+            ],
             "title": "Provider Contract Version",
             "type": "string"
           },
+          "record_assembler": {
+            "const": "documentation_steward: deterministic; explicit user save only",
+            "default": "documentation_steward: deterministic; explicit user save only",
+            "title": "Record Assembler",
+            "type": "string"
+          },
           "version": {
-            "const": "1.0",
             "default": "1.0",
+            "enum": [
+              "1.0",
+              "1.1"
+            ],
             "title": "Version",
             "type": "string"
           }
@@ -1624,6 +2307,43 @@
           "definitions"
         ],
         "title": "CouncilRegistry",
+        "type": "object"
+      },
+      "CouncilRound": {
+        "additionalProperties": false,
+        "properties": {
+          "advisor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SpecialistOutput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outputs": {
+            "items": {
+              "$ref": "#/components/schemas/SpecialistOutput"
+            },
+            "title": "Outputs",
+            "type": "array"
+          },
+          "round_number": {
+            "title": "Round Number",
+            "type": "integer"
+          },
+          "verification": {
+            "$ref": "#/components/schemas/VerificationReport"
+          }
+        },
+        "required": [
+          "round_number",
+          "verification",
+          "outputs",
+          "advisor"
+        ],
+        "title": "CouncilRound",
         "type": "object"
       },
       "CouncilRun": {
@@ -1683,6 +2403,11 @@
             "format": "date-time",
             "title": "Created At",
             "type": "string"
+          },
+          "current_round": {
+            "default": 1,
+            "title": "Current Round",
+            "type": "integer"
           },
           "events": {
             "default": [],
@@ -1765,11 +2490,20 @@
             "title": "Retention Basis",
             "type": "string"
           },
+          "round_results": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/CouncilRound"
+            },
+            "title": "Round Results",
+            "type": "array"
+          },
           "schema_version": {
             "default": "3.1",
             "enum": [
               "3.0",
-              "3.1"
+              "3.1",
+              "4.0"
             ],
             "title": "Schema Version",
             "type": "string"
@@ -2359,6 +3093,469 @@
         "title": "FactualClaim",
         "type": "object"
       },
+      "ForecastCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ForecastData"
+          },
+          "expected_case_version": {
+            "minimum": 1.0,
+            "title": "Expected Case Version",
+            "type": "integer"
+          },
+          "expected_selection_version": {
+            "const": 1,
+            "title": "Expected Selection Version",
+            "type": "integer"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_case_version",
+          "expected_selection_version",
+          "data",
+          "reason",
+          "idempotency_key"
+        ],
+        "title": "ForecastCreate",
+        "type": "object"
+      },
+      "ForecastData": {
+        "additionalProperties": false,
+        "properties": {
+          "acknowledged_illustrative": {
+            "const": true,
+            "title": "Acknowledged Illustrative",
+            "type": "boolean"
+          },
+          "assumptions": {
+            "items": {
+              "$ref": "#/components/schemas/AssumedValue"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Assumptions",
+            "type": "array"
+          },
+          "baseline": {
+            "anyOf": [
+              {
+                "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline"
+          },
+          "baseline_as_of": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline As Of"
+          },
+          "calculation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SavedMetric"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "change_triggers": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Change Triggers",
+            "type": "string"
+          },
+          "context": {
+            "$ref": "#/components/schemas/Units"
+          },
+          "direction": {
+            "enum": [
+              "increase",
+              "decrease",
+              "maintain"
+            ],
+            "title": "Direction",
+            "type": "string"
+          },
+          "evidence_plan": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Plan"
+          },
+          "evidence_plan_owner": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Plan Owner"
+          },
+          "forecast_kind": {
+            "const": "baseline_conditional_not_causal",
+            "default": "baseline_conditional_not_causal",
+            "title": "Forecast Kind",
+            "type": "string"
+          },
+          "invalidation_conditions": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Invalidation Conditions",
+            "type": "string"
+          },
+          "method": {
+            "enum": [
+              "explicit_user_estimate",
+              "saved_calculation",
+              "not_estimable"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Method Version",
+            "type": "string"
+          },
+          "metric": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Metric",
+            "type": "string"
+          },
+          "not_estimable_reason": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Not Estimable Reason"
+          },
+          "option": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Option",
+            "type": "string"
+          },
+          "point": {
+            "anyOf": [
+              {
+                "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Point"
+          },
+          "population": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Population",
+            "type": "string"
+          },
+          "review_at": {
+            "format": "date-time",
+            "title": "Review At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "estimable",
+              "not_estimable"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "target_start": {
+            "format": "date-time",
+            "title": "Target Start",
+            "type": "string"
+          },
+          "uncertainty": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Uncertainty",
+            "type": "string"
+          }
+        },
+        "required": [
+          "option",
+          "status",
+          "metric",
+          "population",
+          "direction",
+          "context",
+          "target_start",
+          "method",
+          "method_version",
+          "assumptions",
+          "uncertainty",
+          "invalidation_conditions",
+          "review_at",
+          "change_triggers",
+          "acknowledged_illustrative"
+        ],
+        "title": "ForecastData",
+        "type": "object"
+      },
+      "ForecastRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "access_class": {
+            "$ref": "#/components/schemas/AccessClass"
+          },
+          "allowed_roles": {
+            "items": {
+              "$ref": "#/components/schemas/Role"
+            },
+            "minItems": 1,
+            "title": "Allowed Roles",
+            "type": "array"
+          },
+          "approval": {
+            "title": "Approval",
+            "type": "null"
+          },
+          "assembled_by": {
+            "const": "documentation_steward_deterministic_v1",
+            "default": "documentation_steward_deterministic_v1",
+            "title": "Assembled By",
+            "type": "string"
+          },
+          "audit_event_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Audit Event Ids",
+            "type": "array"
+          },
+          "authority": {
+            "const": "unverified",
+            "default": "unverified",
+            "title": "Authority",
+            "type": "string"
+          },
+          "case_id": {
+            "format": "uuid",
+            "title": "Case Id",
+            "type": "string"
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "consent": {
+            "$ref": "#/components/schemas/CaseConsent"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ForecastData"
+          },
+          "domain": {
+            "const": "decision_outcome_history",
+            "default": "decision_outcome_history",
+            "title": "Domain",
+            "type": "string"
+          },
+          "evidence_strength": {
+            "const": "illustrative",
+            "default": "illustrative",
+            "title": "Evidence Strength",
+            "type": "string"
+          },
+          "factual_support_eligible": {
+            "const": false,
+            "default": false,
+            "title": "Factual Support Eligible",
+            "type": "boolean"
+          },
+          "freshness": {
+            "$ref": "#/components/schemas/Freshness"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "issued_at": {
+            "format": "date-time",
+            "title": "Issued At",
+            "type": "string"
+          },
+          "kind": {
+            "const": "forecast",
+            "default": "forecast",
+            "title": "Kind",
+            "type": "string"
+          },
+          "lifecycle": {
+            "const": "draft",
+            "default": "draft",
+            "title": "Lifecycle",
+            "type": "string"
+          },
+          "lineage": {
+            "$ref": "#/components/schemas/CommitmentLineage"
+          },
+          "method_identity": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Method Identity",
+            "type": "string"
+          },
+          "owner_id": {
+            "format": "uuid",
+            "title": "Owner Id",
+            "type": "string"
+          },
+          "owner_name": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Owner Name",
+            "type": "string"
+          },
+          "projection_version": {
+            "const": "4a-1.0",
+            "default": "4a-1.0",
+            "title": "Projection Version",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "related_record_ids": {
+            "default": [],
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Related Record Ids",
+            "type": "array"
+          },
+          "retention_basis": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Retention Basis",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "selected_option": {
+            "title": "Selected Option",
+            "type": "boolean"
+          },
+          "selection": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          },
+          "target_end": {
+            "format": "date-time",
+            "title": "Target End",
+            "type": "string"
+          },
+          "tenant_id": {
+            "format": "uuid",
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "const": 1,
+            "default": 1,
+            "title": "Version",
+            "type": "integer"
+          },
+          "workspace_id": {
+            "format": "uuid",
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tenant_id",
+          "workspace_id",
+          "title",
+          "source",
+          "access_class",
+          "allowed_roles",
+          "owner_id",
+          "owner_name",
+          "freshness",
+          "audit_event_ids",
+          "consent",
+          "retention_basis",
+          "case_id",
+          "lineage",
+          "reason",
+          "comparison",
+          "selection",
+          "data",
+          "target_end",
+          "issued_at",
+          "selected_option",
+          "method_identity"
+        ],
+        "title": "ForecastRecord",
+        "type": "object"
+      },
       "Freshness": {
         "additionalProperties": false,
         "properties": {
@@ -2663,6 +3860,59 @@
         "title": "Metric",
         "type": "object"
       },
+      "MitigationCost": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Units"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "explanation": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "label": {
+            "const": "explicit_user_assumption",
+            "default": "explicit_user_assumption",
+            "title": "Label",
+            "type": "string"
+          },
+          "status": {
+            "default": "not_estimable",
+            "enum": [
+              "user_estimate",
+              "not_estimable"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "explanation"
+        ],
+        "title": "MitigationCost",
+        "type": "object"
+      },
       "MonteCarloSpec": {
         "additionalProperties": false,
         "properties": {
@@ -2712,9 +3962,121 @@
         "title": "MonteCarloSpec",
         "type": "object"
       },
+      "OptionAssessment": {
+        "additionalProperties": false,
+        "properties": {
+          "dependencies": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Dependencies",
+            "type": "string"
+          },
+          "feasibility": {
+            "enum": [
+              "feasible",
+              "conditional",
+              "infeasible",
+              "unknown"
+            ],
+            "title": "Feasibility",
+            "type": "string"
+          },
+          "feasibility_reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Feasibility Reason",
+            "type": "string"
+          },
+          "label": {
+            "const": "structured_user_assessment_not_verified_fact",
+            "default": "structured_user_assessment_not_verified_fact",
+            "title": "Label",
+            "type": "string"
+          },
+          "missing_information": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Missing Information",
+            "type": "string"
+          },
+          "mitigation": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Mitigation",
+            "type": "string"
+          },
+          "mitigation_cost": {
+            "$ref": "#/components/schemas/MitigationCost"
+          },
+          "option": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Option",
+            "type": "string"
+          },
+          "qualitative_risks": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Qualitative Risks",
+            "type": "string"
+          },
+          "quantitative_limitations": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Quantitative Limitations",
+            "type": "string"
+          },
+          "quantitative_risks": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SavedMetric"
+            },
+            "maxItems": 8,
+            "title": "Quantitative Risks",
+            "type": "array"
+          },
+          "residual_risks": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Residual Risks",
+            "type": "string"
+          },
+          "resources": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Resources",
+            "type": "string"
+          }
+        },
+        "required": [
+          "option",
+          "feasibility",
+          "feasibility_reason",
+          "resources",
+          "dependencies",
+          "qualitative_risks",
+          "quantitative_limitations",
+          "mitigation",
+          "mitigation_cost",
+          "residual_risks",
+          "missing_information"
+        ],
+        "title": "OptionAssessment",
+        "type": "object"
+      },
       "ProposalInput": {
         "additionalProperties": false,
         "properties": {
+          "adaptive": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AdaptiveReview"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "calculations": {
             "default": [],
             "items": {
@@ -3374,6 +4736,202 @@
         "title": "Reproducibility",
         "type": "object"
       },
+      "ReviewCharacteristics": {
+        "additionalProperties": false,
+        "properties": {
+          "adversarial": {
+            "default": "unknown",
+            "enum": [
+              "requested",
+              "not_needed",
+              "unknown"
+            ],
+            "title": "Adversarial",
+            "type": "string"
+          },
+          "domain_sme": {
+            "default": "unknown",
+            "enum": [
+              "requested",
+              "not_needed",
+              "unknown"
+            ],
+            "title": "Domain Sme",
+            "type": "string"
+          },
+          "geopolitical": {
+            "default": "unknown",
+            "enum": [
+              "requested",
+              "not_needed",
+              "unknown"
+            ],
+            "title": "Geopolitical",
+            "type": "string"
+          },
+          "impact": {
+            "default": "unknown",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "unknown"
+            ],
+            "title": "Impact",
+            "type": "string"
+          },
+          "impact_reason": {
+            "default": "Impact has not been assessed",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Impact Reason",
+            "type": "string"
+          },
+          "neutral_supplied_sources_only": {
+            "const": true,
+            "default": true,
+            "title": "Neutral Supplied Sources Only",
+            "type": "boolean"
+          },
+          "preferences": {
+            "default": "No preference supplied",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Preferences",
+            "type": "string"
+          },
+          "reversibility": {
+            "default": "unknown",
+            "enum": [
+              "reversible",
+              "partly_reversible",
+              "hard_to_reverse",
+              "unknown"
+            ],
+            "title": "Reversibility",
+            "type": "string"
+          },
+          "review_emphasis": {
+            "default": "balanced",
+            "enum": [
+              "balanced",
+              "evidence",
+              "quantitative",
+              "risk"
+            ],
+            "title": "Review Emphasis",
+            "type": "string"
+          },
+          "subject": {
+            "default": "Unknown business subject",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Subject",
+            "type": "string"
+          },
+          "time_cost_constraints": {
+            "default": "Provider duration and cost are unknown",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Time Cost Constraints",
+            "type": "string"
+          },
+          "uncertainty": {
+            "default": "unknown",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "unknown"
+            ],
+            "title": "Uncertainty",
+            "type": "string"
+          }
+        },
+        "title": "ReviewCharacteristics",
+        "type": "object"
+      },
+      "ReviewSchedule": {
+        "additionalProperties": false,
+        "properties": {
+          "definition": {
+            "default": "One round: initial Risk without peers, scheduled preparation batches, Verifier/server checks, then Advisor. No automatic extra round.",
+            "title": "Definition",
+            "type": "string"
+          },
+          "maximum_attempts": {
+            "title": "Maximum Attempts",
+            "type": "integer"
+          },
+          "maximum_events": {
+            "title": "Maximum Events",
+            "type": "integer"
+          },
+          "maximum_simulated_cost_microusd": {
+            "title": "Maximum Simulated Cost Microusd",
+            "type": "integer"
+          },
+          "maximum_simulated_units": {
+            "title": "Maximum Simulated Units",
+            "type": "integer"
+          },
+          "omissions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Omissions",
+            "type": "array"
+          },
+          "phases": {
+            "items": {
+              "$ref": "#/components/schemas/ScheduledPhase"
+            },
+            "title": "Phases",
+            "type": "array"
+          },
+          "provider_cost_estimate_microusd": {
+            "title": "Provider Cost Estimate Microusd",
+            "type": "null"
+          },
+          "provider_time_estimate_ms": {
+            "title": "Provider Time Estimate Ms",
+            "type": "null"
+          },
+          "routing_explanation": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Routing Explanation",
+            "type": "array"
+          },
+          "scheduled_timeout_ms": {
+            "title": "Scheduled Timeout Ms",
+            "type": "integer"
+          },
+          "suggested_depth": {
+            "default": "standard",
+            "enum": [
+              "quick",
+              "standard",
+              "deep"
+            ],
+            "title": "Suggested Depth",
+            "type": "string"
+          }
+        },
+        "required": [
+          "phases",
+          "maximum_attempts",
+          "maximum_events",
+          "maximum_simulated_units",
+          "maximum_simulated_cost_microusd",
+          "scheduled_timeout_ms",
+          "routing_explanation",
+          "omissions"
+        ],
+        "title": "ReviewSchedule",
+        "type": "object"
+      },
       "Role": {
         "enum": [
           "viewer",
@@ -3403,6 +4961,11 @@
             "default": "Waiting for its bounded turn",
             "title": "Message",
             "type": "string"
+          },
+          "round_number": {
+            "default": 1,
+            "title": "Round Number",
+            "type": "integer"
           },
           "specialist": {
             "$ref": "#/components/schemas/Specialist"
@@ -3471,6 +5034,79 @@
         "title": "RunLimits",
         "type": "object"
       },
+      "SavedMetric": {
+        "additionalProperties": false,
+        "properties": {
+          "applicability": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Applicability",
+            "type": "string"
+          },
+          "calculation": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "metric": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Metric",
+            "type": "string"
+          },
+          "unit": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "calculation",
+          "metric",
+          "value",
+          "unit",
+          "applicability"
+        ],
+        "title": "SavedMetric",
+        "type": "object"
+      },
+      "ScheduledPhase": {
+        "additionalProperties": false,
+        "properties": {
+          "phase": {
+            "enum": [
+              "initial_risk",
+              "preparation",
+              "verifier",
+              "advisor"
+            ],
+            "title": "Phase",
+            "type": "string"
+          },
+          "round_number": {
+            "title": "Round Number",
+            "type": "integer"
+          },
+          "specialists": {
+            "items": {
+              "$ref": "#/components/schemas/Specialist"
+            },
+            "title": "Specialists",
+            "type": "array"
+          }
+        },
+        "required": [
+          "round_number",
+          "phase",
+          "specialists"
+        ],
+        "title": "ScheduledPhase",
+        "type": "object"
+      },
       "ScoredOption": {
         "additionalProperties": false,
         "properties": {
@@ -3496,6 +5132,242 @@
           "scores"
         ],
         "title": "ScoredOption",
+        "type": "object"
+      },
+      "SelectionCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_case_version": {
+            "minimum": 1.0,
+            "title": "Expected Case Version",
+            "type": "integer"
+          },
+          "expected_comparison_version": {
+            "const": 1,
+            "title": "Expected Comparison Version",
+            "type": "integer"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "option": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Option",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_case_version",
+          "expected_comparison_version",
+          "option",
+          "reason",
+          "idempotency_key"
+        ],
+        "title": "SelectionCreate",
+        "type": "object"
+      },
+      "SelectionRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "access_class": {
+            "$ref": "#/components/schemas/AccessClass"
+          },
+          "allowed_roles": {
+            "items": {
+              "$ref": "#/components/schemas/Role"
+            },
+            "minItems": 1,
+            "title": "Allowed Roles",
+            "type": "array"
+          },
+          "approval": {
+            "title": "Approval",
+            "type": "null"
+          },
+          "assembled_by": {
+            "const": "documentation_steward_deterministic_v1",
+            "default": "documentation_steward_deterministic_v1",
+            "title": "Assembled By",
+            "type": "string"
+          },
+          "audit_event_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Audit Event Ids",
+            "type": "array"
+          },
+          "authority": {
+            "const": "unverified",
+            "default": "unverified",
+            "title": "Authority",
+            "type": "string"
+          },
+          "case_id": {
+            "format": "uuid",
+            "title": "Case Id",
+            "type": "string"
+          },
+          "comparison": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "consent": {
+            "$ref": "#/components/schemas/CaseConsent"
+          },
+          "differed_from_recommendation": {
+            "title": "Differed From Recommendation",
+            "type": "boolean"
+          },
+          "domain": {
+            "const": "decision_outcome_history",
+            "default": "decision_outcome_history",
+            "title": "Domain",
+            "type": "string"
+          },
+          "evidence_strength": {
+            "const": "illustrative",
+            "default": "illustrative",
+            "title": "Evidence Strength",
+            "type": "string"
+          },
+          "factual_support_eligible": {
+            "const": false,
+            "default": false,
+            "title": "Factual Support Eligible",
+            "type": "boolean"
+          },
+          "freshness": {
+            "$ref": "#/components/schemas/Freshness"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "const": "selection",
+            "default": "selection",
+            "title": "Kind",
+            "type": "string"
+          },
+          "lifecycle": {
+            "const": "draft",
+            "default": "draft",
+            "title": "Lifecycle",
+            "type": "string"
+          },
+          "lineage": {
+            "$ref": "#/components/schemas/CommitmentLineage"
+          },
+          "option": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Option",
+            "type": "string"
+          },
+          "owner_id": {
+            "format": "uuid",
+            "title": "Owner Id",
+            "type": "string"
+          },
+          "owner_name": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Owner Name",
+            "type": "string"
+          },
+          "projection_version": {
+            "const": "4a-1.0",
+            "default": "4a-1.0",
+            "title": "Projection Version",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "related_record_ids": {
+            "default": [],
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Related Record Ids",
+            "type": "array"
+          },
+          "retention_basis": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Retention Basis",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          },
+          "tenant_id": {
+            "format": "uuid",
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "const": 1,
+            "default": 1,
+            "title": "Version",
+            "type": "integer"
+          },
+          "workspace_id": {
+            "format": "uuid",
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tenant_id",
+          "workspace_id",
+          "title",
+          "source",
+          "access_class",
+          "allowed_roles",
+          "owner_id",
+          "owner_name",
+          "freshness",
+          "audit_event_ids",
+          "consent",
+          "retention_basis",
+          "case_id",
+          "lineage",
+          "reason",
+          "comparison",
+          "option",
+          "differed_from_recommendation"
+        ],
+        "title": "SelectionRecord",
         "type": "object"
       },
       "Source": {
@@ -3598,7 +5470,10 @@
           "risk_advocate",
           "decision_planner",
           "verifier",
-          "advisor"
+          "advisor",
+          "domain_sme",
+          "adversarial_reviewer",
+          "geopolitical_analyst"
         ],
         "title": "Specialist",
         "type": "string"
@@ -3653,8 +5528,11 @@
             "type": "array"
           },
           "version": {
-            "const": "1.0",
             "default": "1.0",
+            "enum": [
+              "1.0",
+              "1.1"
+            ],
             "title": "Version",
             "type": "string"
           }
@@ -3726,8 +5604,11 @@
             "type": "array"
           },
           "registry_version": {
-            "const": "1.0",
             "default": "1.0",
+            "enum": [
+              "1.0",
+              "1.1"
+            ],
             "title": "Registry Version",
             "type": "string"
           },
@@ -3810,8 +5691,11 @@
             }
           },
           "registry_version": {
-            "const": "1.0",
             "default": "1.0",
+            "enum": [
+              "1.0",
+              "1.1"
+            ],
             "title": "Registry Version",
             "type": "string"
           },
@@ -3848,6 +5732,16 @@
       "TeamPlan": {
         "additionalProperties": false,
         "properties": {
+          "adaptive": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AdaptiveReview"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "audit_event_id": {
             "format": "uuid",
             "title": "Audit Event Id",
@@ -3881,7 +5775,7 @@
             "items": {
               "$ref": "#/components/schemas/TeamMember"
             },
-            "maxItems": 7,
+            "maxItems": 10,
             "minItems": 3,
             "title": "Members",
             "type": "array"
@@ -3910,14 +5804,30 @@
             "type": "string"
           },
           "registry_version": {
-            "const": "1.0",
             "default": "1.0",
+            "enum": [
+              "1.0",
+              "1.1"
+            ],
             "title": "Registry Version",
             "type": "string"
           },
+          "schedule": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReviewSchedule"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "schema_version": {
-            "const": "3.0",
             "default": "3.0",
+            "enum": [
+              "3.0",
+              "4.0"
+            ],
             "title": "Schema Version",
             "type": "string"
           },
@@ -3959,6 +5869,16 @@
       "TeamUpdate": {
         "additionalProperties": false,
         "properties": {
+          "adaptive": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AdaptiveReview"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "expected_version": {
             "minimum": 1.0,
             "title": "Expected Version",
@@ -3971,7 +5891,7 @@
             "items": {
               "$ref": "#/components/schemas/TeamMember"
             },
-            "maxItems": 7,
+            "maxItems": 10,
             "minItems": 3,
             "title": "Members",
             "type": "array"
@@ -5676,6 +7596,390 @@
         "summary": "Inspect Evidence"
       }
     },
+    "/api/cases/{case_id}/commitments": {
+      "get": {
+        "operationId": "history_api_cases__case_id__commitments_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CommitmentSummary"
+                  },
+                  "title": "Response History Api Cases  Case Id  Commitments Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "History"
+      }
+    },
+    "/api/cases/{case_id}/commitments/{record_id}": {
+      "get": {
+        "operationId": "inspect_api_cases__case_id__commitments__record_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "record_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Record Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommitmentView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Inspect"
+      }
+    },
+    "/api/cases/{case_id}/comparisons": {
+      "post": {
+        "operationId": "comparison_api_cases__case_id__comparisons_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComparisonCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommitmentView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Comparison"
+      }
+    },
+    "/api/cases/{case_id}/comparisons/{comparison_id}/selections": {
+      "post": {
+        "operationId": "select_api_cases__case_id__comparisons__comparison_id__selections_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "comparison_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Comparison Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SelectionCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommitmentView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Select"
+      }
+    },
     "/api/cases/{case_id}/council/registry": {
       "get": {
         "operationId": "registry_api_cases__case_id__council_registry_get",
@@ -5688,6 +7992,16 @@
               "format": "uuid",
               "title": "Case Id",
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "adaptive",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Adaptive",
+              "type": "boolean"
             }
           }
         ],
@@ -7472,6 +9786,111 @@
           }
         ],
         "summary": "Revise Input"
+      }
+    },
+    "/api/cases/{case_id}/selections/{selection_id}/forecasts": {
+      "post": {
+        "operationId": "forecast_api_cases__case_id__selections__selection_id__forecasts_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "selection_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Selection Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForecastCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommitmentView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Forecast"
       }
     },
     "/api/cases/{case_id}/sources": {

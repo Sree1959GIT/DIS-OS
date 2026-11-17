@@ -30,7 +30,7 @@ Include Evidence Librarian, Quantitative Analyst, Business Analyst, independent 
 
 ## Sprint 4 — decision records and calibration
 
-**Prepared implementation goal, not executed or authorized by this documentation checkpoint.** Invoke only in a later explicit implementation request after reviewing HANDOVER prerequisites and founder acceptance status. [ADR0009](../adr/0009-adaptive-review-and-longitudinal-decision-contracts.md) contains the requirement traceability and staged feasibility decision. Preserve all earlier Sprint4 decision/outcome/evaluation requirements below; a stage is not a new sprint or full Sprint4 closure.
+**Stage4A subsequently authorized by the explicit implementation request; see HANDOVER for actual completion evidence. Stage4B/4C remain unimplemented and require a new request. This original documentation checkpoint alone authorized no implementation.** Invoke only in a later explicit implementation request after reviewing HANDOVER prerequisites and founder acceptance status. [ADR0009](../adr/0009-adaptive-review-and-longitudinal-decision-contracts.md) contains the requirement traceability and staged feasibility decision. Preserve all earlier Sprint4 decision/outcome/evaluation requirements below; a stage is not a new sprint or full Sprint4 closure.
 
 /goal Complete DIS-OS Sprint 4 only: adaptive bounded review, immutable decision commitments, user-approved implementation roadmaps, outcome review and evaluation/release controls. Work only in C:\DIS-OS. Read AGENTS.md, docs/DIS_OS_REARCHITECTURE.md, this Sprint4 section, docs/DIS_OS_CODEX_OPERATING_GUIDE.md, docs/planning/HANDOVER.md, ADR0009, current schema/registry/governance/model documents, evals/README.md and docs/testing/TEST_STRATEGY.md before coding.
 

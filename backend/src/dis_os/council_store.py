@@ -224,6 +224,7 @@ class InMemoryCouncil:
             if event.action not in (
                 "specialist_attempt",
                 "council_verified",
+                "council_round_finished",
                 "council_run_finished",
                 "council_run_cancelled",
             ):

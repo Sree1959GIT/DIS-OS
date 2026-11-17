@@ -32,9 +32,9 @@ def register_council_routes(
 
     @router.get("/registry", response_model=CouncilRegistry)
     def registry(
-        case_id: UUID, actor: Annotated[Principal, Depends(authenticate)]
+        case_id: UUID, actor: Annotated[Principal, Depends(authenticate)], adaptive: bool = False
     ) -> CouncilRegistry:
-        return service.registry(actor, case_id)
+        return service.registry(actor, case_id, adaptive)
 
     @router.get("/teams", response_model=tuple[TeamPlan, ...])
     def teams(

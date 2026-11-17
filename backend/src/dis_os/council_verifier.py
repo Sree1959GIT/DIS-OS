@@ -32,6 +32,7 @@ def verify_output(
     role: Specialist,
     raw: dict[str, Any],
     approved: tuple[SpecialistOutput, ...] | None = None,
+    registry_version: str | None = None,
 ) -> tuple[SpecialistOutput | None, tuple[VerificationIssue, ...]]:
     issues: list[VerificationIssue] = []
 
@@ -54,6 +55,8 @@ def verify_output(
         return None, tuple(issues)
     if output.specialist != role:
         reject("invalid_contract", "A provider cannot impersonate another specialist")
+    if registry_version is not None and output.registry_version != registry_version:
+        reject("invalid_contract", "Output registry version differs from the approved team")
     tools = DEFINITIONS[role].tools
     if role != Specialist.ADVISOR:
         if output.claims and Tool.EVIDENCE not in tools:
@@ -190,6 +193,24 @@ def execution_status(record: CouncilRun) -> ExecutionVerificationStatus:
         and record.verification is not None
         and record.verification.passed
     )
+    if record.team.adaptive:
+        required = {Specialist.RISK, Specialist.VERIFIER, Specialist.ADVISOR}
+        witnessed = (
+            witnessed
+            and len(record.round_results) == record.team.adaptive.rounds
+            and all(
+                result.round_number == number
+                and result.verification.passed
+                and result.advisor is not None
+                and {
+                    a.specialist
+                    for a in record.activities
+                    if a.round_number == number and a.status == "completed"
+                }
+                >= required
+                for number, result in enumerate(record.round_results, 1)
+            )
+        )
     if record.verification_status is not None:
         if record.verification_status == "passed" and not witnessed:
             return "unrecorded"

@@ -1,4 +1,8 @@
-# DIS-OS — Sprint 2
+# DIS-OS — Sprint 4 Stage 4A
+
+Current milestone: adaptive simulated comparison and immutable decision/forecast commitments, Stage4A only. Standard starts selected with two rounds; Quick/Deep have ceilings one/three. Exact team, work schedule and input approval precede execution. Structured user assessments supply option judgments; an explicit separate user choice can disagree with the recommendation. Forecasts freeze exact lineage or an explicit not-estimable plan. All data remains fictional, process-local and reset on API restart. No roadmaps, outcomes, calibration, live providers or production readiness. See [HANDOVER](docs/planning/HANDOVER.md) and [ADR0010](adr/0010-stage4a-adaptive-commitments.md).
+
+The following earlier-sprint notes preserve historical behavior and are superseded by the current schema/registry where stated.
 
 Each decision case now includes **Quantitative analysis**: save explicit versioned assumptions, select the exact revision, run a bounded engine and revisit immutable calculation lineage. Available engines are weighted preference scores, risk-neutral EMV/decision trees, seeded independent-sum Monte Carlo and documented binary/beta-binomial updates. Empty fields stay empty; fictional worked examples load only after an explicit action. Model cards and worked examples: [quantitative contracts](docs/models/QUANTITATIVE_ENGINES.md).
 

@@ -330,6 +330,12 @@ test('selected evidence and calculation versions survive newer case and evidence
   await p
     .getByLabel('Saved calculations (optional)')
     .selectOption(calculation.id);
+  // Preserve this exact-history scenario under explicit, feasible Stage 4A
+  // allowances. Coverage/versions/assertions/timeouts are unchanged.
+  await p.getByLabel('Review depth').selectOption('quick');
+  await p.getByLabel('Preparation allowance per attempt').fill('4096');
+  await p.getByLabel('Risk allowance per attempt').fill('4096');
+  await p.getByLabel('Verifier and Advisor allowance per attempt').fill('4096');
   await propose(page);
   const run = await start(page);
   const currentCase = (await (await page.request.get(base, { headers })).json())

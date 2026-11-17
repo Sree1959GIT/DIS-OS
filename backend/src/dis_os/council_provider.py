@@ -28,7 +28,9 @@ class SimulatedSpecialists:
             raise RuntimeError("Simulated provider failure")
         if mode == "transient_once" and request.attempt == 1:
             raise TransientProviderFailure("Simulated transient failure")
-        raw: dict[str, Any] = SpecialistOutput(specialist=role).model_dump(mode="json")
+        raw: dict[str, Any] = SpecialistOutput(
+            specialist=role, registry_version=request.member.registry_version
+        ).model_dump(mode="json")
         prefix = role.value
         if role == Specialist.ADVISOR:
             for field in (

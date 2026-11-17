@@ -875,20 +875,26 @@ h3 {
 .case-memory li > button {
   margin: 8px 0;
 }
-.council {
+.council,
+.commitments {
   overflow-wrap: anywhere;
 }
 .council form,
-.council fieldset {
+.council fieldset,
+.commitments form,
+.commitments fieldset {
   min-width: 0;
   margin: 18px 0;
 }
-.council label {
+.council label,
+.commitments label {
   display: block;
   margin: 12px 0;
 }
 .council input:not([type='checkbox']),
-.council select {
+.council select,
+.commitments input:not([type='checkbox']),
+.commitments select {
   display: block;
   width: 100%;
   min-width: 0;
@@ -900,19 +906,22 @@ h3 {
   border: 1px solid #8d9d8d;
   border-radius: 4px;
 }
-.council pre {
+.council pre,
+.commitments pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 .council small {
   display: block;
 }
-.council button {
+.council button,
+.commitments button {
   max-width: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
 }
-.council fieldset {
+.council fieldset,
+.commitments fieldset {
   border: 1px solid #cbd6c4;
   padding: 12px;
   border-radius: 5px;
@@ -920,6 +929,10 @@ h3 {
 .council-analysis {
   padding: 12px;
   border-left: 3px solid #697e5b;
+}
+.commitments h3[tabindex='-1']:focus {
+  outline: 2px solid #697e5b;
+  outline-offset: 4px;
 }
 @media (max-width: 1050px) {
   .case-layout {

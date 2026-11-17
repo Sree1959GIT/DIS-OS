@@ -4,6 +4,7 @@ export type Registry = components['schemas']['CouncilRegistry'];
 export type Plan = components['schemas']['TeamPlan'];
 export type RunView = components['schemas']['CouncilRunView'];
 export type Member = components['schemas']['TeamMember'];
+export type Round = components['schemas']['CouncilRound'];
 export type Output = components['schemas']['SpecialistOutput'];
 export type Proposal = components['schemas']['ProposalInput'];
 export type Update = components['schemas']['TeamUpdate'];
@@ -12,7 +13,13 @@ const path = (id: string, suffix: string) =>
   `/${encodeURIComponent(id)}/council${suffix}`;
 export const councilApi = {
   registry: (role: Role, id: string, signal?: AbortSignal) =>
-    request<Registry>(role, path(id, '/registry'), 'GET', undefined, signal),
+    request<Registry>(
+      role,
+      path(id, '/registry?adaptive=true'),
+      'GET',
+      undefined,
+      signal,
+    ),
   teams: (role: Role, id: string, signal?: AbortSignal) =>
     request<Plan[]>(role, path(id, '/teams'), 'GET', undefined, signal),
   propose: (role: Role, id: string, data: Proposal, signal?: AbortSignal) =>

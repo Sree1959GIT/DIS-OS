@@ -83,7 +83,9 @@ class CaseService:
         target: Lifecycle | None = None,
         evidence_change: ClaimEvidenceChange | None = None,
         previous_version: int | None = None,
-        policy_version: Literal["business-1.1", "business-1.2", "business-1.3"] = "business-1.1",
+        policy_version: Literal[
+            "business-1.1", "business-1.2", "business-1.3", "business-1.4"
+        ] = "business-1.1",
     ) -> AuditEvent:
         return AuditEvent(
             id=uuid4(),

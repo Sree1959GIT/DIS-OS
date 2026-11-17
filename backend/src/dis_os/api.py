@@ -35,6 +35,9 @@ from dis_os.council_routes import register_council_routes
 from dis_os.council_runtime import CouncilRuntime
 from dis_os.council_service import CouncilService
 from dis_os.council_store import CouncilStore, InMemoryCouncil
+from dis_os.decision_routes import register_decision_routes
+from dis_os.decision_service import DecisionService
+from dis_os.decision_store import DecisionStore, InMemoryDecisions
 from dis_os.policy import can_audit
 from dis_os.ports import AuditStore, ContextRegistry, IdentityProvider
 from dis_os.quant_routes import register_quant_routes
@@ -53,6 +56,7 @@ class Services:
     quantitative: QuantitativeStore | None = None
     council: CouncilStore | None = None
     specialist_provider: SpecialistProvider | None = None
+    decisions: DecisionStore | None = None
 
 
 def create_app(services: Services | None = None) -> FastAPI:
@@ -203,5 +207,7 @@ def create_app(services: Services | None = None) -> FastAPI:
         dependencies.specialist_provider or SimulatedSpecialists(),
     )
     register_council_routes(app, runtime, principal)
+    decisions = dependencies.decisions or InMemoryDecisions(council_store, dependencies.audit)
+    register_decision_routes(app, DecisionService(runtime.service, decisions), principal)
 
     return app

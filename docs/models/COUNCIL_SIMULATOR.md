@@ -1,4 +1,6 @@
-# Council simulator 1.0 model card
+# Council simulator model card
+
+Current adaptive configuration is documented in the final Stage4A section. The following1.0 single-round card preserves historical/compatibility behavior.
 
 Purpose: exercise approved specialist orchestration, exact lineage, server verification, partial failure and cancellation with fictional business cases. Provider: deterministic in-process Python; no learned model, training data, SDK, network request, credentials or paid call. Live provider readiness is **unconfigured / unverified**.
 
@@ -25,3 +27,11 @@ Future Documentation Steward assembly should copy authorized structured values/r
 [ADR0009](../../adr/0009-adaptive-review-and-longitudinal-decision-contracts.md) defines future Quick/Standard/Deep routing, bounded rounds, optional specialists and deterministic documentation assembly. This model card still describes the implemented1.0 simulator, not those features. Future fixture routing may use explicit impact/reversibility/uncertainty/evidence/preferences/constraints and emit explainable role proposals. It cannot infer domain expertise, estimate real provider price/duration, reason about arbitrary text or prove better decisions. Unknown estimates must stay unknown; simulated reservation accounting remains distinct.
 
 Future Documentation Steward assembly should copy authorized structured values/references into typed records with source/interpretation/assumption/selection separation; it is not another natural-language synthesis capability. Tests of comparison completeness, SMART fields and risk-delta confirmation validate workflow structure, not the business feasibility or adequacy of a plan. Semantic interpretations from supplied fixtures need explicit labels and human review. Specialist agreement and repeated rounds with shared templates are not independent expert consensus. Live-provider and human outcome/comprehension evaluation remain separate and unverified.
+
+## Stage 4A adaptive configuration
+
+This retains deterministic simulator templates, now dispatched through adaptive registry1.1, team/run4.0 and input1.2. Saved registry/contract/schedule identities distinguish these runs from the historical single-round behavior above. No trained model or new quantitative formula is introduced. Fixed notes do not reason semantically about the user's focus, later-round feedback or business feasibility. Risk's first assessment has no peers; later rounds have restricted finite feedback, not statistical independence. SME/adversarial/geopolitical labels denote bounded simulated software roles only.
+
+Worked no-context example: Standard7-role/two-round reservations19456 simulated units,10000ms scheduled timeout allowances within an unchanged32768-unit run cap. Initial Quick4-role/one-round7424; Deep7-role/three-round29184 requires explicit15000ms. Unknown actual provider duration/cost stays unknown; output/queue/failure can still exhaust allowances. Optional failures preserve partial coverage; cancelled/unfinished whole runs release no unverified analysis. Passing checks establish supported quotations, eligibility, labels and exact saved metrics, not semantic truth or expert consensus.
+
+Comparison/recommendation/dissent/forecasts come from explicit structured user input and deterministic Documentation Steward copying, not simulator judgment. The toy browser forecast12.000000 is the saved p50 of an explicitly constant12 simulation, not a measured real-world forecast or improved accuracy. Not-estimable plans are valid commitments without invented values. No provider credentials, SDK, calls, billing validation, causal model or automatic evidence promotion.

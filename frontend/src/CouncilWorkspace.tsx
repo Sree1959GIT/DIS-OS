@@ -1,10 +1,17 @@
 import { useRef, useState } from 'react';
+import {
+  ReviewControls,
+  Schedule,
+  defaultReview,
+  type Review,
+} from './ReviewControls';
 import type { Role, Workspace } from './case-api';
 import {
   councilApi,
   type Plan,
   type Member,
   type Output,
+  type Round,
   type Approval,
 } from './council-api';
 import { EvidencePicker, readEvidenceSelection } from './EvidenceLinks';
@@ -93,6 +100,41 @@ function Analysis({ output }: { output: Output }) {
     </div>
   );
 }
+function RoundHistory({
+  round,
+  released,
+}: {
+  round: Round;
+  released: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <details onToggle={(e) => setOpen(e.currentTarget.open)}>
+      <summary>
+        Round {round.round_number} · original verification{' '}
+        {round.verification.passed ? 'passed' : 'failed'}
+      </summary>
+      {open && (
+        <>
+          <p>
+            Recorded {round.verification.checked_at}. Original verification is
+            separate from current eligibility.
+          </p>
+          {released ? (
+            <>
+              {round.outputs.map((o) => (
+                <Analysis key={o.specialist} output={o} />
+              ))}
+              {round.advisor && <Analysis output={round.advisor} />}
+            </>
+          ) : (
+            <p>Current policy withholds round content.</p>
+          )}
+        </>
+      )}
+    </details>
+  );
+}
 function Snapshot({ plan }: { plan: Plan }) {
   return (
     <details>
@@ -176,6 +218,8 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
     plans.find(
       (p) => p.id === planChoice?.id && p.version === planChoice.version,
     ) ?? null;
+  const [proposalReview, setProposalReview] = useState<Review>(defaultReview);
+  const [teamReview, setTeamReview] = useState<Review | null>(null);
   const [members, setMembers] = useState<Member[]>([]);
   const [dirty, setDirty] = useState(false);
   const [approved, setApproved] = useState(false);
@@ -189,6 +233,7 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
   function choose(value: Plan) {
     setPlanChoice({ id: value.id, version: value.version });
     setMembers(value.members);
+    setTeamReview(value.adaptive ?? null);
     setDirty(false);
     setApproved(false);
     approval.current = null;
@@ -235,6 +280,7 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
                 id,
                 {
                   expected_case_version: workspace.case.version,
+                  adaptive: proposalReview,
                   evidence: readEvidenceSelection(data, workspace.memory),
                   calculations: data
                     .getAll('council-calculations')
@@ -255,6 +301,11 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
           <h3>
             {run ? 'Propose an amended run' : 'Propose a specialist team'}
           </h3>
+          <ReviewControls
+            value={proposalReview}
+            onChange={setProposalReview}
+            proposal
+          />
           <EvidencePicker memory={workspace.memory} />
           <label>
             Saved calculations (optional)
@@ -294,6 +345,7 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
             Team v{plan.version} · registry v{plan.registry_version}
           </h3>
           <Snapshot plan={plan} />
+          <Schedule plan={plan} />
           <details>
             <summary>Saved role configuration</summary>
             <ul>
@@ -331,6 +383,18 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
                     {
                       expected_version: plan.version,
                       members,
+                      adaptive: teamReview
+                        ? {
+                            ...teamReview,
+                            limits: {
+                              ...plan.limits,
+                              duration_ms: Number(data.get('duration')),
+                              token_units: Number(data.get('tokens')),
+                              cost_microusd: Number(data.get('cost')),
+                              concurrency: Number(data.get('concurrency')),
+                            },
+                          }
+                        : null,
                       limits: {
                         ...plan.limits,
                         duration_ms: Number(data.get('duration')),
@@ -356,131 +420,153 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
                 roles may be removed or added before approval. Editing limits
                 requires saving the team.
               </p>
-              {registry?.definitions.map((d) => {
-                const m = members.find((x) => x.specialist === d.id);
-                return (
-                  <fieldset key={d.id}>
-                    <legend>
-                      {d.name}
-                      {d.required ? ' · required' : ''}
-                    </legend>
-                    <p>{d.purpose}</p>
-                    <p className="hint">
-                      Domains: {d.domains.join(', ')} · tools:{' '}
-                      {d.tools.join(', ') || 'verified peer items only'} ·
-                      failure: {d.failure_policy}
-                    </p>
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={!!m}
-                        disabled={d.required || busy}
-                        onChange={(e) => {
-                          setMembers((old) =>
-                            e.target.checked
-                              ? [
-                                  ...old,
-                                  {
-                                    specialist: d.id,
-                                    registry_version: '1.0',
-                                    focus: d.purpose,
-                                    limits: d.limits,
-                                    simulation: 'normal',
-                                  },
-                                ]
-                              : old.filter((x) => x.specialist !== d.id),
-                          );
-                          setDirty(true);
-                          setApproved(false);
-                          approval.current = null;
-                        }}
-                      />
-                      Include {d.name}
-                    </label>
-                    {m && (
-                      <>
-                        <label>
-                          Focus for {d.name}
-                          <input
-                            required
-                            maxLength={4000}
-                            value={m.focus}
-                            onChange={(e) =>
-                              edit({ ...m, focus: e.target.value })
-                            }
-                          />
-                        </label>
-                        <label>
-                          Simulation for {d.name}
-                          <select
-                            value={m.simulation ?? 'normal'}
-                            onChange={(e) =>
-                              edit({
-                                ...m,
-                                simulation: e.target
-                                  .value as Member['simulation'],
-                              })
-                            }
-                          >
-                            {[
-                              'normal',
-                              'slow',
-                              'fail',
-                              'transient_once',
-                              'timeout',
-                              'budget_exhausted',
-                              'unsupported_claim',
-                              'forged_citation',
-                              'synthetic_claim',
-                              'unlabeled_assumption',
-                              'unlineaged_number',
-                              'prompt_injection',
-                              'advisor_reintroduction',
-                            ].map((s) => (
-                              <option key={s}>{s}</option>
-                            ))}
-                          </select>
-                        </label>
-                        {(
-                          [
-                            'timeout_ms',
-                            'token_units',
-                            'cost_microusd',
-                            'retries',
-                          ] as const
-                        ).map((k) => (
-                          <label key={k}>
-                            {k.replaceAll('_', ' ')} for {d.name}
+              {teamReview && (
+                <ReviewControls
+                  value={teamReview}
+                  onChange={(v) => {
+                    setTeamReview(v);
+                    setDirty(true);
+                    setApproved(false);
+                    approval.current = null;
+                  }}
+                />
+              )}
+              {registry?.definitions
+                .filter(
+                  (d) =>
+                    plan.adaptive ||
+                    ![
+                      'domain_sme',
+                      'adversarial_reviewer',
+                      'geopolitical_analyst',
+                    ].includes(d.id),
+                )
+                .map((d) => {
+                  const m = members.find((x) => x.specialist === d.id);
+                  return (
+                    <fieldset key={d.id}>
+                      <legend>
+                        {d.name}
+                        {d.required ? ' · required' : ''}
+                      </legend>
+                      <p>{d.purpose}</p>
+                      <p className="hint">
+                        Domains: {d.domains.join(', ')} · tools:{' '}
+                        {d.tools.join(', ') || 'verified peer items only'} ·
+                        failure: {d.failure_policy}
+                      </p>
+                      <label>
+                        <input
+                          type="checkbox"
+                          checked={!!m}
+                          disabled={d.required || busy}
+                          onChange={(e) => {
+                            setMembers((old) =>
+                              e.target.checked
+                                ? [
+                                    ...old,
+                                    {
+                                      specialist: d.id,
+                                      registry_version:
+                                        plan.registry_version ?? '1.0',
+                                      focus: d.purpose,
+                                      limits: d.limits,
+                                      simulation: 'normal',
+                                    },
+                                  ]
+                                : old.filter((x) => x.specialist !== d.id),
+                            );
+                            setDirty(true);
+                            setApproved(false);
+                            approval.current = null;
+                          }}
+                        />
+                        Include {d.name}
+                      </label>
+                      {m && (
+                        <>
+                          <label>
+                            Focus for {d.name}
                             <input
-                              type="number"
                               required
-                              min={
-                                k === 'timeout_ms'
-                                  ? 50
-                                  : k === 'token_units'
-                                    ? 128
-                                    : 0
-                              }
-                              max={d.limits[k]}
-                              value={m.limits?.[k] ?? d.limits[k]}
+                              maxLength={4000}
+                              value={m.focus}
                               onChange={(e) =>
-                                edit({
-                                  ...m,
-                                  limits: {
-                                    ...d.limits,
-                                    ...m.limits,
-                                    [k]: Number(e.target.value),
-                                  },
-                                })
+                                edit({ ...m, focus: e.target.value })
                               }
                             />
                           </label>
-                        ))}
-                      </>
-                    )}
-                  </fieldset>
-                );
-              })}
+                          <label>
+                            Simulation for {d.name}
+                            <select
+                              value={m.simulation ?? 'normal'}
+                              onChange={(e) =>
+                                edit({
+                                  ...m,
+                                  simulation: e.target
+                                    .value as Member['simulation'],
+                                })
+                              }
+                            >
+                              {[
+                                'normal',
+                                'slow',
+                                'fail',
+                                'transient_once',
+                                'timeout',
+                                'budget_exhausted',
+                                'unsupported_claim',
+                                'forged_citation',
+                                'synthetic_claim',
+                                'unlabeled_assumption',
+                                'unlineaged_number',
+                                'prompt_injection',
+                                'advisor_reintroduction',
+                              ].map((s) => (
+                                <option key={s}>{s}</option>
+                              ))}
+                            </select>
+                          </label>
+                          {(
+                            [
+                              'timeout_ms',
+                              'token_units',
+                              'cost_microusd',
+                              'retries',
+                            ] as const
+                          ).map((k) => (
+                            <label key={k}>
+                              {k.replaceAll('_', ' ')} for {d.name}
+                              <input
+                                type="number"
+                                required
+                                min={
+                                  k === 'timeout_ms'
+                                    ? 50
+                                    : k === 'token_units'
+                                      ? 128
+                                      : 0
+                                }
+                                max={d.limits[k]}
+                                value={m.limits?.[k] ?? d.limits[k]}
+                                onChange={(e) =>
+                                  edit({
+                                    ...m,
+                                    limits: {
+                                      ...d.limits,
+                                      ...m.limits,
+                                      [k]: Number(e.target.value),
+                                    },
+                                  })
+                                }
+                              />
+                            </label>
+                          ))}
+                        </>
+                      )}
+                    </fieldset>
+                  );
+                })}
               <label>
                 Run timeout (milliseconds)
                 <input
@@ -490,7 +576,11 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
                   min={100}
                   max={15000}
                   defaultValue={plan.limits?.duration_ms ?? 10000}
-                  onChange={() => setDirty(true)}
+                  onChange={() => {
+                    setDirty(true);
+                    setApproved(false);
+                    approval.current = null;
+                  }}
                 />
               </label>
               <label>
@@ -502,7 +592,11 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
                   min={256}
                   max={32768}
                   defaultValue={plan.limits?.token_units ?? 32768}
-                  onChange={() => setDirty(true)}
+                  onChange={() => {
+                    setDirty(true);
+                    setApproved(false);
+                    approval.current = null;
+                  }}
                 />
               </label>
               <label>
@@ -514,7 +608,11 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
                   min={0}
                   max={50000}
                   defaultValue={plan.limits?.cost_microusd ?? 40000}
-                  onChange={() => setDirty(true)}
+                  onChange={() => {
+                    setDirty(true);
+                    setApproved(false);
+                    approval.current = null;
+                  }}
                 />
               </label>
               <label>
@@ -526,7 +624,11 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
                   min={1}
                   max={2}
                   defaultValue={plan.limits?.concurrency ?? 2}
-                  onChange={() => setDirty(true)}
+                  onChange={() => {
+                    setDirty(true);
+                    setApproved(false);
+                    approval.current = null;
+                  }}
                 />
               </label>
               <label>
@@ -635,7 +737,15 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
             Run {run.run.id} · version {run.run.version} · previous run{' '}
             {run.run.previous_run_id ?? 'none'}
           </p>
-          {!checking && <Snapshot plan={run.run.team} />}
+          {!checking && (
+            <>
+              <Snapshot plan={run.run.team} />
+              <Schedule
+                plan={run.run.team}
+                label="Executed run work schedule"
+              />
+            </>
+          )}
           {checking && (
             <p role="status">
               Checking current access and eligibility; analysis is withheld.
@@ -647,9 +757,10 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
           </p>
           <ul aria-label="Role progress">
             {run.run.activities.map((a) => (
-              <li key={a.specialist}>
+              <li key={`${a.round_number ?? 1}:${a.specialist}`}>
                 {registry?.definitions.find((d) => d.id === a.specialist)?.name}
-                : {a.status} · attempt {a.attempts} · {a.message}
+                : round {a.round_number ?? 1} · {a.status} · attempt{' '}
+                {a.attempts} · {a.message}
               </li>
             ))}
           </ul>
@@ -761,6 +872,14 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
               boundaries pass.
             </p>
           )}
+          {!checking &&
+            run.run.round_results?.map((round) => (
+              <RoundHistory
+                key={round.round_number}
+                round={round}
+                released={releasable(run)}
+              />
+            ))}
         </article>
       )}
     </section>
