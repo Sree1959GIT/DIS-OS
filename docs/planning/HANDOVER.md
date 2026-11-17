@@ -456,6 +456,12 @@ The first complete attempt found formatting in the new browser test; Prettier co
 
 Actual local environment: Windows NT10.0.26300.0, Windows PowerShell5.1.26100.9818 gate/PowerShell7.6.9 automation host, Python3.14.7, uv0.11.31, process-local Node24.22.3/npm11.6.2, Playwright1.65.0/Chromium158.0.8127.18. Existing locked dependencies were reused without a system-wide installation. These results do not complete fresh-machine, path-with-spaces or human accessibility acceptance. Hosted CI is recorded separately after observation.
 
+### Observed hosted correction CI
+
+Implementation commit **25944cd2178a10755761eee84c9ba72a64a11fef** was pushed normally to the existing private origin/main. [Run44084170494](https://github.com/Sree1959GIT/DIS-OS/actions/runs/44084170494) completed successfully. Both [Windows](https://github.com/Sree1959GIT/DIS-OS/actions/runs/44084170494/job/134042125580) and [Linux](https://github.com/Sree1959GIT/DIS-OS/actions/runs/44084170494/job/134042125022) performed locked setup, every required gate and artifact upload: **225 backend,22 frontend,1 contract-drift and54 browser tests**, with the final PASS line. Hosted Node24.22.2 was observed. The conditional Linux OS-library installation is inapplicable on Windows, not a skipped check. Job steps/selected logs are in the new evidence ci-results.json.
+
+No hosted failure required a fix. This closing evidence update changes no application code; its final commit/CI is reported separately after completion. The native200% full-page screenshot is cropped by Chromium, so it is not complete visual/manual acceptance; native-zoom heading/keyboard assertions passed, with separate readable status and320px captures. Human screen-reader, founder manual zoom, fresh-machine and path-with-spaces acceptance remain outstanding.
+
 ### Founder Windows recheck
 
 1. Use fictional data only. Preserve any information before intentionally restarting an updated API: all in-memory cases, results/runs and audit reset. This task does not restart founder services. Update API and web together when ready; an older API missing current eligibility fields must not be treated as permission to display analysis.

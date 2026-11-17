@@ -44,4 +44,10 @@ Verification establishes exact supported quotations, current eligibility, explic
 
 Public demo identity, loopback-only in-memory storage/audit and restart reset remain. No live provider was configured/called; budgets are simulated. Actual tokenization/billing limits and remote cancellation remain unverified. Browser/axe checks are automated acceptance, not human screen-reader testing. Human screen-reader, founder manual zoom/accessibility, fresh-machine and path-with-spaces checks remain outstanding. Windows rechecks are in [HANDOVER](../../../../planning/HANDOVER.md). Optional focus changes and Sprint4 are excluded.
 
-Hosted CI is recorded separately after the implementation push and observation.
+The native200% full-page capture is cropped in Chromium and does not show every section. The browser asserted the council verification heading and keyboard activation at native zoom, but this image is not complete visual/manual zoom sign-off. Element-level status captures and the separate320px image remain readable.
+
+## Observed hosted CI
+
+Implementation commit **25944cd2178a10755761eee84c9ba72a64a11fef** passed [run44084170494](https://github.com/Sree1959GIT/DIS-OS/actions/runs/44084170494). Both [Windows](https://github.com/Sree1959GIT/DIS-OS/actions/runs/44084170494/job/134042125580) and [Linux](https://github.com/Sree1959GIT/DIS-OS/actions/runs/44084170494/job/134042125022) completed successfully, including locked setup, all mandatory gates and artifact upload. Each reported225 backend,22 frontend,1 contract-drift and54 browser tests, ending with the required PASS line. Hosted Node was24.22.2. [Job steps and selected observed logs](ci-results.json) are retained separately from local results. The conditional Linux OS-library installation is inapplicable on Windows, not a skipped validation gate.
+
+This closing documentation adds no application changes. Its final commit/run is reported after following that push to completion. Hosted setup does not complete founder fresh-machine or path-with-spaces acceptance.
