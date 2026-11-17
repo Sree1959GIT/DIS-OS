@@ -1,0 +1,37 @@
+{
+  "run_id": 44006102278,
+  "application_commit": "4b0b4a98470e5baa14056e0deb94aaeb6132bd06",
+  "run_url": "https://github.com/Sree1959GIT/DIS-OS/actions/runs/44006102278",
+  "linux_result": "success: all gates, 192 backend, 13 frontend, 1 contract drift and 40 browser tests",
+  "windows_result": "failure: 192 backend, 13 frontend and contract gates passed; 39 browser tests passed and 1 retained source/history case failed",
+  "all_eight_new_windows_fix_cases": "passed",
+  "failed_job": "https://github.com/Sree1959GIT/DIS-OS/actions/runs/44006102278/job/133781735935",
+  "artifact_id": 14295245186,
+  "diagnosis": "The retained test changed demo identity immediately after clicking Save source. The new-role case GET began before the source POST completed; its page had No sources yet. The old session's later refresh could not update the new role's state.",
+  "sanitized_trace_timing": [
+    {
+      "method": "POST",
+      "path": "/api/cases/{fictional-case}/sources",
+      "started_utc": "2026-11-17T02:55:22.703Z",
+      "duration_ms": 76.09,
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/cases/{fictional-case}",
+      "started_utc": "2026-11-17T02:55:22.728Z",
+      "duration_ms": 54.317,
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/cases/{fictional-case}",
+      "started_utc": "2026-11-17T02:55:22.792Z",
+      "duration_ms": 29.2,
+      "status": 200
+    }
+  ],
+  "correction": "Wait for the existing Saved UI before switching roles. Every assertion, timeout and zero-retry setting is retained. No additional application change.",
+  "targeted_after_synchronization": "2 passed, desktop/mobile; 24.3 seconds",
+  "raw_trace": "Inspected under ignored .cache only; this durable record excludes request headers and browser profiles."
+}

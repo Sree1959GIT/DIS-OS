@@ -1,6 +1,6 @@
 {
   "date": "2026-11-17 Asia/Calcutta",
-  "observed_at_utc": "2026-11-17T02:50:28.866901+00:00",
+  "observed_at_utc": "2026-11-17T03:06:20.092859+00:00",
   "recovery_baseline": "01a076f6d9a52962a17128565615c5b18ef765b8",
   "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check.ps1",
   "exit_code": 0,
@@ -39,7 +39,7 @@
     "PASS: PowerShell setup regression checks (five boundaries and native invocation).",
     "25 files already formatted",
     "Success: no issues found in 25 source files",
-    "============================ 192 passed in 36.14s =============================",
+    "============================ 192 passed in 32.90s =============================",
     "PASS: live OpenAPI matches committed schema.",
     "PASS: generated API client matches OpenAPI.",
     "\u2139 tests 1",
@@ -70,7 +70,7 @@
     },
     {
       "filename": "fix-valid-after-switch-desktop.png",
-      "sha256": "1a03cc8052944007d8023c5a16d1f3bda70b2eae9d1d9216b3ce964233712ed8"
+      "sha256": "03756ca21b62c1785693b7a079fdbbd4809e3f5a22105e52a1adb60ea9920964"
     },
     {
       "filename": "fix-late-201-desktop.png",
@@ -82,19 +82,19 @@
     },
     {
       "filename": "fix-support-zero-desktop.png",
-      "sha256": "3e938c02270c8a4949e524b7fb2a48a0f23194e1ea0b3c1c0b0480dcbf01af0b"
+      "sha256": "75bf694dc2b54ffb426929c8217768eb6549b6fda069cc6dfc23647ecb86e07b"
     },
     {
       "filename": "fix-support-one-negative-desktop.png",
-      "sha256": "ab36dd3e77c9e7c5a4b1eac7757e2a8f27a8fc3f1c5bd567ce4c336ed94a5f3a"
+      "sha256": "eafee004e95bbea248ea642fb28258430cb1e710957edf96c2c419847c50f604"
     },
     {
       "filename": "fix-support-zero-mobile.png",
-      "sha256": "5cf26257dc3f124fb74b26bd40d8a35ae906d6791d91ca67b9b20c3a1f4b1f82"
+      "sha256": "c21a5d5596c0ace2e88ceb761ea39f90c43ffdd7d47d2f11bc64970d2c0b8fa4"
     },
     {
       "filename": "fix-support-one-negative-mobile.png",
-      "sha256": "3bd1977377b829e27a75b87db63bcc08e39ed3ef045d66ce83097082c95ecb88"
+      "sha256": "e3811fed0ca8ab46a9cc1355e02153f8b5cd31914cdcd5d42c2625464a2b7f93"
     }
   ]
 }

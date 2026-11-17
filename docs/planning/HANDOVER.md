@@ -359,6 +359,8 @@ New evidence belongs in `docs/testing/evidence/sprint-2/acceptance-fixes-2026-11
 
 ### Founder recheck and limits
 
+Hosted follow-up: the first fix commit4b0b4a9 passed all Linux gates and all eight new Windows fix cases. Windows failed a retained Sprint1 history test (39/40) because the test changed roles before its source save completed. Artifact trace timing showed the new-role case read started25ms after the source POST began, before the76ms POST completed; the snapshot had no source. The test now explicitly waits for its existing Saved UI before role switching, preserving every assertion, timeout and zero-retry policy. Both targeted profiles passed, followed by a new complete local gate. No application behavior beyond F1/F2 changed. Final hosted results are recorded separately after observation.
+
 1. Preserve any demo information before intentionally restarting the API: all in-memory records/results/audit reset on restart. When ready, start updated services with the existing run scripts; use fictional inputs only.
 2. Prepare Monte Carlo with one Bernoulli variable low0/high100, coefficient1, probability0, samples100, seed0 and explicit assumptions. Save/run with a reason. Expect percentiles/mean **0** and support **[0,0]**. Inspect lineage for **1.1 / monte_carlo-1.1 / schema2.0**.
 3. Revise probability to1 and coefficient to−2 with a reason. Run: expect support and all sample values **−200**. Reopen the first result and reload; it must still retain the earlier inputs/output. Existing1.0 records retain their old version/outputs; append a1.1 rerun rather than expecting a historical repair. Mixed-variable mathematical examples are in MONTE_CARLO.md.

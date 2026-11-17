@@ -18,6 +18,8 @@ The real-browser regression triggers invalid beta-binomial validation, switches 
 
 ## Verification provenance
 
+The first hosted run for commit4b0b4a9 passed Linux and all eight new Windows fix cases, but Windows finished39/40 because a retained Sprint1 source/history test switched roles before its source save completed. The trace showed POST starting02:55:22.703Z and completing about76ms later, while the new-role case read had already started at02:55:22.728Z; the resulting page said “No sources yet.” The retained test now waits for its existing “Saved. The current version is shown below.” UI before changing role. All history assertions, the30-second timeout and zero retries remain. Both targeted profiles passed after synchronization. No application source was changed for this CI race. Wait for save confirmation before switching demo identities.
+
 Before the fix, the browser regression failed because the obsolete alert remained after switching engines. Ten new backend cases failed against the baseline: five on support values and five on the required new version identity. After correction, all 78 targeted backend tests and eight new desktop/mobile browser cases passed. The authoritative full-suite/environment results are in local-results.json; remote code-commit checks are separately recorded in ci-results.json after they complete.
 
 Fixed-state screenshots include p=0 support [0,0], p=1 with coefficient −2 support [−200,−200], Monte Carlo invalid/valid recovery and the completed delayed-response scenarios. The support workflow also revisits/reloads the earlier unchanged result, with a narrow 320px no-overflow check. The full gate retains existing keyboard/native-200% tests and every earlier scope/audit/synthetic-history regression.

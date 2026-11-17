@@ -284,6 +284,11 @@ test('preserves historical links on wording edits and audits an explicit current
     .getByLabel('Consent or permission reference')
     .fill('Fictional local acceptance');
   await sourceForm.getByRole('button', { name: 'Save source' }).click();
+  // Finish the visible save/refresh before changing identity: otherwise the
+  // new session can read the case before the source commit has completed.
+  await expect(sourceForm.getByRole('status')).toHaveText(
+    'Saved. The current version is shown below.',
+  );
   await page.getByLabel('Local demo session').selectOption('steward');
   const source = page.getByRole('article', {
     name: 'Synthetic retained source',
