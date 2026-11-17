@@ -357,9 +357,20 @@ Actual local environment: Windows NT10.0.26300.0, Windows PowerShell5.1.26100.98
 
 New evidence belongs in `docs/testing/evidence/sprint-2/acceptance-fixes-2026-11-17/`: README, local results, fixed-state screenshots and separately observed code-commit CI. Ignored `.cache/sprint2-fixes-final-gates.log`, Playwright reports/traces and hosted artifacts are supplemental. Independent support answers include p0/p1/interior, signed/zero coefficients, near-boundary positive probabilities, rare outcomes missed by the finite sample and a mixed independent sum with support[31,47]. These are mathematical tests, not real-world confidence or decision-accuracy evaluation.
 
-### Founder recheck and limits
+### Observed hosted CI after synchronization
 
 Hosted follow-up: the first fix commit4b0b4a9 passed all Linux gates and all eight new Windows fix cases. Windows failed a retained Sprint1 history test (39/40) because the test changed roles before its source save completed. Artifact trace timing showed the new-role case read started25ms after the source POST began, before the76ms POST completed; the snapshot had no source. The test now explicitly waits for its existing Saved UI before role switching, preserving every assertion, timeout and zero-retry policy. Both targeted profiles passed, followed by a new complete local gate. No application behavior beyond F1/F2 changed. Final hosted results are recorded separately after observation.
+
+Verified code/test commit **c28622a59aa5958ac646d71f38ae24bf7ea32452** (application fixes in parent **4b0b4a98470e5baa14056e0deb94aaeb6132bd06**) was pushed normally to the existing private origin/main. [Run44007814993](https://github.com/Sree1959GIT/DIS-OS/actions/runs/44007814993) completed successfully. Both hosted jobs performed locked setup, all mandatory checks and artifact upload, reporting **192 backend,13 frontend,1 contract-drift and40 browser tests** plus the final PASS line. Actual hosted versions: Python **3.14.10**, Node **24.22.2**.
+
+| Hosted job                                                                                                  | Observed result                                                                |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| [Windows / windows-latest](https://github.com/Sree1959GIT/DIS-OS/actions/runs/44007814993/job/133787269628) | Success: all40 browser cases, including the synchronized retained history test |
+| [Linux / ubuntu-latest](https://github.com/Sree1959GIT/DIS-OS/actions/runs/44007814993/job/133787269829)    | Success: all required gates and browser cases                                  |
+
+`acceptance-fixes-2026-11-17/ci-results.json` retains job steps and selected observed logs; `ci-race.json` retains the earlier failure/diagnosis. The Linux-only OS-library install is inapplicable on Windows, not a skipped validation gate. Existing action-runtime notices remain. Hosted setup success is separate from founder fresh-machine/path-with-spaces acceptance. This closing documentation changes no application code; its final commit/CI is reported separately after following it to completion. Both confirmed findings are engineering-resolved; founder acceptance remains separate. Stop before Sprint3.
+
+### Founder recheck and limits
 
 1. Preserve any demo information before intentionally restarting the API: all in-memory records/results/audit reset on restart. When ready, start updated services with the existing run scripts; use fictional inputs only.
 2. Prepare Monte Carlo with one Bernoulli variable low0/high100, coefficient1, probability0, samples100, seed0 and explicit assumptions. Save/run with a reason. Expect percentiles/mean **0** and support **[0,0]**. Inspect lineage for **1.1 / monte_carlo-1.1 / schema2.0**.
