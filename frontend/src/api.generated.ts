@@ -174,6 +174,144 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/cases/{case_id}/council/registry': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Registry */
+    get: operations['registry_api_cases__case_id__council_registry_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/council/runs': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Runs */
+    get: operations['runs_api_cases__case_id__council_runs_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/council/runs/{run_id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Run */
+    get: operations['run_api_cases__case_id__council_runs__run_id__get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/council/runs/{run_id}/cancel': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Cancel */
+    post: operations['cancel_api_cases__case_id__council_runs__run_id__cancel_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/council/runs/{run_id}/events': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Events */
+    get: operations['events_api_cases__case_id__council_runs__run_id__events_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/council/teams': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Teams */
+    get: operations['teams_api_cases__case_id__council_teams_get'];
+    put?: never;
+    /** Propose */
+    post: operations['propose_api_cases__case_id__council_teams_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/council/teams/{team_id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Team */
+    get: operations['team_api_cases__case_id__council_teams__team_id__get'];
+    /** Revise */
+    put: operations['revise_api_cases__case_id__council_teams__team_id__put'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/council/teams/{team_id}/runs': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Start */
+    post: operations['start_api_cases__case_id__council_teams__team_id__runs_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/cases/{case_id}/excerpts': {
     parameters: {
       query?: never;
@@ -407,7 +545,15 @@ export interface components {
       | 'quantitative_input_created'
       | 'quantitative_input_revised'
       | 'calculation_run'
-      | 'calculation_read';
+      | 'calculation_read'
+      | 'council_team_proposed'
+      | 'council_team_revised'
+      | 'council_run_started'
+      | 'council_run_read'
+      | 'council_run_cancelled'
+      | 'specialist_attempt'
+      | 'council_verified'
+      | 'council_run_finished';
     /** AuditEvent */
     AuditEvent: {
       action: components['schemas']['AuditAction'];
@@ -440,7 +586,8 @@ export interface components {
        * @default business-1.0
        * @enum {string}
        */
-      policy_version: 'business-1.0' | 'business-1.1' | 'business-1.2';
+      policy_version:
+        'business-1.0' | 'business-1.1' | 'business-1.2' | 'business-1.3';
       /** Previous Version */
       previous_version?: number | null;
       /** Reason */
@@ -499,6 +646,18 @@ export interface components {
       successes?: number | null;
       /** Trials */
       trials?: number | null;
+    };
+    /** CalculationCitation */
+    CalculationCitation: {
+      calculation?: components['schemas']['EvidenceReference'] | null;
+      /** Id */
+      id: string;
+      /** Metric */
+      metric: string;
+      /** Unit */
+      unit: string;
+      /** Value */
+      value: string;
     };
     /** CalculationResult */
     CalculationResult: {
@@ -606,6 +765,13 @@ export interface components {
       metrics: components['schemas']['Metric'][];
       /** Title */
       title: string;
+    };
+    /** CancelCouncil */
+    CancelCouncil: {
+      /** Expected Control Version */
+      expected_control_version: number;
+      /** Reason */
+      reason: string;
     };
     /** CaseApproval */
     CaseApproval: {
@@ -1003,6 +1169,257 @@ export interface components {
        */
       workspace_id: string;
     };
+    /** CouncilEvent */
+    CouncilEvent: {
+      /**
+       * Audit Event Id
+       * Format: uuid
+       */
+      audit_event_id: string;
+      /** Message */
+      message: string;
+      /**
+       * Occurred At
+       * Format: date-time
+       */
+      occurred_at: string;
+      /** Sequence */
+      sequence: number;
+      specialist?: components['schemas']['Specialist'] | null;
+      /** Status */
+      status: string;
+    };
+    /** CouncilNote */
+    CouncilNote: {
+      /** Id */
+      id: string;
+      /**
+       * Template
+       * @enum {string}
+       */
+      template:
+        | 'evidence_gap'
+        | 'calculation_gap'
+        | 'model_limits'
+        | 'shared_inputs'
+        | 'review_provenance'
+        | 'test_assumptions'
+        | 'compare_options'
+        | 'team_incomplete';
+    };
+    /** CouncilRegistry */
+    CouncilRegistry: {
+      /**
+       * Accounting
+       * @default Simulated units: ceil(UTF-8 bytes / 4); simulated cost only. External spend is zero.
+       */
+      accounting: string;
+      /** Definitions */
+      definitions: components['schemas']['SpecialistDefinition'][];
+      /**
+       * Global Concurrency
+       * @default 2
+       * @constant
+       */
+      global_concurrency: 2;
+      /**
+       * Live Configured
+       * @default false
+       * @constant
+       */
+      live_configured: false;
+      /**
+       * Max Active Runs
+       * @default 2
+       * @constant
+       */
+      max_active_runs: 2;
+      /**
+       * Provider
+       * @default deterministic_simulator
+       * @constant
+       */
+      provider: 'deterministic_simulator';
+      /**
+       * Version
+       * @default 1.0
+       * @constant
+       */
+      version: '1.0';
+    };
+    /** CouncilRun */
+    CouncilRun: {
+      /** Activities */
+      activities: components['schemas']['RoleActivity'][];
+      /**
+       * Actor Id
+       * Format: uuid
+       */
+      actor_id: string;
+      advisor?: components['schemas']['SpecialistOutput'] | null;
+      /**
+       * Authority
+       * @default unverified
+       * @constant
+       */
+      authority: 'unverified';
+      /**
+       * Case Id
+       * Format: uuid
+       */
+      case_id: string;
+      /**
+       * Consent Basis
+       * @default synthetic_demo
+       * @constant
+       */
+      consent_basis: 'synthetic_demo';
+      /**
+       * Context Domain
+       * @default risk_dissent
+       * @constant
+       */
+      context_domain: 'risk_dissent';
+      /**
+       * Control Version
+       * @default 1
+       */
+      control_version: number;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Events
+       * @default []
+       */
+      events: components['schemas']['CouncilEvent'][];
+      /**
+       * External Cost Microusd
+       * @default 0
+       * @constant
+       */
+      external_cost_microusd: 0;
+      /**
+       * Factual Support Eligible
+       * @default false
+       * @constant
+       */
+      factual_support_eligible: false;
+      /** Finished At */
+      finished_at?: string | null;
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /**
+       * Live Provider Verified
+       * @default false
+       * @constant
+       */
+      live_provider_verified: false;
+      /**
+       * Outputs
+       * @default []
+       */
+      outputs: components['schemas']['SpecialistOutput'][];
+      /** Previous Run Id */
+      previous_run_id?: string | null;
+      /**
+       * Provider
+       * @default deterministic_simulator
+       * @constant
+       */
+      provider: 'deterministic_simulator';
+      /** Reason */
+      reason: string;
+      /**
+       * Retention Basis
+       * @default Process-local fictional demonstration; reset on restart
+       * @constant
+       */
+      retention_basis: 'Process-local fictional demonstration; reset on restart';
+      /**
+       * Schema Version
+       * @default 3.0
+       * @constant
+       */
+      schema_version: '3.0';
+      /**
+       * Simulated
+       * @default true
+       * @constant
+       */
+      simulated: true;
+      /**
+       * Simulated Cost Microusd
+       * @default 0
+       */
+      simulated_cost_microusd: number;
+      /**
+       * Status
+       * @default queued
+       * @enum {string}
+       */
+      status:
+        | 'queued'
+        | 'running'
+        | 'completed'
+        | 'partial'
+        | 'blocked'
+        | 'failed'
+        | 'cancelled'
+        | 'timed_out'
+        | 'budget_exhausted';
+      team: components['schemas']['TeamPlan'];
+      /**
+       * Tenant Id
+       * Format: uuid
+       */
+      tenant_id: string;
+      /**
+       * Token Units
+       * @default 0
+       */
+      token_units: number;
+      verification?: components['schemas']['VerificationReport'] | null;
+      /**
+       * Version
+       * @default 1
+       */
+      version: number;
+      /**
+       * Workspace Id
+       * Format: uuid
+       */
+      workspace_id: string;
+    };
+    /** CouncilRunView */
+    CouncilRunView: {
+      current_verification?: components['schemas']['VerificationReport'] | null;
+      /** Disclosure Allowed */
+      disclosure_allowed: boolean;
+      /** Notice */
+      notice: string;
+      run: components['schemas']['CouncilRun'];
+    };
+    /** CouncilSnapshot */
+    CouncilSnapshot: {
+      /** Calculations */
+      calculations: components['schemas']['CalculationResult'][];
+      /**
+       * Captured At
+       * Format: date-time
+       */
+      captured_at: string;
+      case: components['schemas']['DecisionCase'];
+      /** Evidence */
+      evidence: components['schemas']['LinkedEvidenceView'][];
+      /** User Assumptions */
+      user_assumptions: components['schemas']['CaseClaim'][];
+    };
     /** Criterion */
     Criterion: {
       /** Name */
@@ -1132,6 +1549,31 @@ export interface components {
       /** Title */
       title: string;
     };
+    /** ExplicitAssumption */
+    ExplicitAssumption: {
+      /** Id */
+      id: string;
+      /**
+       * Label
+       * @constant
+       */
+      label: 'explicit_assumption';
+      /** Text */
+      text: string;
+      user_claim?: components['schemas']['EvidenceReference'] | null;
+    };
+    /** FactualClaim */
+    FactualClaim: {
+      /**
+       * Citations
+       * @default []
+       */
+      citations: components['schemas']['EvidenceReference'][];
+      /** Id */
+      id: string;
+      /** Statement */
+      statement: string;
+    };
     /** Freshness */
     Freshness: {
       /**
@@ -1195,6 +1637,29 @@ export interface components {
       context: components['schemas']['Units'];
       /** Value */
       value: string;
+    };
+    /** MemberLimits */
+    MemberLimits: {
+      /**
+       * Cost Microusd
+       * @default 4096
+       */
+      cost_microusd: number;
+      /**
+       * Retries
+       * @default 1
+       */
+      retries: number;
+      /**
+       * Timeout Ms
+       * @default 1000
+       */
+      timeout_ms: number;
+      /**
+       * Token Units
+       * @default 4096
+       */
+      token_units: number;
     };
     /** MemoryUpdate */
     MemoryUpdate: {
@@ -1264,6 +1729,25 @@ export interface components {
       seed: number;
       /** Variables */
       variables: components['schemas']['RandomVariable'][];
+    };
+    /** ProposalInput */
+    ProposalInput: {
+      /**
+       * Calculations
+       * @default []
+       */
+      calculations: components['schemas']['EvidenceReference'][];
+      /**
+       * Evidence
+       * @default []
+       */
+      evidence: components['schemas']['EvidenceReference'][];
+      /** Expected Case Version */
+      expected_case_version: number;
+      /** Previous Run Id */
+      previous_run_id?: string | null;
+      /** Reason */
+      reason: string;
     };
     /** QuantInputData */
     'QuantInputData-Input': {
@@ -1507,6 +1991,68 @@ export interface components {
      * @enum {string}
      */
     Role: 'viewer' | 'analyst' | 'steward' | 'auditor';
+    /** RoleActivity */
+    RoleActivity: {
+      /**
+       * Attempts
+       * @default 0
+       */
+      attempts: number;
+      /**
+       * Cost Microusd
+       * @default 0
+       */
+      cost_microusd: number;
+      /**
+       * Message
+       * @default Waiting for its bounded turn
+       */
+      message: string;
+      specialist: components['schemas']['Specialist'];
+      /**
+       * Status
+       * @default queued
+       * @enum {string}
+       */
+      status:
+        | 'queued'
+        | 'running'
+        | 'retrying'
+        | 'completed'
+        | 'failed'
+        | 'timed_out'
+        | 'budget_exhausted'
+        | 'cancelled'
+        | 'blocked';
+      /**
+       * Token Units
+       * @default 0
+       */
+      token_units: number;
+    };
+    /** RunLimits */
+    RunLimits: {
+      /**
+       * Concurrency
+       * @default 2
+       */
+      concurrency: number;
+      /**
+       * Cost Microusd
+       * @default 40000
+       */
+      cost_microusd: number;
+      /**
+       * Duration Ms
+       * @default 10000
+       */
+      duration_ms: number;
+      /**
+       * Token Units
+       * @default 32768
+       */
+      token_units: number;
+    };
     /** ScoredOption */
     ScoredOption: {
       /** Name */
@@ -1554,6 +2100,247 @@ export interface components {
      * @enum {string}
      */
     SourceKind: 'human' | 'synthetic' | 'research' | 'agent';
+    /**
+     * Specialist
+     * @enum {string}
+     */
+    Specialist:
+      | 'evidence_librarian'
+      | 'quantitative_analyst'
+      | 'business_analyst'
+      | 'risk_advocate'
+      | 'decision_planner'
+      | 'verifier'
+      | 'advisor';
+    /** SpecialistDefinition */
+    SpecialistDefinition: {
+      /** Domains */
+      domains: components['schemas']['ContextDomain'][];
+      /**
+       * Failure Policy
+       * @enum {string}
+       */
+      failure_policy: 'stop' | 'continue_partial';
+      id: components['schemas']['Specialist'];
+      /**
+       * @default {
+       *       "cost_microusd": 4096,
+       *       "retries": 1,
+       *       "timeout_ms": 1000,
+       *       "token_units": 4096
+       *     }
+       */
+      limits: components['schemas']['MemberLimits'];
+      /** Name */
+      name: string;
+      /** Purpose */
+      purpose: string;
+      /** Required */
+      required: boolean;
+      /** Tools */
+      tools: components['schemas']['Tool'][];
+      /**
+       * Version
+       * @default 1.0
+       * @constant
+       */
+      version: '1.0';
+    };
+    /** SpecialistOutput */
+    SpecialistOutput: {
+      /**
+       * Assumptions
+       * @default []
+       */
+      assumptions: components['schemas']['ExplicitAssumption'][];
+      /**
+       * Calculations
+       * @default []
+       */
+      calculations: components['schemas']['CalculationCitation'][];
+      /**
+       * Claims
+       * @default []
+       */
+      claims: components['schemas']['FactualClaim'][];
+      /**
+       * Counterarguments
+       * @default []
+       */
+      counterarguments: components['schemas']['CouncilNote'][];
+      /**
+       * Explanation
+       * @default simulated_structured_review
+       * @constant
+       */
+      explanation: 'simulated_structured_review';
+      /**
+       * Next Actions
+       * @default []
+       */
+      next_actions: components['schemas']['CouncilNote'][];
+      /**
+       * Registry Version
+       * @default 1.0
+       * @constant
+       */
+      registry_version: '1.0';
+      /**
+       * Schema Version
+       * @default 1.0
+       * @constant
+       */
+      schema_version: '1.0';
+      specialist: components['schemas']['Specialist'];
+      /**
+       * Uncertainties
+       * @default []
+       */
+      uncertainties: components['schemas']['CouncilNote'][];
+    };
+    /** StartCouncil */
+    StartCouncil: {
+      /**
+       * Approved
+       * @constant
+       */
+      approved: true;
+      /** Expected Team Version */
+      expected_team_version: number;
+      /**
+       * Idempotency Key
+       * Format: uuid
+       */
+      idempotency_key: string;
+      /** Reason */
+      reason: string;
+    };
+    /** TeamMember */
+    TeamMember: {
+      /**
+       * Focus
+       * @default Review the selected fictional scenario within this role's limits
+       */
+      focus: string;
+      /**
+       * @default {
+       *       "cost_microusd": 4096,
+       *       "retries": 1,
+       *       "timeout_ms": 1000,
+       *       "token_units": 4096
+       *     }
+       */
+      limits: components['schemas']['MemberLimits'];
+      /**
+       * Registry Version
+       * @default 1.0
+       * @constant
+       */
+      registry_version: '1.0';
+      /**
+       * Simulation
+       * @default normal
+       * @enum {string}
+       */
+      simulation:
+        | 'normal'
+        | 'slow'
+        | 'fail'
+        | 'transient_once'
+        | 'timeout'
+        | 'budget_exhausted'
+        | 'unsupported_claim'
+        | 'forged_citation'
+        | 'synthetic_claim'
+        | 'unlabeled_assumption'
+        | 'unlineaged_number'
+        | 'prompt_injection'
+        | 'advisor_reintroduction';
+      specialist: components['schemas']['Specialist'];
+    };
+    /** TeamPlan */
+    TeamPlan: {
+      /**
+       * Audit Event Id
+       * Format: uuid
+       */
+      audit_event_id: string;
+      /**
+       * Case Id
+       * Format: uuid
+       */
+      case_id: string;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /**
+       * @default {
+       *       "concurrency": 2,
+       *       "cost_microusd": 40000,
+       *       "duration_ms": 10000,
+       *       "token_units": 32768
+       *     }
+       */
+      limits: components['schemas']['RunLimits'];
+      /** Members */
+      members: components['schemas']['TeamMember'][];
+      /**
+       * Owner Id
+       * Format: uuid
+       */
+      owner_id: string;
+      /** Previous Run Id */
+      previous_run_id?: string | null;
+      /** Reason */
+      reason: string;
+      /**
+       * Registry Version
+       * @default 1.0
+       * @constant
+       */
+      registry_version: '1.0';
+      /**
+       * Schema Version
+       * @default 3.0
+       * @constant
+       */
+      schema_version: '3.0';
+      snapshot: components['schemas']['CouncilSnapshot'];
+      /**
+       * Tenant Id
+       * Format: uuid
+       */
+      tenant_id: string;
+      /** Version */
+      version: number;
+      /**
+       * Workspace Id
+       * Format: uuid
+       */
+      workspace_id: string;
+    };
+    /** TeamUpdate */
+    TeamUpdate: {
+      /** Expected Version */
+      expected_version: number;
+      limits: components['schemas']['RunLimits'];
+      /** Members */
+      members: components['schemas']['TeamMember'][];
+      /** Reason */
+      reason: string;
+    };
+    /**
+     * Tool
+     * @enum {string}
+     */
+    Tool: 'read_case' | 'read_selected_evidence' | 'read_selected_calculations';
     /** TransitionInput */
     TransitionInput: {
       /** Expected Version */
@@ -1622,6 +2409,48 @@ export interface components {
       msg: string;
       /** Error Type */
       type: string;
+    };
+    /** VerificationIssue */
+    VerificationIssue: {
+      /**
+       * Code
+       * @enum {string}
+       */
+      code:
+        | 'invalid_contract'
+        | 'unsupported_claim'
+        | 'forged_citation'
+        | 'ineligible_evidence'
+        | 'unlabeled_assumption'
+        | 'unlineaged_number'
+        | 'advisor_reintroduction'
+        | 'scope_denied';
+      /** Item Id */
+      item_id?: string | null;
+      /** Message */
+      message: string;
+      specialist: components['schemas']['Specialist'];
+    };
+    /** VerificationReport */
+    VerificationReport: {
+      /**
+       * Checked At
+       * Format: date-time
+       */
+      checked_at: string;
+      /**
+       * Issues
+       * @default []
+       */
+      issues: components['schemas']['VerificationIssue'][];
+      /** Passed */
+      passed: boolean;
+      /**
+       * Policy Version
+       * @default business-1.3
+       * @constant
+       */
+      policy_version: 'business-1.3';
     };
     /** VersionResponse */
     VersionResponse: {
@@ -2558,6 +3387,702 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['LinkedEvidenceView'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  registry_api_cases__case_id__council_registry_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CouncilRegistry'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  runs_api_cases__case_id__council_runs_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CouncilRunView'][];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  run_api_cases__case_id__council_runs__run_id__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+        run_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CouncilRunView'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  cancel_api_cases__case_id__council_runs__run_id__cancel_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+        run_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CancelCouncil'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CouncilRunView'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  events_api_cases__case_id__council_runs__run_id__events_get: {
+    parameters: {
+      query?: {
+        after?: number;
+      };
+      header?: never;
+      path: {
+        case_id: string;
+        run_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CouncilEvent'][];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  teams_api_cases__case_id__council_teams_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TeamPlan'][];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  propose_api_cases__case_id__council_teams_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ProposalInput'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TeamPlan'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  team_api_cases__case_id__council_teams__team_id__get: {
+    parameters: {
+      query?: {
+        version?: number | null;
+      };
+      header?: never;
+      path: {
+        case_id: string;
+        team_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TeamPlan'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  revise_api_cases__case_id__council_teams__team_id__put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+        team_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['TeamUpdate'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TeamPlan'];
+        };
+      };
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  start_api_cases__case_id__council_teams__team_id__runs_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+        team_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['StartCouncil'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      202: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CouncilRunView'];
         };
       };
       /** @description Unauthorized */

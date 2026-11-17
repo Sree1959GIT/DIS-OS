@@ -1,4 +1,8 @@
-# Business policy — business-1.2 (Sprint 2)
+# Business policy — business-1.3 (Sprint 3)
+
+Council analyst/steward permissions are limited to propose/revise teams, approve exact snapshots, cancel further work and explicitly amend a terminal run. Viewer/auditor may only inspect permitted teams/runs/events/output. Case audit remains steward/auditor. No role bypasses current or historical scope/ACL checks. Registered context domains and read tools also constrain output certification; an evidence-less role cannot certify factual evidence, and a non-quantitative role cannot certify numeric metrics. All runs remain synthetic/unverified and no authority or production identity permission is added. See `docs/architecture/SPECIALIST_REGISTRY.md`.
+
+## Retained Sprint 2 quantitative policy
 
 Sprint 2 adds only the four bounded quantitative families documented in docs/models/. Numeric inputs are explicitly acknowledged conditional assumptions, not automatic extraction or verified facts. Analyst/steward may prepare/revise inputs and run an exact authorized revision; Viewer/Auditor may inspect authorized inputs/results/history only. All prior case/evidence read, review and audit permissions below remain unchanged. There is no admin or role bypass.
 

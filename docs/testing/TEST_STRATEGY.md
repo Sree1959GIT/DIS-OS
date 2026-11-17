@@ -62,3 +62,9 @@ Reconciliation regressions reject each independent synthetic provenance marker e
 CI runs the same scripts on Windows/Linux with Python 3.14/Node 24, saving browser evidence. No retries/skips/weakened assertions. Every defect requires a regression test. The existing private DIS-OS remote runs this workflow on pushes; HANDOVER records actual run links and results.
 
 Follow HANDOVER for human Windows, keyboard, screen-reader, zoom and error recovery acceptance. Axe is not proof of full WCAG conformance.
+
+## Sprint 3 council checks
+
+`backend/tests/test_council.py` covers exact snapshots/metric lineage, case/evidence revision preservation, approved team versions, idempotency/conflicts, cross-tenant/workspace/case and restricted history denials, isolated genuine evidence/freshness withholding, forged/synthetic/unsupported claims, missing labels, unlineaged numbers, injected tool fields and Advisor reintroduction. It checks initial Risk ordering, registered tool denial, parallel bounds, transient retries, partial failures, budgets/deadlines, cancellation/capacity and late responses. No live calls are needed.
+
+`frontend/tests/council.spec.ts` covers proposals, role edit/removal, approval, progress/server verification, reload/history, Viewer controls, injection blocking, cancellation and amended reruns. Keyboard, axe, 320px overflow and native Chromium 200% zoom run on isolated servers18000/15173 with reuse refused. These are automated browser checks, not human screen-reader acceptance. Run all prior/new gates with `scripts/check.ps1`; generate API/client together. Durable evidence is under `docs/testing/evidence/sprint-3/`.

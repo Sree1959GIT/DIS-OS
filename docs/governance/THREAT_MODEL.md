@@ -43,3 +43,17 @@ Assets: scoped metadata, roles, authority/freshness, audit integrity and future 
 No runtime external calls, generation, export, research or autonomous actions exist. New capabilities need threat review. Anonymous failures lack a tenant identity and do not create tenant audit events; future security logging must avoid tokens/content.
 
 Production blockers: real identity, durable scoped storage, retention/deletion, transactionally durable audit, rate limits, production transport/headers, recovery and security review. This is a local foundation, not a deployment. Human privacy/accessibility acceptance remains a founder gate.
+
+## Sprint 3 council additions
+
+| Threat                                           | Control                                                                                                                                 | Remaining limit                                                         |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Source/focus/output injection                    | Inert escaped text, registered read-only tools, strict output and finite notes; no shell/network/promotion dispatch                     | No general semantic entailment or live-provider security claim          |
+| Forged/stale/synthetic facts or invented numbers | Exact selected references/metrics plus existing access/authority/approval/freshness policy; independent server boundary                 | No real-world truth or accuracy guarantee                               |
+| Advisor launders blocked output                  | Invalid candidate stops Advisor; only exact verified items permitted, verified again                                                    | Template simulation only                                                |
+| Cross-scope or historical leakage                | Server identity and current/historical case/record/claim-link ACLs at inputs/tools/runs/events/history, concealed IDs                   | Public demo sessions are not production identity                        |
+| Duplicates, concurrent edits, late responses     | Expected versions, scoped UUID idempotency, single approval consumption, frozen snapshots, terminal write refusal, browser abort guards | Cancellation is not rollback or a remote-provider guarantee             |
+| Exhaustion/stalled roles                         | Two active runs/two attempts globally, deadlines, conservative simulated reservation, one transient retry, finite context/history caps  | Audit reads still grow until restart; no hostile-client rate protection |
+| Audit/content mismatch                           | Council→quantitative→case→audit lock order, append-before-resource binding, retained team versions and terminal history                 | No durability/crash recovery/external tamper proof                      |
+
+Live SDKs, credentials, consent/redaction, real pricing/token enforcement, model evaluation and remote cancellation remain unconfigured/unverified. Human screen-reader and founder fresh-machine/path-with-spaces/manual zoom acceptance remain independent from browser/axe evidence.

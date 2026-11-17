@@ -1,4 +1,8 @@
-# DIS-OS Sprint 0 handover
+# DIS-OS handover
+
+Current milestone: Sprint 3 bounded simulated council. The latest implementation, acceptance evidence, limitations and Windows recheck steps are in the final Sprint 3 section below. Earlier sections preserve historical sprint evidence; their then-current status is not the current project status. Sprint 4 is not authorized. Human/environment acceptance remains separate.
+
+## Historical Sprint 0 handover
 
 Date: 2026-11-13 (Asia/Calcutta). Status: Sprint 0 implementation complete; all local automated gates passed; founder acceptance pending. No prior HANDOVER existed. Sprint 1 has not started.
 
@@ -379,3 +383,40 @@ Verified code/test commit **c28622a59aa5958ac646d71f38ae24bf7ea32452** (applicat
 5. Run the full check command above with18000/15173 free; expect192 backend,13 frontend,1 contract-drift and40 browser tests plus final PASS. Recheck keyboard/narrow/zoom independently if signing off manually.
 
 Limits remain public demo identity, loopback-only in-memory snapshots/audit, synthetic-only data and restart reset. Human screen reader, founder fresh-machine, path-with-spaces and manual accessibility/zoom sign-off remain unverified. Browser/axe results do not establish human acceptance. No optional UI improvements, production infrastructure, new models, promotion, research, synthesis or Sprint 3 capability was added. Stop before Sprint 3.
+
+## Sprint 3 implementation and acceptance — 17 November 2026
+
+Recovery baseline **00fee0c05fcbca791a4fd160e8ec8222ce99ebf8** was HEAD/main at a clean start and remains in history. Only DIS-OS was changed; no unrelated changes, founder listeners on8000/5173 or reference-folder activity were present. All tests used isolated servers18000/15173 with reuse refused. Existing locked dependencies and process-local Node24 were reused; no SDK, provider credentials, system installation, live external call or production deployment was added.
+
+Implemented registry1.0, team/run schema3.0, provider output1.0 and business-1.3 server verification. Seven roles include mandatory Risk, Verifier and Advisor plus editable/removable preparation roles. The browser proposes teams with exact selected snapshots, explains roles/capabilities, saves bounded team revisions, requires approval/reason, shows progress/failures, cancels further work, inspects scoped history and explicitly links amended reruns. Snapshot case/evidence/source/calculation/input/assumption versions never silently advance. Team/control expected versions and scoped idempotency prevent duplicate acceptance. Terminal events/history are immutable, with audit binding enforced in the adapter.
+
+Risk forms initial dissent before peer conclusions; shared simulator/inputs are not statistical independence. Registered tools are internal read-only scoped capabilities. The server independently validates exact eligible quotations, explicit assumptions and saved calculation metrics, rejects raw/stale/synthetic/forged support, unlineaged numbers, injected fields and Advisor reintroduction, and rechecks historical disclosure. No specialist can upgrade authority or automatically promote evidence. All council records remain synthetic/unverified and ineligible as factual support.
+
+Exact limits/failure policies and contracts are in `docs/architecture/SPECIALIST_REGISTRY.md`; design choice ADR0007; model card `docs/models/COUNCIL_SIMULATOR.md`. Default run bounds: two global attempts/two active runs, 10s run deadline, 1s role deadline, one transient retry, 32768 simulated units and40000 simulated micro-USD. Full per-attempt allowances are reserved conservatively; external spend is zero. Optional operational failure permits labelled partial output only if mandatory checks pass; any invalid candidate blocks Advisor. Cancellation prevents later output acceptance, does not undo accepted audit/proposal writes, and is best effort for in-flight work. The simulator cooperates; no remote-provider cancellation claim is made.
+
+### Verification status
+
+Targeted council checks and the complete local gate results are recorded in `docs/testing/evidence/sprint-3/README.md` after execution. Browser/axe checks are automated acceptance, not human screen-reader acceptance. Windows/Linux CI must be followed separately after the implementation push; exact links/results are recorded with the closing evidence. No unperformed check is accepted by inference from test counts.
+
+### Founder Windows acceptance
+
+1. Use fictional data only. Preserve any information before intentionally restarting your API: all cases, inputs, results, council runs and audit reset. When ready, run existing API/web scripts from `C:\DIS-OS`; this work never restarts founder services.
+2. As Analyst, create a fictional Stay/Expand case with a budget constraint. Add a manual synthetic source/excerpt; optionally save/run a quantitative example. In Specialist council, explicitly select the excerpt version and saved calculation, enter a proposal reason and propose the team.
+3. Inspect exact captured inputs and role explanations. Remove/re-add an optional role, edit focus or lower a bound, enter an edit reason and save. Risk/Verifier/Advisor remain mandatory. Check approval, enter an execution reason and run. Expect bounded progress, server verification, separated assumptions/calculation references/uncertainties/counterarguments/actions and a visibly simulated Advisor. Synthetic evidence must yield no supported factual claim.
+4. Inspect run events and exact snapshot/source/calculation/input versions. Reload and reopen the saved run. Newer source/case/input versions must not replace these snapshots.
+5. Propose an explicit amendment. Set optional Librarian simulation to synthetic_claim with a selected synthetic excerpt, save and approve. Expect blocked verification and no Advisor. A different amendment with optional Business Analyst fail should be partial and clearly incomplete, not a complete recommendation.
+6. On a new amendment, set Risk simulation slow, save/approve and cancel with a reason while running. Expect cancelled state, retained earlier events and no later released output. A new run needs a new explicit amendment/approval. Switch to Viewer: permitted history is readable and write/approval/cancel controls are absent.
+7. Tab/Enter through proposal, role controls, approval, history and snapshot disclosure. Inspect320px and native200% zoom. Automated checks passed only where the evidence says so; founder manual zoom/sign-off, human screen-reader, fresh-machine and path-with-spaces checks remain outstanding.
+8. With18000/15173 free, use Node24 and run `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check.ps1`; every required gate must run, with the final PASS line.
+
+### Limits and provider readiness
+
+Configured/simulated: deterministic fixed templates, exact saved assumptions/metrics, failure injection and bounded orchestration. Browser-tested: approved teams, verified/blocked runs, cancellation/amendment, history/lineage, Viewer, keyboard,320px,axe and native200% zoom. Live-provider verified: **none**. Focus text is retained but the simulator does not reason about arbitrary instructions. Free-form synthesis/semantic entailment, real token pricing, provider consent/redaction/credentials, live cancellation and operational evaluation remain unconfigured and require a separate approved integration. Public demo identity and process-local audit/storage are not production protection or durability. No accuracy improvement is claimed. Human screen reader, founder fresh-machine/path-with-spaces and manual accessibility/zoom sign-off remain unresolved. Stop before Sprint4.
+
+### Actual Sprint 3 local closure evidence
+
+Final complete `scripts/check.ps1` invocation exited0 with **214 backend**, **13 frontend unit**, **1 temporary contract-drift negative** and **46 desktop/mobile browser tests**; format, lint, strict typing, live OpenAPI/client synchronization, PowerShell setup boundaries and production build passed. Final line: **PASS: all required DIS-OS gates completed.** No required assertion, gate, timeout or earlier regression was weakened, disabled or skipped; browser workers2 and retries0 remain unchanged. The drift-negative check intentionally rejects an incompatible temporary schema and verifies the intended files are restored.
+
+Environment actually checked: Windows NT10.0.26300.0, gate Windows PowerShell5.1.26100.9818 (automation host7.6.9), Python3.14.7, uv0.11.31, process-local Node24.22.3/npm11.6.2, Playwright1.65.0/Chromium158.0.8127.18. Existing locked installs were reused, with no system-wide change. NO_COLOR/FORCE_COLOR notices were not suppressed. Founder fresh-machine/path-with-spaces setup and live providers were not tested. Automated native zoom is not founder manual acceptance.
+
+All22 targeted council regressions passed. Six new desktop/mobile browser cases verify Tab/Space/Enter proposal/edit/approval, team edits, verification, cancellation/amendment, exact case/excerpt/source/calculation versions after revisions, Viewer, history, axe,320px and native200%. Visual inspection found a history label stuck on queued after completion; polling now updates the history entry before teardown. A regression requires the completed history label and read-only consumed-team controls. Per-role reservations now conserve aggregate usage including retries, with explicit assertions; cancellation signals on the event loop. Durable screenshots, measured zoom JSON, runtime/count manifest and full final gate transcript are in `docs/testing/evidence/sprint-3/`. CI is followed after the implementation push and recorded separately below.

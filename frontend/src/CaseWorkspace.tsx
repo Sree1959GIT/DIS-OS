@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { CouncilWorkspace } from './CouncilWorkspace';
 import { QuantitativeWorkspace } from './QuantitativeWorkspace';
 import {
   EvidencePicker,
@@ -750,6 +751,7 @@ function CaseSession({ role }: { role: Role }) {
                   </details>
                 )}
                 <QuantitativeWorkspace workspace={current} role={role} />
+                <CouncilWorkspace workspace={current} role={role} />
                 <section className="section" aria-label="Sources and evidence">
                   <h2>Sources & evidence</h2>
                   <p className="hint">
@@ -1076,7 +1078,7 @@ export function CaseWorkspace() {
     <>
       <div className="section-heading">
         <div>
-          <p className="eyebrow">BUSINESS DECISIONS · SPRINT 2</p>
+          <p className="eyebrow">BUSINESS DECISIONS · SPRINT 3</p>
           <h1>Decision cases</h1>
         </div>
         <label className="session-picker">

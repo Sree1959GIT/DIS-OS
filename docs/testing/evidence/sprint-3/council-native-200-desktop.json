@@ -1,0 +1,11 @@
+{
+  "factor": 2,
+  "geometry": {
+    "width": 640,
+    "height": 450,
+    "dpr": 2,
+    "scrollWidth": 640
+  },
+  "axe_violations": [],
+  "acceptance": "Automated browser acceptance; not human screen-reader testing"
+}

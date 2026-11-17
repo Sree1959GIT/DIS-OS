@@ -77,3 +77,7 @@ Before making Decision Memory the default, run a blinded comparison against the 
 - No material decline in task completion time or user comprehension
 - No tenant, authorization, or audit regression
 - Identical deterministic results for identical inputs and seeds
+
+## Sprint 3 implemented boundary — 17 November 2026
+
+The existing case/quantitative modules now compose a scoped council module: versioned registry/plans/runs, in-memory adapter, deterministic simulated provider, asynchronous bounded coordinator and mandatory server verifier. Risk runs before peer conclusions. Explicit user approval binds the team and exact context. Two concurrent attempts globally, deadlines, conservative simulated usage reservations, idempotency, cancellation and linked amended reruns bound work. Advisor selects only server-verified structured items. No external provider, autonomous tool execution, evidence promotion or Sprint 4 outcome/calibration work is configured. See [Specialist Registry](architecture/SPECIALIST_REGISTRY.md), [simulator model card](models/COUNCIL_SIMULATOR.md) and ADR 0007 for contracts, exact limits and failure semantics.

@@ -1,0 +1,319 @@
+"""Bounded, versioned council data. All provider prose is untrusted."""
+
+from enum import StrEnum
+from typing import Annotated, Any, Literal
+from uuid import UUID
+
+from pydantic import AwareDatetime, Field, StrictInt
+
+from dis_os.case_contracts import CaseClaim, DecisionCase, LinkedEvidenceView, Text
+from dis_os.contracts import ContextDomain, Contract, EvidenceReference
+from dis_os.quant_contracts import CalculationResult
+
+
+class Specialist(StrEnum):
+    LIBRARIAN = "evidence_librarian"
+    QUANTITATIVE = "quantitative_analyst"
+    BUSINESS = "business_analyst"
+    RISK = "risk_advocate"
+    PLANNER = "decision_planner"
+    VERIFIER = "verifier"
+    ADVISOR = "advisor"
+
+
+class Tool(StrEnum):
+    CASE = "read_case"
+    EVIDENCE = "read_selected_evidence"
+    CALCULATIONS = "read_selected_calculations"
+
+
+class MemberLimits(Contract):
+    timeout_ms: Annotated[StrictInt, Field(ge=50, le=2000)] = 1000
+    token_units: Annotated[StrictInt, Field(ge=128, le=4096)] = 4096
+    cost_microusd: Annotated[StrictInt, Field(ge=0, le=10000)] = 4096
+    retries: Annotated[StrictInt, Field(ge=0, le=1)] = 1
+
+
+class SpecialistDefinition(Contract):
+    id: Specialist
+    version: Literal["1.0"] = "1.0"
+    name: str
+    purpose: str
+    required: bool
+    domains: tuple[ContextDomain, ...]
+    tools: tuple[Tool, ...]
+    limits: MemberLimits = MemberLimits()
+    failure_policy: Literal["stop", "continue_partial"]
+
+
+Simulation = Literal[
+    "normal",
+    "slow",
+    "fail",
+    "transient_once",
+    "timeout",
+    "budget_exhausted",
+    "unsupported_claim",
+    "forged_citation",
+    "synthetic_claim",
+    "unlabeled_assumption",
+    "unlineaged_number",
+    "prompt_injection",
+    "advisor_reintroduction",
+]
+
+
+class TeamMember(Contract):
+    specialist: Specialist
+    registry_version: Literal["1.0"] = "1.0"
+    focus: Text = "Review the selected fictional scenario within this role's limits"
+    limits: MemberLimits = MemberLimits()
+    simulation: Simulation = "normal"
+
+
+class RunLimits(Contract):
+    duration_ms: Annotated[StrictInt, Field(ge=100, le=15000)] = 10000
+    token_units: Annotated[StrictInt, Field(ge=256, le=32768)] = 32768
+    cost_microusd: Annotated[StrictInt, Field(ge=0, le=50000)] = 40000
+    concurrency: Annotated[StrictInt, Field(ge=1, le=2)] = 2
+
+
+class CouncilRegistry(Contract):
+    version: Literal["1.0"] = "1.0"
+    provider: Literal["deterministic_simulator"] = "deterministic_simulator"
+    live_configured: Literal[False] = False
+    definitions: tuple[SpecialistDefinition, ...]
+    max_active_runs: Literal[2] = 2
+    global_concurrency: Literal[2] = 2
+    accounting: str = (
+        "Simulated units: ceil(UTF-8 bytes / 4); simulated cost only. External spend is zero."
+    )
+
+
+class ProposalInput(Contract):
+    expected_case_version: Annotated[StrictInt, Field(ge=1)]
+    evidence: tuple[EvidenceReference, ...] = Field(default=(), max_length=12)
+    calculations: tuple[EvidenceReference, ...] = Field(default=(), max_length=8)
+    previous_run_id: UUID | None = None
+    reason: Text
+
+
+class CouncilSnapshot(Contract):
+    case: DecisionCase
+    evidence: tuple[LinkedEvidenceView, ...]
+    calculations: tuple[CalculationResult, ...]
+    user_assumptions: tuple[CaseClaim, ...]
+    captured_at: AwareDatetime
+
+
+class TeamPlan(Contract):
+    schema_version: Literal["3.0"] = "3.0"
+    id: UUID
+    tenant_id: UUID
+    workspace_id: UUID
+    case_id: UUID
+    owner_id: UUID
+    created_at: AwareDatetime
+    version: Annotated[StrictInt, Field(ge=1)]
+    registry_version: Literal["1.0"] = "1.0"
+    members: tuple[TeamMember, ...] = Field(min_length=3, max_length=7)
+    limits: RunLimits = RunLimits()
+    snapshot: CouncilSnapshot
+    previous_run_id: UUID | None = None
+    reason: Text
+    audit_event_id: UUID
+
+
+class TeamUpdate(Contract):
+    expected_version: Annotated[StrictInt, Field(ge=1)]
+    members: tuple[TeamMember, ...] = Field(min_length=3, max_length=7)
+    limits: RunLimits
+    reason: Text
+
+
+class StartCouncil(Contract):
+    expected_team_version: Annotated[StrictInt, Field(ge=1)]
+    approved: Literal[True]
+    idempotency_key: UUID
+    reason: Text
+
+
+class CancelCouncil(Contract):
+    expected_control_version: Annotated[StrictInt, Field(ge=1)]
+    reason: Text
+
+
+class FactualClaim(Contract):
+    id: Text
+    statement: Annotated[str, Field(min_length=1, max_length=4000)]
+    citations: tuple[EvidenceReference, ...] = Field(default=(), max_length=8)
+
+
+class ExplicitAssumption(Contract):
+    id: Text
+    label: Literal["explicit_assumption"]
+    text: Text
+    user_claim: EvidenceReference | None = None
+
+
+class CalculationCitation(Contract):
+    id: Text
+    calculation: EvidenceReference | None = None
+    metric: Text
+    value: Text
+    unit: Text
+
+
+Template = Literal[
+    "evidence_gap",
+    "calculation_gap",
+    "model_limits",
+    "shared_inputs",
+    "review_provenance",
+    "test_assumptions",
+    "compare_options",
+    "team_incomplete",
+]
+
+
+class CouncilNote(Contract):
+    id: Text
+    template: Template
+
+
+class SpecialistOutput(Contract):
+    schema_version: Literal["1.0"] = "1.0"
+    specialist: Specialist
+    registry_version: Literal["1.0"] = "1.0"
+    explanation: Literal["simulated_structured_review"] = "simulated_structured_review"
+    claims: tuple[FactualClaim, ...] = Field(default=(), max_length=8)
+    assumptions: tuple[ExplicitAssumption, ...] = Field(default=(), max_length=8)
+    calculations: tuple[CalculationCitation, ...] = Field(default=(), max_length=8)
+    uncertainties: tuple[CouncilNote, ...] = Field(default=(), max_length=8)
+    counterarguments: tuple[CouncilNote, ...] = Field(default=(), max_length=8)
+    next_actions: tuple[CouncilNote, ...] = Field(default=(), max_length=8)
+
+
+class SpecialistInput(Contract):
+    run_id: UUID
+    member: TeamMember
+    attempt: Annotated[StrictInt, Field(ge=1, le=2)]
+    case: DecisionCase | None = None
+    evidence: tuple[LinkedEvidenceView, ...] = ()
+    calculations: tuple[CalculationResult, ...] = ()
+    user_assumptions: tuple[CaseClaim, ...] = ()
+    peer_outputs: tuple[SpecialistOutput, ...] = ()
+
+
+class ProviderReply(Contract):
+    payload: dict[str, Any]
+    # Untrusted reported units are checked against server byte accounting.
+    reported_token_units: Annotated[StrictInt, Field(ge=0, le=1000000)] = 0
+    reported_cost_microusd: Annotated[StrictInt, Field(ge=0, le=1000000)] = 0
+
+
+class VerificationIssue(Contract):
+    specialist: Specialist
+    code: Literal[
+        "invalid_contract",
+        "unsupported_claim",
+        "forged_citation",
+        "ineligible_evidence",
+        "unlabeled_assumption",
+        "unlineaged_number",
+        "advisor_reintroduction",
+        "scope_denied",
+    ]
+    item_id: str | None = None
+    message: str
+
+
+class VerificationReport(Contract):
+    policy_version: Literal["business-1.3"] = "business-1.3"
+    checked_at: AwareDatetime
+    passed: bool
+    issues: tuple[VerificationIssue, ...] = ()
+
+
+ActivityStatus = Literal[
+    "queued",
+    "running",
+    "retrying",
+    "completed",
+    "failed",
+    "timed_out",
+    "budget_exhausted",
+    "cancelled",
+    "blocked",
+]
+RunStatus = Literal[
+    "queued",
+    "running",
+    "completed",
+    "partial",
+    "blocked",
+    "failed",
+    "cancelled",
+    "timed_out",
+    "budget_exhausted",
+]
+
+
+class RoleActivity(Contract):
+    specialist: Specialist
+    status: ActivityStatus = "queued"
+    attempts: Annotated[StrictInt, Field(ge=0, le=2)] = 0
+    message: str = "Waiting for its bounded turn"
+    token_units: int = 0
+    cost_microusd: int = 0
+
+
+class CouncilEvent(Contract):
+    sequence: int
+    occurred_at: AwareDatetime
+    specialist: Specialist | None = None
+    status: str
+    message: str
+    audit_event_id: UUID
+
+
+class CouncilRun(Contract):
+    schema_version: Literal["3.0"] = "3.0"
+    id: UUID
+    tenant_id: UUID
+    workspace_id: UUID
+    case_id: UUID
+    actor_id: UUID
+    team: TeamPlan
+    previous_run_id: UUID | None = None
+    provider: Literal["deterministic_simulator"] = "deterministic_simulator"
+    simulated: Literal[True] = True
+    live_provider_verified: Literal[False] = False
+    authority: Literal["unverified"] = "unverified"
+    factual_support_eligible: Literal[False] = False
+    context_domain: Literal["risk_dissent"] = "risk_dissent"
+    consent_basis: Literal["synthetic_demo"] = "synthetic_demo"
+    retention_basis: Literal["Process-local fictional demonstration; reset on restart"] = (
+        "Process-local fictional demonstration; reset on restart"
+    )
+    version: int = 1
+    control_version: int = 1
+    status: RunStatus = "queued"
+    created_at: AwareDatetime
+    finished_at: AwareDatetime | None = None
+    reason: Text
+    activities: tuple[RoleActivity, ...]
+    events: tuple[CouncilEvent, ...] = ()
+    verification: VerificationReport | None = None
+    outputs: tuple[SpecialistOutput, ...] = ()
+    advisor: SpecialistOutput | None = None
+    token_units: int = 0
+    simulated_cost_microusd: int = 0
+    external_cost_microusd: Literal[0] = 0
+
+
+class CouncilRunView(Contract):
+    run: CouncilRun
+    disclosure_allowed: bool
+    current_verification: VerificationReport | None = None
+    notice: str

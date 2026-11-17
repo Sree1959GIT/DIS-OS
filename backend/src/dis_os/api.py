@@ -1,7 +1,8 @@
 """Local governed workspace and case-workflow composition root."""
 
 import os
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from datetime import datetime
 from ipaddress import ip_address
@@ -29,6 +30,11 @@ from dis_os.contracts import (
     WorkspaceResponse,
     utc_now,
 )
+from dis_os.council_provider import SimulatedSpecialists, SpecialistProvider
+from dis_os.council_routes import register_council_routes
+from dis_os.council_runtime import CouncilRuntime
+from dis_os.council_service import CouncilService
+from dis_os.council_store import CouncilStore, InMemoryCouncil
 from dis_os.policy import can_audit
 from dis_os.ports import AuditStore, ContextRegistry, IdentityProvider
 from dis_os.quant_routes import register_quant_routes
@@ -45,6 +51,8 @@ class Services:
     clock: Callable[[], datetime] = utc_now
     cases: CaseRepository | None = None
     quantitative: QuantitativeStore | None = None
+    council: CouncilStore | None = None
+    specialist_provider: SpecialistProvider | None = None
 
 
 def create_app(services: Services | None = None) -> FastAPI:
@@ -72,7 +80,19 @@ def create_app(services: Services | None = None) -> FastAPI:
                 "DIS_OS_WEB_ORIGIN must be an exact HTTP loopback origin with a port"
             )
         allowed_origins.add(extra_origin)
-    app = FastAPI(title="DIS-OS local demo", version=__version__, docs_url=None, redoc_url=None)
+
+    @asynccontextmanager
+    async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+        yield
+        await runtime.close()
+
+    app = FastAPI(
+        lifespan=lifespan,
+        title="DIS-OS local demo",
+        version=__version__,
+        docs_url=None,
+        redoc_url=None,
+    )
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "[::1]"])
 
     @app.middleware("http")
@@ -174,13 +194,14 @@ def create_app(services: Services | None = None) -> FastAPI:
     cases = dependencies.cases or InMemoryCases(dependencies.audit)
     case_service = CaseService(cases, dependencies.audit, dependencies.clock)
     register_case_routes(app, case_service, principal)
-    register_quant_routes(
-        app,
-        QuantitativeService(
-            case_service,
-            dependencies.quantitative or InMemoryQuantitative(cases, dependencies.audit),
-        ),
-        principal,
+    quant_store = dependencies.quantitative or InMemoryQuantitative(cases, dependencies.audit)
+    quantitative = QuantitativeService(case_service, quant_store)
+    register_quant_routes(app, quantitative, principal)
+    council_store = dependencies.council or InMemoryCouncil(cases, quant_store, dependencies.audit)
+    runtime = CouncilRuntime(
+        CouncilService(case_service, quantitative, council_store),
+        dependencies.specialist_provider or SimulatedSpecialists(),
     )
+    register_council_routes(app, runtime, principal)
 
     return app

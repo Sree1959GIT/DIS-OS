@@ -1,0 +1,506 @@
+"""Scoped snapshot/approval boundary. Execution is a separate bounded runtime."""
+
+import hashlib
+import json
+from typing import Any
+from uuid import UUID, uuid4
+
+from dis_os.case_service import CaseService, WorkflowError
+from dis_os.contracts import EvidenceReference, Principal
+from dis_os.council_contracts import (
+    CancelCouncil,
+    CouncilEvent,
+    CouncilRegistry,
+    CouncilRun,
+    CouncilRunView,
+    CouncilSnapshot,
+    ProposalInput,
+    RoleActivity,
+    Specialist,
+    SpecialistInput,
+    SpecialistOutput,
+    StartCouncil,
+    TeamMember,
+    TeamPlan,
+    TeamUpdate,
+    Tool,
+    VerificationIssue,
+)
+from dis_os.council_store import TERMINAL, CouncilStore, RunState
+from dis_os.council_verifier import report, verify_output
+from dis_os.quant_service import QuantitativeService
+from dis_os.specialists import DEFINITIONS, REGISTRY, proposed_members, validate_members
+
+
+def units(value: Any) -> int:
+    """Explicit simulated accounting, not a live tokenizer or provider charge."""
+    return (
+        len(json.dumps(value, ensure_ascii=False, sort_keys=True, default=str).encode()) + 3
+    ) // 4
+
+
+class CouncilService:
+    def __init__(
+        self, cases: CaseService, quantitative: QuantitativeService, store: CouncilStore
+    ) -> None:
+        self.cases, self.quantitative, self.store = cases, quantitative, store
+
+    def registry(self, actor: Principal, case_id: UUID) -> CouncilRegistry:
+        self.cases.require_case(actor, case_id)
+        return REGISTRY
+
+    def authorize_snapshot(self, actor: Principal, snapshot: CouncilSnapshot) -> None:
+        case_id = snapshot.case.id
+        self.cases.require_case(actor, case_id)
+        if actor.role not in snapshot.case.allowed_roles:
+            self.cases.fail(actor, case_id, 404, "Council snapshot not found")
+        for view in snapshot.evidence:
+            for record in (view.excerpt.record, view.captured_source.record):
+                if self.cases.store.memory(actor, case_id, record.id, record.version) is None:
+                    self.cases.fail(actor, case_id, 404, "Council snapshot not found")
+        for calc in snapshot.calculations:
+            if self.quantitative.store.result(actor, case_id, calc.id) is None:
+                self.cases.fail(actor, case_id, 404, "Council snapshot not found")
+        for claim in snapshot.user_assumptions:
+            if self.cases.store.claim(actor, case_id, claim.id) is None:
+                self.cases.fail(actor, case_id, 404, "Council snapshot not found")
+            for reference in claim.evidence:
+                self.cases.inspect_reference(actor, case_id, reference)
+
+    def plan(
+        self, actor: Principal, case_id: UUID, plan_id: UUID, version: int | None = None
+    ) -> TeamPlan:
+        self.cases.require_case(actor, case_id)
+        plan = self.store.plan(actor, case_id, plan_id, version)
+        if plan is None:
+            self.cases.fail(actor, case_id, 404, "Team not found")
+        self.authorize_snapshot(actor, plan.snapshot)
+        return plan
+
+    def plans(self, actor: Principal, case_id: UUID) -> tuple[TeamPlan, ...]:
+        self.cases.require_case(actor, case_id)
+        visible: list[TeamPlan] = []
+        for plan in self.store.plans(actor, case_id):
+            # Do not let one concealed plan disclose its existence through listing.
+            try:
+                self.authorize_snapshot(actor, plan.snapshot)
+            except WorkflowError:
+                continue
+            else:
+                visible.append(plan)
+        return tuple(visible)
+
+    def propose(self, actor: Principal, case_id: UUID, request: ProposalInput) -> TeamPlan:
+        with self.store.transaction():
+            case = self.cases.require_case(actor, case_id)
+            self.cases.require_write(actor, case_id)
+            self.cases.check_version(actor, case_id, request.expected_case_version, case.version)
+            if len(self.store.plans(actor, case_id)) >= 20:
+                self.cases.fail(actor, case_id, 422, "Demo limit: twenty team proposals per case")
+            if request.previous_run_id:
+                previous = self.state(actor, case_id, request.previous_run_id)
+                if previous.record.status not in TERMINAL:
+                    self.cases.fail(
+                        actor,
+                        case_id,
+                        409,
+                        "Cancel or finish the previous run before proposing an amendment",
+                    )
+            evidence = tuple(
+                self.cases.inspect_reference(actor, case_id, ref) for ref in request.evidence
+            )
+            calculations = tuple(
+                self.quantitative.result(actor, case_id, ref.record_id)
+                for ref in request.calculations
+            )
+            if any(
+                ref.version != calc.version
+                for ref, calc in zip(request.calculations, calculations, strict=True)
+            ):
+                self.cases.fail(actor, case_id, 422, "Calculation version not found")
+            if len(set((r.record_id, r.version) for r in request.evidence)) != len(
+                request.evidence
+            ) or len(set(request.calculations)) != len(request.calculations):
+                self.cases.fail(actor, case_id, 422, "Select each exact reference only once")
+            snapshot = CouncilSnapshot(
+                case=case,
+                evidence=evidence,
+                calculations=calculations,
+                user_assumptions=tuple(
+                    c for c in self.cases.store.claims(actor, case_id) if c.kind == "assumption"
+                ),
+                captured_at=self.cases.clock(),
+            )
+            if units(snapshot.model_dump(mode="json")) > 5000:
+                self.cases.fail(
+                    actor,
+                    case_id,
+                    422,
+                    "Snapshot exceeds twenty thousand UTF-8 bytes; select less context",
+                )
+            plan_id = uuid4()
+            event = self.cases.event(
+                actor,
+                "council_team_proposed",
+                case_id,
+                plan_id,
+                1,
+                request.reason,
+                policy_version="business-1.3",
+            )
+            plan = TeamPlan(
+                id=plan_id,
+                tenant_id=actor.tenant_id,
+                workspace_id=actor.workspace_id,
+                case_id=case_id,
+                owner_id=actor.subject_id,
+                created_at=event.occurred_at,
+                version=1,
+                members=proposed_members(),
+                snapshot=snapshot,
+                previous_run_id=request.previous_run_id,
+                reason=request.reason,
+                audit_event_id=event.id,
+            )
+            try:
+                self.store.save_plan(actor, plan, event)
+            except ValueError as error:
+                self.cases.fail(actor, case_id, 422, str(error))
+            return plan
+
+    def revise(
+        self, actor: Principal, case_id: UUID, plan_id: UUID, request: TeamUpdate
+    ) -> TeamPlan:
+        with self.store.transaction():
+            old = self.plan(actor, case_id, plan_id)
+            self.cases.require_write(actor, case_id)
+            self.cases.check_version(actor, case_id, request.expected_version, old.version)
+            if self.store.approved(old):
+                self.cases.fail(
+                    actor, case_id, 409, "This team was approved; propose an explicit amended run"
+                )
+            if old.version >= 20:
+                self.cases.fail(actor, case_id, 422, "Demo limit: twenty team revisions")
+            try:
+                validate_members(request.members)
+            except ValueError as error:
+                self.cases.fail(actor, case_id, 422, str(error))
+            event = self.cases.event(
+                actor,
+                "council_team_revised",
+                case_id,
+                old.id,
+                old.version + 1,
+                request.reason,
+                previous_version=old.version,
+                policy_version="business-1.3",
+            )
+            plan = old.model_copy(
+                update={
+                    "version": old.version + 1,
+                    "members": request.members,
+                    "limits": request.limits,
+                    "reason": request.reason,
+                    "audit_event_id": event.id,
+                }
+            )
+            self.store.save_plan(actor, plan, event)
+            return plan
+
+    def state(self, actor: Principal, case_id: UUID, run_id: UUID) -> RunState:
+        self.cases.require_case(actor, case_id)
+        state = self.store.state(actor, case_id, run_id)
+        if state is None:
+            self.cases.fail(actor, case_id, 404, "Council run not found")
+        self.authorize_snapshot(actor, state.record.team.snapshot)
+        return state
+
+    def view(
+        self, actor: Principal, case_id: UUID, run_id: UUID, audit: bool = True
+    ) -> CouncilRunView:
+        with self.store.transaction():
+            state = self.state(actor, case_id, run_id)
+            record = state.record
+            issues: list[VerificationIssue] = []
+            for output in record.outputs:
+                _, found = verify_output(
+                    self.cases,
+                    actor,
+                    record.team.snapshot,
+                    output.specialist,
+                    output.model_dump(mode="json"),
+                )
+                issues.extend(found)
+            if record.advisor:
+                _, found = verify_output(
+                    self.cases,
+                    actor,
+                    record.team.snapshot,
+                    Specialist.ADVISOR,
+                    record.advisor.model_dump(mode="json"),
+                    record.outputs,
+                )
+                issues.extend(found)
+            if audit:
+                self.cases.audit.append(
+                    self.cases.event(
+                        actor,
+                        "council_run_read",
+                        case_id,
+                        run_id,
+                        record.version,
+                        "Inspect authorized council history",
+                        policy_version="business-1.3",
+                    )
+                )
+            current = report(self.cases, tuple(issues)) if record.verification is not None else None
+            allowed = not issues
+            return CouncilRunView(
+                run=record
+                if allowed
+                else record.model_copy(update={"outputs": (), "advisor": None}),
+                disclosure_allowed=allowed,
+                current_verification=current,
+                notice="Simulated local council. No live provider or statistical independence."
+                if allowed
+                else "Current policy withholds analysis; original history is retained.",
+            )
+
+    def runs(self, actor: Principal, case_id: UUID) -> tuple[CouncilRunView, ...]:
+        self.cases.require_case(actor, case_id)
+        visible: list[CouncilRunView] = []
+        for state in self.store.states(actor, case_id):
+            try:
+                visible.append(self.view(actor, case_id, state.record.id, audit=False))
+            except WorkflowError:
+                continue
+        return tuple(visible)
+
+    def approve(
+        self, actor: Principal, case_id: UUID, plan_id: UUID, request: StartCouncil
+    ) -> tuple[RunState, bool]:
+        with self.store.transaction():
+            self.cases.require_case(actor, case_id)
+            self.cases.require_write(actor, case_id)
+            digest = hashlib.sha256((str(plan_id) + request.model_dump_json()).encode()).hexdigest()
+            found = self.store.key(actor, case_id, request.idempotency_key)
+            if found:
+                if found[0] != digest:
+                    self.cases.fail(
+                        actor, case_id, 409, "Idempotency key was used for different approval data"
+                    )
+                return self.state(actor, case_id, found[1]), False
+            plan = self.plan(actor, case_id, plan_id)
+            self.cases.check_version(actor, case_id, request.expected_team_version, plan.version)
+            self.cases.check_version(
+                actor,
+                case_id,
+                plan.snapshot.case.version,
+                self.cases.require_case(actor, case_id).version,
+            )
+            if self.store.approved(plan):
+                self.cases.fail(
+                    actor,
+                    case_id,
+                    409,
+                    "This exact team version already has a run; propose an amendment",
+                )
+            if len(self.store.states(actor, case_id)) >= 20 or self.store.active() >= 2:
+                self.cases.fail(
+                    actor,
+                    case_id,
+                    409,
+                    "Local council capacity reached; finish or cancel an active run",
+                )
+            run_id = uuid4()
+            event = self.cases.event(
+                actor,
+                "council_run_started",
+                case_id,
+                run_id,
+                1,
+                request.reason,
+                policy_version="business-1.3",
+            )
+            first = CouncilEvent(
+                sequence=1,
+                occurred_at=event.occurred_at,
+                status="queued",
+                message="User approved this exact team and snapshot",
+                audit_event_id=event.id,
+            )
+            record = CouncilRun(
+                id=run_id,
+                tenant_id=actor.tenant_id,
+                workspace_id=actor.workspace_id,
+                case_id=case_id,
+                actor_id=actor.subject_id,
+                team=plan,
+                previous_run_id=plan.previous_run_id,
+                created_at=event.occurred_at,
+                reason=request.reason,
+                activities=tuple(RoleActivity(specialist=m.specialist) for m in plan.members),
+                events=(first,),
+            )
+            state = RunState(record)
+            try:
+                self.store.insert(actor, state, event, request.idempotency_key, digest)
+            except ValueError as error:
+                self.cases.fail(actor, case_id, 409, str(error))
+            return state, True
+
+    def change(
+        self,
+        actor: Principal,
+        state: RunState,
+        message: str,
+        *,
+        role: Specialist | None = None,
+        activity: RoleActivity | None = None,
+        action: Any = "specialist_attempt",
+        **updates: Any,
+    ) -> None:
+        with self.store.transaction():
+            old = state.record
+            if old.status in TERMINAL:
+                return
+            event = self.cases.event(
+                actor,
+                action,
+                old.case_id,
+                old.id,
+                old.version + 1,
+                message,
+                policy_version="business-1.3",
+            )
+            entry = CouncilEvent(
+                sequence=len(old.events) + 1,
+                occurred_at=event.occurred_at,
+                specialist=role,
+                status=activity.status if activity else str(updates.get("status", old.status)),
+                message=message,
+                audit_event_id=event.id,
+            )
+            activities = tuple(
+                activity if activity and a.specialist == activity.specialist else a
+                for a in old.activities
+            )
+            record = old.model_copy(
+                update={
+                    "version": old.version + 1,
+                    "events": old.events + (entry,),
+                    "activities": activities,
+                    **updates,
+                }
+            )
+            self.store.update(actor, record, event)
+
+    def cancel(
+        self, actor: Principal, case_id: UUID, run_id: UUID, request: CancelCouncil
+    ) -> CouncilRunView:
+        with self.store.transaction():
+            state = self.state(actor, case_id, run_id)
+            self.cases.require_write(actor, case_id)
+            if state.record.status == "cancelled":
+                return self.view(actor, case_id, run_id)
+            self.cases.check_version(
+                actor, case_id, request.expected_control_version, state.record.control_version
+            )
+            if state.record.status in TERMINAL:
+                self.cases.fail(actor, case_id, 409, "Run has already finished")
+            activities = tuple(
+                a.model_copy(
+                    update={
+                        "status": "cancelled",
+                        "message": "Cancelled; accepted writes are not undone",
+                    }
+                )
+                if a.status in ("queued", "running", "retrying")
+                else a
+                for a in state.record.activities
+            )
+            self.change(
+                actor,
+                state,
+                request.reason,
+                action="council_run_cancelled",
+                status="cancelled",
+                control_version=state.record.control_version + 1,
+                finished_at=self.cases.clock(),
+                activities=activities,
+                outputs=(),
+                advisor=None,
+            )
+            state.cancellation.set()
+            return self.view(actor, case_id, run_id)
+
+    def tool(
+        self,
+        actor: Principal,
+        state: RunState,
+        member: TeamMember,
+        tool: Tool,
+        reference: EvidenceReference | None = None,
+    ) -> Any:
+        self.state(actor, state.record.case_id, state.record.id)
+        if (
+            tool not in DEFINITIONS[member.specialist].tools
+            or member not in state.record.team.members
+        ):
+            self.cases.fail(actor, state.record.case_id, 403, "Specialist tool capability denied")
+        snapshot = state.record.team.snapshot
+        if tool == Tool.CASE:
+            if reference is not None and reference != EvidenceReference(
+                record_id=snapshot.case.id, version=snapshot.case.version
+            ):
+                self.cases.fail(actor, snapshot.case.id, 404, "Tool reference not selected")
+            return snapshot.case
+        if tool == Tool.EVIDENCE:
+            values: Any = tuple(
+                e
+                for e in snapshot.evidence
+                if reference is None
+                or (
+                    e.excerpt.record.id == reference.record_id
+                    and e.excerpt.record.version == reference.version
+                )
+            )
+        else:
+            values = tuple(
+                c
+                for c in snapshot.calculations
+                if reference is None
+                or (c.id == reference.record_id and c.version == reference.version)
+            )
+        if reference is not None and not values:
+            self.cases.fail(actor, snapshot.case.id, 404, "Tool reference not selected")
+        return values
+
+    def provider_input(
+        self,
+        actor: Principal,
+        state: RunState,
+        member: TeamMember,
+        attempt: int,
+        peers: tuple[SpecialistOutput, ...] = (),
+    ) -> SpecialistInput:
+        self.state(actor, state.record.case_id, state.record.id)
+        tools = DEFINITIONS[member.specialist].tools
+        return SpecialistInput(
+            run_id=state.record.id,
+            member=member,
+            attempt=attempt,
+            case=self.tool(actor, state, member, Tool.CASE) if Tool.CASE in tools else None,
+            evidence=self.tool(actor, state, member, Tool.EVIDENCE)
+            if Tool.EVIDENCE in tools
+            else (),
+            calculations=self.tool(actor, state, member, Tool.CALCULATIONS)
+            if Tool.CALCULATIONS in tools
+            else (),
+            user_assumptions=state.record.team.snapshot.user_assumptions
+            if Tool.CASE in tools
+            else (),
+            peer_outputs=peers
+            if member.specialist in (Specialist.VERIFIER, Specialist.ADVISOR)
+            else (),
+        )

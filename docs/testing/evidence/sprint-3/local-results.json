@@ -1,0 +1,98 @@
+{
+  "observed_at": "2026-11-17T06:35:13.755280+00:00",
+  "baseline": "00fee0c05fcbca791a4fd160e8ec8222ce99ebf8",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check.ps1",
+  "exit_code": 0,
+  "counts": {
+    "backend": 214,
+    "frontend_unit": 13,
+    "contract_drift_negative": 1,
+    "browser": 46,
+    "required_gates_skipped": 0,
+    "automatic_retries": 0
+  },
+  "environment": {
+    "os": "Windows NT 10.0.26300.0",
+    "gate_shell": "Windows PowerShell 5.1.26100.9818",
+    "automation_shell": "PowerShell 7.6.9",
+    "python": "3.14.7",
+    "uv": "0.11.31",
+    "node": "24.22.3",
+    "npm": "11.6.2",
+    "playwright": "1.65.0",
+    "chromium": "158.0.8127.18"
+  },
+  "provider": {
+    "configured": "deterministic_simulator",
+    "live_calls": 0,
+    "live_verified": false
+  },
+  "artifacts": [
+    {
+      "file": "council-exact-lineage-desktop.png",
+      "sha256": "5dc7e78bc62d013c5f153c4542d3577af3b3a3beacac0796f9fd489325d23563",
+      "source": "frontend/test-results/council-selected-evidence--6213a-case-and-evidence-revisions-desktop/council-exact-lineage.png"
+    },
+    {
+      "file": "council-exact-lineage-mobile.png",
+      "sha256": "d4fb03bbf31caa8792c3e4706098d065a12cde85eae6af87ae8a491c4607afc8",
+      "source": "frontend/test-results/council-selected-evidence--6213a-case-and-evidence-revisions-mobile/council-exact-lineage.png"
+    },
+    {
+      "file": "council-320-desktop.png",
+      "sha256": "e7ed351cc65bfc0b54f8eb8c7f713890cbae3cfcc8f5133fef8588dc6db1b158",
+      "source": "frontend/test-results/council-team-edits-verifie-4245f-ewer-and-accessible-layouts-desktop/council-320.png"
+    },
+    {
+      "file": "council-native-200-desktop.json",
+      "sha256": "3ea36fab141c0b706315fedd8ba9ea1002704fd1438b2cd5199ed82cc4ee18be",
+      "source": "frontend/test-results/council-team-edits-verifie-4245f-ewer-and-accessible-layouts-desktop/council-native-200.json"
+    },
+    {
+      "file": "council-native-200-desktop.png",
+      "sha256": "232deb3175b8035e33f7068a7c63498cb37ebf804a0a46b859c28756ba4adf8e",
+      "source": "frontend/test-results/council-team-edits-verifie-4245f-ewer-and-accessible-layouts-desktop/council-native-200.png"
+    },
+    {
+      "file": "council-320-mobile.png",
+      "sha256": "1e205459c5e0771d7724fdccc50caf0a30f74786f435ecfa8a7609c23983e362",
+      "source": "frontend/test-results/council-team-edits-verifie-4245f-ewer-and-accessible-layouts-mobile/council-320.png"
+    },
+    {
+      "file": "council-native-200-mobile.json",
+      "sha256": "3ea36fab141c0b706315fedd8ba9ea1002704fd1438b2cd5199ed82cc4ee18be",
+      "source": "frontend/test-results/council-team-edits-verifie-4245f-ewer-and-accessible-layouts-mobile/council-native-200.json"
+    },
+    {
+      "file": "council-native-200-mobile.png",
+      "sha256": "f15da42623d842ee1cd4ad532bfffba57c56b4fa6a49e1e121ddccd18b4d3bc4",
+      "source": "frontend/test-results/council-team-edits-verifie-4245f-ewer-and-accessible-layouts-mobile/council-native-200.png"
+    },
+    {
+      "file": "council-cancelled-desktop.png",
+      "sha256": "73e47e1d5deb8422c1abbaef7f70b24503c4d4b0f91c8725b3a4b26c3308b939",
+      "source": "frontend/test-results/council-verifier-blocks-in-34127--and-explicit-amended-rerun-desktop/council-cancelled.png"
+    },
+    {
+      "file": "council-verifier-block-desktop.png",
+      "sha256": "faa2fc5e2979169c968f5f30616393e70fb7726c749d442fc935302765867128",
+      "source": "frontend/test-results/council-verifier-blocks-in-34127--and-explicit-amended-rerun-desktop/council-verifier-block.png"
+    },
+    {
+      "file": "council-cancelled-mobile.png",
+      "sha256": "5cc1fd84efc4a74dab195ba68dc19bb9ff0333fd282f0bf0d65a9f16ba73f032",
+      "source": "frontend/test-results/council-verifier-blocks-in-34127--and-explicit-amended-rerun-mobile/council-cancelled.png"
+    },
+    {
+      "file": "council-verifier-block-mobile.png",
+      "sha256": "0ea2d034cf4d73055e8f5afbb4f7d82e6cb55bf96ca51b4ced7a08a43f002427",
+      "source": "frontend/test-results/council-verifier-blocks-in-34127--and-explicit-amended-rerun-mobile/council-verifier-block.png"
+    }
+  ],
+  "remaining_human_checks": [
+    "screen reader",
+    "founder fresh machine",
+    "path with spaces",
+    "manual accessibility/zoom sign-off"
+  ]
+}

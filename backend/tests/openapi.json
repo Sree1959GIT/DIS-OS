@@ -56,7 +56,15 @@
           "quantitative_input_created",
           "quantitative_input_revised",
           "calculation_run",
-          "calculation_read"
+          "calculation_read",
+          "council_team_proposed",
+          "council_team_revised",
+          "council_run_started",
+          "council_run_read",
+          "council_run_cancelled",
+          "specialist_attempt",
+          "council_verified",
+          "council_run_finished"
         ],
         "type": "string"
       },
@@ -126,7 +134,8 @@
             "enum": [
               "business-1.0",
               "business-1.1",
-              "business-1.2"
+              "business-1.2",
+              "business-1.3"
             ],
             "title": "Policy Version",
             "type": "string"
@@ -342,6 +351,53 @@
         "title": "BayesianSpec",
         "type": "object"
       },
+      "CalculationCitation": {
+        "additionalProperties": false,
+        "properties": {
+          "calculation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "metric": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Metric",
+            "type": "string"
+          },
+          "unit": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "metric",
+          "value",
+          "unit"
+        ],
+        "title": "CalculationCitation",
+        "type": "object"
+      },
       "CalculationResult": {
         "additionalProperties": false,
         "properties": {
@@ -518,6 +574,28 @@
           "metrics"
         ],
         "title": "CalculationSummary",
+        "type": "object"
+      },
+      "CancelCouncil": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_control_version": {
+            "minimum": 1.0,
+            "title": "Expected Control Version",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_control_version",
+          "reason"
+        ],
+        "title": "CancelCouncil",
         "type": "object"
       },
       "CaseApproval": {
@@ -1413,6 +1491,431 @@
         "title": "ContextRecord",
         "type": "object"
       },
+      "CouncilEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "audit_event_id": {
+            "format": "uuid",
+            "title": "Audit Event Id",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "title": "Occurred At",
+            "type": "string"
+          },
+          "sequence": {
+            "title": "Sequence",
+            "type": "integer"
+          },
+          "specialist": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Specialist"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sequence",
+          "occurred_at",
+          "status",
+          "message",
+          "audit_event_id"
+        ],
+        "title": "CouncilEvent",
+        "type": "object"
+      },
+      "CouncilNote": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "template": {
+            "enum": [
+              "evidence_gap",
+              "calculation_gap",
+              "model_limits",
+              "shared_inputs",
+              "review_provenance",
+              "test_assumptions",
+              "compare_options",
+              "team_incomplete"
+            ],
+            "title": "Template",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "template"
+        ],
+        "title": "CouncilNote",
+        "type": "object"
+      },
+      "CouncilRegistry": {
+        "additionalProperties": false,
+        "properties": {
+          "accounting": {
+            "default": "Simulated units: ceil(UTF-8 bytes / 4); simulated cost only. External spend is zero.",
+            "title": "Accounting",
+            "type": "string"
+          },
+          "definitions": {
+            "items": {
+              "$ref": "#/components/schemas/SpecialistDefinition"
+            },
+            "title": "Definitions",
+            "type": "array"
+          },
+          "global_concurrency": {
+            "const": 2,
+            "default": 2,
+            "title": "Global Concurrency",
+            "type": "integer"
+          },
+          "live_configured": {
+            "const": false,
+            "default": false,
+            "title": "Live Configured",
+            "type": "boolean"
+          },
+          "max_active_runs": {
+            "const": 2,
+            "default": 2,
+            "title": "Max Active Runs",
+            "type": "integer"
+          },
+          "provider": {
+            "const": "deterministic_simulator",
+            "default": "deterministic_simulator",
+            "title": "Provider",
+            "type": "string"
+          },
+          "version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "definitions"
+        ],
+        "title": "CouncilRegistry",
+        "type": "object"
+      },
+      "CouncilRun": {
+        "additionalProperties": false,
+        "properties": {
+          "activities": {
+            "items": {
+              "$ref": "#/components/schemas/RoleActivity"
+            },
+            "title": "Activities",
+            "type": "array"
+          },
+          "actor_id": {
+            "format": "uuid",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "advisor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SpecialistOutput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "authority": {
+            "const": "unverified",
+            "default": "unverified",
+            "title": "Authority",
+            "type": "string"
+          },
+          "case_id": {
+            "format": "uuid",
+            "title": "Case Id",
+            "type": "string"
+          },
+          "consent_basis": {
+            "const": "synthetic_demo",
+            "default": "synthetic_demo",
+            "title": "Consent Basis",
+            "type": "string"
+          },
+          "context_domain": {
+            "const": "risk_dissent",
+            "default": "risk_dissent",
+            "title": "Context Domain",
+            "type": "string"
+          },
+          "control_version": {
+            "default": 1,
+            "title": "Control Version",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "events": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/CouncilEvent"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "external_cost_microusd": {
+            "const": 0,
+            "default": 0,
+            "title": "External Cost Microusd",
+            "type": "integer"
+          },
+          "factual_support_eligible": {
+            "const": false,
+            "default": false,
+            "title": "Factual Support Eligible",
+            "type": "boolean"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "live_provider_verified": {
+            "const": false,
+            "default": false,
+            "title": "Live Provider Verified",
+            "type": "boolean"
+          },
+          "outputs": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SpecialistOutput"
+            },
+            "title": "Outputs",
+            "type": "array"
+          },
+          "previous_run_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Run Id"
+          },
+          "provider": {
+            "const": "deterministic_simulator",
+            "default": "deterministic_simulator",
+            "title": "Provider",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "retention_basis": {
+            "const": "Process-local fictional demonstration; reset on restart",
+            "default": "Process-local fictional demonstration; reset on restart",
+            "title": "Retention Basis",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "3.0",
+            "default": "3.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "simulated": {
+            "const": true,
+            "default": true,
+            "title": "Simulated",
+            "type": "boolean"
+          },
+          "simulated_cost_microusd": {
+            "default": 0,
+            "title": "Simulated Cost Microusd",
+            "type": "integer"
+          },
+          "status": {
+            "default": "queued",
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "partial",
+              "blocked",
+              "failed",
+              "cancelled",
+              "timed_out",
+              "budget_exhausted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "team": {
+            "$ref": "#/components/schemas/TeamPlan"
+          },
+          "tenant_id": {
+            "format": "uuid",
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "token_units": {
+            "default": 0,
+            "title": "Token Units",
+            "type": "integer"
+          },
+          "verification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VerificationReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version": {
+            "default": 1,
+            "title": "Version",
+            "type": "integer"
+          },
+          "workspace_id": {
+            "format": "uuid",
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tenant_id",
+          "workspace_id",
+          "case_id",
+          "actor_id",
+          "team",
+          "created_at",
+          "reason",
+          "activities"
+        ],
+        "title": "CouncilRun",
+        "type": "object"
+      },
+      "CouncilRunView": {
+        "additionalProperties": false,
+        "properties": {
+          "current_verification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VerificationReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "disclosure_allowed": {
+            "title": "Disclosure Allowed",
+            "type": "boolean"
+          },
+          "notice": {
+            "title": "Notice",
+            "type": "string"
+          },
+          "run": {
+            "$ref": "#/components/schemas/CouncilRun"
+          }
+        },
+        "required": [
+          "run",
+          "disclosure_allowed",
+          "notice"
+        ],
+        "title": "CouncilRunView",
+        "type": "object"
+      },
+      "CouncilSnapshot": {
+        "additionalProperties": false,
+        "properties": {
+          "calculations": {
+            "items": {
+              "$ref": "#/components/schemas/CalculationResult"
+            },
+            "title": "Calculations",
+            "type": "array"
+          },
+          "captured_at": {
+            "format": "date-time",
+            "title": "Captured At",
+            "type": "string"
+          },
+          "case": {
+            "$ref": "#/components/schemas/DecisionCase"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/LinkedEvidenceView"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "user_assumptions": {
+            "items": {
+              "$ref": "#/components/schemas/CaseClaim"
+            },
+            "title": "User Assumptions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "case",
+          "evidence",
+          "calculations",
+          "user_assumptions",
+          "captured_at"
+        ],
+        "title": "CouncilSnapshot",
+        "type": "object"
+      },
       "Criterion": {
         "additionalProperties": false,
         "properties": {
@@ -1741,6 +2244,77 @@
         "title": "ExcerptInput",
         "type": "object"
       },
+      "ExplicitAssumption": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "const": "explicit_assumption",
+            "title": "Label",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          },
+          "user_claim": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "text"
+        ],
+        "title": "ExplicitAssumption",
+        "type": "object"
+      },
+      "FactualClaim": {
+        "additionalProperties": false,
+        "properties": {
+          "citations": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "maxItems": 8,
+            "title": "Citations",
+            "type": "array"
+          },
+          "id": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "statement": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Statement",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "statement"
+        ],
+        "title": "FactualClaim",
+        "type": "object"
+      },
       "Freshness": {
         "additionalProperties": false,
         "properties": {
@@ -1864,6 +2438,41 @@
           "context"
         ],
         "title": "Measure",
+        "type": "object"
+      },
+      "MemberLimits": {
+        "additionalProperties": false,
+        "properties": {
+          "cost_microusd": {
+            "default": 4096,
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Cost Microusd",
+            "type": "integer"
+          },
+          "retries": {
+            "default": 1,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Retries",
+            "type": "integer"
+          },
+          "timeout_ms": {
+            "default": 1000,
+            "maximum": 2000.0,
+            "minimum": 50.0,
+            "title": "Timeout Ms",
+            "type": "integer"
+          },
+          "token_units": {
+            "default": 4096,
+            "maximum": 4096.0,
+            "minimum": 128.0,
+            "title": "Token Units",
+            "type": "integer"
+          }
+        },
+        "title": "MemberLimits",
         "type": "object"
       },
       "MemoryUpdate": {
@@ -2057,6 +2666,58 @@
           "seed"
         ],
         "title": "MonteCarloSpec",
+        "type": "object"
+      },
+      "ProposalInput": {
+        "additionalProperties": false,
+        "properties": {
+          "calculations": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "maxItems": 8,
+            "title": "Calculations",
+            "type": "array"
+          },
+          "evidence": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "maxItems": 12,
+            "title": "Evidence",
+            "type": "array"
+          },
+          "expected_case_version": {
+            "minimum": 1.0,
+            "title": "Expected Case Version",
+            "type": "integer"
+          },
+          "previous_run_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Run Id"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_case_version",
+          "reason"
+        ],
+        "title": "ProposalInput",
         "type": "object"
       },
       "QuantInputData-Input": {
@@ -2679,6 +3340,92 @@
         "title": "Role",
         "type": "string"
       },
+      "RoleActivity": {
+        "additionalProperties": false,
+        "properties": {
+          "attempts": {
+            "default": 0,
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Attempts",
+            "type": "integer"
+          },
+          "cost_microusd": {
+            "default": 0,
+            "title": "Cost Microusd",
+            "type": "integer"
+          },
+          "message": {
+            "default": "Waiting for its bounded turn",
+            "title": "Message",
+            "type": "string"
+          },
+          "specialist": {
+            "$ref": "#/components/schemas/Specialist"
+          },
+          "status": {
+            "default": "queued",
+            "enum": [
+              "queued",
+              "running",
+              "retrying",
+              "completed",
+              "failed",
+              "timed_out",
+              "budget_exhausted",
+              "cancelled",
+              "blocked"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "token_units": {
+            "default": 0,
+            "title": "Token Units",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "specialist"
+        ],
+        "title": "RoleActivity",
+        "type": "object"
+      },
+      "RunLimits": {
+        "additionalProperties": false,
+        "properties": {
+          "concurrency": {
+            "default": 2,
+            "maximum": 2.0,
+            "minimum": 1.0,
+            "title": "Concurrency",
+            "type": "integer"
+          },
+          "cost_microusd": {
+            "default": 40000,
+            "maximum": 50000.0,
+            "minimum": 0.0,
+            "title": "Cost Microusd",
+            "type": "integer"
+          },
+          "duration_ms": {
+            "default": 10000,
+            "maximum": 15000.0,
+            "minimum": 100.0,
+            "title": "Duration Ms",
+            "type": "integer"
+          },
+          "token_units": {
+            "default": 32768,
+            "maximum": 32768.0,
+            "minimum": 256.0,
+            "title": "Token Units",
+            "type": "integer"
+          }
+        },
+        "title": "RunLimits",
+        "type": "object"
+      },
       "ScoredOption": {
         "additionalProperties": false,
         "properties": {
@@ -2796,6 +3543,417 @@
           "agent"
         ],
         "title": "SourceKind",
+        "type": "string"
+      },
+      "Specialist": {
+        "enum": [
+          "evidence_librarian",
+          "quantitative_analyst",
+          "business_analyst",
+          "risk_advocate",
+          "decision_planner",
+          "verifier",
+          "advisor"
+        ],
+        "title": "Specialist",
+        "type": "string"
+      },
+      "SpecialistDefinition": {
+        "additionalProperties": false,
+        "properties": {
+          "domains": {
+            "items": {
+              "$ref": "#/components/schemas/ContextDomain"
+            },
+            "title": "Domains",
+            "type": "array"
+          },
+          "failure_policy": {
+            "enum": [
+              "stop",
+              "continue_partial"
+            ],
+            "title": "Failure Policy",
+            "type": "string"
+          },
+          "id": {
+            "$ref": "#/components/schemas/Specialist"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/MemberLimits",
+            "default": {
+              "cost_microusd": 4096,
+              "retries": 1,
+              "timeout_ms": 1000,
+              "token_units": 4096
+            }
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "purpose": {
+            "title": "Purpose",
+            "type": "string"
+          },
+          "required": {
+            "title": "Required",
+            "type": "boolean"
+          },
+          "tools": {
+            "items": {
+              "$ref": "#/components/schemas/Tool"
+            },
+            "title": "Tools",
+            "type": "array"
+          },
+          "version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "purpose",
+          "required",
+          "domains",
+          "tools",
+          "failure_policy"
+        ],
+        "title": "SpecialistDefinition",
+        "type": "object"
+      },
+      "SpecialistOutput": {
+        "additionalProperties": false,
+        "properties": {
+          "assumptions": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ExplicitAssumption"
+            },
+            "maxItems": 8,
+            "title": "Assumptions",
+            "type": "array"
+          },
+          "calculations": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/CalculationCitation"
+            },
+            "maxItems": 8,
+            "title": "Calculations",
+            "type": "array"
+          },
+          "claims": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/FactualClaim"
+            },
+            "maxItems": 8,
+            "title": "Claims",
+            "type": "array"
+          },
+          "counterarguments": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/CouncilNote"
+            },
+            "maxItems": 8,
+            "title": "Counterarguments",
+            "type": "array"
+          },
+          "explanation": {
+            "const": "simulated_structured_review",
+            "default": "simulated_structured_review",
+            "title": "Explanation",
+            "type": "string"
+          },
+          "next_actions": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/CouncilNote"
+            },
+            "maxItems": 8,
+            "title": "Next Actions",
+            "type": "array"
+          },
+          "registry_version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Registry Version",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "specialist": {
+            "$ref": "#/components/schemas/Specialist"
+          },
+          "uncertainties": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/CouncilNote"
+            },
+            "maxItems": 8,
+            "title": "Uncertainties",
+            "type": "array"
+          }
+        },
+        "required": [
+          "specialist"
+        ],
+        "title": "SpecialistOutput",
+        "type": "object"
+      },
+      "StartCouncil": {
+        "additionalProperties": false,
+        "properties": {
+          "approved": {
+            "const": true,
+            "title": "Approved",
+            "type": "boolean"
+          },
+          "expected_team_version": {
+            "minimum": 1.0,
+            "title": "Expected Team Version",
+            "type": "integer"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_team_version",
+          "approved",
+          "idempotency_key",
+          "reason"
+        ],
+        "title": "StartCouncil",
+        "type": "object"
+      },
+      "TeamMember": {
+        "additionalProperties": false,
+        "properties": {
+          "focus": {
+            "default": "Review the selected fictional scenario within this role's limits",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Focus",
+            "type": "string"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/MemberLimits",
+            "default": {
+              "cost_microusd": 4096,
+              "retries": 1,
+              "timeout_ms": 1000,
+              "token_units": 4096
+            }
+          },
+          "registry_version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Registry Version",
+            "type": "string"
+          },
+          "simulation": {
+            "default": "normal",
+            "enum": [
+              "normal",
+              "slow",
+              "fail",
+              "transient_once",
+              "timeout",
+              "budget_exhausted",
+              "unsupported_claim",
+              "forged_citation",
+              "synthetic_claim",
+              "unlabeled_assumption",
+              "unlineaged_number",
+              "prompt_injection",
+              "advisor_reintroduction"
+            ],
+            "title": "Simulation",
+            "type": "string"
+          },
+          "specialist": {
+            "$ref": "#/components/schemas/Specialist"
+          }
+        },
+        "required": [
+          "specialist"
+        ],
+        "title": "TeamMember",
+        "type": "object"
+      },
+      "TeamPlan": {
+        "additionalProperties": false,
+        "properties": {
+          "audit_event_id": {
+            "format": "uuid",
+            "title": "Audit Event Id",
+            "type": "string"
+          },
+          "case_id": {
+            "format": "uuid",
+            "title": "Case Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/RunLimits",
+            "default": {
+              "concurrency": 2,
+              "cost_microusd": 40000,
+              "duration_ms": 10000,
+              "token_units": 32768
+            }
+          },
+          "members": {
+            "items": {
+              "$ref": "#/components/schemas/TeamMember"
+            },
+            "maxItems": 7,
+            "minItems": 3,
+            "title": "Members",
+            "type": "array"
+          },
+          "owner_id": {
+            "format": "uuid",
+            "title": "Owner Id",
+            "type": "string"
+          },
+          "previous_run_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Run Id"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "registry_version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Registry Version",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "3.0",
+            "default": "3.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "snapshot": {
+            "$ref": "#/components/schemas/CouncilSnapshot"
+          },
+          "tenant_id": {
+            "format": "uuid",
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          },
+          "workspace_id": {
+            "format": "uuid",
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tenant_id",
+          "workspace_id",
+          "case_id",
+          "owner_id",
+          "created_at",
+          "version",
+          "members",
+          "snapshot",
+          "reason",
+          "audit_event_id"
+        ],
+        "title": "TeamPlan",
+        "type": "object"
+      },
+      "TeamUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "minimum": 1.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/RunLimits"
+          },
+          "members": {
+            "items": {
+              "$ref": "#/components/schemas/TeamMember"
+            },
+            "maxItems": 7,
+            "minItems": 3,
+            "title": "Members",
+            "type": "array"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_version",
+          "members",
+          "limits",
+          "reason"
+        ],
+        "title": "TeamUpdate",
+        "type": "object"
+      },
+      "Tool": {
+        "enum": [
+          "read_case",
+          "read_selected_evidence",
+          "read_selected_calculations"
+        ],
+        "title": "Tool",
         "type": "string"
       },
       "TransitionInput": {
@@ -3011,6 +4169,84 @@
           "type"
         ],
         "title": "ValidationError",
+        "type": "object"
+      },
+      "VerificationIssue": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "enum": [
+              "invalid_contract",
+              "unsupported_claim",
+              "forged_citation",
+              "ineligible_evidence",
+              "unlabeled_assumption",
+              "unlineaged_number",
+              "advisor_reintroduction",
+              "scope_denied"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "item_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Item Id"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "specialist": {
+            "$ref": "#/components/schemas/Specialist"
+          }
+        },
+        "required": [
+          "specialist",
+          "code",
+          "message"
+        ],
+        "title": "VerificationIssue",
+        "type": "object"
+      },
+      "VerificationReport": {
+        "additionalProperties": false,
+        "properties": {
+          "checked_at": {
+            "format": "date-time",
+            "title": "Checked At",
+            "type": "string"
+          },
+          "issues": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/VerificationIssue"
+            },
+            "title": "Issues",
+            "type": "array"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          },
+          "policy_version": {
+            "const": "business-1.3",
+            "default": "business-1.3",
+            "title": "Policy Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "checked_at",
+          "passed"
+        ],
+        "title": "VerificationReport",
         "type": "object"
       },
       "VersionResponse": {
@@ -4383,6 +5619,992 @@
           }
         ],
         "summary": "Inspect Evidence"
+      }
+    },
+    "/api/cases/{case_id}/council/registry": {
+      "get": {
+        "operationId": "registry_api_cases__case_id__council_registry_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CouncilRegistry"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Registry"
+      }
+    },
+    "/api/cases/{case_id}/council/runs": {
+      "get": {
+        "operationId": "runs_api_cases__case_id__council_runs_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CouncilRunView"
+                  },
+                  "title": "Response Runs Api Cases  Case Id  Council Runs Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Runs"
+      }
+    },
+    "/api/cases/{case_id}/council/runs/{run_id}": {
+      "get": {
+        "operationId": "run_api_cases__case_id__council_runs__run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CouncilRunView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Run"
+      }
+    },
+    "/api/cases/{case_id}/council/runs/{run_id}/cancel": {
+      "post": {
+        "operationId": "cancel_api_cases__case_id__council_runs__run_id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelCouncil"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CouncilRunView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Cancel"
+      }
+    },
+    "/api/cases/{case_id}/council/runs/{run_id}/events": {
+      "get": {
+        "operationId": "events_api_cases__case_id__council_runs__run_id__events_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Run Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "After",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CouncilEvent"
+                  },
+                  "title": "Response Events Api Cases  Case Id  Council Runs  Run Id  Events Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Events"
+      }
+    },
+    "/api/cases/{case_id}/council/teams": {
+      "get": {
+        "operationId": "teams_api_cases__case_id__council_teams_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TeamPlan"
+                  },
+                  "title": "Response Teams Api Cases  Case Id  Council Teams Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Teams"
+      },
+      "post": {
+        "operationId": "propose_api_cases__case_id__council_teams_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProposalInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamPlan"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Propose"
+      }
+    },
+    "/api/cases/{case_id}/council/teams/{team_id}": {
+      "get": {
+        "operationId": "team_api_cases__case_id__council_teams__team_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "team_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Team Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "version",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Version"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamPlan"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Team"
+      },
+      "put": {
+        "operationId": "revise_api_cases__case_id__council_teams__team_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "team_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Team Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeamUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamPlan"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Revise"
+      }
+    },
+    "/api/cases/{case_id}/council/teams/{team_id}/runs": {
+      "post": {
+        "operationId": "start_api_cases__case_id__council_teams__team_id__runs_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "team_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Team Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartCouncil"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CouncilRunView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseError"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Start"
       }
     },
     "/api/cases/{case_id}/excerpts": {

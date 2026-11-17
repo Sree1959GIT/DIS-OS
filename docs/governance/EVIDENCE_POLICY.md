@@ -35,3 +35,9 @@ Human/research/agent sources all require accountable human approval for canonica
 Calculations require input references/versions, units, formula/model version, timestamp and seed when applicable. Sprint 2 implements only the four documented conditional engines. Synthetic samples and quantitative results are labelled illustrative and never support real claims. No generic decision-accuracy improvement is claimed.
 
 Cloud/research remain disabled. Future activation requires explicit consent, redaction, allow-lists, budgets and audit under its sprint gate. Show concise evidence, assumptions, uncertainty, dissent, calculation summaries and status; never hidden reasoning.
+
+## Sprint 3 council verification — business-1.3
+
+Council verification composes and never relaxes existing factual eligibility or quantitative lineage. Facts must be exact quotations from selected accessible eligible current excerpt/source versions; a citation does not certify arbitrary inferred prose. Raw, extracted, stale, superseded, unapproved or synthetic/demo evidence remains context only regardless of relabelled strength/approval. Assumptions require exact captured labels or the fixed feasibility template. Computed numbers match exact saved calculation metric/value/unit/version; finite server-owned templates constrain other sections. Strict schemas reject executable/unknown fields and role impersonation.
+
+The server verifies each candidate and the complete set independently of the Verifier specialist, then verifies Advisor membership in the allowed set. Agreement cannot upgrade authority. Invalid output blocks Advisor release. History reauthorizes snapshots and recomputes factual eligibility; invalid prior output is withheld without rewriting retained history. All simulated runs remain unverified, synthetic and ineligible as factual support. See `docs/architecture/SPECIALIST_REGISTRY.md`.

@@ -1,0 +1,17 @@
+# Sprint 3 actual verification — 17 November 2026
+
+Recovery baseline: `00fee0c05fcbca791a4fd160e8ec8222ce99ebf8`; clean start. Only DIS-OS changed. Founder services/data were not restarted or reset. Tests launched isolated servers18000/15173, refusing reuse. Earlier sprint evidence remains historical and unchanged.
+
+Final full `scripts/check.ps1`: exit0, **214 backend**, **13 frontend unit**, **1 contract-drift negative**, **46 browser** tests. All format/lint/type, API/client drift, authorization-negative, unit, browser, setup-script and build gates passed with no skips, weakened assertions or automatic retries. `local-gates.txt` is the final full transcript; `local-results.json` records actual versions, counts and artifact checksums. Existing Node24/locked dependencies were reused; no SDK/system installation occurred.
+
+Twenty-two new council regressions cover team versions/required roles/caps, approved exact snapshots, case/evidence revision preservation, metrics, idempotency/conflicts, scope/role/history denial, positive isolated genuine evidence and review-time withholding, registered domain/tool enforcement, forged/synthetic/unsupported claims, labels/numbers, source/output injection, Advisor reintroduction, budgets/deadlines/retries/partial failure, capacity/cancellation/late responses and audit binding/terminal immutability. Shipped and HTTP-created records remain synthetic and non-authoritative.
+
+Six desktop/mobile browser scenarios exercise proposal/edit/approval using actual Tab/Space/Enter, removal/focus editing, progress and verification, reload/historical inspection, Viewer controls, injected tool-output blocking, cancellation and linked amended reruns. Selected excerpt/source v1 and saved calculation/input/case versions remain inspectable after newer case/excerpt revisions. Source injection text stays inert and is never executed or promoted. Screenshots are fictional browser observations, not live-model results. The first visual review found a stuck queued history label; the correction and consumed-team read-only controls have regressions and passed the final full run. Per-role budget reservations also conserve aggregate totals, including retries.
+
+- `council-320-*.png`: completed permitted workflow at320px, with no horizontal document overflow.
+- `council-native-200-*.png/json`: native Chromium zoom factor2, CSS width640/height450/DPR2 and keyboard history disclosure. JSON retains observed geometry and zero scoped axe violations.
+- `council-exact-lineage-*.png`: retained excerpt/captured source and saved quantitative metrics; synthetic material has no supported factual claim.
+- `council-verifier-block-*.png`: strict server rejection and absent Advisor.
+- `council-cancelled-*.png`: terminal cancellation and retained earlier events.
+
+Simulated: every specialist, usage reservation and failure mode. Browser-tested: the above local workflows and accessibility checks. Live-provider verified: **none**; no SDK, credentials, external request or paid call. Human screen reader, founder fresh-machine/path-with-spaces and manual zoom/accessibility sign-off remain outstanding. Template output does not establish natural-language reasoning, semantic entailment, independent models, real-world confidence or improved decision accuracy. In-memory state/audit resets on restart. Exact bounds and provider readiness are in `docs/architecture/SPECIALIST_REGISTRY.md`; founder steps are in HANDOVER. CI evidence is added after following the pushed implementation to completion. Stop before Sprint4.
