@@ -1,0 +1,100 @@
+{
+  "date": "2026-11-17 Asia/Calcutta",
+  "observed_at_utc": "2026-11-17T02:50:28.866901+00:00",
+  "recovery_baseline": "01a076f6d9a52962a17128565615c5b18ef765b8",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check.ps1",
+  "exit_code": 0,
+  "environment": {
+    "os": "Windows NT 10.0.26300.0",
+    "checking_powershell": "5.1.26100.9818",
+    "python": "3.14.7",
+    "uv": "0.11.31",
+    "node": "24.22.3",
+    "npm": "11.6.2",
+    "playwright": "1.65.0",
+    "chromium": "158.0.8127.18",
+    "decimal": "1.70",
+    "libmpdec": "4.0.0"
+  },
+  "counts": {
+    "backend": 192,
+    "frontend_unit": 13,
+    "contract_drift_negative": 1,
+    "browser": 40,
+    "skipped_required_gates": 0,
+    "automatic_retries": 0
+  },
+  "targeted": {
+    "backend_passed": 78,
+    "browser_passed": 8
+  },
+  "pre_fix_regressions": {
+    "backend_failed": 10,
+    "support_value_failures": 5,
+    "new_version_identity_failures": 5,
+    "browser_failed": 1,
+    "browser_reason": "Obsolete beta alert remained after engine switch."
+  },
+  "observed_output": [
+    "PASS: PowerShell setup regression checks (five boundaries and native invocation).",
+    "25 files already formatted",
+    "Success: no issues found in 25 source files",
+    "============================ 192 passed in 36.14s =============================",
+    "PASS: live OpenAPI matches committed schema.",
+    "PASS: generated API client matches OpenAPI.",
+    "\u2139 tests 1",
+    "\u2139 fail 0",
+    "\u2139 skipped 0",
+    "Tests  13 passed (13)",
+    "\u2713 36 modules transformed.",
+    "40 passed (2.1m)",
+    "PASS: all required DIS-OS gates completed."
+  ],
+  "versions": {
+    "current_monte_carlo_engine": "1.1",
+    "current_monte_carlo_formula": "monte_carlo-1.1",
+    "historical_monte_carlo": "1.0 retained unchanged",
+    "other_engines": "1.0",
+    "schema": "2.0"
+  },
+  "limitations": [
+    "Local in-memory demo resets on restart",
+    "Legacy1.0 support is retained, not repaired in place",
+    "Client abort does not roll back an already accepted write",
+    "Human screen reader, founder fresh machine, path with spaces and manual accessibility/zoom sign-off remain unverified"
+  ],
+  "artifacts": [
+    {
+      "filename": "fix-monte-carlo-validation-desktop.png",
+      "sha256": "c1cee783f0939a26e8cff2e3e30d74d1215b4ec4584d4736916aa9a75b1e364b"
+    },
+    {
+      "filename": "fix-valid-after-switch-desktop.png",
+      "sha256": "1a03cc8052944007d8023c5a16d1f3bda70b2eae9d1d9216b3ce964233712ed8"
+    },
+    {
+      "filename": "fix-late-201-desktop.png",
+      "sha256": "f69c2895334e2eb0b48a1e7d12b08a2fa3777df528826e7c8b3482dc09914eb0"
+    },
+    {
+      "filename": "fix-late-422-desktop.png",
+      "sha256": "f69c2895334e2eb0b48a1e7d12b08a2fa3777df528826e7c8b3482dc09914eb0"
+    },
+    {
+      "filename": "fix-support-zero-desktop.png",
+      "sha256": "3e938c02270c8a4949e524b7fb2a48a0f23194e1ea0b3c1c0b0480dcbf01af0b"
+    },
+    {
+      "filename": "fix-support-one-negative-desktop.png",
+      "sha256": "ab36dd3e77c9e7c5a4b1eac7757e2a8f27a8fc3f1c5bd567ce4c336ed94a5f3a"
+    },
+    {
+      "filename": "fix-support-zero-mobile.png",
+      "sha256": "5cf26257dc3f124fb74b26bd40d8a35ae906d6791d91ca67b9b20c3a1f4b1f82"
+    },
+    {
+      "filename": "fix-support-one-negative-mobile.png",
+      "sha256": "3bd1977377b829e27a75b87db63bcc08e39ed3ef045d66ce83097082c95ecb88"
+    }
+  ]
+}

@@ -1476,9 +1476,9 @@ export interface components {
       /**
        * Engine Version
        * @default 1.0
-       * @constant
+       * @enum {string}
        */
-      engine_version: '1.0';
+      engine_version: '1.0' | '1.1';
       /** Formula Version */
       formula_version: string;
       /** Library */

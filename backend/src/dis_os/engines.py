@@ -6,6 +6,7 @@ import json
 import platform
 from decimal import ROUND_HALF_EVEN, Context, Decimal, localcontext
 from random import Random
+from typing import Literal
 
 from dis_os.quant_contracts import (
     BayesianSpec,
@@ -164,6 +165,11 @@ def monte_carlo(spec: MonteCarloSpec) -> EngineOutput:
             Decimal(variable.high.value),
             Decimal(variable.coefficient),
         )
+        if variable.distribution == "bernoulli":
+            if Decimal(variable.probability or "0") == 0:
+                high = low
+            elif Decimal(variable.probability or "0") == 1:
+                low = high
         low_bound += min(low * coefficient, high * coefficient)
         high_bound += max(low * coefficient, high * coefficient)
         sensitivity.append(
@@ -306,8 +312,10 @@ def calculate(spec: EngineSpec) -> tuple[EngineOutput, Reproducibility]:
             output = bayesian(spec)
     config = json.dumps(spec.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
     simulation = isinstance(spec, MonteCarloSpec)
+    version: Literal["1.0", "1.1"] = "1.1" if simulation else "1.0"
     return output, Reproducibility(
-        formula_version=f"{spec.engine}-1.0",
+        engine_version=version,
+        formula_version=f"{spec.engine}-{version}",
         arithmetic=ARITHMETIC,
         runtime=f"CPython {platform.python_version()}",
         library="Python stdlib random + decimal" if simulation else "Python stdlib decimal",

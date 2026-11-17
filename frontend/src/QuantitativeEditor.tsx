@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { DecisionNode, QuantInputData, Spec, Units } from './quant-api';
 import type { Workspace } from './case-api';
 import { EvidencePicker, readEvidenceSelection } from './EvidenceLinks';
@@ -504,7 +504,11 @@ export function QuantitativeEditor({
 }: {
   workspace: Workspace;
   initial?: QuantInputData;
-  onSave: (data: QuantInputData, reason: string) => Promise<void>;
+  onSave: (
+    data: QuantInputData,
+    reason: string,
+    signal: AbortSignal,
+  ) => Promise<void>;
 }) {
   const [draft, setDraft] = useState(() =>
     initial
@@ -521,6 +525,21 @@ export function QuantitativeEditor({
   );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const submission = useRef<AbortController | null>(null);
+  useEffect(
+    () => () => {
+      submission.current?.abort();
+      submission.current = null;
+    },
+    [],
+  );
+  function changeEngine(engine: Spec['engine']) {
+    submission.current?.abort();
+    submission.current = null;
+    setError('');
+    setBusy(false);
+    setDraft(blank(engine, workspace.case.options));
+  }
   const patch = (change: Partial<Draft>) => setDraft({ ...draft, ...change });
   return (
     <form
@@ -530,7 +549,9 @@ export function QuantitativeEditor({
       }
       onSubmit={async (e) => {
         e.preventDefault();
-        if (busy) return;
+        if (submission.current) return;
+        const controller = new AbortController();
+        submission.current = controller;
         setError('');
         setBusy(true);
         const data = new FormData(e.currentTarget);
@@ -549,15 +570,20 @@ export function QuantitativeEditor({
               ),
             },
             String(data.get('reason') ?? ''),
+            controller.signal,
           );
         } catch (cause) {
-          setError(
-            cause instanceof Error
-              ? cause.message
-              : 'Inputs could not be saved.',
-          );
+          if (!controller.signal.aborted)
+            setError(
+              cause instanceof Error
+                ? cause.message
+                : 'Inputs could not be saved.',
+            );
         } finally {
-          setBusy(false);
+          if (submission.current === controller) {
+            submission.current = null;
+            setBusy(false);
+          }
         }
       }}
     >
@@ -570,11 +596,7 @@ export function QuantitativeEditor({
           Engine
           <select
             value={draft.engine}
-            onChange={(e) =>
-              setDraft(
-                blank(e.target.value as Spec['engine'], workspace.case.options),
-              )
-            }
+            onChange={(e) => changeEngine(e.target.value as Spec['engine'])}
           >
             <option value="weighted">Weighted option comparison</option>
             <option value="decision_tree">EMV and decision tree</option>

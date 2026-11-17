@@ -2,7 +2,7 @@
 
 These are local illustrative Business models, conditional on explicit user assumptions. Successful arithmetic does not verify the inputs, establish a fact, upgrade evidence, or demonstrate improved decision accuracy. No model supplies missing weights, probabilities, priors, distributions, currency conversions or observed counts.
 
-Model cards: [weighted comparison](WEIGHTED.md), [EMV/decision trees](DECISION_TREE.md), [Monte Carlo](MONTE_CARLO.md), [Bayesian updates](BAYESIAN.md). Engine/formula versions start at 1.0; calculation schema is 2.0. The previous Sprint 1 case projection remains 1.2.
+Model cards: [weighted comparison](WEIGHTED.md), [EMV/decision trees](DECISION_TREE.md), [Monte Carlo](MONTE_CARLO.md), [Bayesian updates](BAYESIAN.md). Monte Carlo engine/formula is now **1.1**, correcting Bernoulli boundary support; other families remain 1.0. Calculation schema stays 2.0 and the previous Sprint 1 case projection remains 1.2. Retained 1.0 results keep their original version identity/outputs; new runs use the current family version. Sample streams and percentile methods are unchanged by the support correction.
 
 ## Numeric and unit contract
 

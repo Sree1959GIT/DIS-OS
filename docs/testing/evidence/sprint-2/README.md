@@ -1,5 +1,7 @@
 # Sprint 2 functional verification — 16 November 2026
 
+Subsequent bounded work: the [original independent review](independent-review-2026-11-16/REPORT.md) is archived separately from [17 November acceptance-fix verification](acceptance-fixes-2026-11-17/README.md). Earlier results below remain historical. New Monte Carlo outputs use version1.1 for corrected Bernoulli support; prior1.0 results are preserved.
+
 Recovery baseline: bb996a8975b71d9ded71efba4acf34cbc684efe9. Fictional local inputs only. This is deterministic calculation/workflow verification, not decision-accuracy evaluation or human acceptance.
 
 The full `scripts/check.ps1` command runs every mandatory gate. `local-results.json` records the actual environment, counts and selected final output; `worked-examples.json` contains exact specifications, outputs, warnings, sensitivity and runtime/configuration metadata from direct engine execution. CI results and links are recorded separately after observing the pushed commit. Ignored logs/reports and expiring Actions artifacts are supplemental.

@@ -1,0 +1,9 @@
+# ADR 0006: Sprint 2 support semantics and submission isolation
+
+Date: 2026-11-17. Status: accepted for the two confirmed Sprint 2 findings only. Recovery baseline: 01a076f6d9a52962a17128565615c5b18ef765b8.
+
+Monte Carlo support must describe attainable distribution endpoints, independently of sampled extrema/percentiles. Bernoulli p=0/p=1 collapses to low/high before coefficient multiplication; signed min/max contributions then sum across independent variables. Zero coefficients contribute zero. The correction changes outputs, so new Monte Carlo engine/formula identity is 1.1; other families stay 1.0, schema stays 2.0. Existing 1.0 result objects remain immutable and deserialize under the additive version union, even where their old support bounds are known incorrect. Reruns append 1.1 results; they never rewrite legacy output. No legacy recomputation endpoint or persistent migration is introduced. The sampler and random draws are untouched.
+
+Each editor submission owns an AbortController. An engine switch aborts that request, resets error/busy state and starts a new draft; only the active submission may update its status. The signal also reaches client save/revise and parent list refresh/selection so an obsolete success cannot change the selected input. Cleanup aborts on unmount. Aborting cannot roll back a request already accepted by the server: its input/audit may appear in a later authorized refresh. It only prevents stale client response state, not deletion of accepted work. Delayed 201/422 browser regressions preserve this boundary.
+
+No winner explanations, tie labels, new models, permissions, infrastructure, dependency changes or Sprint 3 features are included. Preserve the independent review and fixed-state evidence separately, with real local/CI results and outstanding human/environment acceptance unchanged.

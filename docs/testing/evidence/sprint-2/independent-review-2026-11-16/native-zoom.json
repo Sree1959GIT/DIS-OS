@@ -1,0 +1,12 @@
+{
+  "factor": 2,
+  "width": 640,
+  "height": 450,
+  "dpr": 2,
+  "scrollWidth": 640,
+  "focus": {
+    "tag": "SECTION",
+    "outline": "3px"
+  },
+  "tabsToInspect": 2
+}

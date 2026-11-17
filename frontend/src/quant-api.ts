@@ -89,14 +89,15 @@ export const quantApi = {
       undefined,
       signal,
     ),
-  save: (role: Role, id: string, data: QuantInputData) =>
-    request<QuantInput>(role, id, '/quantitative-inputs', 'POST', data),
+  save: (role: Role, id: string, data: QuantInputData, signal?: AbortSignal) =>
+    request<QuantInput>(role, id, '/quantitative-inputs', 'POST', data, signal),
   revise: (
     role: Role,
     id: string,
     record: QuantInput,
     data: QuantInputData,
     reason: string,
+    signal?: AbortSignal,
   ) =>
     request<QuantInput>(
       role,
@@ -104,6 +105,7 @@ export const quantApi = {
       `/quantitative-inputs/${encodeURIComponent(record.id)}`,
       'PUT',
       { ...data, expected_version: record.version, reason },
+      signal,
     ),
   run: (role: Role, id: string, input: EvidenceReference, reason: string) =>
     request<Calculation>(role, id, '/calculations', 'POST', { input, reason }),

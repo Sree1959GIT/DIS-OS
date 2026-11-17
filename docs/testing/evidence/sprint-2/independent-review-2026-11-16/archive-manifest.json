@@ -1,0 +1,143 @@
+{
+  "review_date": "2026-11-16 Asia/Calcutta",
+  "preserved_date": "2026-11-17 Asia/Calcutta",
+  "review_baseline": "01a076f6d9a52962a17128565615c5b18ef765b8",
+  "note": "Historical evidence, not new fix verification. Copies match source bytes; Git normalizes text line endings to LF.",
+  "artifacts": [
+    {
+      "filename": "01-weighted.png",
+      "source_sha256": "30be3cf4eca75eba277ad7927c7f1028e3b0b3179e881793b7d701b63424a8ae",
+      "repository_lf_sha256": "30be3cf4eca75eba277ad7927c7f1028e3b0b3179e881793b7d701b63424a8ae"
+    },
+    {
+      "filename": "02-nested-tree.png",
+      "source_sha256": "e6ea073c8a62f0df6fc44c6d6b0b8d6a1473fcd81217dfe25ac2612688fdada6",
+      "repository_lf_sha256": "e6ea073c8a62f0df6fc44c6d6b0b8d6a1473fcd81217dfe25ac2612688fdada6"
+    },
+    {
+      "filename": "03-binary.png",
+      "source_sha256": "fc4eb6d089d1e15096f491cecabbd1abb4f2620746ec5eb4df336d39cbc7822d",
+      "repository_lf_sha256": "fc4eb6d089d1e15096f491cecabbd1abb4f2620746ec5eb4df336d39cbc7822d"
+    },
+    {
+      "filename": "04-impossible-observation.png",
+      "source_sha256": "dbc4b756b0072d44922332dbde71e33868a31c7d29d32bd0fb3d1093d679c83f",
+      "repository_lf_sha256": "dbc4b756b0072d44922332dbde71e33868a31c7d29d32bd0fb3d1093d679c83f"
+    },
+    {
+      "filename": "05-stale-validation-after-model-change.png",
+      "source_sha256": "f9fc7721fc206fab7051378d3a9a283616b4fcbb00716d05b9bcf35f30cedca7",
+      "repository_lf_sha256": "f9fc7721fc206fab7051378d3a9a283616b4fcbb00716d05b9bcf35f30cedca7"
+    },
+    {
+      "filename": "06-monte-carlo-negative.png",
+      "source_sha256": "64ba49de8f2ec22e7fb4728fa3b47be85b2e7be3106eab518fc140cf1e1fd458",
+      "repository_lf_sha256": "64ba49de8f2ec22e7fb4728fa3b47be85b2e7be3106eab518fc140cf1e1fd458"
+    },
+    {
+      "filename": "07-sample-limit-validation.png",
+      "source_sha256": "ea5c67187e2e1f346e7a13c4ab8bf06d37f2bf8fa04ddb333c1acfdffc75e447",
+      "repository_lf_sha256": "ea5c67187e2e1f346e7a13c4ab8bf06d37f2bf8fa04ddb333c1acfdffc75e447"
+    },
+    {
+      "filename": "08-bernoulli-zero-support.png",
+      "source_sha256": "b34b39af132b8e11313bf9e5f2b8289d8bb4b3c6a4d43bdd2fd6c0f4e3336ada",
+      "repository_lf_sha256": "b34b39af132b8e11313bf9e5f2b8289d8bb4b3c6a4d43bdd2fd6c0f4e3336ada"
+    },
+    {
+      "filename": "09-bernoulli-one-support.png",
+      "source_sha256": "a42a88c4f26381944a2a1fdc9535f329148a78d9928809325abf986d832d6a7f",
+      "repository_lf_sha256": "a42a88c4f26381944a2a1fdc9535f329148a78d9928809325abf986d832d6a7f"
+    },
+    {
+      "filename": "10-exact-evidence-and-source-v1.png",
+      "source_sha256": "826ab3cc4765ec27d18dd073254306c4ab0549c97342d8dc2c7192cbebd3dd34",
+      "repository_lf_sha256": "826ab3cc4765ec27d18dd073254306c4ab0549c97342d8dc2c7192cbebd3dd34"
+    },
+    {
+      "filename": "11-wording-revision-preserves-link.png",
+      "source_sha256": "ea6adab84671a1fdde8d5684a0561922770ee381e372f2fa41153714f5e68a1a",
+      "repository_lf_sha256": "ea6adab84671a1fdde8d5684a0561922770ee381e372f2fa41153714f5e68a1a"
+    },
+    {
+      "filename": "12-tie-and-normalization.png",
+      "source_sha256": "442fc8a923e3e64fa2c2b3aece1102cad28ef0fece07230af170d76f8e24758c",
+      "repository_lf_sha256": "442fc8a923e3e64fa2c2b3aece1102cad28ef0fece07230af170d76f8e24758c"
+    },
+    {
+      "filename": "13-viewer-historical-read.png",
+      "source_sha256": "8aab3a77bec76296a578d58315d4930284b8292d79d8e39df1d4668b45d39ba3",
+      "repository_lf_sha256": "8aab3a77bec76296a578d58315d4930284b8292d79d8e39df1d4668b45d39ba3"
+    },
+    {
+      "filename": "14-viewer-direct-id-denied.png",
+      "source_sha256": "0c081a11bd6addc75bef5131d40ed1a7f4a484c51120bcfc0745ea075d22280c",
+      "repository_lf_sha256": "0c081a11bd6addc75bef5131d40ed1a7f4a484c51120bcfc0745ea075d22280c"
+    },
+    {
+      "filename": "15-narrow-history.png",
+      "source_sha256": "87d1ffcdea6b6267651dc4c4aefe34b27f46f47e7175e890c0dd3b70f0afcc5c",
+      "repository_lf_sha256": "87d1ffcdea6b6267651dc4c4aefe34b27f46f47e7175e890c0dd3b70f0afcc5c"
+    },
+    {
+      "filename": "16-narrow-nested-tree-form.png",
+      "source_sha256": "1b392c2f0a08f3ed73c63e5f5940bbcb7b8ac3e989bf6da8a80982a870846efa",
+      "repository_lf_sha256": "1b392c2f0a08f3ed73c63e5f5940bbcb7b8ac3e989bf6da8a80982a870846efa"
+    },
+    {
+      "filename": "17-keyboard-skip-focused.png",
+      "source_sha256": "43bfc6e3eb1ff22a976987032e2fc25ee8383fc05721d9bc8ab8c33c52231c39",
+      "repository_lf_sha256": "43bfc6e3eb1ff22a976987032e2fc25ee8383fc05721d9bc8ab8c33c52231c39"
+    },
+    {
+      "filename": "18-native-200-keyboard-history.png",
+      "source_sha256": "d91fcb50b350bb45d47d0828c378c744727112d7b932684dd9f4c5d3d6eec4a3",
+      "repository_lf_sha256": "d91fcb50b350bb45d47d0828c378c744727112d7b932684dd9f4c5d3d6eec4a3"
+    },
+    {
+      "filename": "axe-nested.json",
+      "source_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "repository_lf_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "filename": "before.json",
+      "source_sha256": "32f47e2e873e14a17395263a98d04a1e161e5fdb0f9a46ef24a07c516de5413f",
+      "repository_lf_sha256": "32f47e2e873e14a17395263a98d04a1e161e5fdb0f9a46ef24a07c516de5413f"
+    },
+    {
+      "filename": "independent-expected.json",
+      "source_sha256": "9b96d5c66db755fab3f75a5a66f4f20cd544327dd6dee173667b5ad1e237a053",
+      "repository_lf_sha256": "02342c1799e9e3ee3f76381e77a55f398a018e10b44028a3388949d6ad89633e"
+    },
+    {
+      "filename": "native-zoom.json",
+      "source_sha256": "252afa81201c50cd5540551d2932a4c1a0f154ca49a33f82d558ce28906a7222",
+      "repository_lf_sha256": "252afa81201c50cd5540551d2932a4c1a0f154ca49a33f82d558ce28906a7222"
+    },
+    {
+      "filename": "observed.json",
+      "source_sha256": "cfc76ae828943e18cb1fd77163d9acc04dbdd229590da327ecb8a0a3bd112617",
+      "repository_lf_sha256": "cfc76ae828943e18cb1fd77163d9acc04dbdd229590da327ecb8a0a3bd112617"
+    },
+    {
+      "filename": "oracle.py",
+      "source_sha256": "ce0f0719dfeb2b55b94880a7f984c7e28ffcd272faf8b056237c59ff44685439",
+      "repository_lf_sha256": "ce0f0719dfeb2b55b94880a7f984c7e28ffcd272faf8b056237c59ff44685439"
+    },
+    {
+      "filename": "preservation.json",
+      "source_sha256": "13b6f157459fd92216350d891b7c97ace903ba4642bf161c4885a8eeef587f25",
+      "repository_lf_sha256": "13b6f157459fd92216350d891b7c97ace903ba4642bf161c4885a8eeef587f25"
+    },
+    {
+      "filename": "REPORT.md",
+      "source_sha256": "c4fc1f4562a37093a863b93ee4514ca9d72f5d91188a3afde9b34191db81686d",
+      "repository_lf_sha256": "c4fc1f4562a37093a863b93ee4514ca9d72f5d91188a3afde9b34191db81686d"
+    },
+    {
+      "filename": "server.py",
+      "source_sha256": "0e023104fb1e76739c44d97354312f45a8c5c412c11b24b35afbc54e7009a117",
+      "repository_lf_sha256": "0e023104fb1e76739c44d97354312f45a8c5c412c11b24b35afbc54e7009a117"
+    }
+  ]
+}

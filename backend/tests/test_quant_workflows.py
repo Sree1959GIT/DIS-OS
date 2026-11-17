@@ -1,14 +1,19 @@
+import json
 from datetime import timedelta
+from pathlib import Path
 from typing import Any
+from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
 
 from dis_os.adapters import InMemoryAudit
 from dis_os.api import Services, create_app
+from dis_os.case_service import CaseService
 from dis_os.case_store import InMemoryCases
 from dis_os.contracts import AuditEvent, Role
 from dis_os.quant_contracts import CalculationResult, QuantitativeInput
+from dis_os.quant_service import QuantitativeService
 from dis_os.quant_store import InMemoryQuantitative
 from dis_os.seed import seed_adapters
 from tests.conftest import NOW
@@ -384,3 +389,69 @@ def test_review_boundary_and_case_revision_warn_without_rewriting_history(
     assert not expired.factual_support_eligible and expired.illustrative
     reread = client.get(f"/api/cases/{case.id}/calculations/{original.id}", headers=headers())
     assert CalculationResult.model_validate(reread.json()) == original
+
+
+def test_legacy_1_0_result_retains_outputs_and_identity_after_corrected_rerun() -> None:
+    old = json.loads((Path(__file__).parent / "fixtures/monte-carlo-1.0.json").read_text())[
+        "cases"
+    ][0]
+    identity, registry, audit = seed_adapters(NOW)
+    cases = InMemoryCases(audit)
+    quant = InMemoryQuantitative(cases, audit)
+    case_service = CaseService(cases, audit, lambda: NOW)
+    service = QuantitativeService(case_service, quant)
+    services = Services(identity, registry, audit, lambda: NOW, cases, quant)
+    with TestClient(
+        create_app(services), base_url="http://localhost", client=("127.0.0.1", 51021)
+    ) as client:
+        case = new_case(client)
+        record = create_input(client, str(case.id), input_payload(old["specification"]))
+        actor = identity.authenticate("demo-analyst")
+        assert actor is not None
+        result_id = uuid4()
+        event = case_service.event(
+            actor,
+            "calculation_run",
+            case.id,
+            result_id,
+            1,
+            "Retained pre-correction result",
+            policy_version="business-1.2",
+        )
+        legacy = CalculationResult.model_validate(
+            {
+                "id": result_id,
+                "tenant_id": actor.tenant_id,
+                "workspace_id": actor.workspace_id,
+                "case_id": case.id,
+                "created_at": event.occurred_at,
+                "actor_id": actor.subject_id,
+                "input_reference": {"record_id": record.id, "version": 1},
+                "case_reference": {"record_id": case.id, "version": 1},
+                "input_snapshot": record,
+                "evidence_snapshots": [],
+                "reproducibility": old["reproducibility"],
+                "output": old["output"],
+                "audit_event_id": event.id,
+            }
+        )
+        quant.save_result(actor, legacy, event)
+        current = calculate_input(client, str(case.id), record)
+        reread = CalculationResult.model_validate(
+            client.get(
+                f"/api/cases/{case.id}/calculations/{legacy.id}", headers=headers("demo-viewer")
+            ).json()
+        )
+        assert reread == legacy and reread.reproducibility.engine_version == "1.0"
+        assert reread.reproducibility.formula_version == "monte_carlo-1.0"
+        assert [m.value for m in reread.output.metrics[4:]] == ["-100.000000", "0.000000"]
+        assert [m.value for m in current.output.metrics[4:]] == ["0.000000", "0.000000"]
+        assert current.id != legacy.id and current.reproducibility.engine_version == "1.1"
+        assert current.reproducibility.formula_version == "monte_carlo-1.1"
+        assert current.output.metrics[:4] == legacy.output.metrics[:4]
+        assert current.output.details == legacy.output.details
+        assert (
+            current.reproducibility.configuration_sha256
+            == legacy.reproducibility.configuration_sha256
+        )
+        assert service.result(actor, case.id, legacy.id) == legacy

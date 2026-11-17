@@ -66,11 +66,12 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
     else url.searchParams.delete('calculation');
     window.history.replaceState(null, '', url);
   }
-  async function refreshLists() {
+  async function refreshLists(signal?: AbortSignal) {
     const [saved, results] = await Promise.all([
-      quantApi.inputs(role, caseId),
-      quantApi.results(role, caseId),
+      quantApi.inputs(role, caseId, signal),
+      quantApi.results(role, caseId, signal),
     ]);
+    if (signal?.aborted) return;
     setInputs(saved);
     setHistory(results);
   }
@@ -196,9 +197,16 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
               <summary>Prepare a new quantitative scenario</summary>
               <QuantitativeEditor
                 workspace={workspace}
-                onSave={async (data) => {
-                  const record = await quantApi.save(role, caseId, data);
-                  await refreshLists();
+                onSave={async (data, _reason, signal) => {
+                  const record = await quantApi.save(
+                    role,
+                    caseId,
+                    data,
+                    signal,
+                  );
+                  if (signal.aborted) return;
+                  await refreshLists(signal);
+                  if (signal.aborted) return;
                   setSelected(record);
                   setResult(null);
                   resultUrl(null);
@@ -277,15 +285,18 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
                     key={`${selected.id}:${selected.version}`}
                     workspace={workspace}
                     initial={selected.data}
-                    onSave={async (data, reason) => {
+                    onSave={async (data, reason, signal) => {
                       const record = await quantApi.revise(
                         role,
                         caseId,
                         selected,
                         data,
                         reason,
+                        signal,
                       );
-                      await refreshLists();
+                      if (signal.aborted) return;
+                      await refreshLists(signal);
+                      if (signal.aborted) return;
                       setSelected(record);
                       setResult(null);
                       resultUrl(null);

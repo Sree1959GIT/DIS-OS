@@ -2,6 +2,8 @@
 
 ## Sprint 2 quantitative contracts
 
+Acceptance correction: Reproducibility.engine_version accepts retained "1.0" and current "1.1". New Monte Carlo runs explicitly emit engine_version="1.1" and formula_version="monte_carlo-1.1" for the Bernoulli mathematical-support correction; other engines retain 1.0. Read/history routes return stored results verbatim, including legacy 1.0 outputs. No migration, replacement or silent recalculation occurs. A rerun of an old input appends a current-version result. Parameter hashes identify the unchanged parameters, not the formula version; both identities must be inspected.
+
 API major remains 1; base ContextRecord/AuditEvent envelopes remain 1.0 and the existing case projection stays 1.2. New calculation lineage is explicitly **schema 2.0**. Concrete source of truth is quant_contracts.py, reviewed OpenAPI and generated client types; the original CalculationLineage scaffold is retained for historical compatibility but is not the Sprint 2 result contract.
 
 - EngineSpec is a discriminated union: weighted, decision_tree, monte_carlo and bayesian. Decimal quantities/probabilities are bounded ordinary decimal strings; integer counts/seeds are strict integers. Units records unit/currency/horizon. Measure binds an amount to that full context. Per-model validators reject missing/inconsistent inputs and unsupported fields before storage/calculation. Model cards specify strict probability sums and explicitly requested weight normalization.

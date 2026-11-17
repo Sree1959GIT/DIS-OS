@@ -1,0 +1,365 @@
+{
+  "provenance": "Captured from clean recovery baseline 01a076f before the Sprint 2 acceptance fixes; historical 1.0 outputs, including known incorrect boundary support. Not a corrected-support oracle.",
+  "cases": [
+    {
+      "specification": {
+        "engine": "monte_carlo",
+        "context": {
+          "unit": "currency",
+          "currency": "USD",
+          "horizon_months": 12
+        },
+        "model": "independent_sum",
+        "variables": [
+          {
+            "name": "Legacy Bernoulli",
+            "distribution": "bernoulli",
+            "low": {
+              "value": "0",
+              "context": {
+                "unit": "currency",
+                "currency": "USD",
+                "horizon_months": 12
+              }
+            },
+            "high": {
+              "value": "100",
+              "context": {
+                "unit": "currency",
+                "currency": "USD",
+                "horizon_months": 12
+              }
+            },
+            "mode": null,
+            "probability": "0",
+            "coefficient": "-1"
+          }
+        ],
+        "samples": 1000,
+        "seed": 42
+      },
+      "output": {
+        "metrics": [
+          {
+            "name": "p05",
+            "value": "0.000000",
+            "display": "0.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "p50",
+            "value": "0.000000",
+            "display": "0.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "p95",
+            "value": "0.000000",
+            "display": "0.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Sample mean",
+            "value": "0.000000",
+            "display": "0.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Model support minimum",
+            "value": "-100.000000",
+            "display": "-100.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Model support maximum",
+            "value": "0.000000",
+            "display": "0.00",
+            "unit": "currency USD"
+          }
+        ],
+        "details": [
+          {
+            "name": "Sample minimum",
+            "value": "0.000000",
+            "display": "0.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Sample maximum",
+            "value": "0.000000",
+            "display": "0.00",
+            "unit": "currency USD"
+          }
+        ],
+        "sensitivity": [
+          "Legacy Bernoulli: output changes by -1 per unit change; independent additive model."
+        ],
+        "warnings": [
+          "Illustrative calculation conditional on explicit user assumptions; not a real-world fact.",
+          "Displayed precision is numerical rounding, not measurement accuracy or confidence.",
+          "Percentiles describe the supplied model, not measured real-world confidence.",
+          "Variables are independent. Correlations, tails outside the supplied bounds and model uncertainty are not estimated.",
+          "Percentiles vary with sample count/seed; no confidence interval is claimed."
+        ],
+        "what_would_change": [
+          "Different explicit distribution parameters and coefficients change the modeled range.",
+          "Rerun with an explicit seed/sample count to examine sampling variation. Every run is a new retained result."
+        ]
+      },
+      "reproducibility": {
+        "engine_version": "1.0",
+        "formula_version": "monte_carlo-1.0",
+        "schema_version": "2.0",
+        "arithmetic": "Decimal precision 40; final scale 6 HALF_EVEN; currency display scale 2",
+        "runtime": "CPython 3.14.7",
+        "random_generator": "MT19937 / random.Random(integer seed) / getrandbits(64)",
+        "library": "Python stdlib random + decimal",
+        "library_version": "Python 3.14.7; decimal 1.70; libmpdec 4.0.0",
+        "sample_count": 1000,
+        "seed": 42,
+        "percentile_method": "nearest-rank ceil(p*N), p05/p50/p95",
+        "configuration_sha256": "00c2d7fa63b9737cb80dddc59da659843b1226ed29d624d88f48a2ba12c0ffc5"
+      }
+    },
+    {
+      "specification": {
+        "engine": "monte_carlo",
+        "context": {
+          "unit": "currency",
+          "currency": "USD",
+          "horizon_months": 12
+        },
+        "model": "independent_sum",
+        "variables": [
+          {
+            "name": "Legacy Bernoulli",
+            "distribution": "bernoulli",
+            "low": {
+              "value": "0",
+              "context": {
+                "unit": "currency",
+                "currency": "USD",
+                "horizon_months": 12
+              }
+            },
+            "high": {
+              "value": "100",
+              "context": {
+                "unit": "currency",
+                "currency": "USD",
+                "horizon_months": 12
+              }
+            },
+            "mode": null,
+            "probability": "1",
+            "coefficient": "-1"
+          }
+        ],
+        "samples": 1000,
+        "seed": 42
+      },
+      "output": {
+        "metrics": [
+          {
+            "name": "p05",
+            "value": "-100.000000",
+            "display": "-100.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "p50",
+            "value": "-100.000000",
+            "display": "-100.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "p95",
+            "value": "-100.000000",
+            "display": "-100.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Sample mean",
+            "value": "-100.000000",
+            "display": "-100.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Model support minimum",
+            "value": "-100.000000",
+            "display": "-100.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Model support maximum",
+            "value": "0.000000",
+            "display": "0.00",
+            "unit": "currency USD"
+          }
+        ],
+        "details": [
+          {
+            "name": "Sample minimum",
+            "value": "-100.000000",
+            "display": "-100.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Sample maximum",
+            "value": "-100.000000",
+            "display": "-100.00",
+            "unit": "currency USD"
+          }
+        ],
+        "sensitivity": [
+          "Legacy Bernoulli: output changes by -1 per unit change; independent additive model."
+        ],
+        "warnings": [
+          "Illustrative calculation conditional on explicit user assumptions; not a real-world fact.",
+          "Displayed precision is numerical rounding, not measurement accuracy or confidence.",
+          "Percentiles describe the supplied model, not measured real-world confidence.",
+          "Variables are independent. Correlations, tails outside the supplied bounds and model uncertainty are not estimated.",
+          "Percentiles vary with sample count/seed; no confidence interval is claimed."
+        ],
+        "what_would_change": [
+          "Different explicit distribution parameters and coefficients change the modeled range.",
+          "Rerun with an explicit seed/sample count to examine sampling variation. Every run is a new retained result."
+        ]
+      },
+      "reproducibility": {
+        "engine_version": "1.0",
+        "formula_version": "monte_carlo-1.0",
+        "schema_version": "2.0",
+        "arithmetic": "Decimal precision 40; final scale 6 HALF_EVEN; currency display scale 2",
+        "runtime": "CPython 3.14.7",
+        "random_generator": "MT19937 / random.Random(integer seed) / getrandbits(64)",
+        "library": "Python stdlib random + decimal",
+        "library_version": "Python 3.14.7; decimal 1.70; libmpdec 4.0.0",
+        "sample_count": 1000,
+        "seed": 42,
+        "percentile_method": "nearest-rank ceil(p*N), p05/p50/p95",
+        "configuration_sha256": "6dc39f43b785424bbaaf475bf882c47e7b44e9da5de076998bcfd00b6671584c"
+      }
+    },
+    {
+      "specification": {
+        "engine": "monte_carlo",
+        "context": {
+          "unit": "currency",
+          "currency": "USD",
+          "horizon_months": 12
+        },
+        "model": "independent_sum",
+        "variables": [
+          {
+            "name": "Legacy Bernoulli",
+            "distribution": "bernoulli",
+            "low": {
+              "value": "0",
+              "context": {
+                "unit": "currency",
+                "currency": "USD",
+                "horizon_months": 12
+              }
+            },
+            "high": {
+              "value": "100",
+              "context": {
+                "unit": "currency",
+                "currency": "USD",
+                "horizon_months": 12
+              }
+            },
+            "mode": null,
+            "probability": "0.25",
+            "coefficient": "-1"
+          }
+        ],
+        "samples": 1000,
+        "seed": 42
+      },
+      "output": {
+        "metrics": [
+          {
+            "name": "p05",
+            "value": "-100.000000",
+            "display": "-100.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "p50",
+            "value": "0.000000",
+            "display": "0.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "p95",
+            "value": "0.000000",
+            "display": "0.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Sample mean",
+            "value": "-24.400000",
+            "display": "-24.40",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Model support minimum",
+            "value": "-100.000000",
+            "display": "-100.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Model support maximum",
+            "value": "0.000000",
+            "display": "0.00",
+            "unit": "currency USD"
+          }
+        ],
+        "details": [
+          {
+            "name": "Sample minimum",
+            "value": "-100.000000",
+            "display": "-100.00",
+            "unit": "currency USD"
+          },
+          {
+            "name": "Sample maximum",
+            "value": "0.000000",
+            "display": "0.00",
+            "unit": "currency USD"
+          }
+        ],
+        "sensitivity": [
+          "Legacy Bernoulli: output changes by -1 per unit change; independent additive model."
+        ],
+        "warnings": [
+          "Illustrative calculation conditional on explicit user assumptions; not a real-world fact.",
+          "Displayed precision is numerical rounding, not measurement accuracy or confidence.",
+          "Percentiles describe the supplied model, not measured real-world confidence.",
+          "Variables are independent. Correlations, tails outside the supplied bounds and model uncertainty are not estimated.",
+          "Percentiles vary with sample count/seed; no confidence interval is claimed."
+        ],
+        "what_would_change": [
+          "Different explicit distribution parameters and coefficients change the modeled range.",
+          "Rerun with an explicit seed/sample count to examine sampling variation. Every run is a new retained result."
+        ]
+      },
+      "reproducibility": {
+        "engine_version": "1.0",
+        "formula_version": "monte_carlo-1.0",
+        "schema_version": "2.0",
+        "arithmetic": "Decimal precision 40; final scale 6 HALF_EVEN; currency display scale 2",
+        "runtime": "CPython 3.14.7",
+        "random_generator": "MT19937 / random.Random(integer seed) / getrandbits(64)",
+        "library": "Python stdlib random + decimal",
+        "library_version": "Python 3.14.7; decimal 1.70; libmpdec 4.0.0",
+        "sample_count": 1000,
+        "seed": 42,
+        "percentile_method": "nearest-rank ceil(p*N), p05/p50/p95",
+        "configuration_sha256": "d17f25ee25fd91e1f2ea9dd7cab3a6b17e4a5dc48ebc978f350b8f719ee7e8df"
+      }
+    }
+  ]
+}

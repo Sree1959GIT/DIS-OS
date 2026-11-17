@@ -1,6 +1,8 @@
+import json
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from decimal import Decimal, localcontext
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -270,6 +272,103 @@ def test_distribution_validation_negative_coefficients_and_draw_limit() -> None:
     payload["variables"][0].update(distribution="bernoulli", probability="0")
     result, _ = calculate(MonteCarloSpec.model_validate(payload))
     assert result.metrics[0].value == "0.000000"
+
+
+@pytest.mark.parametrize(
+    "probability,coefficient,expected",
+    [
+        ("0", "1", ("-3.000000", "-3.000000")),
+        ("1", "1", ("7.000000", "7.000000")),
+        ("0.25", "1", ("-3.000000", "7.000000")),
+        ("0.000000000001", "1", ("-3.000000", "7.000000")),
+        ("0.999999999999", "1", ("-3.000000", "7.000000")),
+        ("0", "-2", ("6.000000", "6.000000")),
+        ("1", "-2", ("-14.000000", "-14.000000")),
+        ("0.25", "-2", ("-14.000000", "6.000000")),
+        ("0", "0", ("0.000000", "0.000000")),
+        ("1", "0", ("0.000000", "0.000000")),
+        ("0.25", "0", ("0.000000", "0.000000")),
+    ],
+)
+def test_bernoulli_attainable_support_known_answers(
+    probability: str, coefficient: str, expected: tuple[str, str]
+) -> None:
+    # Independently: choose {-3}, {7} or {-3,7}, multiply by the signed
+    # coefficient, then take min/max. No engine output is used as the oracle.
+    payload = simulation_data()
+    payload["variables"][0].update(
+        distribution="bernoulli",
+        probability=probability,
+        coefficient=coefficient,
+        low={"value": "-3", "context": context()},
+        high={"value": "7", "context": context()},
+    )
+    output, metadata = calculate(MonteCarloSpec.model_validate(payload))
+    assert tuple(m.value for m in output.metrics[4:]) == expected
+    assert metadata.engine_version == "1.1" and metadata.formula_version == "monte_carlo-1.1"
+    assert all(
+        Decimal(expected[0]) <= Decimal(m.value) <= Decimal(expected[1])
+        for m in output.metrics[:4] + output.details
+    )
+
+
+def test_mixed_independent_support_signed_and_zero_coefficients() -> None:
+    payload = simulation_data()
+
+    def variable(
+        name: str, distribution: str, low: str, high: str, coefficient: str, **parameters: Any
+    ) -> dict[str, Any]:
+        return {
+            "name": name,
+            "distribution": distribution,
+            "low": {"value": low, "context": context()},
+            "high": {"value": high, "context": context()},
+            "coefficient": coefficient,
+            **parameters,
+        }
+
+    payload["variables"] = [
+        variable("Certain low", "bernoulli", "-3", "7", "-2", probability="0"),
+        variable("Certain high", "bernoulli", "2", "10", "3", probability="1"),
+        variable("Either", "bernoulli", "-4", "5", "-1", probability="0.25"),
+        variable("Uniform", "uniform", "1", "3", "2"),
+        variable(
+            "Triangular", "triangular", "-2", "4", "-0.5", mode={"value": "0", "context": context()}
+        ),
+        variable(
+            "Zero contribution",
+            "bernoulli",
+            "-1000000000000",
+            "1000000000000",
+            "0",
+            probability="0.5",
+        ),
+    ]
+    output, _ = calculate(MonteCarloSpec.model_validate(payload))
+    # Independent contributions: 6 + 30 + [-5,4] + [2,6] + [-2,1] + 0.
+    assert [m.value for m in output.metrics[4:]] == ["31.000000", "47.000000"]
+    assert Decimal(output.details[0].value) > 31 and Decimal(output.details[1].value) < 47
+
+
+def test_sampling_unchanged_from_captured_formula_1_0() -> None:
+    fixture = json.loads((Path(__file__).parent / "fixtures/monte-carlo-1.0.json").read_text())
+    for old in fixture["cases"]:
+        output, metadata = calculate(MonteCarloSpec.model_validate(old["specification"]))
+        assert [m.model_dump(mode="json") for m in output.metrics[:4]] == old["output"]["metrics"][
+            :4
+        ]
+        assert [m.model_dump(mode="json") for m in output.details] == old["output"]["details"]
+        assert metadata.configuration_sha256 == old["reproducibility"]["configuration_sha256"]
+        assert metadata.random_generator == old["reproducibility"]["random_generator"]
+
+
+def test_attainable_support_is_not_the_observed_sample_range_or_percentiles() -> None:
+    payload = simulation_data()
+    payload["variables"][0].update(distribution="bernoulli", probability="0.000000000001")
+    output, _ = calculate(MonteCarloSpec.model_validate(payload))
+    # A positive probability permits100 even when this fixed sample misses it.
+    assert [m.value for m in output.metrics[4:]] == ["0.000000", "100.000000"]
+    assert all(m.value == "0.000000" for m in output.metrics[:4] + output.details)
 
 
 def test_bayesian_models_known_answers_zero_trials_and_monotonicity() -> None:

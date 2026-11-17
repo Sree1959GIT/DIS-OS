@@ -318,3 +318,51 @@ Durable `ci-results.json` records job steps and selected observed logs. The Linu
 ### Limits, risks and stop boundary
 
 Public demo identity, loopback-only in-memory storage/audit, synthetic inputs and restart/reset remain explicit. No persistence, production authentication, real data, automatically inferred numeric parameters, FX/discounting, correlation fitting, Bayesian credible intervals, LLM synthesis, agents, research, voice, graph, game theory, ABM or Sprint 3 functionality. Arithmetic is conditional on model/input suitability, not evidence verification or improved decision accuracy. The model cards identify assumptions that can invalidate usefulness. Founder acceptance remains separate; Sprint 3 requires a new request.
+
+## Sprint 2 acceptance findings: bounded fixes — 17 November 2026
+
+Recovery baseline **01a076f6d9a52962a17128565615c5b18ef765b8** was HEAD/main/origin main and the starting working tree was clean. No unrelated changes were present. Read AGENTS, the required architecture/prompt/operating documents, current handover/model/schema/testing documents and the named independent review before editing. Scope is only findings F1/F2; no optional winner explanation, tie label or Sprint 3 work. Founder-OS, BOLT and reference folders were untouched. No founder listeners were present on 8000/5173 at the start; no founder services/data were restarted or reset. All browser tests used their isolated 18000/15173 servers and refused reuse.
+
+### Independent review evidence, retained as history
+
+The 16 November review of baseline01a076f reported P2 incorrect Bernoulli support at probabilities0/1 and P3 obsolete Bayesian errors after an engine switch. It separately checked independent arithmetic/replay, history, scopes and usability. Its report, original fictional screenshots, rational/sampling oracle, observed responses and preservation/zoom/axe evidence are now preserved in `docs/testing/evidence/sprint-2/independent-review-2026-11-16/`, with source and repository-LF checksum provenance. The original cache is unchanged. These remain **review observations from before the fix**, not new successful tests. Earlier Sprint 2 evidence above is also historical and preserved.
+
+### Fixes and version policy
+
+ADR0006 records the choices. Bernoulli support now uses only low at p=0, only high at p=1 and both endpoints for interior probabilities. It applies coefficients before taking min/max, then adds independent contributions; negative coefficients reverse the bounds and zero contributes zero. Mathematical support remains separate from sample extrema and percentiles. The sampling loop, draws, generator, sample statistics, seed ordering and rounding are unchanged.
+
+New Monte Carlo results explicitly use **engine1.1 / formula monte_carlo-1.1**; other engine families remain1.0 and schema remains2.0. Reproducibility accepts old1.0 and current1.1, with synchronized OpenAPI/generated frontend types. Stored1.0 results retain their original outputs/runtime/version, including the known old support defect; reads never recompute or repair them. A rerun appends a separate1.1 result. Three genuine baseline1.0 fixtures demonstrate unchanged sample metrics/details, and an API regression retains an old1.0 result while reading it alongside a corrected1.1 rerun.
+
+Engine selection now aborts the prior editor request and clears error/busy status. Only the active submission can update its state; the signal reaches save/revise, list refresh and parent selection. Late errors/successes cannot populate the new engine or clear a newer pending status. Unmount aborts too. A request already accepted by the server may still have created its explicitly submitted input/audit; client cancellation is not rollback or deletion. This limitation is intentional and documented.
+
+### New actual verification
+
+Before correction, ten new backend regressions failed against the baseline (five support-value failures, five expected-version failures) and the browser regression failed on the stale alert. After correction, **78 targeted backend tests** and **eight targeted desktop/mobile browser cases** passed. The latter covers stale beta error removal, invalid/valid Monte Carlo recovery, held real201/422 responses while a new submission is pending, corrected p=0/p=1 signed support, unchanged prior result and reload/narrow history.
+
+Final complete command: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check.ps1`, exit **0**, ending **`PASS: all required DIS-OS gates completed.`** No required gate, assertion or earlier regression was skipped, disabled or weakened; timeouts/two-worker concurrency/zero retries remain unchanged. One exploratory mypy invocation from the root lacked the backend project configuration; the documented backend invocation and complete gate passed. This is not an application defect or closure evidence.
+
+Actual local environment: Windows NT10.0.26300.0, Windows PowerShell5.1.26100.9818 for checks, Python3.14.7, uv0.11.31, process-local Node24.22.3/npm11.6.2, Playwright1.65.0/Chromium158.0.8127.18, decimal1.70/libmpdec4.0.0. Existing locked installations were reused; no system/dependency/lock changes or local fresh-machine setup. Existing NO_COLOR/FORCE_COLOR notices were not suppressed.
+
+| Required local gate                          | Actual result                                                |
+| -------------------------------------------- | ------------------------------------------------------------ |
+| PowerShell boundaries/native invocation      | PASS                                                         |
+| Python format/lint/strict types              | PASS,25 files                                                |
+| Backend unit/API/authorization/history/audit | **192 passed**                                               |
+| Live OpenAPI/generated TypeScript drift      | PASS                                                         |
+| Temporary incompatible-schema negative       | **1 passed**, intended state restored                        |
+| Frontend format/lint/strict types            | PASS                                                         |
+| Frontend unit                                | **13 passed**                                                |
+| Production asset build                       | PASS,36 modules                                              |
+| Desktop/mobile browser                       | **40 passed**, including retained keyboard/native200% checks |
+
+New evidence belongs in `docs/testing/evidence/sprint-2/acceptance-fixes-2026-11-17/`: README, local results, fixed-state screenshots and separately observed code-commit CI. Ignored `.cache/sprint2-fixes-final-gates.log`, Playwright reports/traces and hosted artifacts are supplemental. Independent support answers include p0/p1/interior, signed/zero coefficients, near-boundary positive probabilities, rare outcomes missed by the finite sample and a mixed independent sum with support[31,47]. These are mathematical tests, not real-world confidence or decision-accuracy evaluation.
+
+### Founder recheck and limits
+
+1. Preserve any demo information before intentionally restarting the API: all in-memory records/results/audit reset on restart. When ready, start updated services with the existing run scripts; use fictional inputs only.
+2. Prepare Monte Carlo with one Bernoulli variable low0/high100, coefficient1, probability0, samples100, seed0 and explicit assumptions. Save/run with a reason. Expect percentiles/mean **0** and support **[0,0]**. Inspect lineage for **1.1 / monte_carlo-1.1 / schema2.0**.
+3. Revise probability to1 and coefficient to−2 with a reason. Run: expect support and all sample values **−200**. Reopen the first result and reload; it must still retain the earlier inputs/output. Existing1.0 records retain their old version/outputs; append a1.1 rerun rather than expecting a historical repair. Mixed-variable mathematical examples are in MONTE_CARLO.md.
+4. Prepare Bayesian beta-binomial with alpha0/beta5/successes0/trials0. Save to show the expected error. Switch Engine to Monte Carlo: obsolete error/status must disappear. Invalid samples20001 must show a Monte Carlo error; samples100 with otherwise valid explicit inputs must save and run. Changing engines during a slow request must not display the old error or select the old input when its response arrives.
+5. Run the full check command above with18000/15173 free; expect192 backend,13 frontend,1 contract-drift and40 browser tests plus final PASS. Recheck keyboard/narrow/zoom independently if signing off manually.
+
+Limits remain public demo identity, loopback-only in-memory snapshots/audit, synthetic-only data and restart reset. Human screen reader, founder fresh-machine, path-with-spaces and manual accessibility/zoom sign-off remain unverified. Browser/axe results do not establish human acceptance. No optional UI improvements, production infrastructure, new models, promotion, research, synthesis or Sprint 3 capability was added. Stop before Sprint 3.

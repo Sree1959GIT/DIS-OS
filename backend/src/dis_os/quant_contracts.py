@@ -306,7 +306,7 @@ class EngineOutput(Contract):
 
 
 class Reproducibility(Contract):
-    engine_version: Literal["1.0"] = "1.0"
+    engine_version: Literal["1.0", "1.1"] = "1.0"
     formula_version: str
     schema_version: Literal["2.0"] = "2.0"
     arithmetic: str
