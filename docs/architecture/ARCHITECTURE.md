@@ -1,4 +1,10 @@
-# DIS-OS architecture — Sprint 2
+# DIS-OS implementation architecture
+
+Current implemented milestone: Sprint3 council with the four acceptance corrections. It composes the existing FastAPI modular monolith and React/Vite case shell using council contracts/service/runtime/verifier and in-memory scoped adapters. [Specialist Registry](SPECIALIST_REGISTRY.md) and [schema](DATA_SCHEMA.md) describe current run3.1/provider1.1 and retained historical versions. [Governed architecture](../DIS_OS_REARCHITECTURE.md) and [ADR0009](../../adr/0009-adaptive-review-and-longitudinal-decision-contracts.md) specify the approved future Sprint4 direction; this checkpoint adds no runtime module, endpoint, dependency, storage or permission.
+
+The following Sprint2/Sprint1/foundation sections preserve implementation history; their then-deferred capabilities are not statements that later Sprint3 work is absent. Use the current registry/schema for later superseding behavior.
+
+## Retained Sprint 2 architecture
 
 Sprint 2 adds deterministic quantitative scenarios inside the same FastAPI modular monolith and case shell. No persistence requirement was approved; identity, cases, inputs, results and audit remain local/demo/reset-on-restart. See ADR 0005 and docs/models/QUANTITATIVE_ENGINES.md for applicability, formula, precision/replay and resource contracts. Earlier Sprint 1 implementation details below remain applicable to case/evidence workflows.
 
