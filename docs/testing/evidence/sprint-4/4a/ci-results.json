@@ -1,0 +1,42 @@
+{
+  "commit": "ec6921d4fd5139b3acd17f0145469f185c9b07a8",
+  "run_id": 44140092179,
+  "url": "https://github.com/Sree1959GIT/DIS-OS/actions/runs/44140092179",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 134240209383,
+      "os": "windows-latest",
+      "conclusion": "success",
+      "url": "https://github.com/Sree1959GIT/DIS-OS/actions/runs/44140092179/job/134240209383",
+      "proof": [
+        "2026-11-17T17:43:46.9154577Z Using CPython 3.14.10 interpreter at: C:\\hostedtoolcache\\windows\\Python\\3.14.10\\x64\\python3.exe",
+        "2026-11-17T17:45:47.5541815Z ======================= 259 passed in 63.19s (0:01:03) ========================",
+        "2026-11-17T17:45:49.1774248Z PASS: live OpenAPI matches committed schema.",
+        "2026-11-17T17:46:08.3127390Z PASS: generated API client matches OpenAPI.",
+        "2026-11-17T17:46:12.1250554Z ℹ pass 1",
+        "2026-11-17T17:46:28.3968372Z       Tests  35 passed (35)",
+        "2026-11-17T17:50:27.8862540Z   60 passed (3.8m)",
+        "2026-11-17T17:50:28.1329850Z PASS: all required DIS-OS gates completed."
+      ]
+    },
+    {
+      "id": 134240209746,
+      "os": "ubuntu-latest",
+      "conclusion": "success",
+      "url": "https://github.com/Sree1959GIT/DIS-OS/actions/runs/44140092179/job/134240209746",
+      "proof": [
+        "2026-11-17T17:43:39.3461588Z Using CPython 3.14.10 interpreter at: /opt/hostedtoolcache/Python/3.14.10/x64/bin/python3",
+        "2026-11-17T17:45:26.7778720Z ======================== 259 passed in 60.90s (0:01:00) ========================",
+        "2026-11-17T17:45:28.2666466Z PASS: live OpenAPI matches committed schema.",
+        "2026-11-17T17:45:39.3417076Z PASS: generated API client matches OpenAPI.",
+        "2026-11-17T17:45:42.4274549Z ℹ pass 1",
+        "2026-11-17T17:45:54.6524740Z       Tests  35 passed (35)",
+        "2026-11-17T17:49:15.3107043Z   60 passed (3.2m)",
+        "2026-11-17T17:49:15.4756797Z PASS: all required DIS-OS gates completed."
+      ]
+    }
+  ],
+  "scope": "Implementation CI; later evidence-only closure receives its own CI run reported in the final response.",
+  "human_or_live_provider_acceptance": false
+}
