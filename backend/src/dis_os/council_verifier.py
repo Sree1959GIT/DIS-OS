@@ -13,7 +13,9 @@ from pydantic import ValidationError
 from dis_os.case_service import CaseService
 from dis_os.contracts import Principal
 from dis_os.council_contracts import (
+    CouncilRun,
     CouncilSnapshot,
+    ExecutionVerificationStatus,
     Specialist,
     SpecialistOutput,
     Tool,
@@ -172,3 +174,28 @@ def verify_output(
 
 def report(cases: CaseService, issues: tuple[VerificationIssue, ...]) -> VerificationReport:
     return VerificationReport(checked_at=cases.clock(), passed=not issues, issues=issues)
+
+
+def execution_status(record: CouncilRun) -> ExecutionVerificationStatus:
+    """Interpret history without changing its original report or legacy version.
+
+    Old early-termination reports could incorrectly say passed. A passed report
+    alone is insufficient: require a completed run and all mandatory witnesses.
+    """
+    witnessed = (
+        record.status in ("completed", "partial")
+        and record.advisor is not None
+        and {a.specialist for a in record.activities if a.status == "completed"}
+        >= {Specialist.RISK, Specialist.VERIFIER, Specialist.ADVISOR}
+        and record.verification is not None
+        and record.verification.passed
+    )
+    if record.verification_status is not None:
+        if record.verification_status == "passed" and not witnessed:
+            return "unrecorded"
+        return record.verification_status
+    if witnessed:
+        return "passed"
+    if record.verification is not None and not record.verification.passed:
+        return "failed"
+    return "unrecorded"

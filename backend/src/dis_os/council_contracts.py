@@ -8,7 +8,7 @@ from pydantic import AwareDatetime, Field, StrictInt
 
 from dis_os.case_contracts import CaseClaim, DecisionCase, LinkedEvidenceView, Text
 from dis_os.contracts import ContextDomain, Contract, EvidenceReference
-from dis_os.quant_contracts import CalculationResult
+from dis_os.quant_contracts import CalculationResult, EngineOutput, EngineSpec, Reproducibility
 
 
 class Specialist(StrEnum):
@@ -82,6 +82,7 @@ class CouncilRegistry(Contract):
     version: Literal["1.0"] = "1.0"
     provider: Literal["deterministic_simulator"] = "deterministic_simulator"
     live_configured: Literal[False] = False
+    provider_contract_version: Literal["1.1"] = "1.1"
     definitions: tuple[SpecialistDefinition, ...]
     max_active_runs: Literal[2] = 2
     global_concurrency: Literal[2] = 2
@@ -194,14 +195,42 @@ class SpecialistOutput(Contract):
     next_actions: tuple[CouncilNote, ...] = Field(default=(), max_length=8)
 
 
+class CaseContext(DecisionCase):
+    domain: Literal[ContextDomain.CASE_CONTEXT] = ContextDomain.CASE_CONTEXT
+
+
+class AssumptionContext(CaseClaim):
+    domain: Literal[ContextDomain.CASE_CONTEXT] = ContextDomain.CASE_CONTEXT
+
+
+class CalculationContext(Contract):
+    """Numerical data only. Full evidence/governance stays in authorized user history."""
+
+    domain: Literal[ContextDomain.QUANTITATIVE_LINEAGE] = ContextDomain.QUANTITATIVE_LINEAGE
+    id: UUID
+    version: Literal[1] = 1
+    input_reference: EvidenceReference
+    case_reference: EvidenceReference
+    evidence_references: tuple[EvidenceReference, ...]
+    assumption_statement: Text
+    assumptions_acknowledged: Literal[True] = True
+    specification: EngineSpec
+    created_at: AwareDatetime
+    reproducibility: Reproducibility
+    output: EngineOutput
+    illustrative: Literal[True] = True
+    factual_support_eligible: Literal[False] = False
+
+
 class SpecialistInput(Contract):
+    provider_contract_version: Literal["1.1"] = "1.1"
     run_id: UUID
     member: TeamMember
     attempt: Annotated[StrictInt, Field(ge=1, le=2)]
-    case: DecisionCase | None = None
+    case: CaseContext | None = None
     evidence: tuple[LinkedEvidenceView, ...] = ()
-    calculations: tuple[CalculationResult, ...] = ()
-    user_assumptions: tuple[CaseClaim, ...] = ()
+    calculations: tuple[CalculationContext, ...] = ()
+    user_assumptions: tuple[AssumptionContext, ...] = ()
     peer_outputs: tuple[SpecialistOutput, ...] = ()
 
 
@@ -245,6 +274,7 @@ ActivityStatus = Literal[
     "budget_exhausted",
     "cancelled",
     "blocked",
+    "interrupted",
 ]
 RunStatus = Literal[
     "queued",
@@ -277,8 +307,12 @@ class CouncilEvent(Contract):
     audit_event_id: UUID
 
 
+type VerificationStatus = Literal["not_started", "running", "passed", "failed", "interrupted"]
+type ExecutionVerificationStatus = VerificationStatus | Literal["unrecorded"]
+
+
 class CouncilRun(Contract):
-    schema_version: Literal["3.0"] = "3.0"
+    schema_version: Literal["3.0", "3.1"] = "3.1"
     id: UUID
     tenant_id: UUID
     workspace_id: UUID
@@ -305,6 +339,8 @@ class CouncilRun(Contract):
     activities: tuple[RoleActivity, ...]
     events: tuple[CouncilEvent, ...] = ()
     verification: VerificationReport | None = None
+    # None preserves unrecorded legacy phase state; never infer success from no issues.
+    verification_status: VerificationStatus | None = None
     outputs: tuple[SpecialistOutput, ...] = ()
     advisor: SpecialistOutput | None = None
     token_units: int = 0
@@ -316,4 +352,6 @@ class CouncilRunView(Contract):
     run: CouncilRun
     disclosure_allowed: bool
     current_verification: VerificationReport | None = None
+    execution_verification_status: ExecutionVerificationStatus
+    current_eligibility: Literal["not_assessed", "eligible", "withheld"]
     notice: str

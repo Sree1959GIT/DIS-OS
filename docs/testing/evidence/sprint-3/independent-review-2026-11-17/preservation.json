@@ -1,0 +1,15 @@
+{
+  "observed_at": "2026-11-17T10:18:20.806257+00:00",
+  "baseline": "9a40af4d4e3e6f67d232a039d9f0dada66cc6fe1",
+  "head": "9a40af4d4e3e6f67d232a039d9f0dada66cc6fe1",
+  "git_status": "",
+  "tracked_diff_from_baseline": "",
+  "listeners_before": [],
+  "listeners_after": [],
+  "python": "3.14.7",
+  "source_docs_existing_evidence_modified": false,
+  "installed_dependencies": false,
+  "committed_or_pushed": false,
+  "review_artifacts_only": "C:\\DIS-OS\\.cache\\sprint3-review-20261117-152519",
+  "note": "Process cleanup observed one already-exited PID; final process/port check found zero review processes and zero relevant listeners."
+}

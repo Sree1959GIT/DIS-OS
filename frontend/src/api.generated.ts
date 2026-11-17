@@ -1241,6 +1241,12 @@ export interface components {
        */
       provider: 'deterministic_simulator';
       /**
+       * Provider Contract Version
+       * @default 1.1
+       * @constant
+       */
+      provider_contract_version: '1.1';
+      /**
        * Version
        * @default 1.0
        * @constant
@@ -1343,10 +1349,10 @@ export interface components {
       retention_basis: 'Process-local fictional demonstration; reset on restart';
       /**
        * Schema Version
-       * @default 3.0
-       * @constant
+       * @default 3.1
+       * @enum {string}
        */
-      schema_version: '3.0';
+      schema_version: '3.0' | '3.1';
       /**
        * Simulated
        * @default true
@@ -1385,6 +1391,7 @@ export interface components {
        */
       token_units: number;
       verification?: components['schemas']['VerificationReport'] | null;
+      verification_status?: components['schemas']['VerificationStatus'] | null;
       /**
        * Version
        * @default 1
@@ -1398,9 +1405,15 @@ export interface components {
     };
     /** CouncilRunView */
     CouncilRunView: {
+      /**
+       * Current Eligibility
+       * @enum {string}
+       */
+      current_eligibility: 'not_assessed' | 'eligible' | 'withheld';
       current_verification?: components['schemas']['VerificationReport'] | null;
       /** Disclosure Allowed */
       disclosure_allowed: boolean;
+      execution_verification_status: components['schemas']['ExecutionVerificationStatus'];
       /** Notice */
       notice: string;
       run: components['schemas']['CouncilRun'];
@@ -1549,6 +1562,8 @@ export interface components {
       /** Title */
       title: string;
     };
+    ExecutionVerificationStatus:
+      components['schemas']['VerificationStatus'] | 'unrecorded';
     /** ExplicitAssumption */
     ExplicitAssumption: {
       /** Id */
@@ -2023,7 +2038,8 @@ export interface components {
         | 'timed_out'
         | 'budget_exhausted'
         | 'cancelled'
-        | 'blocked';
+        | 'blocked'
+        | 'interrupted';
       /**
        * Token Units
        * @default 0
@@ -2452,6 +2468,9 @@ export interface components {
        */
       policy_version: 'business-1.3';
     };
+    /** @enum {string} */
+    VerificationStatus:
+      'not_started' | 'running' | 'passed' | 'failed' | 'interrupted';
     /** VersionResponse */
     VersionResponse: {
       /**

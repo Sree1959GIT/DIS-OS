@@ -1607,6 +1607,12 @@
             "title": "Provider",
             "type": "string"
           },
+          "provider_contract_version": {
+            "const": "1.1",
+            "default": "1.1",
+            "title": "Provider Contract Version",
+            "type": "string"
+          },
           "version": {
             "const": "1.0",
             "default": "1.0",
@@ -1760,8 +1766,11 @@
             "type": "string"
           },
           "schema_version": {
-            "const": "3.0",
-            "default": "3.0",
+            "default": "3.1",
+            "enum": [
+              "3.0",
+              "3.1"
+            ],
             "title": "Schema Version",
             "type": "string"
           },
@@ -1815,6 +1824,16 @@
               }
             ]
           },
+          "verification_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VerificationStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "version": {
             "default": 1,
             "title": "Version",
@@ -1843,6 +1862,15 @@
       "CouncilRunView": {
         "additionalProperties": false,
         "properties": {
+          "current_eligibility": {
+            "enum": [
+              "not_assessed",
+              "eligible",
+              "withheld"
+            ],
+            "title": "Current Eligibility",
+            "type": "string"
+          },
           "current_verification": {
             "anyOf": [
               {
@@ -1857,6 +1885,9 @@
             "title": "Disclosure Allowed",
             "type": "boolean"
           },
+          "execution_verification_status": {
+            "$ref": "#/components/schemas/ExecutionVerificationStatus"
+          },
           "notice": {
             "title": "Notice",
             "type": "string"
@@ -1868,6 +1899,8 @@
         "required": [
           "run",
           "disclosure_allowed",
+          "execution_verification_status",
+          "current_eligibility",
           "notice"
         ],
         "title": "CouncilRunView",
@@ -2243,6 +2276,17 @@
         ],
         "title": "ExcerptInput",
         "type": "object"
+      },
+      "ExecutionVerificationStatus": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/VerificationStatus"
+          },
+          {
+            "const": "unrecorded",
+            "type": "string"
+          }
+        ]
       },
       "ExplicitAssumption": {
         "additionalProperties": false,
@@ -3374,7 +3418,8 @@
               "timed_out",
               "budget_exhausted",
               "cancelled",
-              "blocked"
+              "blocked",
+              "interrupted"
             ],
             "title": "Status",
             "type": "string"
@@ -4248,6 +4293,16 @@
         ],
         "title": "VerificationReport",
         "type": "object"
+      },
+      "VerificationStatus": {
+        "enum": [
+          "not_started",
+          "running",
+          "passed",
+          "failed",
+          "interrupted"
+        ],
+        "type": "string"
       },
       "VersionResponse": {
         "additionalProperties": false,

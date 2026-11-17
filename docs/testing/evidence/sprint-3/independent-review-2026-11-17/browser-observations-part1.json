@@ -1,0 +1,43 @@
+{
+  "observations": [
+    {
+      "check": "UI team add/remove/edit, keyboard approval and run",
+      "result": "completed; passed label present; simulation explicitly labelled"
+    },
+    {
+      "check": "focus after approval completion",
+      "active": {
+        "tag": "BODY",
+        "text": "\n    Skip to workspaceD DIS-OSBUSINESS WORKSPACE▦ OverviewDecision cases◫ Decision memory◇ Our princ"
+      }
+    },
+    {
+      "check": "blocked custom output, cancel, amended run, reload and Viewer",
+      "result": "passed; no Viewer write/approval/cancel controls"
+    }
+  ],
+  "console_errors": [],
+  "screenshots": [
+    "C:\\DIS-OS\\.cache\\sprint3-review-20261117-152519\\01-browser-complete.png",
+    "C:\\DIS-OS\\.cache\\sprint3-review-20261117-152519\\02-layout-320.png",
+    "C:\\DIS-OS\\.cache\\sprint3-review-20261117-152519\\03-custom-output-blocked.png",
+    "C:\\DIS-OS\\.cache\\sprint3-review-20261117-152519\\04-cancelled.png",
+    "C:\\DIS-OS\\.cache\\sprint3-review-20261117-152519\\05-viewer-history.png",
+    "C:\\DIS-OS\\.cache\\sprint3-review-20261117-152519\\06-native-200.png"
+  ],
+  "case_url": "http://127.0.0.1:15230/?view=cases&case=d4e2c5ae-ef1b-42a0-a088-6b38b5a5d25e",
+  "narrow": {
+    "width": 320,
+    "scrollWidth": 320,
+    "dpr": 1
+  },
+  "axe": [],
+  "native_zoom": {
+    "factor": 2,
+    "width": 640,
+    "height": 450,
+    "dpr": 2,
+    "scrollWidth": 640
+  },
+  "failure": "Error: expect(locator).toBeVisible() failed\n\nLocator:  getByRole('region', { name: 'Specialist council', exact: true }).getByRole('article', { name: 'Council run' }).getByText('Fictional unit fixture: option A has declared capacity.', { exact: true }).last()\nExpected: visible\nReceived: hidden\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('region', { name: 'Specialist council', exact: true }).getByRole('article', { name: 'Council run' }).getByText('Fictional unit fixture: option A has declared capacity.', { exact: true }).last() with timeout 5000ms\n  - waiting for getByRole('region', { name: 'Specialist council', exact: true }).getByRole('article', { name: 'Council run' }).getByText('Fictional unit fixture: option A has declared capacity.', { exact: true }).last()\n    13 × locator resolved to <p>Fictional unit fixture: option A has declared cap…</p>\n       - unexpected value \"hidden\"\n\n    at captureRawStack (C:\\DIS-OS\\frontend\\node_modules\\playwright-core\\lib\\coreBundle.js:9551:17)\n    at callMatcherAsStep (C:\\DIS-OS\\frontend\\node_modules\\playwright\\lib\\matchers\\expect.js:13342:57)\n    at Object.toBeVisible (C:\\DIS-OS\\frontend\\node_modules\\playwright\\lib\\matchers\\expect.js:13334:23)\n    at C:\\DIS-OS\\.cache\\sprint3-review-20261117-152519\\browser_review.cjs:53:311"
+}

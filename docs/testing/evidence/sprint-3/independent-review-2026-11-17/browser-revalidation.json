@@ -1,0 +1,576 @@
+{
+  "stale_api": {
+    "run": {
+      "schema_version": "3.0",
+      "id": "e271bfd9-5df2-46c0-9650-ba9cfddc2e6e",
+      "tenant_id": "00000000-0000-0000-0000-000000000001",
+      "workspace_id": "00000000-0000-0000-0000-00000000000a",
+      "case_id": "85c9c768-f73f-4fde-b062-3a6be75696f5",
+      "actor_id": "00000000-0000-0000-0000-000000000065",
+      "team": {
+        "schema_version": "3.0",
+        "id": "b7f5d3e2-d32e-4d76-864d-8e3ee91b2b5d",
+        "tenant_id": "00000000-0000-0000-0000-000000000001",
+        "workspace_id": "00000000-0000-0000-0000-00000000000a",
+        "case_id": "85c9c768-f73f-4fde-b062-3a6be75696f5",
+        "owner_id": "00000000-0000-0000-0000-000000000065",
+        "created_at": "2026-11-17T10:00:00Z",
+        "version": 1,
+        "registry_version": "1.0",
+        "members": [
+          {
+            "specialist": "evidence_librarian",
+            "registry_version": "1.0",
+            "focus": "Inspect selected exact-version evidence and identify provenance gaps.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          },
+          {
+            "specialist": "quantitative_analyst",
+            "registry_version": "1.0",
+            "focus": "Reference selected immutable calculation metrics without inventing numbers.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          },
+          {
+            "specialist": "business_analyst",
+            "registry_version": "1.0",
+            "focus": "Review case assumptions and trade-offs without turning them into facts.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          },
+          {
+            "specialist": "risk_advocate",
+            "registry_version": "1.0",
+            "focus": "Form initial dissent before seeing any other specialist conclusions.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          },
+          {
+            "specialist": "decision_planner",
+            "registry_version": "1.0",
+            "focus": "Propose human-controlled next steps, never execute them.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          },
+          {
+            "specialist": "verifier",
+            "registry_version": "1.0",
+            "focus": "Review outputs; the server enforces factual and lineage verification.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          },
+          {
+            "specialist": "advisor",
+            "registry_version": "1.0",
+            "focus": "Select verified items only; never add claims or authority.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          }
+        ],
+        "limits": {
+          "duration_ms": 10000,
+          "token_units": 32768,
+          "cost_microusd": 40000,
+          "concurrency": 2
+        },
+        "snapshot": {
+          "case": {
+            "title": "Isolated eligible-policy fixture",
+            "question": "Inspect fictional policy behavior, not real-world truth",
+            "options": [
+              "A",
+              "B"
+            ],
+            "constraints": [],
+            "access_class": "internal",
+            "id": "85c9c768-f73f-4fde-b062-3a6be75696f5",
+            "tenant_id": "00000000-0000-0000-0000-000000000001",
+            "workspace_id": "00000000-0000-0000-0000-00000000000a",
+            "owner_id": "00000000-0000-0000-0000-000000000066",
+            "allowed_roles": [
+              "viewer",
+              "analyst",
+              "steward",
+              "auditor"
+            ],
+            "created_at": "2026-11-17T10:00:00Z",
+            "updated_at": "2026-11-17T10:00:00Z",
+            "version": 1,
+            "audit_event_ids": [
+              "9ec74191-bc37-4111-866a-410869d1039d"
+            ]
+          },
+          "evidence": [
+            {
+              "excerpt": {
+                "record": {
+                  "schema_version": "1.0",
+                  "id": "3e58dba4-246b-40c9-8960-30c3538c98e4",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "workspace_id": "00000000-0000-0000-0000-00000000000a",
+                  "domain": "canonical_evidence",
+                  "title": "Isolated capacity fixture",
+                  "source": {
+                    "reference": "local:review-policy-record",
+                    "kind": "human",
+                    "title": "Isolated owner fixture"
+                  },
+                  "access_class": "internal",
+                  "allowed_roles": [
+                    "viewer",
+                    "analyst",
+                    "steward",
+                    "auditor"
+                  ],
+                  "lifecycle": "canonical",
+                  "authority": "authoritative",
+                  "owner_id": "00000000-0000-0000-0000-000000000066",
+                  "owner_name": "Demo steward",
+                  "freshness": {
+                    "created_at": "2026-11-17T10:00:00Z",
+                    "effective_at": "2026-11-17T10:00:00Z",
+                    "review_at": "2026-11-18T10:00:00Z",
+                    "expires_at": "2026-11-19T10:00:00Z"
+                  },
+                  "evidence_strength": "documented",
+                  "related_record_ids": [],
+                  "version": 2,
+                  "audit_event_ids": [
+                    "1aaa0b17-bc74-4363-84a4-3633ba7be3cb"
+                  ],
+                  "consent": {
+                    "purpose": "Isolated policy review only",
+                    "basis": "user_supplied",
+                    "external_processing_allowed": false,
+                    "reference": "unit-fixture-permission",
+                    "recorded_at": "2026-11-17T10:00:00Z",
+                    "actor_id": "00000000-0000-0000-0000-000000000066"
+                  },
+                  "retention_basis": "Local demonstration; reset on API restart",
+                  "approval": {
+                    "approved_by": "00000000-0000-0000-0000-000000000066",
+                    "approved_at": "2026-11-17T10:00:00Z",
+                    "policy_version": "business-1.1",
+                    "case_id": "85c9c768-f73f-4fde-b062-3a6be75696f5",
+                    "record_id": "3e58dba4-246b-40c9-8960-30c3538c98e4",
+                    "record_version": 2
+                  },
+                  "case_id": "85c9c768-f73f-4fde-b062-3a6be75696f5",
+                  "record_type": "excerpt",
+                  "source_record": {
+                    "record_id": "d044736e-9165-41ec-bc71-ce3b220fcb22",
+                    "version": 2
+                  },
+                  "excerpt": "Fictional unit fixture: option A has declared capacity.",
+                  "locator": "Fixture p1",
+                  "relationships": []
+                },
+                "factual_support_eligible": true,
+                "freshness": "current",
+                "expiry_status": "not_due",
+                "available_transitions": [],
+                "next_action": "Historical version; open current record for actions"
+              },
+              "captured_source": {
+                "record": {
+                  "schema_version": "1.0",
+                  "id": "d044736e-9165-41ec-bc71-ce3b220fcb22",
+                  "tenant_id": "00000000-0000-0000-0000-000000000001",
+                  "workspace_id": "00000000-0000-0000-0000-00000000000a",
+                  "domain": "canonical_evidence",
+                  "title": "Isolated owner fixture",
+                  "source": {
+                    "reference": "local:review-policy-record",
+                    "kind": "human",
+                    "title": "Isolated owner fixture"
+                  },
+                  "access_class": "internal",
+                  "allowed_roles": [
+                    "viewer",
+                    "analyst",
+                    "steward",
+                    "auditor"
+                  ],
+                  "lifecycle": "canonical",
+                  "authority": "authoritative",
+                  "owner_id": "00000000-0000-0000-0000-000000000066",
+                  "owner_name": "Demo steward",
+                  "freshness": {
+                    "created_at": "2026-11-17T10:00:00Z",
+                    "effective_at": "2026-11-17T10:00:00Z",
+                    "review_at": "2026-11-18T10:00:00Z",
+                    "expires_at": "2026-11-19T10:00:00Z"
+                  },
+                  "evidence_strength": "documented",
+                  "related_record_ids": [],
+                  "version": 2,
+                  "audit_event_ids": [
+                    "c3f751be-c3b6-4ebc-9a28-e732d14838eb"
+                  ],
+                  "consent": {
+                    "purpose": "Isolated policy review only",
+                    "basis": "user_supplied",
+                    "external_processing_allowed": false,
+                    "reference": "unit-fixture-permission",
+                    "recorded_at": "2026-11-17T10:00:00Z",
+                    "actor_id": "00000000-0000-0000-0000-000000000066"
+                  },
+                  "retention_basis": "Local demonstration; reset on API restart",
+                  "approval": {
+                    "approved_by": "00000000-0000-0000-0000-000000000066",
+                    "approved_at": "2026-11-17T10:00:00Z",
+                    "policy_version": "business-1.1",
+                    "case_id": "85c9c768-f73f-4fde-b062-3a6be75696f5",
+                    "record_id": "d044736e-9165-41ec-bc71-ce3b220fcb22",
+                    "record_version": 2
+                  },
+                  "case_id": "85c9c768-f73f-4fde-b062-3a6be75696f5",
+                  "record_type": "source",
+                  "source_record": null,
+                  "excerpt": null,
+                  "locator": null,
+                  "relationships": []
+                },
+                "factual_support_eligible": true,
+                "freshness": "current",
+                "expiry_status": "not_due",
+                "available_transitions": [],
+                "next_action": "Historical version; open current record for actions"
+              },
+              "current_excerpt_version": 2,
+              "current_source_version": 2
+            }
+          ],
+          "calculations": [],
+          "user_assumptions": [],
+          "captured_at": "2026-11-17T10:00:00Z"
+        },
+        "previous_run_id": null,
+        "reason": "Independent user-selected snapshot review",
+        "audit_event_id": "ccf4b6b7-a397-49a3-9bf9-2e3170ca0fd9"
+      },
+      "previous_run_id": null,
+      "provider": "deterministic_simulator",
+      "simulated": true,
+      "live_provider_verified": false,
+      "authority": "unverified",
+      "factual_support_eligible": false,
+      "context_domain": "risk_dissent",
+      "consent_basis": "synthetic_demo",
+      "retention_basis": "Process-local fictional demonstration; reset on restart",
+      "version": 18,
+      "control_version": 1,
+      "status": "completed",
+      "created_at": "2026-11-17T10:00:00Z",
+      "finished_at": "2026-11-17T10:00:00Z",
+      "reason": "Approve this exact independent fictional snapshot",
+      "activities": [
+        {
+          "specialist": "evidence_librarian",
+          "status": "completed",
+          "attempts": 1,
+          "message": "Structured output passed server verification",
+          "token_units": 4096,
+          "cost_microusd": 4096
+        },
+        {
+          "specialist": "quantitative_analyst",
+          "status": "completed",
+          "attempts": 1,
+          "message": "Structured output passed server verification",
+          "token_units": 4096,
+          "cost_microusd": 4096
+        },
+        {
+          "specialist": "business_analyst",
+          "status": "completed",
+          "attempts": 1,
+          "message": "Structured output passed server verification",
+          "token_units": 4096,
+          "cost_microusd": 4096
+        },
+        {
+          "specialist": "risk_advocate",
+          "status": "completed",
+          "attempts": 1,
+          "message": "Structured output passed server verification",
+          "token_units": 4096,
+          "cost_microusd": 4096
+        },
+        {
+          "specialist": "decision_planner",
+          "status": "completed",
+          "attempts": 1,
+          "message": "Structured output passed server verification",
+          "token_units": 4096,
+          "cost_microusd": 4096
+        },
+        {
+          "specialist": "verifier",
+          "status": "completed",
+          "attempts": 1,
+          "message": "Structured output passed server verification",
+          "token_units": 4096,
+          "cost_microusd": 4096
+        },
+        {
+          "specialist": "advisor",
+          "status": "completed",
+          "attempts": 1,
+          "message": "Structured output passed server verification",
+          "token_units": 4096,
+          "cost_microusd": 4096
+        }
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "occurred_at": "2026-11-17T10:00:00Z",
+          "specialist": null,
+          "status": "queued",
+          "message": "User approved this exact team and snapshot",
+          "audit_event_id": "f7e58db1-e9c2-49db-9e70-0a3cdb108a9f"
+        },
+        {
+          "sequence": 2,
+          "occurred_at": "2026-11-17T10:00:00Z",
+          "specialist": null,
+          "status": "running",
+          "message": "Risk assessment begins before peer conclusions",
+          "audit_event_id": "98961387-8421-4698-8234-604a9757a5a2"
+        },
+        {
+          "sequence": 3,
+          "occurred_at": "2026-11-17T10:00:00Z",
+          "specialist": "risk_advocate",
+          "status": "running",
+          "message": "Bounded simulated attempt started",
+          "audit_event_id": "732c8c30-4726-45b9-b42f-92b963c84bd8"
+        },
+        {
+          "sequence": 4,
+          "occurred_at": "2026-11-17T10:00:00Z",
+          "specialist": "risk_advocate",
+          "status": "completed",
+          "message": "Structured output passed server verification",
+          "audit_event_id": "d3cb2d79-c57b-4ce0-beac-a9e5e7434f6b"
+        },
+        {
+          "sequence": 5,
+          "occurred_at": "2026-11-17T10:00:00Z",
+          "specialist": "evidence_librarian",
+          "status": "running",
+          "message": "Bounded simulated attempt started",
+          "audit_event_id": "278398a5-be98-4d4b-8d13-c99a30e1bd14"
+        },
+        {
+          "sequence": 6,
+          "occurred_at": "2026-11-17T10:00:00Z",
+          "specialist": "quantitative_analyst",
+          "status": "running",
+          "message": "Bounded simulated attempt started",
+          "audit_event_id": "4c0df114-9abc-4c1e-adc9-abf601594eeb"
+        },
+        {
+          "sequence": 7,
+          "occurred_at": "2026-11-17T10:00:00Z",
+          "specialist": "evidence_librarian",
+          "status": "completed",
+          "message": "Structured output passed server verification",
+          "audit_event_id": "830d6b20-cb35-44bc-a383-75f055c9f2b3"
+        },
+        {
+          "sequence": 8,
+          "occurred_at": "2026-11-17T10:00:00Z",
+          "specialist": "quantitative_analyst",
+          "status": "completed",
+          "message": "Structured output passed server verification",
+          "audit_event_id": "2d9f49c2-34c4-4120-9812-256877515260"
+        },
+        {
+          "sequence": 9,
+          "occurred_at": "2026-11-17T10:00:00Z",
+          "specialist": "business_analyst",
+          "status": "running",
+          "message": "Bounded simulated attempt started",
+          "audit_event_id": "c4ee212e-0b5a-4db0-8fde-e5dcf19a45b9"
+        },
+        {
+          "sequence": 10,
+          "occurred_at": "2026-11-17T10:00:00Z",
+          "specialist": "decision_planner",
+          "status": "running",
+          "message": "Bounded simulated attempt started",
+          "audit_event_id": "1e12f11d-9b1a-482c-a818-2c2b8fbe1106"
+        },
+        {
+          "sequence": 11,
+          "occurred_at": "2026-11-17T10:00:00Z",
+          "specialist": "business_analyst",
+          "status": "completed",
+          "message": "Structured output passed server verification",
+          "audit_event_id": "86ef81b2-90d8-4361-9d08-877ae921d8a3"
+        },
+        {
+          "sequence": 12,
+          "occurred_at": "2026-11-17T10:00:00Z",
+          "specialist": "decision_planner",
+          "status": "completed",
+          "message": "Structured output passed server verification",
+          "audit_event_id": "12b93762-e138-4dce-a325-a61fc0e19892"
+        },
+        {
+          "sequence": 13,
+          "occurred_at": "2026-11-17T10:00:00Z",
+          "specialist": "verifier",
+          "status": "running",
+          "message": "Bounded simulated attempt started",
+          "audit_event_id": "4d555682-7ca0-4f6f-a738-e867b55732bb"
+        },
+        {
+          "sequence": 14,
+          "occurred_at": "2026-11-17T10:00:00Z",
+          "specialist": "verifier",
+          "status": "completed",
+          "message": "Structured output passed server verification",
+          "audit_event_id": "ce541d09-048f-4fdd-8fd1-9767cd31cc89"
+        },
+        {
+          "sequence": 15,
+          "occurred_at": "2026-11-17T10:00:00Z",
+          "specialist": null,
+          "status": "running",
+          "message": "Server verification boundary evaluated exact references",
+          "audit_event_id": "b399036a-00bc-4f54-8436-9e7f425a18a2"
+        },
+        {
+          "sequence": 16,
+          "occurred_at": "2026-11-17T10:00:00Z",
+          "specialist": "advisor",
+          "status": "running",
+          "message": "Bounded simulated attempt started",
+          "audit_event_id": "ccaaf0c7-b8f2-42a2-a271-8e24e313a7fb"
+        },
+        {
+          "sequence": 17,
+          "occurred_at": "2026-11-17T10:00:00Z",
+          "specialist": "advisor",
+          "status": "completed",
+          "message": "Structured output passed server verification",
+          "audit_event_id": "69724fbc-e113-43fa-a936-ff7f0c61b2b0"
+        },
+        {
+          "sequence": 18,
+          "occurred_at": "2026-11-17T10:00:00Z",
+          "specialist": null,
+          "status": "completed",
+          "message": "Run finished; accepted audit writes remain",
+          "audit_event_id": "adfa3054-cd33-4e11-be79-194069ed1d2a"
+        }
+      ],
+      "verification": {
+        "policy_version": "business-1.3",
+        "checked_at": "2026-11-17T10:00:00Z",
+        "passed": true,
+        "issues": []
+      },
+      "outputs": [],
+      "advisor": null,
+      "token_units": 28672,
+      "simulated_cost_microusd": 28672,
+      "external_cost_microusd": 0
+    },
+    "disclosure_allowed": false,
+    "current_verification": {
+      "policy_version": "business-1.3",
+      "checked_at": "2026-11-18T10:00:00Z",
+      "passed": false,
+      "issues": [
+        {
+          "specialist": "evidence_librarian",
+          "code": "ineligible_evidence",
+          "item_id": null,
+          "message": "Synthetic, raw, stale, unapproved or superseded evidence cannot support facts"
+        },
+        {
+          "specialist": "advisor",
+          "code": "ineligible_evidence",
+          "item_id": null,
+          "message": "Synthetic, raw, stale, unapproved or superseded evidence cannot support facts"
+        }
+      ]
+    },
+    "notice": "Current policy withholds analysis; original history is retained."
+  },
+  "after_refresh": {
+    "claim_still_visible": true,
+    "original_passed_heading": true,
+    "backend_disclosure_allowed": false,
+    "current_verification": {
+      "policy_version": "business-1.3",
+      "checked_at": "2026-11-18T10:00:00Z",
+      "passed": false,
+      "issues": [
+        {
+          "specialist": "evidence_librarian",
+          "code": "ineligible_evidence",
+          "item_id": null,
+          "message": "Synthetic, raw, stale, unapproved or superseded evidence cannot support facts"
+        },
+        {
+          "specialist": "advisor",
+          "code": "ineligible_evidence",
+          "item_id": null,
+          "message": "Synthetic, raw, stale, unapproved or superseded evidence cannot support facts"
+        }
+      ]
+    }
+  },
+  "after_reopen": {
+    "original_passed_heading": true,
+    "withholding_notice": true,
+    "advisor_absent": true
+  },
+  "recovery": {
+    "history_loaded": true,
+    "alert_after_success": [
+      "Independent temporary review outage"
+    ]
+  }
+}

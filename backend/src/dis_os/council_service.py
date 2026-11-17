@@ -2,13 +2,18 @@
 
 import hashlib
 import json
-from typing import Any
+from typing import Any, Literal, overload
 from uuid import UUID, uuid4
 
+from dis_os.case_contracts import LinkedEvidenceView
 from dis_os.case_service import CaseService, WorkflowError
 from dis_os.contracts import EvidenceReference, Principal
+from dis_os.council_context import calculation_context, require_domains
 from dis_os.council_contracts import (
+    AssumptionContext,
+    CalculationContext,
     CancelCouncil,
+    CaseContext,
     CouncilEvent,
     CouncilRegistry,
     CouncilRun,
@@ -27,7 +32,7 @@ from dis_os.council_contracts import (
     VerificationIssue,
 )
 from dis_os.council_store import TERMINAL, CouncilStore, RunState
-from dis_os.council_verifier import report, verify_output
+from dis_os.council_verifier import execution_status, report, verify_output
 from dis_os.quant_service import QuantitativeService
 from dis_os.specialists import DEFINITIONS, REGISTRY, proposed_members, validate_members
 
@@ -221,10 +226,13 @@ class CouncilService:
         with self.store.transaction():
             state = self.state(actor, case_id, run_id)
             record = state.record
+            execution = execution_status(record)
+            at = self.cases.clock()
+            checking = CaseService(self.cases.store, self.cases.audit, lambda: at)
             issues: list[VerificationIssue] = []
             for output in record.outputs:
                 _, found = verify_output(
-                    self.cases,
+                    checking,
                     actor,
                     record.team.snapshot,
                     output.specialist,
@@ -233,7 +241,7 @@ class CouncilService:
                 issues.extend(found)
             if record.advisor:
                 _, found = verify_output(
-                    self.cases,
+                    checking,
                     actor,
                     record.team.snapshot,
                     Specialist.ADVISOR,
@@ -253,17 +261,25 @@ class CouncilService:
                         policy_version="business-1.3",
                     )
                 )
-            current = report(self.cases, tuple(issues)) if record.verification is not None else None
-            allowed = not issues
+            current = report(checking, tuple(issues)) if execution == "passed" else None
+            allowed = current is not None and current.passed
             return CouncilRunView(
                 run=record
                 if allowed
                 else record.model_copy(update={"outputs": (), "advisor": None}),
                 disclosure_allowed=allowed,
                 current_verification=current,
+                execution_verification_status=execution,
+                current_eligibility="eligible"
+                if allowed
+                else "withheld"
+                if issues
+                else "not_assessed",
                 notice="Simulated local council. No live provider or statistical independence."
                 if allowed
-                else "Current policy withholds analysis; original history is retained.",
+                else "Current policy withholds analysis; original history is retained."
+                if issues
+                else "Output is not released: verification has not completed successfully.",
             )
 
     def runs(self, actor: Principal, case_id: UUID) -> tuple[CouncilRunView, ...]:
@@ -339,6 +355,7 @@ class CouncilService:
                 previous_run_id=plan.previous_run_id,
                 created_at=event.occurred_at,
                 reason=request.reason,
+                verification_status="not_started",
                 activities=tuple(RoleActivity(specialist=m.specialist) for m in plan.members),
                 events=(first,),
             )
@@ -412,7 +429,9 @@ class CouncilService:
                 a.model_copy(
                     update={
                         "status": "cancelled",
-                        "message": "Cancelled; accepted writes are not undone",
+                        "message": "Cancelled after an attempt began; accepted writes remain"
+                        if a.attempts
+                        else "Not started: cancelled before an attempt",
                     }
                 )
                 if a.status in ("queued", "running", "retrying")
@@ -427,6 +446,12 @@ class CouncilService:
                 status="cancelled",
                 control_version=state.record.control_version + 1,
                 finished_at=self.cases.clock(),
+                verification_status="failed"
+                if state.issues
+                else "interrupted"
+                if state.record.verification_status == "running"
+                else state.record.verification_status,
+                verification=None if not state.issues else report(self.cases, state.issues),
                 activities=activities,
                 outputs=(),
                 advisor=None,
@@ -434,6 +459,33 @@ class CouncilService:
             state.cancellation.set()
             return self.view(actor, case_id, run_id)
 
+    @overload
+    def tool(
+        self,
+        actor: Principal,
+        state: RunState,
+        member: TeamMember,
+        tool: Literal[Tool.CASE],
+        reference: EvidenceReference | None = None,
+    ) -> CaseContext: ...
+    @overload
+    def tool(
+        self,
+        actor: Principal,
+        state: RunState,
+        member: TeamMember,
+        tool: Literal[Tool.EVIDENCE],
+        reference: EvidenceReference | None = None,
+    ) -> tuple[LinkedEvidenceView, ...]: ...
+    @overload
+    def tool(
+        self,
+        actor: Principal,
+        state: RunState,
+        member: TeamMember,
+        tool: Literal[Tool.CALCULATIONS],
+        reference: EvidenceReference | None = None,
+    ) -> tuple[CalculationContext, ...]: ...
     def tool(
         self,
         actor: Principal,
@@ -441,7 +493,7 @@ class CouncilService:
         member: TeamMember,
         tool: Tool,
         reference: EvidenceReference | None = None,
-    ) -> Any:
+    ) -> CaseContext | tuple[LinkedEvidenceView, ...] | tuple[CalculationContext, ...]:
         self.state(actor, state.record.case_id, state.record.id)
         if (
             tool not in DEFINITIONS[member.specialist].tools
@@ -454,9 +506,11 @@ class CouncilService:
                 record_id=snapshot.case.id, version=snapshot.case.version
             ):
                 self.cases.fail(actor, snapshot.case.id, 404, "Tool reference not selected")
-            return snapshot.case
+            value = CaseContext.model_validate(snapshot.case.model_dump())
+            self.check_domains(actor, state, member, value.model_dump(mode="json"))
+            return value
         if tool == Tool.EVIDENCE:
-            values: Any = tuple(
+            values = tuple(
                 e
                 for e in snapshot.evidence
                 if reference is None
@@ -466,15 +520,30 @@ class CouncilService:
                 )
             )
         else:
-            values = tuple(
-                c
+            calculations = tuple(
+                calculation_context(c)
                 for c in snapshot.calculations
                 if reference is None
                 or (c.id == reference.record_id and c.version == reference.version)
             )
+            if reference is not None and not calculations:
+                self.cases.fail(actor, snapshot.case.id, 404, "Tool reference not selected")
+            self.check_domains(
+                actor, state, member, [c.model_dump(mode="json") for c in calculations]
+            )
+            return calculations
         if reference is not None and not values:
             self.cases.fail(actor, snapshot.case.id, 404, "Tool reference not selected")
+        self.check_domains(actor, state, member, [v.model_dump(mode="json") for v in values])
         return values
+
+    def check_domains(
+        self, actor: Principal, state: RunState, member: TeamMember, value: object
+    ) -> None:
+        try:
+            require_domains(value, DEFINITIONS[member.specialist].domains)
+        except ValueError:
+            self.cases.fail(actor, state.record.case_id, 403, "Specialist context domain denied")
 
     def provider_input(
         self,
@@ -486,7 +555,7 @@ class CouncilService:
     ) -> SpecialistInput:
         self.state(actor, state.record.case_id, state.record.id)
         tools = DEFINITIONS[member.specialist].tools
-        return SpecialistInput(
+        request = SpecialistInput(
             run_id=state.record.id,
             member=member,
             attempt=attempt,
@@ -497,10 +566,15 @@ class CouncilService:
             calculations=self.tool(actor, state, member, Tool.CALCULATIONS)
             if Tool.CALCULATIONS in tools
             else (),
-            user_assumptions=state.record.team.snapshot.user_assumptions
+            user_assumptions=tuple(
+                AssumptionContext.model_validate(c.model_dump())
+                for c in state.record.team.snapshot.user_assumptions
+            )
             if Tool.CASE in tools
             else (),
             peer_outputs=peers
             if member.specialist in (Specialist.VERIFIER, Specialist.ADVISOR)
             else (),
         )
+        self.check_domains(actor, state, member, request.model_dump(mode="json"))
+        return request

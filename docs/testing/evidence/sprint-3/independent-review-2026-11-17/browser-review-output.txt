@@ -1,0 +1,224 @@
+ExpectError: expect(locator).toBeVisible() failed
+
+Locator:  getByRole('region', { name: 'Specialist council', exact: true }).getByRole('article', { name: 'Council run' }).getByText('Fictional unit fixture: option A has declared capacity.', { exact: true }).last()
+Expected: visible
+Received: hidden
+Timeout:  5000ms
+
+Call log:
+  - Expect "toBeVisible" getByRole('region', { name: 'Specialist council', exact: true }).getByRole('article', { name: 'Council run' }).getByText('Fictional unit fixture: option A has declared capacity.', { exact: true }).last() with timeout 5000ms
+  - waiting for getByRole('region', { name: 'Specialist council', exact: true }).getByRole('article', { name: 'Council run' }).getByText('Fictional unit fixture: option A has declared capacity.', { exact: true }).last()
+    13 × locator resolved to <p>Fictional unit fixture: option A has declared cap…</p>
+       - unexpected value "hidden"
+
+    at captureRawStack (C:\DIS-OS\frontend\node_modules\playwright-core\lib\coreBundle.js:9551:17)
+    at callMatcherAsStep (C:\DIS-OS\frontend\node_modules\playwright\lib\matchers\expect.js:13342:57)
+    at Object.toBeVisible (C:\DIS-OS\frontend\node_modules\playwright\lib\matchers\expect.js:13334:23)
+    at C:\DIS-OS\.cache\sprint3-review-20261117-152519\browser_review.cjs:53:311 {
+  matcherResult: {
+    message: 'expect(locator).toBeVisible() failed\n' +
+      '\n' +
+      "Locator:  getByRole('region', { name: 'Specialist council', exact: true }).getByRole('article', { name: 'Council run' }).getByText('Fictional unit fixture: option A has declared capacity.', { exact: true }).last()\n" +
+      'Expected: visible\n' +
+      'Received: hidden\n' +
+      'Timeout:  5000ms\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toBeVisible" getByRole('region', { name: 'Specialist council', exact: true }).getByRole('article', { name: 'Council run' }).getByText('Fictional unit fixture: option A has declared capacity.', { exact: true }).last() with timeout 5000ms\n` +
+      "  - waiting for getByRole('region', { name: 'Specialist council', exact: true }).getByRole('article', { name: 'Council run' }).getByText('Fictional unit fixture: option A has declared capacity.', { exact: true }).last()\n" +
+      '    13 × locator resolved to <p>Fictional unit fixture: option A has declared cap…</p>\n' +
+      '       - unexpected value "hidden"\n',
+    pass: false,
+    actual: 'hidden',
+    name: 'toBeVisible',
+    expected: 'visible',
+    log: [
+      `  - Expect "toBeVisible" getByRole('region', { name: 'Specialist council', exact: true }).getByRole('article', { name: 'Council run' }).getByText('Fictional unit fixture: option A has declared capacity.', { exact: true }).last() with timeout 5000ms`,
+      "  - waiting for getByRole('region', { name: 'Specialist council', exact: true }).getByRole('article', { name: 'Council run' }).getByText('Fictional unit fixture: option A has declared capacity.', { exact: true }).last()",
+      '    13 × locator resolved to <p>Fictional unit fixture: option A has declared cap…</p>',
+      '       - unexpected value "hidden"'
+    ],
+    timeout: 5000,
+    ariaSnapshot: '- link "Skip to workspace":\n' +
+      '  - /url: "#main"\n' +
+      '- complementary "Workspace navigation":\n' +
+      '  - link "DIS-OS home":\n' +
+      '    - /url: "#main"\n' +
+      '    - text: DIS-OS\n' +
+      '  - navigation "Main":\n' +
+      '    - link "Overview":\n' +
+      '      - /url: /\n' +
+      '    - link "Decision cases":\n' +
+      '      - /url: /?view=cases\n' +
+      '    - link "Decision memory":\n' +
+      '      - /url: "#memory"\n' +
+      '    - link "Our principles":\n' +
+      '      - /url: "#principles"\n' +
+      '- banner:\n' +
+      '  - text: Workspace /\n' +
+      '  - strong: Decision cases\n' +
+      '  - text: Local demo\n' +
+      '- main:\n' +
+      '  - paragraph: BUSINESS DECISIONS · SPRINT 3\n' +
+      '  - heading "Decision cases" [level=1]\n' +
+      '  - text: Local demo session\n' +
+      '  - combobox "Local demo session":\n' +
+      '    - option "Analyst · prepare" [selected]\n' +
+      '    - option "Steward · review"\n' +
+      '    - option "Viewer · read"\n' +
+      '    - option "Auditor · inspect"\n' +
+      '  - paragraph: Local demo identities, not production authentication. All entered data is demo-only and resets when the API restarts. Do not enter confidential data.\n' +
+      '  - region "Case list":\n' +
+      '    - heading "Your cases" [level=2]\n' +
+      '    - list:\n' +
+      '      - listitem:\n' +
+      '        - button "Isolated eligible-policy fixture"\n' +
+      '      - listitem:\n' +
+      '        - button "Approval adversary"\n' +
+      '      - listitem:\n' +
+      '        - button "Concurrent duplicate approvals"\n' +
+      '      - listitem:\n' +
+      '        - button "Versioned nested lineage"\n' +
+      '      - listitem:\n' +
+      '        - button "Foreign citation case"\n' +
+      '      - listitem:\n' +
+      '        - button "Restricted snapshot review"\n' +
+      '      - listitem:\n' +
+      '        - button "Bounded review fail"\n' +
+      '      - listitem:\n' +
+      '        - button "Bounded review transient"\n' +
+      '      - listitem:\n' +
+      '        - button "Bounded review valid"\n' +
+      '      - listitem:\n' +
+      '        - button "Bounded review oversize"\n' +
+      '      - listitem:\n' +
+      '        - button "Input budget refusal"\n' +
+      '      - listitem:\n' +
+      '        - button "Cancel late A"\n' +
+      '      - listitem:\n' +
+      '        - button "Late B"\n' +
+      '      - listitem:\n' +
+      '        - button "Capacity C"\n' +
+      '      - listitem:\n' +
+      '        - button "Independent browser council"\n' +
+      '    - group: Create a decision case\n' +
+      '  - region "Current case":\n' +
+      '    - paragraph: CURRENT CASE · VERSION 1\n' +
+      '    - heading "Isolated eligible-policy fixture" [level=2]\n' +
+      '    - paragraph: Inspect fictional policy behavior, not real-world truth\n' +
+      '    - button "Reload case"\n' +
+      '    - heading "Options" [level=3]\n' +
+      '    - list:\n' +
+      '      - listitem: A\n' +
+      '      - listitem: B\n' +
+      '    - heading "Constraints" [level=3]\n' +
+      '    - paragraph: No constraints recorded.\n' +
+      '    - complementary "Missing information":\n' +
+      '      - heading "What to add next" [level=3]\n' +
+      '      - list:\n' +
+      '        - listitem: Record the limits or constraints on this decision\n' +
+      '        - listitem: Record a claim or explicitly labelled assumption\n' +
+      '    - group: Edit question, options and constraints\n' +
+      '    - region "Quantitative analysis":\n' +
+      '      - heading "Quantitative analysis" [level=2]\n' +
+      '      - paragraph: Compare stated preferences, evaluate payoffs, simulate explicit assumptions or update a documented probability model.\n' +
+      '      - group: Calculations and quantitative inputs\n' +
+      '    - region "Specialist council":\n' +
+      '      - heading "Specialist council" [level=2]\n' +
+      '      - paragraph: Deterministic simulated specialists · no live model. Fictional data only. Runs and audit reset when the API restarts.\n' +
+      '      - paragraph: Approve exact inputs and roles before work starts. Risk forms initial dissent before peers; shared inputs and simulator do not establish independence or authority.\n' +
+      '      - button "Retry / refresh council history"\n' +
+      '      - heading "Propose an amended run" [level=3]\n' +
+      '      - text: Evidence excerpts (optional for an assumption)\n' +
+      '      - listbox "Evidence excerpts (optional for an assumption) Links retain the version you select. Use Ctrl or Command for multiple excerpts.":\n' +
+      '        - option "Isolated capacity fixture · v2"\n' +
+      '      - text: Links retain the version you select. Use Ctrl or Command for multiple excerpts. Saved calculations (optional)\n' +
+      '      - listbox "Saved calculations (optional)"\n' +
+      '      - text: Proposal / amendment reason\n' +
+      '      - textbox "Proposal / amendment reason"\n' +
+      '      - button "Propose team"\n' +
+      '      - heading "Saved teams" [level=3]\n' +
+      '      - list:\n' +
+      '        - listitem:\n' +
+      '          - button "Inspect team v1 · b7f5d3e2-d32e-4d76-864d-8e3ee91b2b5d"\n' +
+      '        - listitem:\n' +
+      '          - button "Inspect team v1 · b9ff2869-0e8c-4b6f-9736-71bbe6fd9e34"\n' +
+      '        - listitem:\n' +
+      '          - button "Inspect team v1 · 49e9cf5a-e155-41d2-a09c-21581196130e"\n' +
+      '      - heading "Run history" [level=3]\n' +
+      '      - list:\n' +
+      '        - listitem:\n' +
+      '          - button "Inspect completed run · e271bfd9-5df2-46c0-9650-ba9cfddc2e6e"\n' +
+      '        - listitem:\n' +
+      '          - button "Inspect blocked run · d15ff454-bf14-4467-ba35-2daf722c3d4f"\n' +
+      '        - listitem:\n' +
+      '          - button "Inspect blocked run · 3a71e0a5-4084-4ea5-8235-c3a68bcda31d"\n' +
+      '      - article "Council run":\n' +
+      '        - heading "Simulated run · completed" [level=3]\n' +
+      '        - status: "Run status: completed"\n' +
+      '        - paragraph: Simulated local council. No live provider or statistical independence.\n' +
+      '        - paragraph: Run e271bfd9-5df2-46c0-9650-ba9cfddc2e6e · version 18 · previous run none\n' +
+      '        - group: Exact captured inputs · case v1\n' +
+      '        - paragraph: "Reserved simulated units: 28672 · simulated cost: 28672 micro USD · external spend: zero"\n' +
+      '        - list "Role progress":\n' +
+      '          - listitem: "Evidence Librarian: completed · attempt 1 · Structured output passed server verification"\n' +
+      '          - listitem: "Quantitative Analyst: completed · attempt 1 · Structured output passed server verification"\n' +
+      '          - listitem: "Business Analyst: completed · attempt 1 · Structured output passed server verification"\n' +
+      `          - listitem: "Risk / Devil's Advocate: completed · attempt 1 · Structured output passed server verification"\n` +
+      '          - listitem: "Decision Planner: completed · attempt 1 · Structured output passed server verification"\n' +
+      '          - listitem: "Verifier: completed · attempt 1 · Structured output passed server verification"\n' +
+      '          - listitem: "Concise Advisor: completed · attempt 1 · Structured output passed server verification"\n' +
+      `        - 'heading "Server verification: passed" [level=4]'\n` +
+      '        - group: Scoped run events\n' +
+      "        - group: Verified Risk / Devil's Advocate\n" +
+      '        - group: Verified Evidence Librarian\n' +
+      '        - group: Verified Quantitative Analyst\n' +
+      '        - group: Verified Business Analyst\n' +
+      '        - group: Verified Decision Planner\n' +
+      '        - group: Verified Verifier\n' +
+      '        - heading "Concise Advisor" [level=3]\n' +
+      '        - heading "Supported claims & cited evidence" [level=4]\n' +
+      '        - paragraph: "Fictional unit fixture: option A has declared capacity. 3e58dba4-246b-40c9-8960-30c3538c98e4 v2"\n' +
+      '        - heading "Explicit assumptions" [level=4]\n' +
+      '        - heading "Calculation references" [level=4]\n' +
+      '        - paragraph: No selected calculation metrics.\n' +
+      '        - heading "Uncertainties" [level=4]\n' +
+      '        - paragraph: The supplied model and inputs may not apply to this decision.\n' +
+      '        - heading "Counterarguments" [level=4]\n' +
+      '        - paragraph: Roles share a simulator and inputs. Initial dissent is not statistical independence.\n' +
+      '        - heading "Proposed next actions" [level=4]\n' +
+      '        - paragraph: Test assumptions and look for contradicting evidence.\n' +
+      '    - region "Sources and evidence":\n' +
+      '      - heading "Sources & evidence" [level=2]\n' +
+      '      - paragraph: Manual entries only. References are recorded as text; no URLs are fetched. Review actions never run automatically.\n' +
+      '      - group: Add a manual source\n' +
+      '      - group: Capture an evidence excerpt\n' +
+      '      - article "Isolated owner fixture":\n' +
+      '        - heading "Isolated owner fixture" [level=3]\n' +
+      '        - text: source · canonical · v2\n' +
+      '        - paragraph:\n' +
+      '          - strong: Eligible evidence\n' +
+      '          - text: · current\n' +
+      '        - paragraph: "Expiry: not yet due."\n' +
+      '        - paragraph: This review action requires a steward demo session\n' +
+      '        - group: Source and review details\n' +
+      '      - article "Isolated capacity fixture":\n' +
+      '        - heading "Isolated capacity fixture" [level=3]\n' +
+      '        - text: excerpt · canonical · v2\n' +
+      '        - blockquote: "Fictional unit fixture: option A has declared capacity. Location: Fixture p1"\n' +
+      '        - paragraph:\n' +
+      '          - strong: Eligible evidence\n' +
+      '          - text: · current\n' +
+      '        - paragraph: "Expiry: not yet due."\n' +
+      '        - paragraph: This review action requires a steward demo session\n' +
+      '        - group: Source and review details\n' +
+      '    - region "Claims and assumptions":\n' +
+      '      - heading "Claims & assumptions" [level=2]\n' +
+      '      - paragraph: This demo cannot establish real factual claims. Save uncertain statements as explicit assumptions, even after a demo review.\n' +
+      '      - group: Add a claim or assumption\n' +
+      '      - paragraph: No statements recorded. Label assumptions before relying on them.\n' +
+      '    - region "Case audit history":\n' +
+      '      - heading "Case audit history" [level=2]\n' +
+      '      - paragraph: Audit access requires a steward or auditor demo session.'
+  }
+}

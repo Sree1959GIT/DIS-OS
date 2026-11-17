@@ -15,13 +15,14 @@ from dis_os.council_contracts import (
     ProposalInput,
     Specialist,
     SpecialistInput,
+    SpecialistOutput,
     StartCouncil,
     Tool,
 )
 from dis_os.council_provider import SimulatedSpecialists
 from dis_os.council_service import CouncilService
 from dis_os.council_store import TERMINAL, InMemoryCouncil
-from dis_os.council_verifier import verify_output
+from dis_os.council_verifier import report, verify_output
 from dis_os.quant_service import QuantitativeService
 from dis_os.quant_store import InMemoryQuantitative
 from tests.test_case_workflows import Clock, canonical, headers, new_case, new_excerpt, new_source
@@ -439,7 +440,22 @@ def test_exact_eligible_quotes_and_current_policy_withholding(
             Tool.CASE,
         )
     assert denied.value.status == 403
-    council.change(actor, state, "Unit verified terminal", status="completed", outputs=(output,))
+    # A release fixture must represent completed mandatory verification, not merely
+    # a terminal status. Keep the original eligibility/retention assertions below.
+    council.change(
+        actor,
+        state,
+        "Unit verified terminal",
+        status="completed",
+        outputs=(output,),
+        advisor=SpecialistOutput(specialist=Specialist.ADVISOR, claims=output.claims),
+        activities=tuple(
+            a.model_copy(update={"status": "completed", "attempts": 1})
+            for a in state.record.activities
+        ),
+        verification=report(cases, ()),
+        verification_status="passed",
+    )
     assert council.view(viewer, case.id, state.record.id).disclosure_allowed
     clock.value = source.record.freshness.review_at
     assert (
@@ -447,10 +463,37 @@ def test_exact_eligible_quotes_and_current_policy_withholding(
         == "ineligible_evidence"
     )
     view = council.view(viewer, case.id, state.record.id)
-    assert not view.disclosure_allowed and not view.run.outputs
+    assert not view.disclosure_allowed and not view.run.outputs and view.run.advisor is None
+    assert view.current_verification is not None and not view.current_verification.passed
+    assert view.execution_verification_status == "passed" and view.current_eligibility == "withheld"
+    assert view.run.verification is not None and view.run.verification.passed
     assert state.record.outputs == (output,)  # History retained, disclosure is recomputed.
     clock.value -= timedelta(microseconds=1)
     assert verify_output(cases, actor, plan.snapshot, Specialist.LIBRARIAN, raw)[0] is not None
+    # Simulate an authorized adapter-level ACL revocation with a new record version.
+    # No HTTP permission-edit workflow is introduced and earlier versions remain.
+    original = state.record.model_dump_json()
+    revoked = saved.model_copy(
+        update={
+            "version": 3,
+            "access_class": "restricted",
+            "allowed_roles": tuple(r for r in saved.allowed_roles if r != viewer.role),
+            "approval": saved.approval.model_copy(update={"record_version": 3})
+            if saved.approval
+            else None,
+        }
+    )
+    services.cases.save_memory(
+        actor,
+        revoked,
+        cases.event(
+            actor, "lifecycle_changed", case.id, revoked.id, 3, "Isolated permission revocation"
+        ),
+    )
+    with pytest.raises(WorkflowError) as hidden:
+        council.view(viewer, case.id, state.record.id)
+    assert hidden.value.status == 404 and "Unit-only" not in hidden.value.detail
+    assert state.record.model_dump_json() == original
 
 
 @pytest.mark.parametrize(

@@ -1,0 +1,31 @@
+{
+  "editing_invalidates_checked_approval": true,
+  "expanded_editor_320": {
+    "width": 320,
+    "scrollWidth": 320
+  },
+  "zoom": 2,
+  "editor_native_200": {
+    "width": 640,
+    "height": 450,
+    "dpr": 2,
+    "scrollWidth": 640,
+    "active": "SELECT"
+  },
+  "timeout_risk": {
+    "specialist": "risk_advocate",
+    "status": "cancelled",
+    "attempts": 1,
+    "message": "Not executed: run finished",
+    "token_units": 4096,
+    "cost_microusd": 4096
+  },
+  "timeout_start_event": {
+    "sequence": 3,
+    "occurred_at": "2026-11-17T10:00:00Z",
+    "specialist": "risk_advocate",
+    "status": "running",
+    "message": "Bounded simulated attempt started",
+    "audit_event_id": "d5a69cda-a938-48e6-8318-3d4132891e2e"
+  }
+}

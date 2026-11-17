@@ -1,0 +1,57 @@
+{
+  "scope": "Four confirmed Sprint 3 acceptance corrections only",
+  "baseline": "9a40af4d4e3e6f67d232a039d9f0dada66cc6fe1",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\check.ps1",
+  "exit_code": 0,
+  "result": "PASS: all required DIS-OS gates completed.",
+  "counts": {
+    "backend": 225,
+    "frontend_unit": 22,
+    "contract_drift_negative": 1,
+    "browser_desktop_mobile": 54
+  },
+  "targeted_new_regressions": {
+    "backend": 11,
+    "frontend_request_races": 9,
+    "browser_desktop_mobile": 8
+  },
+  "environment": {
+    "os": "Windows NT 10.0.26300.0",
+    "gate_powershell": "5.1.26100.9818",
+    "automation_host_powershell": "7.6.9",
+    "python": "3.14.7",
+    "uv": "0.11.31",
+    "node": "24.22.3",
+    "npm": "11.6.2",
+    "playwright": "1.65.0",
+    "chromium": "158.0.8127.18"
+  },
+  "required_gates_skipped": [],
+  "browser_retries": 0,
+  "browser_workers": 2,
+  "screenshots": [
+    "fix-late-allowed-response-withheld-desktop.png",
+    "fix-late-allowed-response-withheld-mobile.png",
+    "fix-revoked-no-analysis-desktop.png",
+    "fix-stale-current-withheld-desktop.png",
+    "fix-revoked-no-analysis-mobile.png",
+    "fix-stale-current-withheld-mobile.png",
+    "fix-retry-late-outage-cleared-desktop.png",
+    "fix-retry-late-outage-cleared-mobile.png",
+    "fix-partial-verification-passed-desktop.png",
+    "fix-status-native-200-desktop.png",
+    "fix-timeout-truthful-status-desktop.png",
+    "fix-partial-verification-passed-mobile.png",
+    "fix-status-native-200-mobile.png",
+    "fix-timeout-truthful-status-mobile.png"
+  ],
+  "earlier_attempt": "First full attempt found only formatting in the new browser test. Corrected with Prettier; full suite rerun. A later capacity-wait authorization regression was added and all gates rerun again.",
+  "separation": "Original independent review is in ../independent-review-2026-11-17. actual-verification.json uses a separate isolated review adapter; browser transport race fixtures are not evidence of factual authority.",
+  "unverified": [
+    "human screen-reader acceptance",
+    "founder manual zoom/accessibility sign-off",
+    "fresh-machine setup",
+    "path-with-spaces setup",
+    "live provider calls, billing, real token budgets and remote cancellation"
+  ]
+}

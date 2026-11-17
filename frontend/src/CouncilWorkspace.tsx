@@ -1,26 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import type { Role, Workspace } from './case-api';
 import {
   councilApi,
-  type Registry,
   type Plan,
-  type RunView,
   type Member,
   type Output,
   type Approval,
 } from './council-api';
 import { EvidencePicker, readEvidenceSelection } from './EvidenceLinks';
-import { quantApi, type Summary } from './quant-api';
+import { useCouncilHistory, releasable } from './useCouncilHistory';
 
-const terminal = new Set([
-  'completed',
-  'partial',
-  'blocked',
-  'failed',
-  'cancelled',
-  'timed_out',
-  'budget_exhausted',
-]);
 const notes: Record<string, string> = {
   evidence_gap:
     'Selected material is context only. Check provenance and factual eligibility.',
@@ -162,107 +151,43 @@ function Snapshot({ plan }: { plan: Plan }) {
 function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
   const id = workspace.case.id;
   const canWrite = role === 'analyst' || role === 'steward';
-  const [registry, setRegistry] = useState<Registry | null>(null);
-  const [plans, setPlans] = useState<Plan[]>([]);
-  const [history, setHistory] = useState<RunView[]>([]);
-  const [calculations, setCalculations] = useState<Summary[]>([]);
-  const [plan, setPlan] = useState<Plan | null>(null);
+  const {
+    registry,
+    plans,
+    setPlans,
+    history,
+    setHistory,
+    calculations,
+    run,
+    setRun,
+    active,
+    loading,
+    busy,
+    checking,
+    error,
+    refresh,
+    perform,
+  } = useCouncilHistory(role, id);
+  const [planChoice, setPlanChoice] = useState<{
+    id: string;
+    version: number;
+  } | null>(null);
+  const plan =
+    plans.find(
+      (p) => p.id === planChoice?.id && p.version === planChoice.version,
+    ) ?? null;
   const [members, setMembers] = useState<Member[]>([]);
-  const [run, setRun] = useState<RunView | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-  const [attempt, setAttempt] = useState(0);
   const [dirty, setDirty] = useState(false);
   const [approved, setApproved] = useState(false);
-  const action = useRef<AbortController | null>(null);
   const approval = useRef<Approval | null>(null);
-  const runId = run?.run.id;
-  const active = !!run && !terminal.has(run.run.status);
   const consumed =
     !!plan &&
     (history.some(
       (v) => v.run.team.id === plan.id && v.run.team.version === plan.version,
     ) ||
       (run?.run.team.id === plan.id && run.run.team.version === plan.version));
-  useEffect(() => {
-    const controller = new AbortController();
-    Promise.all([
-      councilApi.registry(role, id, controller.signal),
-      councilApi.teams(role, id, controller.signal),
-      councilApi.runs(role, id, controller.signal),
-      quantApi.results(role, id, controller.signal),
-    ]).then(
-      ([r, t, h, c]) => {
-        if (!controller.signal.aborted) {
-          setRegistry(r);
-          setPlans(t);
-          setHistory(h);
-          setCalculations(c);
-          setLoading(false);
-        }
-      },
-      (cause) => {
-        if (!controller.signal.aborted) {
-          setError(
-            cause instanceof Error ? cause.message : 'Council unavailable',
-          );
-          setLoading(false);
-        }
-      },
-    );
-    return () => {
-      controller.abort();
-      action.current?.abort();
-    };
-  }, [role, id, attempt]);
-  useEffect(() => {
-    if (!active || !runId) return;
-    const controller = new AbortController();
-    let timer: ReturnType<typeof setTimeout>;
-    const poll = async () => {
-      try {
-        const value = await councilApi.run(role, id, runId, controller.signal);
-        if (controller.signal.aborted) return;
-        setRun(value);
-        setHistory((old) =>
-          old.map((v) => (v.run.id === value.run.id ? value : v)),
-        );
-        if (!terminal.has(value.run.status)) timer = setTimeout(poll, 250);
-      } catch (cause) {
-        if (!controller.signal.aborted)
-          setError(
-            cause instanceof Error
-              ? cause.message
-              : 'Progress unavailable; retry history',
-          );
-      }
-    };
-    timer = setTimeout(poll, 250);
-    return () => {
-      controller.abort();
-      clearTimeout(timer);
-    };
-  }, [active, runId, id, role, attempt]);
-  async function perform(operation: (signal: AbortSignal) => Promise<void>) {
-    action.current?.abort();
-    const controller = new AbortController();
-    action.current = controller;
-    setBusy(true);
-    setError('');
-    try {
-      await operation(controller.signal);
-    } catch (cause) {
-      if (!controller.signal.aborted)
-        setError(
-          cause instanceof Error ? cause.message : 'Council request failed',
-        );
-    } finally {
-      if (!controller.signal.aborted) setBusy(false);
-    }
-  }
   function choose(value: Plan) {
-    setPlan(value);
+    setPlanChoice({ id: value.id, version: value.version });
     setMembers(value.members);
     setDirty(false);
     setApproved(false);
@@ -296,14 +221,7 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
         independence or authority.
       </p>
       {error && <p role="alert">{error}</p>}
-      <button
-        type="button"
-        disabled={busy}
-        onClick={() => {
-          setLoading(true);
-          setAttempt((x) => x + 1);
-        }}
-      >
+      <button type="button" disabled={busy} onClick={refresh}>
         Retry / refresh council history
       </button>
       {canWrite && (
@@ -370,7 +288,7 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
           </li>
         ))}
       </ul>
-      {plan && (
+      {plan && !checking && (
         <div>
           <h3>
             Team v{plan.version} · registry v{plan.registry_version}
@@ -694,7 +612,7 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
                     signal,
                   );
                   if (!signal.aborted) setRun(value);
-                })
+                }, 'read')
               }
             >
               Inspect {v.run.status} run · {v.run.id}
@@ -717,7 +635,12 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
             Run {run.run.id} · version {run.run.version} · previous run{' '}
             {run.run.previous_run_id ?? 'none'}
           </p>
-          <Snapshot plan={run.run.team} />
+          {!checking && <Snapshot plan={run.run.team} />}
+          {checking && (
+            <p role="status">
+              Checking current access and eligibility; analysis is withheld.
+            </p>
+          )}
           <p>
             Reserved simulated units: {run.run.token_units} · simulated cost:{' '}
             {run.run.simulated_cost_microusd} micro USD · external spend: zero
@@ -748,7 +671,6 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
                   );
                   if (!signal.aborted) {
                     setRun(value);
-                    setAttempt((x) => x + 1);
                   }
                 });
               }}
@@ -764,19 +686,47 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
               </p>
             </form>
           )}
-          {run.run.verification && (
-            <div>
-              <h4>
-                Server verification:{' '}
-                {run.run.verification.passed ? 'passed' : 'blocked'}
-              </h4>
-              {run.run.verification.issues?.map((issue, i) => (
+          <div>
+            <h4>
+              Execution verification:{' '}
+              {run.execution_verification_status === 'passed'
+                ? 'passed at execution time'
+                : run.execution_verification_status.replaceAll('_', ' ')}
+            </h4>
+            {run.execution_verification_status === 'passed' &&
+              run.run.verification && (
+                <p>
+                  Execution check recorded {run.run.verification.checked_at}.
+                  Original history is retained.
+                </p>
+              )}
+            <h4>
+              Current release eligibility:{' '}
+              {checking
+                ? 'checking'
+                : run.current_eligibility.replaceAll('_', ' ')}
+            </h4>
+            {!checking && run.current_verification && (
+              <p>Current check: {run.current_verification.checked_at}</p>
+            )}
+            {!checking &&
+              run.current_verification?.issues?.map((issue, i) => (
                 <p key={i}>
                   {issue.specialist}: {issue.code} · {issue.message}
                 </p>
               ))}
-            </div>
-          )}
+            {run.execution_verification_status === 'failed' &&
+              run.run.verification?.issues?.map((issue, i) => (
+                <p key={i}>
+                  {issue.specialist}: {issue.code} · {issue.message}
+                </p>
+              ))}
+            <p className="hint">
+              Checks cover supported quotations, evidence eligibility and saved
+              metrics. They do not establish semantic truth or independent
+              expert consensus. Refresh to check access and eligibility again.
+            </p>
+          </div>
           <details>
             <summary>Scoped run events</summary>
             <ol>
@@ -788,17 +738,22 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
               ))}
             </ol>
           </details>
-          {run.run.outputs?.map((o) => (
-            <details key={o.specialist}>
-              <summary>
-                Verified{' '}
-                {registry?.definitions.find((d) => d.id === o.specialist)?.name}
-              </summary>
-              <Analysis output={o} />
-            </details>
-          ))}
+          {!checking &&
+            releasable(run) &&
+            run.run.outputs?.map((o) => (
+              <details key={o.specialist}>
+                <summary>
+                  Verified{' '}
+                  {
+                    registry?.definitions.find((d) => d.id === o.specialist)
+                      ?.name
+                  }
+                </summary>
+                <Analysis output={o} />
+              </details>
+            ))}
           <h3>Concise Advisor</h3>
-          {run.run.advisor ? (
+          {!checking && releasable(run) && run.run.advisor ? (
             <Analysis output={run.run.advisor} />
           ) : (
             <p>

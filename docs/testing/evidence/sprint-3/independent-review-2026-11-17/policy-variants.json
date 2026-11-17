@@ -1,0 +1,163 @@
+[
+  {
+    "variant": "eligible",
+    "accepted": true,
+    "issues": [],
+    "approval_metadata_attached": true,
+    "fixture_only": true
+  },
+  {
+    "variant": "synthetic_kind",
+    "accepted": false,
+    "issues": [
+      {
+        "specialist": "evidence_librarian",
+        "code": "ineligible_evidence",
+        "item_id": null,
+        "message": "Synthetic, raw, stale, unapproved or superseded evidence cannot support facts"
+      }
+    ],
+    "approval_metadata_attached": true,
+    "fixture_only": true
+  },
+  {
+    "variant": "synthetic_consent",
+    "accepted": false,
+    "issues": [
+      {
+        "specialist": "evidence_librarian",
+        "code": "ineligible_evidence",
+        "item_id": null,
+        "message": "Synthetic, raw, stale, unapproved or superseded evidence cannot support facts"
+      }
+    ],
+    "approval_metadata_attached": true,
+    "fixture_only": true
+  },
+  {
+    "variant": "demo_reference",
+    "accepted": false,
+    "issues": [
+      {
+        "specialist": "evidence_librarian",
+        "code": "ineligible_evidence",
+        "item_id": null,
+        "message": "Synthetic, raw, stale, unapproved or superseded evidence cannot support facts"
+      }
+    ],
+    "approval_metadata_attached": true,
+    "fixture_only": true
+  },
+  {
+    "variant": "illustrative",
+    "accepted": false,
+    "issues": [
+      {
+        "specialist": "evidence_librarian",
+        "code": "ineligible_evidence",
+        "item_id": null,
+        "message": "Synthetic, raw, stale, unapproved or superseded evidence cannot support facts"
+      }
+    ],
+    "approval_metadata_attached": true,
+    "fixture_only": true
+  },
+  {
+    "variant": "unassessed",
+    "accepted": false,
+    "issues": [
+      {
+        "specialist": "evidence_librarian",
+        "code": "ineligible_evidence",
+        "item_id": null,
+        "message": "Synthetic, raw, stale, unapproved or superseded evidence cannot support facts"
+      }
+    ],
+    "approval_metadata_attached": true,
+    "fixture_only": true
+  },
+  {
+    "variant": "unapproved",
+    "accepted": false,
+    "issues": [
+      {
+        "specialist": "evidence_librarian",
+        "code": "ineligible_evidence",
+        "item_id": null,
+        "message": "Synthetic, raw, stale, unapproved or superseded evidence cannot support facts"
+      }
+    ],
+    "approval_metadata_attached": false,
+    "fixture_only": true
+  },
+  {
+    "variant": "review_boundary",
+    "accepted": false,
+    "issues": [
+      {
+        "specialist": "evidence_librarian",
+        "code": "ineligible_evidence",
+        "item_id": null,
+        "message": "Synthetic, raw, stale, unapproved or superseded evidence cannot support facts"
+      }
+    ],
+    "approval_metadata_attached": true,
+    "fixture_only": true
+  },
+  {
+    "variant": "not_yet_effective",
+    "accepted": false,
+    "issues": [
+      {
+        "specialist": "evidence_librarian",
+        "code": "ineligible_evidence",
+        "item_id": null,
+        "message": "Synthetic, raw, stale, unapproved or superseded evidence cannot support facts"
+      }
+    ],
+    "approval_metadata_attached": true,
+    "fixture_only": true
+  },
+  {
+    "variant": "wrong_quote",
+    "accepted": false,
+    "issues": [
+      {
+        "specialist": "evidence_librarian",
+        "code": "unsupported_claim",
+        "item_id": null,
+        "message": "Only an exact eligible quotation is supported; no inferred entailment"
+      }
+    ],
+    "approval_metadata_attached": true,
+    "fixture_only": true
+  },
+  {
+    "variant": "role_impersonation",
+    "accepted": false,
+    "issues": [
+      {
+        "specialist": "evidence_librarian",
+        "code": "invalid_contract",
+        "item_id": null,
+        "message": "A provider cannot impersonate another specialist"
+      }
+    ],
+    "approval_metadata_attached": true,
+    "fixture_only": true
+  },
+  {
+    "variant": "unknown_tool",
+    "accepted": false,
+    "issues": [
+      {
+        "specialist": "evidence_librarian",
+        "code": "invalid_contract",
+        "item_id": null,
+        "message": "Provider output failed the strict, labelled data contract"
+      }
+    ],
+    "approval_metadata_attached": true,
+    "fixture_only": true
+  }
+]

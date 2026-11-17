@@ -57,3 +57,9 @@ Production blockers: real identity, durable scoped storage, retention/deletion, 
 | Audit/content mismatch                           | Council→quantitative→case→audit lock order, append-before-resource binding, retained team versions and terminal history                 | No durability/crash recovery/external tamper proof                      |
 
 Live SDKs, credentials, consent/redaction, real pricing/token enforcement, model evaluation and remote cancellation remain unconfigured/unverified. Human screen-reader and founder fresh-machine/path-with-spaces/manual zoom acceptance remain independent from browser/axe evidence.
+
+## Acceptance findings: bounded corrections
+
+Selected terminal analysis is now revalidated explicitly on refresh/reopen, with immediate withholding while checking and full clearing on unavailable/denied access. One request owner and abort/epoch guards prevent older successes/failures from changing a newer view or error. Historical execution reports are separate from current release state; incomplete/legacy-unwitnessed verification cannot be displayed as a pass. A final transactional complete-set check prevents an Advisor delay from producing a false execution pass after evidence changes.
+
+Provider/tool calculations use a numerical whitelist without nested Canonical Evidence or source/governance metadata. Recursive domain checking rejects unexpected nested tags; exact references remain subject to role/tool/selection authorization. Scoped full lineage is retained for user history. These controls were tested using fictional eligible-policy fixtures, revocation adapters and hostile/delayed transport responses, not production authentication or live providers. Actual provider tokenization/billing/remote cancellation remain unverified; local budget units are simulated. Optional focus improvements were deliberately excluded.

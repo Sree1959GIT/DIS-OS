@@ -115,7 +115,9 @@ test('team edits, verified completion, historical inspection, Viewer and accessi
     }),
   ).toHaveCount(0);
   await expect(
-    run.getByRole('heading', { name: 'Server verification: passed' }),
+    run.getByRole('heading', {
+      name: 'Execution verification: passed at execution time',
+    }),
   ).toBeVisible();
   await expect(
     run

@@ -1,0 +1,178 @@
+{
+  "provider": "Independent review adapter; no live model",
+  "browser": "Chromium 158.0.8127.18",
+  "actual_stale_refresh_reopen": {
+    "historical_pass_preserved": true,
+    "current_withheld": true,
+    "quotations_and_advisor_absent": true
+  },
+  "immutable_original_run_unchanged": true,
+  "actual_revocation": {
+    "selected_run_absent": true,
+    "outputs_and_advisor_absent": true
+  },
+  "recovery_alert_cleared": true,
+  "actual_provider_projection": {
+    "contract": "1.1",
+    "direct_evidence": [],
+    "numerical_payload": {
+      "domain": "quantitative_lineage",
+      "id": "bc7a75f1-2040-4ba6-b7ea-a942eb68c607",
+      "version": 1,
+      "input_reference": {
+        "record_id": "2aeeac69-0bd9-4959-bab9-8054759521fd",
+        "version": 1
+      },
+      "case_reference": {
+        "record_id": "12a9fa4c-8589-41ce-8b31-5b8b679910ae",
+        "version": 1
+      },
+      "evidence_references": [
+        {
+          "record_id": "cef8cf45-3406-4842-b5d2-7a17e769f490",
+          "version": 1
+        }
+      ],
+      "assumption_statement": "Fictional numeric assumptions",
+      "assumptions_acknowledged": true,
+      "specification": {
+        "engine": "weighted",
+        "context": {
+          "unit": "score",
+          "currency": null,
+          "horizon_months": 12
+        },
+        "criteria": [
+          {
+            "name": "Utility",
+            "weight": "1"
+          }
+        ],
+        "options": [
+          {
+            "name": "A",
+            "scores": [
+              "40"
+            ]
+          },
+          {
+            "name": "B",
+            "scores": [
+              "80"
+            ]
+          }
+        ],
+        "normalize_weights": false
+      },
+      "created_at": "2026-11-17T10:00:00Z",
+      "reproducibility": {
+        "engine_version": "1.0",
+        "formula_version": "weighted-1.0",
+        "schema_version": "2.0",
+        "arithmetic": "Decimal precision 40; final scale 6 HALF_EVEN; currency display scale 2",
+        "runtime": "CPython 3.14.7",
+        "random_generator": null,
+        "library": "Python stdlib decimal",
+        "library_version": "Python 3.14.7; decimal 1.70; libmpdec 4.0.0",
+        "sample_count": null,
+        "seed": null,
+        "percentile_method": null,
+        "configuration_sha256": "ea9cd0d38abab028d213a01042aa128be0058c02512f4270fbf8ae62c16c6bc6"
+      },
+      "output": {
+        "metrics": [
+          {
+            "name": "B",
+            "value": "80.000000",
+            "display": "80.000000",
+            "unit": "score"
+          },
+          {
+            "name": "A",
+            "value": "40.000000",
+            "display": "40.000000",
+            "unit": "score"
+          }
+        ],
+        "details": [
+          {
+            "name": "Normalized weight: Utility",
+            "value": "1.000000",
+            "display": "1.000000",
+            "unit": "weight"
+          },
+          {
+            "name": "A / Utility contribution",
+            "value": "40.000000",
+            "display": "40.000000",
+            "unit": "score"
+          },
+          {
+            "name": "A criterion score minimum",
+            "value": "40.000000",
+            "display": "40.000000",
+            "unit": "score"
+          },
+          {
+            "name": "A criterion score maximum",
+            "value": "40.000000",
+            "display": "40.000000",
+            "unit": "score"
+          },
+          {
+            "name": "B / Utility contribution",
+            "value": "80.000000",
+            "display": "80.000000",
+            "unit": "score"
+          },
+          {
+            "name": "B criterion score minimum",
+            "value": "80.000000",
+            "display": "80.000000",
+            "unit": "score"
+          },
+          {
+            "name": "B criterion score maximum",
+            "value": "80.000000",
+            "display": "80.000000",
+            "unit": "score"
+          }
+        ],
+        "sensitivity": [
+          "Utility: one rating point changes its option total by 1.000000 points; other inputs fixed."
+        ],
+        "warnings": [
+          "Illustrative calculation conditional on explicit user assumptions; not a real-world fact.",
+          "Displayed precision is numerical rounding, not measurement accuracy or confidence.",
+          "Weighted scores express preferences, not probabilities or measured confidence.",
+          "Ranking uses unrounded totals; rounded displays can tie."
+        ],
+        "what_would_change": [
+          "Top-two gap: 40.000000. Different explicit ratings/weights can change the ordering.",
+          "Use comparable benefit-oriented 0–100 scores; costs need an explicit user-defined rating transformation."
+        ]
+      },
+      "illustrative": true,
+      "factual_support_eligible": false
+    },
+    "full_authorized_user_lineage_retained": true
+  },
+  "actual_timeout": {
+    "status": "timed_out",
+    "verification": null,
+    "execution": "not_started",
+    "release": false,
+    "risk": {
+      "specialist": "risk_advocate",
+      "status": "interrupted",
+      "attempts": 1,
+      "message": "Interrupted after an attempt began; accepted writes remain",
+      "token_units": 4096,
+      "cost_microusd": 4096
+    }
+  },
+  "narrow": {
+    "width": 320,
+    "scrollWidth": 320
+  }
+}

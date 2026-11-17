@@ -1,0 +1,241 @@
+{
+  "source": ".cache\\sprint3-review-20261117-152519",
+  "kind": "Original independent pre-fix review; not new fix verification",
+  "files": [
+    {
+      "file": "01-browser-complete.png",
+      "source_sha256": "1b159af1aa73e7fc96b7f4f4436ecae148b45ae2f175738bf0b6c84ad8d0557d",
+      "repository_lf_sha256": "1b159af1aa73e7fc96b7f4f4436ecae148b45ae2f175738bf0b6c84ad8d0557d"
+    },
+    {
+      "file": "02-layout-320.png",
+      "source_sha256": "045ab64cd95f25325f747b1fbc8f4f91e8f7ce350f7975ac5fc5f734b539045b",
+      "repository_lf_sha256": "045ab64cd95f25325f747b1fbc8f4f91e8f7ce350f7975ac5fc5f734b539045b"
+    },
+    {
+      "file": "03-custom-output-blocked.png",
+      "source_sha256": "113bc1dc50f5c88d9355efe8ec22331a1a3b67a1158fb49c20bb56ccce71dc0b",
+      "repository_lf_sha256": "113bc1dc50f5c88d9355efe8ec22331a1a3b67a1158fb49c20bb56ccce71dc0b"
+    },
+    {
+      "file": "04-cancelled.png",
+      "source_sha256": "32a4a03ad13d7fddd3c8596c6d4924acc0a66bbc6d819c4b8c010aba969bd1e1",
+      "repository_lf_sha256": "32a4a03ad13d7fddd3c8596c6d4924acc0a66bbc6d819c4b8c010aba969bd1e1"
+    },
+    {
+      "file": "05-viewer-history.png",
+      "source_sha256": "b601c6a1219ba63b57075db17ce4351473896e4f1f36b2d45d0a285aaf741a08",
+      "repository_lf_sha256": "b601c6a1219ba63b57075db17ce4351473896e4f1f36b2d45d0a285aaf741a08"
+    },
+    {
+      "file": "06-native-200.png",
+      "source_sha256": "7f278351c18aa7ae53d290ec4a4a5f36f2f016ca157024df2c4089085cc13283",
+      "repository_lf_sha256": "7f278351c18aa7ae53d290ec4a4a5f36f2f016ca157024df2c4089085cc13283"
+    },
+    {
+      "file": "07-stale-refresh-still-displays-fact.png",
+      "source_sha256": "97bfabb8f1c21caec287a0ffeb7b2d1774173493b2d39806e897d42a5d87a07e",
+      "repository_lf_sha256": "97bfabb8f1c21caec287a0ffeb7b2d1774173493b2d39806e897d42a5d87a07e"
+    },
+    {
+      "file": "07a-original-eligible-quotation.png",
+      "source_sha256": "97bfabb8f1c21caec287a0ffeb7b2d1774173493b2d39806e897d42a5d87a07e",
+      "repository_lf_sha256": "97bfabb8f1c21caec287a0ffeb7b2d1774173493b2d39806e897d42a5d87a07e"
+    },
+    {
+      "file": "08-current-blocked-but-original-passed.png",
+      "source_sha256": "01cc6d07066b509e62b6d6db59218a203de63efafed4c253f8966eec2697cdce",
+      "repository_lf_sha256": "01cc6d07066b509e62b6d6db59218a203de63efafed4c253f8966eec2697cdce"
+    },
+    {
+      "file": "09-successful-retry-retains-alert.png",
+      "source_sha256": "2471b5a08337c21fc55592a446b7393370d564dd3f16eaf8a5951152a51bfd2a",
+      "repository_lf_sha256": "2471b5a08337c21fc55592a446b7393370d564dd3f16eaf8a5951152a51bfd2a"
+    },
+    {
+      "file": "10-expanded-team-editor-320.png",
+      "source_sha256": "f2685005a749b2a121e3d4f986fe74152aaf9a44e8caab5616f9da187b16da35",
+      "repository_lf_sha256": "f2685005a749b2a121e3d4f986fe74152aaf9a44e8caab5616f9da187b16da35"
+    },
+    {
+      "file": "11-expanded-editor-native-200.png",
+      "source_sha256": "21231ee09457023152d114d10a064972e1551e5970346d43b86d875fde120dbc",
+      "repository_lf_sha256": "21231ee09457023152d114d10a064972e1551e5970346d43b86d875fde120dbc"
+    },
+    {
+      "file": "12-timeout-started-attempt-described-unexecuted.png",
+      "source_sha256": "ee1894e49a4fc0159881083eb50f4f12f5d94f005465a8c9a802536affbf74d6",
+      "repository_lf_sha256": "ee1894e49a4fc0159881083eb50f4f12f5d94f005465a8c9a802536affbf74d6"
+    },
+    {
+      "file": "13-exact-history-after-case-evidence-input-revisions.png",
+      "source_sha256": "a2215280be74fb0293b2db9c6960009ecadf48ac2eb0e9291e92853ac366212a",
+      "repository_lf_sha256": "a2215280be74fb0293b2db9c6960009ecadf48ac2eb0e9291e92853ac366212a"
+    },
+    {
+      "file": "api-observations.json",
+      "source_sha256": "77dbc6ad8d6b63e8afbe362ba8d9f6e9ece7cc521c923959f8142a7dd514a28d",
+      "repository_lf_sha256": "d89c72495c66facd26bf2793f453b28ed6c23588158f9e2676c70f0bded93d16"
+    },
+    {
+      "file": "api-review-output.txt",
+      "source_sha256": "4c158988c273057bc5130090bf42b0560a0fe556e6cd277ab671bbe09d97ee20",
+      "repository_lf_sha256": "f55d40a5a79c36de83a41ea95adbf035a3faec79e06a013a92457ddb90f93098"
+    },
+    {
+      "file": "api-summary.json",
+      "source_sha256": "25495e7ff49a644b3e4c4438db4d8d3984406b3824a087287e0d4b07dc40df13",
+      "repository_lf_sha256": "4555883aeed7a221111d06563537c68424ee190a12f068006cde58110de61d9c"
+    },
+    {
+      "file": "api_review.py",
+      "source_sha256": "4f4cd8950711470b9e7926f7fc2ed49fc09ff73be6b2a0f83187c766824a2a13",
+      "repository_lf_sha256": "4f4cd8950711470b9e7926f7fc2ed49fc09ff73be6b2a0f83187c766824a2a13"
+    },
+    {
+      "file": "artifact-manifest.json",
+      "source_sha256": "70f49435e7f7c4fbc6210befe345a404dd0f6f12b75e30fbfaf2cc9f74758397",
+      "repository_lf_sha256": "ca3dc6e61f0f0d47c7377d51daf2bc8498913a2bc2f663487a6b1c6183123b05"
+    },
+    {
+      "file": "browser-bounds-output.txt",
+      "source_sha256": "f221e1cb08a3bef90a5ec47dde5c468ae57251b618fcc8c6e3a53c46f4d11825",
+      "repository_lf_sha256": "cdfddafe0320f7085ff6674f27c667c1b04f8faf91634f3d3ed603a07632bed6"
+    },
+    {
+      "file": "browser-bounds.json",
+      "source_sha256": "cdda4b0577a871d579d85483502beb3a52b69314bd6fd8008ef50e7a19d3d3af",
+      "repository_lf_sha256": "cdda4b0577a871d579d85483502beb3a52b69314bd6fd8008ef50e7a19d3d3af"
+    },
+    {
+      "file": "browser-history.json",
+      "source_sha256": "7d9e6920fa29f40774bdf5e50500a0a9d05d18793687b758470603fc6bb9a1d8",
+      "repository_lf_sha256": "7d9e6920fa29f40774bdf5e50500a0a9d05d18793687b758470603fc6bb9a1d8"
+    },
+    {
+      "file": "browser-observations-part1.json",
+      "source_sha256": "71349312a82ff713b0dd99e6f79ef9c1efb98a77efa19dce269f2f5e818096e8",
+      "repository_lf_sha256": "71349312a82ff713b0dd99e6f79ef9c1efb98a77efa19dce269f2f5e818096e8"
+    },
+    {
+      "file": "browser-observations.json",
+      "source_sha256": "71349312a82ff713b0dd99e6f79ef9c1efb98a77efa19dce269f2f5e818096e8",
+      "repository_lf_sha256": "71349312a82ff713b0dd99e6f79ef9c1efb98a77efa19dce269f2f5e818096e8"
+    },
+    {
+      "file": "browser-revalidation-output.txt",
+      "source_sha256": "57ffef55c471d9d5c92007fdce346e6c719e22a36daef31bc00d2ec79bc9f639",
+      "repository_lf_sha256": "30e790cb5e79b75a38d29b2405209897843168bb2efc0de4dc57e55b2a33aa0c"
+    },
+    {
+      "file": "browser-revalidation.json",
+      "source_sha256": "29145a6c6150d6b626618efbe04861976a91ca01c1705924b133c4c5eb6c429b",
+      "repository_lf_sha256": "29145a6c6150d6b626618efbe04861976a91ca01c1705924b133c4c5eb6c429b"
+    },
+    {
+      "file": "browser-review-output.txt",
+      "source_sha256": "c328f79ef2143277008854af4b993030f58dc9b034eb9a99496ef4bbf033116f",
+      "repository_lf_sha256": "2af45420c7f62a54390a3958dd9f89b45c991c1bd434af6595c447f38abb8264"
+    },
+    {
+      "file": "browser_bounds.cjs",
+      "source_sha256": "c199cf00f8ec460b57ac4bb1c03b5e6cdd2f1a53fc141e4d7d871855da1e2437",
+      "repository_lf_sha256": "c199cf00f8ec460b57ac4bb1c03b5e6cdd2f1a53fc141e4d7d871855da1e2437"
+    },
+    {
+      "file": "browser_history.cjs",
+      "source_sha256": "90e6258560890a7a25d5a8b1782a09f52777b1ea389ba1710e922ea9b2d2606a",
+      "repository_lf_sha256": "90e6258560890a7a25d5a8b1782a09f52777b1ea389ba1710e922ea9b2d2606a"
+    },
+    {
+      "file": "browser_revalidation.cjs",
+      "source_sha256": "01706713eeb75a28e8a02cbec2cf8fe4e26bb1c7e3a2b7f29a73f7ebac949a9c",
+      "repository_lf_sha256": "d84474ee6cce9b603eecb778ae089a9f3f294f14176477e72f26508f0173f5a6"
+    },
+    {
+      "file": "browser_review.cjs",
+      "source_sha256": "9be1808bffcaa3b2ff49b83ff4e6a54b64d5a685e26fc853084a27cd137e39c2",
+      "repository_lf_sha256": "9be1808bffcaa3b2ff49b83ff4e6a54b64d5a685e26fc853084a27cd137e39c2"
+    },
+    {
+      "file": "case-cas.json",
+      "source_sha256": "a1078822eccc425f9916bb55ff3defcdddc7e96c2bbc28824aa93d306f3efee6",
+      "repository_lf_sha256": "a2d83edd1601d690bdf1599baaa7ae0899ef37240a0147a44406713554aa353b"
+    },
+    {
+      "file": "extra-api-observations.json",
+      "source_sha256": "fb90516b140121d71ae9bea78233b6dbd95d02d553b09c57e4cc2710eabc1618",
+      "repository_lf_sha256": "1c760822220c981267444f6014849de4234b455bd37ff2905afb2bc131181bb9"
+    },
+    {
+      "file": "extra_api_review.py",
+      "source_sha256": "3e31eb8baeae413cbaeab7e11af654a45f6f52cb984b8936e32a35b551523f08",
+      "repository_lf_sha256": "3e31eb8baeae413cbaeab7e11af654a45f6f52cb984b8936e32a35b551523f08"
+    },
+    {
+      "file": "findings-evidence.json",
+      "source_sha256": "3a0a754d37578ebb963279b4214b7da46388f8e0224d05633bc6203bb48994cd",
+      "repository_lf_sha256": "73657ef659455496ee18064a008453e775ea8cd19667595fd2e3ef5a893d5c30"
+    },
+    {
+      "file": "fixture.json",
+      "source_sha256": "e1fbfb6eedb0a142a128928d34161660e1d077f64b5c6af3d9dfc32d93de134e",
+      "repository_lf_sha256": "c656e5fb04495c09fc535e32680e6a9a269f3c4a6407d998de1b4d77eda1b772"
+    },
+    {
+      "file": "late-after-timeout.json",
+      "source_sha256": "63e021ea738bd5509d1e38406f9989700af031780b5770feaa6879364e515769",
+      "repository_lf_sha256": "a2e4c2839c4e3b6a85bed5873c6de66d1d715729466775b1614defeb0fd17e0f"
+    },
+    {
+      "file": "listeners-after.json",
+      "source_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "repository_lf_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "file": "policy-variants.json",
+      "source_sha256": "1c5c95ed7035272840bc91b0700815ad7e642942850fdd47e65f96e9a1efda1c",
+      "repository_lf_sha256": "f1e3655ca30ca02421d4df39466a62b5b90c40b1ac26a9cd0c441ca0f83113d1"
+    },
+    {
+      "file": "policy_variants.py",
+      "source_sha256": "00a11257b8d6e2ff016c1f8d2cd2023889b192a9b580705350153c04facab657",
+      "repository_lf_sha256": "00a11257b8d6e2ff016c1f8d2cd2023889b192a9b580705350153c04facab657"
+    },
+    {
+      "file": "preservation.json",
+      "source_sha256": "e3fa383164c262c64887343272c987cde6eaffe63b4af4a9827921d7c7147e3d",
+      "repository_lf_sha256": "e6235fdabd200d262d4f27fb816f815634688617d2421fe4988a44d1242ffaeb"
+    },
+    {
+      "file": "provider-events.jsonl",
+      "source_sha256": "fa573329b96065ee732a488fe52eb85482c6d9ddd0d596aca7b20d4d0beefa0d",
+      "repository_lf_sha256": "27b27d6b02c25f8f9c7887ef678edc3c843cf33dfe317c03f35c14ee0bf257b5"
+    },
+    {
+      "file": "REPORT.md",
+      "source_sha256": "3269afba46b48334536def3ea67655fd2b370814509964f375c558b1ddaa49b5",
+      "repository_lf_sha256": "3269afba46b48334536def3ea67655fd2b370814509964f375c558b1ddaa49b5"
+    },
+    {
+      "file": "review_server.py",
+      "source_sha256": "6a92c51d3b980fb55245e3c0296b7f6df0a9b366b5c8eb7b4635998c5988b6cd",
+      "repository_lf_sha256": "6a92c51d3b980fb55245e3c0296b7f6df0a9b366b5c8eb7b4635998c5988b6cd"
+    },
+    {
+      "file": "stale-ui-fixture.json",
+      "source_sha256": "c32e35a6321e180e1fe1936fac4d7ad9ba56835268889eeea17f45fe12a28a14",
+      "repository_lf_sha256": "c32e35a6321e180e1fe1936fac4d7ad9ba56835268889eeea17f45fe12a28a14"
+    },
+    {
+      "file": "stopped-review-processes.json",
+      "source_sha256": "8358159b984bdc674e2e5d48cce34ff9482f26fad00a6380b08baf9f8426db92",
+      "repository_lf_sha256": "6e32d24fefcffe18faa9658dfd259ab338bfafe2ee8626e2e0552b9573a11936"
+    },
+    {
+      "file": "vite.config.mjs",
+      "source_sha256": "cc71991acaae73ef9fb165e0d0947a4533604216f3538ee215ddcc5344050557",
+      "repository_lf_sha256": "cc71991acaae73ef9fb165e0d0947a4533604216f3538ee215ddcc5344050557"
+    }
+  ]
+}

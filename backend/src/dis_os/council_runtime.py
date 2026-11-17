@@ -3,7 +3,7 @@
 import asyncio
 from uuid import UUID
 
-from dis_os.case_service import WorkflowError
+from dis_os.case_service import CaseService, WorkflowError
 from dis_os.contracts import Principal
 from dis_os.council_contracts import (
     ActivityStatus,
@@ -17,6 +17,7 @@ from dis_os.council_contracts import (
     StartCouncil,
     TeamMember,
     VerificationIssue,
+    VerificationStatus,
 )
 from dis_os.council_provider import SpecialistProvider, TransientProviderFailure
 from dis_os.council_service import CouncilService, units
@@ -36,11 +37,18 @@ class CouncilRuntime:
         if not task.cancelled():
             task.exception()  # Consume late failures without exposing provider text.
 
-    async def dispatch(self, request: SpecialistInput, state: RunState) -> ProviderReply:
+    async def dispatch(
+        self, actor: Principal, request: SpecialistInput, state: RunState
+    ) -> ProviderReply:
         # A slow/cooperatively cancelled response retains its global slot until it exits.
         async with self.slots:
             if state.cancellation.is_set() or state.record.status in TERMINAL:
                 raise asyncio.CancelledError
+            # Authorization may change while this attempt waits for global capacity.
+            self.service.state(actor, state.record.case_id, state.record.id)
+            self.service.check_domains(
+                actor, state, request.member, request.model_dump(mode="json")
+            )
             return await self.provider.execute(request, state.cancellation)
 
     def start(
@@ -127,7 +135,7 @@ class CouncilRuntime:
                 actor, state, member, "running", attempt, "Bounded simulated attempt started"
             )
             try:
-                pending = asyncio.create_task(self.dispatch(request, state))
+                pending = asyncio.create_task(self.dispatch(actor, request, state))
                 self.provider_tasks.add(pending)
                 pending.add_done_callback(self.provider_done)
                 try:
@@ -237,14 +245,51 @@ class CouncilRuntime:
         return False
 
     def finish(self, actor: Principal, state: RunState, status: RunStatus) -> None:
+        with self.service.store.transaction():
+            if state.record.status in TERMINAL:
+                return
+            self.finish_locked(actor, state, status)
+
+    def finish_locked(self, actor: Principal, state: RunState, status: RunStatus) -> None:
+        # One evaluation time, with the established adapter locks held until the
+        # result/audit append. No await or provider decision can bypass this pass.
+        at = self.service.cases.clock()
+        cases = CaseService(self.service.cases.store, self.service.cases.audit, lambda: at)
+        if status in ("completed", "partial"):
+            self.service.state(actor, state.record.case_id, state.record.id)
+            peers = tuple(o for r, o in state.candidates.items() if r != Specialist.ADVISOR)
+            for role, output in state.candidates.items():
+                _, issues = verify_output(
+                    cases,
+                    actor,
+                    state.record.team.snapshot,
+                    role,
+                    output.model_dump(mode="json"),
+                    peers if role == Specialist.ADVISOR else None,
+                )
+                state.issues += issues
         if status == "failed":
             if any(a.status == "budget_exhausted" for a in state.record.activities):
                 status = "budget_exhausted"
             elif any(a.status == "timed_out" for a in state.record.activities):
                 status = "timed_out"
         outputs = tuple(o for role, o in state.candidates.items() if role != Specialist.ADVISOR)
-        advisor = (
-            state.candidates.get(Specialist.ADVISOR) if status in ("completed", "partial") else None
+        mandatory = {Specialist.RISK, Specialist.VERIFIER, Specialist.ADVISOR}
+        released = (
+            status in ("completed", "partial")
+            and not state.issues
+            and mandatory <= state.candidates.keys()
+        )
+        if status in ("completed", "partial") and not released:
+            status = "blocked" if state.issues else "failed"
+        verification_status: VerificationStatus = (
+            "passed"
+            if released
+            else "failed"
+            if state.issues
+            else "interrupted"
+            if state.record.verification_status == "running"
+            else "not_started"
         )
         self.service.change(
             actor,
@@ -253,14 +298,20 @@ class CouncilRuntime:
             action="council_run_finished",
             status=status,
             finished_at=self.service.cases.clock(),
-            verification=report(self.service.cases, state.issues),
-            outputs=outputs if not state.issues else (),
-            advisor=advisor,
+            verification=report(cases, state.issues) if released or state.issues else None,
+            verification_status=verification_status,
+            outputs=outputs if released else (),
+            advisor=state.candidates.get(Specialist.ADVISOR) if released else None,
             token_units=state.reserved_tokens,
             simulated_cost_microusd=state.reserved_cost,
             activities=tuple(
                 a.model_copy(
-                    update={"status": "cancelled", "message": "Not executed: run finished"}
+                    update={
+                        "status": "interrupted" if a.attempts else "cancelled",
+                        "message": "Interrupted after an attempt began; accepted writes remain"
+                        if a.attempts
+                        else "Not started: run finished before an attempt",
+                    }
                 )
                 if a.status in ("queued", "running", "retrying")
                 else a
@@ -298,6 +349,12 @@ class CouncilRuntime:
                     self.finish(actor, state, "blocked")
                     return
                 peers = tuple(state.candidates.values())
+                self.service.change(
+                    actor,
+                    state,
+                    "Verification phase started; no output released",
+                    verification_status="running",
+                )
                 if not await self.one(actor, state, members[Specialist.VERIFIER], peers):
                     self.finish(actor, state, "blocked" if state.issues else "failed")
                     return
@@ -316,7 +373,7 @@ class CouncilRuntime:
                     state,
                     "Server verification boundary evaluated exact references",
                     action="council_verified",
-                    verification=report(self.service.cases, state.issues),
+                    verification=report(self.service.cases, state.issues) if state.issues else None,
                 )
                 if state.issues:
                     self.finish(actor, state, "blocked")

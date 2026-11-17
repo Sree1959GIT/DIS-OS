@@ -1,0 +1,31 @@
+{
+  "stale": {
+    "historical_pass_preserved": true,
+    "current_withheld": true,
+    "quotations_and_advisor_absent": true
+  },
+  "revocation": {
+    "selected_run_absent": true,
+    "outputs_and_advisor_absent": true
+  },
+  "recovery": true,
+  "provider_contract": "1.1",
+  "timeout": {
+    "status": "timed_out",
+    "verification": null,
+    "execution": "not_started",
+    "release": false,
+    "risk": {
+      "specialist": "risk_advocate",
+      "status": "interrupted",
+      "attempts": 1,
+      "message": "Interrupted after an attempt began; accepted writes remain",
+      "token_units": 4096,
+      "cost_microusd": 4096
+    }
+  },
+  "narrow": {
+    "width": 320,
+    "scrollWidth": 320
+  }
+}

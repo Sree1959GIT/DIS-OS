@@ -43,3 +43,7 @@ Reconciliation retains this exact demo matrix. Analyst/steward/auditor may read 
 Legal/Career packs, political use cases, legal advice, voice, live research, autonomous actions, custom training, graph, game theory and agent-based modelling remain deferred. No connector is approved. External-processing consent is false. Local demo use never authorizes future cloud use.
 
 Owners are synthetic fixtures. Before real data, approve identity, durable isolation, retention/deletion, verified ownership, human approvals and consent. Record major choices in ADR/HANDOVER; do not silently invent missing product decisions.
+
+## Recursive provider context correction
+
+Existing grants are unchanged. Enforce them on explicit typed projections and recursively on domain-tagged nested data before each provider/tool return. Quantitative Analyst receives numerical inputs/assumptions/output and exact lineage references, without embedded Canonical Evidence/source/governance records. The same reduced calculation DTO is used for other authorized calculation readers; full lineage remains available only through scoped user history or separately permitted selected evidence. IDs do not grant follow-up capabilities. Existing tenant/workspace/case/role/current/historical ACL checks remain mandatory before projection. This does not classify arbitrary free-text meaning or authorize a live provider.

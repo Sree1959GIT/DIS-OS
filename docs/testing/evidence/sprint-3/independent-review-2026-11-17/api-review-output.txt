@@ -1,0 +1,20 @@
+{
+  "observations": 138,
+  "provider_attempts": 123,
+  "peak_concurrency": 2,
+  "risk_initial_peer_counts": [
+    0
+  ],
+  "all_simulation_flags_normal": true,
+  "historical_case": "e5ec284f-2218-4c5a-8d54-38f10c4ab0c4",
+  "historical_run": "d00b8fed-b424-4e9e-af8c-90b628407d28",
+  "fixture": {
+    "case_id": "85c9c768-f73f-4fde-b062-3a6be75696f5",
+    "source_id": "d044736e-9165-41ec-bc71-ce3b220fcb22",
+    "excerpt_id": "3e58dba4-246b-40c9-8960-30c3538c98e4",
+    "version": 2,
+    "clock": "2026-11-17T10:00:00+00:00",
+    "notice": "Fictional unit-only non-demo-metadata fixture; never HTTP-promoted or shipped."
+  },
+  "notice": "Independent custom provider; no existing tests or built-in failure payload generation reused."
+}
