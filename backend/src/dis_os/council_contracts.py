@@ -141,7 +141,8 @@ class ReviewSchedule(Contract):
     definition: str = (
         "One round: initial Risk without peers, scheduled preparation "
         "batches, Verifier/server checks, then Advisor. No automatic extra "
-        "round."
+        "round. Standard and Deep demonstrate bounded orchestration and may "
+        "repeat simulated conclusions; extra rounds do not add independent judgment."
     )
     phases: tuple[ScheduledPhase, ...]
     maximum_attempts: int

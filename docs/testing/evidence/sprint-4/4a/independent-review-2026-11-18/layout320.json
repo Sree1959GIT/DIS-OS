@@ -1,0 +1,12 @@
+{
+  "viewport": 320,
+  "documentWidth": 320,
+  "article": {
+    "left": 20,
+    "right": 300,
+    "width": 280,
+    "scrollWidth": 280,
+    "clientWidth": 280
+  },
+  "overflowingText": []
+}

@@ -1069,6 +1069,7 @@ export interface components {
       constraints: string[];
       /**
        * Options
+       * @description Up to30 labels; writes require uniqueness after NFKC, case folding and whitespace folding. Display labels are preserved.
        * @default []
        */
       options: string[];
@@ -1170,6 +1171,7 @@ export interface components {
       expected_version: number;
       /**
        * Options
+       * @description Up to30 labels; writes require uniqueness after NFKC, case folding and whitespace folding. Display labels are preserved.
        * @default []
        */
       options: string[];
@@ -1905,6 +1907,7 @@ export interface components {
       id: string;
       /**
        * Options
+       * @description Up to30 labels; writes require uniqueness after NFKC, case folding and whitespace folding. Display labels are preserved.
        * @default []
        */
       options: string[];
@@ -2791,7 +2794,7 @@ export interface components {
     ReviewSchedule: {
       /**
        * Definition
-       * @default One round: initial Risk without peers, scheduled preparation batches, Verifier/server checks, then Advisor. No automatic extra round.
+       * @default One round: initial Risk without peers, scheduled preparation batches, Verifier/server checks, then Advisor. No automatic extra round. Standard and Deep demonstrate bounded orchestration and may repeat simulated conclusions; extra rounds do not add independent judgment.
        */
       definition: string;
       /** Maximum Attempts */

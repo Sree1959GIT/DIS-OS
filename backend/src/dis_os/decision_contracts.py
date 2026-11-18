@@ -6,6 +6,7 @@ from uuid import UUID
 from pydantic import AwareDatetime, Field, StrictInt, model_validator
 
 from dis_os.case_contracts import CaseConsent, Text
+from dis_os.case_options import MAX_CASE_OPTIONS
 from dis_os.contracts import (
     Authority,
     ContextDomain,
@@ -78,7 +79,7 @@ class OptionAssessment(Contract):
 
 class ComparisonData(Contract):
     objective: Text
-    options: tuple[OptionAssessment, ...] = Field(min_length=2, max_length=20)
+    options: tuple[OptionAssessment, ...] = Field(min_length=2, max_length=MAX_CASE_OPTIONS)
     recommended_option: Text | None
     recommendation_reason: Text
     dissent: Text

@@ -1,0 +1,3 @@
+const {chromium}=require('C:/DIS-OS/frontend/node_modules/@playwright/test');
+const fs=require('node:fs/promises');
+(async()=>{let browser;try{browser=await chromium.launch({headless:true});const page=await browser.newPage();page.on('console',m=>console.log('CONSOLE',m.type(),m.text()));page.on('pageerror',e=>console.log('PAGEERROR',e.message));page.on('response',r=>{if(r.status()>=400)console.log('HTTP',r.status(),r.url())});await page.goto('http://127.0.0.1:15184');await page.waitForTimeout(2500);console.log('BODY',await page.locator('body').innerText());await page.screenshot({path:__dirname+'/00-debug.png'});}finally{await browser?.close()}})();

@@ -141,6 +141,11 @@ function CaseFields({ value }: { value?: Case }) {
         required={false}
         max={10000}
       />
+      <p>
+        Up to30 option labels. Labels must be unique after Unicode NFKC
+        normalization, case folding and collapsed Unicode whitespace. Saved
+        display labels and earlier case versions are preserved.
+      </p>
       <Field
         label="Constraints (one per line)"
         name="constraints"

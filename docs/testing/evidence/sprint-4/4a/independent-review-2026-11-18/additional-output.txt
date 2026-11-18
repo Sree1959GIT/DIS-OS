@@ -1,0 +1,22 @@
+{
+  "numeric_history": {
+    "case_id": "698e5cd3-865b-4da8-88cf-1d768b223b31",
+    "forecast_id": "23b020dd-3424-484b-850f-febd8b366cc0",
+    "original_point": "37.000000",
+    "new_calculation_point": "99.000000",
+    "record_exactly_unchanged": true,
+    "original_case": 1,
+    "original_input": 1,
+    "original_excerpt": 1,
+    "saved_calculation": "efe846d3-224d-44cf-92d8-da7bad38f057"
+  },
+  "restricted_aggregate": "Viewer sees the case, but no restricted council/commitment content or summary",
+  "verification": "Actual server rejects unlineaged provider number; no Advisor or commitment released",
+  "current_eligibility": {
+    "case_id": "08664c9e-e301-4020-8ba7-c23dd993f9ef",
+    "comparison_id": "af0fcc94-1ad4-4102-b27a-11bbb03d9c7b",
+    "run_id": "50835870-550f-4ea8-8154-a6e48ca656e7",
+    "fixture_only": true,
+    "original_pass_then_withheld_without_history_mutation": true
+  }
+}

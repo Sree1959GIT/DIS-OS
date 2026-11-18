@@ -3,8 +3,9 @@
 from typing import Annotated, Literal, Self
 from uuid import UUID
 
-from pydantic import AwareDatetime, Field, StringConstraints, model_validator
+from pydantic import AwareDatetime, Field, StringConstraints, field_validator, model_validator
 
+from dis_os.case_options import MAX_CASE_OPTIONS, duplicate_option_error
 from dis_os.contracts import (
     AccessClass,
     Approval,
@@ -27,12 +28,30 @@ ExcerptText = Annotated[
 Version = Annotated[int, Field(ge=1)]
 
 
-class CaseInput(Contract):
+class CaseFields(Contract):
+    """Historical fields remain readable, including previously accepted invalid labels."""
+
     title: Text
     question: Text
-    options: tuple[Text, ...] = Field(default=(), max_length=30)
+    options: tuple[Text, ...] = Field(
+        default=(),
+        max_length=MAX_CASE_OPTIONS,
+        description=(
+            "Up to30 labels; writes require uniqueness after NFKC, case folding "
+            "and whitespace folding. Display labels are preserved."
+        ),
+    )
     constraints: tuple[Text, ...] = Field(default=(), max_length=30)
     access_class: AccessClass = AccessClass.INTERNAL
+
+
+class CaseInput(CaseFields):
+    @field_validator("options")
+    @classmethod
+    def unique_options(cls, options: tuple[str, ...]) -> tuple[str, ...]:
+        if error := duplicate_option_error(options):
+            raise ValueError(error)
+        return options
 
 
 class CaseUpdate(CaseInput):
@@ -40,7 +59,7 @@ class CaseUpdate(CaseInput):
     reason: Text
 
 
-class DecisionCase(CaseInput):
+class DecisionCase(CaseFields):
     id: UUID
     tenant_id: UUID
     workspace_id: UUID

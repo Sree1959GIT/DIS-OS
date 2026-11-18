@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { type Role } from './case-api';
+import { ApiError, type Role } from './case-api';
 import { councilApi } from './council-api';
 import { releasable } from './useCouncilHistory';
 import {
@@ -42,6 +42,7 @@ export function useCommitments(role: Role, caseId: string) {
   const [runs, setRuns] = useState<RunChoice[]>([]);
   const [view, setView] = useState<CommitmentView | null>(null);
   const [busy, setBusy] = useState(true);
+  const [checkingForecast, setCheckingForecast] = useState(false);
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
   const current = useRef<AbortController | null>(null);
@@ -112,7 +113,10 @@ export function useCommitments(role: Role, caseId: string) {
             : 'History unavailable. Retry to establish current access.',
         );
       } finally {
-        if (owns(token)) setBusy(false);
+        if (owns(token)) {
+          setBusy(false);
+          setCheckingForecast(false);
+        }
       }
     })();
     return () => token.abort();
@@ -124,16 +128,27 @@ export function useCommitments(role: Role, caseId: string) {
     setHistory([]);
     setRuns([]);
     setBusy(true);
+    setCheckingForecast(false);
     setAttempt((a) => a + 1);
   }
   async function perform(
     work: (signal: AbortSignal) => Promise<CommitmentView>,
+    forecastSelectionId?: string,
   ) {
+    const retainedSelection =
+      publishedScope === scope &&
+      view?.record?.kind === 'selection' &&
+      view.record.id === forecastSelectionId
+        ? view.record.id
+        : null;
     const token = new AbortController();
     current.current?.abort();
     current.current = token;
     setBusy(true);
-    setView(null);
+    // Retain the mounted form only for this exact selection. Its whole article
+    // is hidden while checking; no cached server content is released on a422.
+    setCheckingForecast(retainedSelection !== null);
+    if (!retainedSelection) setView(null);
     setError('');
     try {
       const created = await work(token.signal);
@@ -154,15 +169,61 @@ export function useCommitments(role: Role, caseId: string) {
       setError('');
     } catch (cause) {
       if (!owns(token)) return;
+      let failure = cause;
+      if (
+        retainedSelection &&
+        cause instanceof ApiError &&
+        cause.status === 422
+      ) {
+        try {
+          const latest = safeCommitment(
+            await decisionApi.inspect(
+              role,
+              caseId,
+              retainedSelection,
+              token.signal,
+            ),
+            caseId,
+          );
+          if (!owns(token)) return;
+          const reviewAt = Date.parse(
+            latest.comparison?.freshness?.review_at ?? '',
+          );
+          if (
+            latest.record?.kind !== 'selection' ||
+            latest.record.id !== retainedSelection ||
+            !latest.comparison ||
+            !Number.isFinite(reviewAt) ||
+            reviewAt <= Date.parse(latest.checked_at)
+          ) {
+            throw new ApiError(
+              403,
+              'Current selection eligibility could not be established. Draft cleared; inspect current authorized history before retrying.',
+            );
+          }
+          publishScope(scope);
+          setView(latest);
+          setError(cause.message);
+          return;
+        } catch (recheckFailure) {
+          if (!owns(token)) return;
+          failure = recheckFailure;
+        }
+      }
       publishScope(scope);
       setView(null);
+      setHistory([]);
+      setRuns([]);
       setError(
-        cause instanceof Error
-          ? cause.message
+        failure instanceof Error
+          ? failure.message
           : 'Action failed. Reload and retry.',
       );
     } finally {
-      if (owns(token)) setBusy(false);
+      if (owns(token)) {
+        setBusy(false);
+        setCheckingForecast(false);
+      }
     }
   }
   function key(body: unknown) {
@@ -178,6 +239,7 @@ export function useCommitments(role: Role, caseId: string) {
     runs: publishedScope === scope ? runs : [],
     view: publishedScope === scope ? view : null,
     busy: publishedScope !== scope || busy,
+    checkingForecast: publishedScope === scope && checkingForecast,
     error: publishedScope === scope ? error : '',
     refresh,
     perform,

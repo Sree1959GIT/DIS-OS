@@ -1,0 +1,1 @@
+{"fixture":"Artificial test-only non-demo metadata and exact quotation provider","comparison_withheld":true,"advisor_withheld":true,"original_execution_pass_retained":true}

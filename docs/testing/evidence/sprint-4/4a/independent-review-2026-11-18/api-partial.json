@@ -1,0 +1,438 @@
+{
+  "depth_actual_execution": [
+    {
+      "depth": "quick",
+      "rounds": 1,
+      "dispatches": 4,
+      "units": 7424,
+      "all_outputs_identical_between_rounds": false,
+      "run_id": "f504db95-9b38-43c5-8dc9-eb9f018fbd67"
+    },
+    {
+      "depth": "standard",
+      "rounds": 2,
+      "dispatches": 14,
+      "units": 19456,
+      "all_outputs_identical_between_rounds": true,
+      "run_id": "7571a2f1-48d8-4604-9c4d-fa1a0eeb6d80"
+    },
+    {
+      "depth": "deep",
+      "rounds": 3,
+      "dispatches": 21,
+      "units": 29184,
+      "all_outputs_identical_between_rounds": true,
+      "run_id": "ea2e4377-ed27-4c55-a4c1-78f83ad338a8"
+    }
+  ],
+  "approval_concurrency": "Concurrent edits 200/409; duplicate same-key starts one run; stale/extra/unapproved mutations rejected",
+  "history": {
+    "case_id": "ee9de4b3-2fea-4465-8995-5610c1781719",
+    "old_case_version": 1,
+    "new_case_version": 3,
+    "exact_original_records_equal": true,
+    "comparison_id": "d8fc90dc-2c08-4c82-8bd1-dd83c8fcdf6a",
+    "selection_id": "906e4f7f-cab4-42c8-8b1d-0679ce44ef3f",
+    "numeric_forecast_id": "cf12d978-95cc-4b82-ba3b-e8f4e7cb49ea"
+  },
+  "uncommittable_options": [
+    {
+      "case_options": [
+        "Same label",
+        "Same label"
+      ],
+      "case_accepted": true,
+      "comparison_status": 422,
+      "error": {
+        "detail": "Compare each unique case option exactly once in saved order"
+      },
+      "case_id": "33fdf3e4-124a-4e59-afaa-175e698eca30",
+      "run_id": "7155555c-a6d9-4405-9508-c649f91157f6"
+    },
+    {
+      "case_options": [
+        "Alternative 0",
+        "Alternative 1",
+        "Alternative 2",
+        "Alternative 3",
+        "Alternative 4",
+        "Alternative 5",
+        "Alternative 6",
+        "Alternative 7",
+        "Alternative 8",
+        "Alternative 9",
+        "Alternative 10",
+        "Alternative 11",
+        "Alternative 12",
+        "Alternative 13",
+        "Alternative 14",
+        "Alternative 15",
+        "Alternative 16",
+        "Alternative 17",
+        "Alternative 18",
+        "Alternative 19",
+        "Alternative 20"
+      ],
+      "case_accepted": true,
+      "comparison_status": 422,
+      "error": {
+        "detail": [
+          {
+            "type": "too_long",
+            "loc": [
+              "body",
+              "data",
+              "options"
+            ],
+            "msg": "Tuple should have at most 20 items after validation, not 21",
+            "input": [
+              {
+                "option": "Alternative 0",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 1",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 2",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 3",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 4",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 5",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 6",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 7",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 8",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 9",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 10",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 11",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 12",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 13",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 14",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 15",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 16",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 17",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 18",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 19",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              },
+              {
+                "option": "Alternative 20",
+                "feasibility": "unknown",
+                "feasibility_reason": "Capacity not independently established",
+                "resources": "Unknown staff availability",
+                "dependencies": "Supplier approval missing",
+                "qualitative_risks": "User judgment: equipment might fail",
+                "quantitative_limitations": "No measured probability supplied",
+                "mitigation": "Request capacity inspection",
+                "mitigation_cost": {
+                  "status": "not_estimable",
+                  "explanation": "No quote supplied"
+                },
+                "residual_risks": "Inspection may not remove equipment risk",
+                "missing_information": "Capacity and supplier cost"
+              }
+            ],
+            "ctx": {
+              "field_type": "Tuple",
+              "max_length": 20,
+              "actual_length": 21
+            }
+          }
+        ]
+      },
+      "case_id": "ebac8149-0f98-4ff3-92fb-13adc679ac8c",
+      "run_id": "7136d4f7-9ec8-4871-93ef-8e064304d3a3"
+    }
+  ]
+}

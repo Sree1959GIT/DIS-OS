@@ -25,6 +25,7 @@ from dis_os.case_contracts import (
     SourceInput,
     TransitionInput,
 )
+from dis_os.case_options import option_correction
 from dis_os.case_store import CaseRepository
 from dis_os.contracts import (
     AccessClass,
@@ -660,6 +661,8 @@ class CaseService:
             missing: list[str] = []
             if len(case.options) < 2:
                 missing.append("Define at least two options to compare")
+            if correction := option_correction(case.options):
+                missing.append(correction)
             if not case.constraints:
                 missing.append("Record the limits or constraints on this decision")
             if not any(r.record_type == "excerpt" for r in records):

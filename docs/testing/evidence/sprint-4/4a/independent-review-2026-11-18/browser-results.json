@@ -1,0 +1,46 @@
+{
+  "screenshots": [
+    "01-standard-schedule.png",
+    "02-divergent-choice.png",
+    "03-validation-clears-entire-draft.png",
+    "04-viewer-320.png",
+    "05-denied-late-response.png",
+    "06-native-200.png",
+    "07-accepted-case-uncommittable.png",
+    "10-positive-policy-fixture-history.png"
+  ],
+  "errors": [],
+  "checks": [
+    "Standard and two rounds initially selected",
+    "Saved depth/round/focus/limits edits invalidate approval; Standard actually executes two rounds",
+    "All-option comparison and user-entered dissent preserved; divergent explicit choice; numerical17/baseline11 and not-estimable forecasts saved via browser",
+    "Late formerly allowed response delivered despite cancellation cannot restore content after newer403",
+    "Browser reproduces accepted21-option case blocked by comparison max20"
+  ],
+  "case_id": "40a553c6-29db-4242-bd69-e8b8fc51c406",
+  "run": "b7b4a52f-fe0e-452d-af8e-c3ec588d9f17",
+  "comparison_id": "56e1c8bf-e35b-469e-9f85-8de25760f32f",
+  "selection_id": "08225af4-b1e4-44e7-9446-b91673e11718",
+  "validation": {
+    "form_disappeared": true,
+    "selected_content_removed": true
+  },
+  "numeric_forecast_id": "d3718155-8a41-47f0-8c72-61de1ba9343f",
+  "not_estimable_id": "f4360d6c-3a4e-49c0-b33c-9e76c1aebab3",
+  "late_response_delivered": true,
+  "zoom": {
+    "factor": 2,
+    "geometry": {
+      "width": 640,
+      "dpr": 2,
+      "scrollWidth": 640
+    }
+  },
+  "option_count_alert": "Check the required fields, dates and text lengths.",
+  "actual_withholding": {
+    "fixture": "Artificial test-only non-demo metadata and exact quotation provider",
+    "comparison_withheld": true,
+    "advisor_withheld": true,
+    "original_execution_pass_retained": true
+  }
+}

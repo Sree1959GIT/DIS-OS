@@ -945,6 +945,7 @@
           },
           "options": {
             "default": [],
+            "description": "Up to30 labels; writes require uniqueness after NFKC, case folding and whitespace folding. Display labels are preserved.",
             "items": {
               "maxLength": 500,
               "minLength": 1,
@@ -1201,6 +1202,7 @@
           },
           "options": {
             "default": [],
+            "description": "Up to30 labels; writes require uniqueness after NFKC, case folding and whitespace folding. Display labels are preserved.",
             "items": {
               "maxLength": 500,
               "minLength": 1,
@@ -1698,7 +1700,7 @@
             "items": {
               "$ref": "#/components/schemas/OptionAssessment"
             },
-            "maxItems": 20,
+            "maxItems": 30,
             "minItems": 2,
             "title": "Options",
             "type": "array"
@@ -2750,6 +2752,7 @@
           },
           "options": {
             "default": [],
+            "description": "Up to30 labels; writes require uniqueness after NFKC, case folding and whitespace folding. Display labels are preserved.",
             "items": {
               "maxLength": 500,
               "minLength": 1,
@@ -4855,7 +4858,7 @@
         "additionalProperties": false,
         "properties": {
           "definition": {
-            "default": "One round: initial Risk without peers, scheduled preparation batches, Verifier/server checks, then Advisor. No automatic extra round.",
+            "default": "One round: initial Risk without peers, scheduled preparation batches, Verifier/server checks, then Advisor. No automatic extra round. Standard and Deep demonstrate bounded orchestration and may repeat simulated conclusions; extra rounds do not add independent judgment.",
             "title": "Definition",
             "type": "string"
           },

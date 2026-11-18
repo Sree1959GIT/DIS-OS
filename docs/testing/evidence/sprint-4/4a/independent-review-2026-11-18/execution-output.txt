@@ -1,0 +1,18 @@
+{
+  "optional_payloads": {
+    "roles": 9,
+    "quant_excludes_evidence_text": true,
+    "geo_excludes_quantitative_domain": true,
+    "advisor_no_direct_records": true,
+    "run_id": "8ea33672-47ba-4a4c-9bcd-7038ab8462b4"
+  },
+  "partial": "Failed optional role is retained explicitly in commitment coverage",
+  "cancellation": "No pass/unverified release; amended rerun linked; late cancelled work does not rewrite old run",
+  "timeout": "Actual50ms limit times out normal120ms simulated attempt before verification, with no pass",
+  "active_bounds": {
+    "accepted": 2,
+    "third_status": 409,
+    "peak_observed_provider_calls": 2
+  },
+  "assembly_audit": "Duplicate concurrent comparison requests one immutable record; exact user dissent/unknowns and actor/reason/time/version retained"
+}

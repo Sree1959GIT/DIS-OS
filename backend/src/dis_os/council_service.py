@@ -6,6 +6,7 @@ from typing import Any, Literal, overload
 from uuid import UUID, uuid4
 
 from dis_os.case_contracts import LinkedEvidenceView
+from dis_os.case_options import option_correction
 from dis_os.case_service import CaseService, WorkflowError
 from dis_os.contracts import EvidenceReference, Principal
 from dis_os.council_context import calculation_context, require_domains
@@ -109,6 +110,8 @@ class CouncilService:
             case = self.cases.require_case(actor, case_id)
             self.cases.require_write(actor, case_id)
             self.cases.check_version(actor, case_id, request.expected_case_version, case.version)
+            if correction := option_correction(case.options):
+                self.cases.fail(actor, case_id, 422, correction)
             if len(self.store.plans(actor, case_id)) >= 20:
                 self.cases.fail(actor, case_id, 422, "Demo limit: twenty team proposals per case")
             if request.previous_run_id:

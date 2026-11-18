@@ -1,0 +1,3 @@
+const {chromium}=require('C:/DIS-OS/frontend/node_modules/@playwright/test');
+const fs=require('node:fs/promises');
+(async()=>{const browser=await chromium.launch({headless:true});const page=await browser.newPage({viewport:{width:1440,height:1000}});page.on('pageerror',e=>console.log('PAGEERROR',e.message));await page.goto('http://127.0.0.1:15184/?view=cases');await page.getByLabel('Demo session').selectOption('analyst');await page.waitForTimeout(800);await fs.writeFile(__dirname+'/initial-ui.txt',await page.locator('body').innerText());console.log((await page.locator('body').innerText()).slice(-10000));await page.screenshot({path:__dirname+'/00-initial.png',fullPage:true});await browser.close();})();

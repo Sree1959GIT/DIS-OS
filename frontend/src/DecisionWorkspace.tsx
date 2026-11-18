@@ -138,15 +138,29 @@ function ComparisonHistory({ comparison }: { comparison: Comparison }) {
 }
 
 function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
-  const { history, runs, view, busy, error, refresh, perform, key, inspect } =
-    useCommitments(role, workspace.case.id);
+  const {
+    history,
+    runs,
+    view,
+    busy,
+    checkingForecast,
+    error,
+    refresh,
+    perform,
+    key,
+    inspect,
+  } = useCommitments(role, workspace.case.id);
   const canWrite = role === 'analyst' || role === 'steward';
   const record = view?.record,
     comparison = view?.comparison ?? null;
   const heading = useRef<HTMLHeadingElement>(null);
+  const validationError = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
-    if (view?.record && !busy) heading.current?.focus();
-  }, [view?.record, busy]);
+    if (busy) return;
+    if (error && view?.record?.kind === 'selection')
+      validationError.current?.focus();
+    else if (view?.record) heading.current?.focus();
+  }, [view?.record, busy, error]);
   const writable =
     !!comparison &&
     Date.parse(comparison.freshness.review_at) >
@@ -167,7 +181,11 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
           withheld.
         </p>
       )}
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <p role="alert" ref={validationError} tabIndex={-1}>
+          {error}
+        </p>
+      )}
       <button type="button" onClick={refresh}>
         Retry / refresh commitment history
       </button>
@@ -188,7 +206,7 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
         ))}
       </ul>
       {view && (
-        <article aria-label="Saved commitment">
+        <article aria-label="Saved commitment" hidden={checkingForecast}>
           <h3 ref={heading} tabIndex={-1}>
             Saved {view.summary.kind} · immutable v{view.summary.version}
           </h3>
@@ -313,6 +331,7 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
               )}
               {writable && record.kind === 'selection' && (
                 <ForecastForm
+                  key={`${workspace.case.id}:${record.id}:${role}`}
                   selection={record as Selection}
                   comparison={comparison}
                   caseVersion={workspace.case.version}
@@ -330,7 +349,7 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
                         },
                         signal,
                       );
-                    })
+                    }, record.id)
                   }
                 />
               )}

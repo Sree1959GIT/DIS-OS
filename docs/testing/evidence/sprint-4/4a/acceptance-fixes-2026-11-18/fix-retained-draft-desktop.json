@@ -1,0 +1,13 @@
+{
+  "same_mounted_form": true,
+  "all_fields_retained": true,
+  "selected_metric": "249f3137-676a-4561-878e-aabbc9848157",
+  "forecast": "8c514da2-f128-4f70-96dc-858dcf28d87c",
+  "point": "25.000000",
+  "evidence": [
+    {
+      "record_id": "7a7d52c3-c080-4576-a818-144c1c396abc",
+      "version": 1
+    }
+  ]
+}

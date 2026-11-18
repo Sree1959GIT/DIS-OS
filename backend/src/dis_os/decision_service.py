@@ -7,6 +7,7 @@ from decimal import Decimal
 from uuid import UUID, uuid4
 
 from dis_os.case_contracts import CaseConsent
+from dis_os.case_options import option_correction
 from dis_os.case_service import WorkflowError
 from dis_os.contracts import (
     AccessClass,
@@ -312,6 +313,8 @@ class DecisionService:
                 )
             snapshot = run.run.team.snapshot
             self.cases.check_version(actor, case_id, snapshot.case.version, case.version)
+            if correction := option_correction(case.options):
+                self.cases.fail(actor, case_id, 422, correction)
             if (
                 len(set(case.options)) != len(case.options)
                 or tuple(o.option for o in request.data.options) != case.options
@@ -399,6 +402,8 @@ class DecisionService:
     ) -> ComparisonRecord:
         case = self.cases.require_case(actor, case_id)
         self.cases.check_version(actor, case_id, expected_case_version, case.version)
+        if correction := option_correction(case.options):
+            self.cases.fail(actor, case_id, 422, correction)
         comparison = self.comparison(actor, record)
         self.cases.check_version(actor, case_id, comparison.lineage.case.version, case.version)
         if (

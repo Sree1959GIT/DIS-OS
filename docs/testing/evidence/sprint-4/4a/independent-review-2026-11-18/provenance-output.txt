@@ -1,0 +1,16 @@
+{
+  "synthetic_prohibition": {
+    "factual_claim_status": 422,
+    "run_status": "blocked",
+    "issue_codes": [
+      "ineligible_evidence"
+    ],
+    "advisor_released": false
+  },
+  "input_snapshot_after_approval": {
+    "latest_excerpt": 3,
+    "approved_captured_excerpt": 2,
+    "extra_start_evidence_rejected": 422,
+    "original_snapshot_not_mutated": true
+  }
+}

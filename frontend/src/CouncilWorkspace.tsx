@@ -263,7 +263,9 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
       <p className="hint">
         Approve exact inputs and roles before work starts. Risk forms initial
         dissent before peers; shared inputs and simulator do not establish
-        independence or authority.
+        independence or authority. Standard and Deep demonstrate bounded
+        orchestration and may repeat simulated conclusions; extra rounds do not
+        add independent judgment.
       </p>
       {error && <p role="alert">{error}</p>}
       <button type="button" disabled={busy} onClick={refresh}>

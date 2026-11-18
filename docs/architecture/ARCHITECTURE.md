@@ -97,3 +97,9 @@ Deferred: durable storage, real identity, creation/promotion workflows, claims v
 `decision_contracts.py`, `decision_service.py`, `decision_store.py` and `decision_routes.py` use existing tenant-aware case/council/quantitative boundaries. Lock order is decision → council → quantitative → case → audit. The adapter validates retained council/snapshot/lineage identities and append-only IDs, binds audit before writes and rejects duplicate/conflicting keys. No new storage service/tree or dependencies. Browser panels use generated OpenAPI types; request ownership and immediate clearing prevent late responses or revoked access restoring old commitment content. Authorized user history exposes full captured lineage; specialist payloads remain recursively projected and filtered.
 
 Decision Memory is still one governed model: new comparison/selection/forecast specializations inherit ContextRecord and expose Decision History, not a competing truth store. Restart clears all histories and audit. See ADR0010, schema and Stage4A evidence for the precise demo boundary.
+
+## Stage4A acceptance fixes
+
+ADR0011 keeps the30-option limit consistent across writes/comparison and separates write-only normalized uniqueness from readable historical case fields. Legacy invalid labels receive an explicit existing-form correction path with a new case version. No separate option store, identity migration or automatic renaming.
+
+For forecast-only422 handling, useCommitments retains a hidden mounted selection article, reauthorizes the exact selected record and reveals it only on a positive current check. This preserves uncontrolled fields and nested metric-choice state without browser persistence. All other failure/current-eligibility paths remain fail closed; case/selection/role keys and request ownership prevent late cross-context restoration. This changes neither server authorization nor evidence authority.

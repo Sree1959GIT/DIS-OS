@@ -1,0 +1,54 @@
+Skip to workspace
+D
+DIS-OS
+
+BUSINESS WORKSPACE
+
+▦
+Overview
+Decision cases
+◫
+Decision memory
+◇
+Our principles
+DB
+Demo business
+Local · Demo sessions
+Workspace / Decision cases
+● Local demo
+
+BUSINESS DECISIONS · SPRINT 4A
+
+Decision cases
+Local demo session
+Analyst · prepare
+Steward · review
+Viewer · read
+Auditor · inspect
+
+Local demo identities, not production authentication. All entered data is demo-only and resets when the API restarts. Do not enter confidential data.
+
+Your cases
+Depth quick
+Depth standard
+Depth deep
+Independent workshop review
+Independent workshop review
+Independent workshop review
+Independent workshop review
+Independent workshop review
+Independent workshop review
+Depth quick
+Depth standard
+Depth deep
+Independent workshop review
+Independent workshop review
+Independent workshop review
+Independent workshop review
+Independent workshop review
+Independent workshop review
+Independent workshop review
+Independent workshop review
+Create a decision case
+
+Choose a case to review, or create one.

@@ -53,16 +53,32 @@ export async function request<T>(
   }
   if (!response.ok) {
     const data: { detail?: unknown } = await response.json().catch(() => ({}));
+    const optionErrors = Array.isArray(data.detail)
+      ? data.detail
+          .filter(
+            (e: unknown): e is { loc: unknown[]; msg: string } =>
+              typeof e === 'object' &&
+              e !== null &&
+              'loc' in e &&
+              Array.isArray(e.loc) &&
+              e.loc.includes('options') &&
+              'msg' in e &&
+              typeof e.msg === 'string',
+          )
+          .map((e) => e.msg.replace(/^Value error, /, ''))
+      : [];
     const message =
       typeof data.detail === 'string'
         ? data.detail
-        : response.status === 422
-          ? 'Check the required fields, dates and text lengths.'
-          : response.status === 404
-            ? 'This case or item is unavailable to your demo session.'
-            : response.status >= 500
-              ? 'The local API could not complete this request. Try again.'
-              : 'Your demo session cannot perform this action.';
+        : optionErrors.length
+          ? optionErrors.join(' ')
+          : response.status === 422
+            ? 'Check the required fields, dates and text lengths.'
+            : response.status === 404
+              ? 'This case or item is unavailable to your demo session.'
+              : response.status >= 500
+                ? 'The local API could not complete this request. Try again.'
+                : 'Your demo session cannot perform this action.';
     throw new ApiError(response.status, message);
   }
   return (await response.json()) as T;
