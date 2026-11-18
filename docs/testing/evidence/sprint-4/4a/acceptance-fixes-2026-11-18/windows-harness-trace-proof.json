@@ -1,0 +1,22 @@
+[
+  {
+    "trace": "test-results/stage4a-fixes-all-20-optio-fbc5d-tion-with-immutable-editing-mobile/trace.zip",
+    "requests_with_null_case_id": [
+      {
+        "method": "GET",
+        "path": "/api/cases/null/council/runs",
+        "status": 422
+      }
+    ]
+  },
+  {
+    "trace": "test-results/stage4a-fixes-intake-and-e-fad39-ates-with-usable-correction-desktop/trace.zip",
+    "requests_with_null_case_id": [
+      {
+        "method": "GET",
+        "path": "/api/cases/null",
+        "status": 422
+      }
+    ]
+  }
+]

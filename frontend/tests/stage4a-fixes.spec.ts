@@ -45,6 +45,29 @@ async function commitments(page: Page) {
     .click();
   return p;
 }
+async function submitCreatedCase(page: Page, form: Locator): Promise<string> {
+  // Current case is also a visible empty-state region. It cannot establish
+  // that an asynchronous create has completed or published its case URL.
+  const saved = page.waitForResponse(
+    (response) =>
+      new URL(response.url()).pathname === '/api/cases' &&
+      response.request().method() === 'POST',
+  );
+  await form.getByRole('button', { name: 'Create case', exact: true }).click();
+  const response = await saved;
+  expect(response.status(), await response.text()).toBe(201);
+  const created = await response.json();
+  expect(created.id).toMatch(/^[0-9a-f-]{36}$/);
+  await expect(page).toHaveURL(
+    (url) => url.searchParams.get('case') === created.id,
+  );
+  await expect(
+    page
+      .getByRole('region', { name: 'Current case', exact: true })
+      .getByRole('heading', { name: created.title, exact: true }),
+  ).toBeVisible();
+  return created.id;
+}
 async function createBrowserCase(page: Page, options: string[]) {
   await page.goto('/?view=cases');
   await page.getByLabel('Demo session').selectOption('analyst');
@@ -56,11 +79,7 @@ async function createBrowserCase(page: Page, options: string[]) {
     options: options.join('\n'),
     constraints: 'Fictional capacity only',
   });
-  await form.getByRole('button', { name: 'Create case', exact: true }).click();
-  await expect(
-    page.getByRole('region', { name: 'Current case', exact: true }),
-  ).toBeVisible();
-  return new URL(page.url()).searchParams.get('case')!;
+  return submitCreatedCase(page, form);
 }
 
 for (const count of [20, 21, 30])
@@ -247,11 +266,7 @@ test('intake and editing reject over-limit and normalized duplicates with usable
   await form
     .getByLabel('Options (one per line)')
     .fill('Plan A\nDifferent alternative');
-  await form.getByRole('button', { name: 'Create case', exact: true }).click();
-  await expect(
-    page.getByRole('region', { name: 'Current case', exact: true }),
-  ).toBeVisible();
-  const id = new URL(page.url()).searchParams.get('case');
+  const id = await submitCreatedCase(page, form);
   await page
     .getByText('Edit question, options and constraints', { exact: true })
     .click();

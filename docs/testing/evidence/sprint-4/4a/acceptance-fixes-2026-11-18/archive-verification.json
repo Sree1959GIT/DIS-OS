@@ -1,0 +1,15 @@
+{
+  "recorded_at": "2026-11-18T21:32:44.474972+05:30",
+  "implementation_commit": "6d193ac73453612751755447cea062f8ff8d0bb8",
+  "original_artifacts_checked": 53,
+  "originals_unchanged": true,
+  "archives_lossless_and_repository_representations_verified": true,
+  "errors": [],
+  "loopback_listening": {
+    "8000": false,
+    "5173": false,
+    "18000": false,
+    "15173": false
+  },
+  "note": "Port probes establish current listener absence/presence only, not human or fresh-machine acceptance."
+}
