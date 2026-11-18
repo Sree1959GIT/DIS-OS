@@ -1,0 +1,232 @@
+{
+  "implementation_and_test_commit": "05db095c3fca8b98fe2dd9ff2f1dd2053cddcb9f",
+  "run_id": 44347536343,
+  "url": "https://github.com/Sree1959GIT/DIS-OS/actions/runs/44347536343",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 134953903375,
+      "name": "foundation (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 44347536343,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install locked dependencies and browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install Chromium OS libraries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "All required checks including API and client drift",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 134953904070,
+      "name": "foundation (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 44347536343,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install locked dependencies and browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install Chromium OS libraries",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "All required checks including API and client drift",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    }
+  ],
+  "selected_log_witnesses": {
+    "windows": [
+      "2026-11-18T16:28:13.0341056Z node: v24.22.2",
+      "2026-11-18T16:28:13.0341405Z npm: 11.19.1",
+      "2026-11-18T16:28:53.1213962Z platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0",
+      "2026-11-18T16:29:50.8316376Z ============================ 271 passed in 57.65s =============================",
+      "2026-11-18T16:30:08.7873323Z ℹ tests 1",
+      "2026-11-18T16:30:20.6220308Z       Tests  47 passed (47)",
+      "2026-11-18T16:33:15.7167934Z   76 passed (2.8m)",
+      "2026-11-18T16:33:15.8751837Z PASS: all required DIS-OS gates completed."
+    ],
+    "linux": [
+      "2026-11-18T16:28:04.1674467Z node: v24.22.2",
+      "2026-11-18T16:28:04.1703345Z npm: 11.19.1",
+      "2026-11-18T16:28:54.3117681Z platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0",
+      "2026-11-18T16:30:04.9775857Z ======================== 271 passed in 71.13s (0:01:11) ========================",
+      "2026-11-18T16:30:22.2911046Z ℹ tests 1",
+      "2026-11-18T16:30:35.7369298Z       Tests  47 passed (47)",
+      "2026-11-18T16:35:08.4113181Z   76 passed (4.4m)",
+      "2026-11-18T16:35:08.6136675Z PASS: all required DIS-OS gates completed."
+    ]
+  },
+  "results_per_platform": {
+    "backend": 271,
+    "frontend_unit": 47,
+    "contract_drift_negative": 1,
+    "browser": 76,
+    "required_gates_skipped": 0
+  },
+  "hosted_environment": {
+    "python": "3.14.10",
+    "node": "24.22.2",
+    "npm": "11.19.1"
+  },
+  "note": "All required checks and evidence upload succeeded on both platforms. Windows's Linux-only OS library step is inapplicable, not an omitted required gate. The earlier Windows harness failure remains separately preserved. An evidence-only closing commit records these observed results and receives its own CI, reported separately."
+}
