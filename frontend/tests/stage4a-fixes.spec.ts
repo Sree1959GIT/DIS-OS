@@ -118,12 +118,27 @@ for (const count of [20, 21, 30])
     await council
       .getByLabel('Execution reason')
       .fill('Approve every original option and exact bounds');
+    // Await the actual terminal polling response before asserting its rendering.
+    // A visible run article alone can still contain an earlier running snapshot.
+    const terminal = page.waitForResponse(async (response) => {
+      if (
+        response.request().method() !== 'GET' ||
+        !new URL(response.url()).pathname.startsWith(
+          `/api/cases/${id}/council/runs/`,
+        ) ||
+        response.status() !== 200
+      )
+        return false;
+      const body = await response.json();
+      return !['queued', 'running'].includes(body.run.status);
+    });
     await council
       .getByRole('button', {
         name: 'Approve and run simulated council',
         exact: true,
       })
       .click();
+    await terminal;
     await expect(
       council.getByText('Run status: completed', { exact: true }),
     ).toBeVisible();
@@ -166,9 +181,22 @@ for (const count of [20, 21, 30])
     await selection
       .getByLabel('Why you chose this option')
       .fill('I intentionally choose the last alternative');
+    const selected = page.waitForResponse(async (response) => {
+      if (
+        response.request().method() !== 'GET' ||
+        !new URL(response.url()).pathname.startsWith(
+          `/api/cases/${id}/commitments/`,
+        ) ||
+        response.status() !== 200
+      )
+        return false;
+      const body = await response.json();
+      return body.record?.kind === 'selection';
+    });
     await selection
       .getByRole('button', { name: 'Record user selection' })
       .click();
+    await selected;
     await expect(
       p.getByRole('heading', {
         name: `Explicit user choice: ${options[count - 1]}`,

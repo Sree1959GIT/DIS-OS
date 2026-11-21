@@ -243,7 +243,16 @@ test('verifier blocks injection; cancellation and explicit amended rerun', async
   await run
     .getByLabel('Cancellation reason')
     .fill('Cancel this fictional run before further work');
-  await run.getByRole('button', { name: 'Cancel further work' }).click();
+  const cancel = run.getByRole('button', { name: 'Cancel further work' });
+  if (test.info().project.name === 'mobile') {
+    // Polling progress moves the narrow page during the short simulated run.
+    // Exercise the real keyboard submit path; retain pointer coverage on desktop.
+    await run.getByLabel('Cancellation reason').press('Tab');
+    await expect(cancel).toBeFocused();
+    await page.keyboard.press('Enter');
+  } else {
+    await cancel.click();
+  }
   await expect(
     run.getByText('Run status: cancelled', { exact: true }),
   ).toBeVisible();

@@ -1,0 +1,153 @@
+{
+  "stage": "Stage4B post-CI synchronization full rerun",
+  "recorded_at": "2026-11-21T13:00:34.035494+05:30",
+  "recovery_checkpoint": "2791075ac1f5cc409f71f7bb77b4c723ddc0734b",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\check.ps1",
+  "exit_code": 0,
+  "environment": {
+    "os": "Windows NT10.0.26300.0",
+    "host_powershell": "7.6.9",
+    "gate_powershell": "5.1.26100.9818",
+    "python": "3.14.7",
+    "uv": "0.11.31",
+    "node": "24.22.3",
+    "npm": "11.6.2",
+    "playwright": "1.65.0",
+    "chromium": "158.0.8127.18"
+  },
+  "results": {
+    "backend": 306,
+    "frontend_unit": 59,
+    "contract_drift_negative": 1,
+    "browser": 88,
+    "browser_projects": [
+      "desktop",
+      "mobile"
+    ],
+    "workers": 2,
+    "retries": 0,
+    "skipped_required_gates": 0,
+    "powershell_setup": "passed",
+    "format_lint_types": "passed",
+    "live_openapi": "passed",
+    "generated_client": "passed",
+    "build": "passed",
+    "pass_line": "PASS: all required DIS-OS gates completed."
+  },
+  "targeted": {
+    "retained_cancellation_browser": 2,
+    "retained_20_21_30_option_browser": 6
+  },
+  "temporal_evidence": "Fictional per-case injectable test clock; not real longitudinal time. No clock-control route in production factory.",
+  "unverified": [
+    "human screen-reader/comprehension",
+    "founder Stage4B manual acceptance/zoom",
+    "fresh-machine",
+    "path-with-spaces",
+    "live provider behavior/billing/cancellation",
+    "real calibration/causal effects",
+    "production identity/persistence"
+  ],
+  "browser_artifacts": [
+    {
+      "file": "4b-exact-forecast-revision-desktop.png",
+      "source": "frontend/test-results/stage4b-forecast-wording-r-d4e4f-on-after-newer-input-exists-desktop/4b-exact-forecast-revision.png",
+      "sha256": "ab63ff7f385f5fc44822f3a3f915791d61ece918f5659e08302349a7ba9727ea"
+    },
+    {
+      "file": "4b-forecast-revision-proof-desktop.json",
+      "source": "frontend/test-results/stage4b-forecast-wording-r-d4e4f-on-after-newer-input-exists-desktop/4b-forecast-revision-proof.json",
+      "sha256": "5c84221a7b221477f8038bd867c67098080005006d2e3c12e2837f2d493f714f"
+    },
+    {
+      "file": "4b-exact-forecast-revision-mobile.png",
+      "source": "frontend/test-results/stage4b-forecast-wording-r-d4e4f-on-after-newer-input-exists-mobile/4b-exact-forecast-revision.png",
+      "sha256": "3938327a823f55173cf8228217b53b166c39a1ec719b311fea91832d0f56391a"
+    },
+    {
+      "file": "4b-forecast-revision-proof-mobile.json",
+      "source": "frontend/test-results/stage4b-forecast-wording-r-d4e4f-on-after-newer-input-exists-mobile/4b-forecast-revision-proof.json",
+      "sha256": "d113709909e6fb002a15972b7f3209a3e3988652ccc99bdb43b51d2fbbc93072"
+    },
+    {
+      "file": "4b-score-proof-desktop.json",
+      "source": "frontend/test-results/stage4b-frozen-binary-fore-41d6b-rections-and-Viewer-history-desktop/4b-score-proof.json",
+      "sha256": "eaf4435dffaec40399b5564f160b35bf9a72c501ed41f92bb7a3add9c6752f71"
+    },
+    {
+      "file": "4b-viewer-original-correction-320-desktop.png",
+      "source": "frontend/test-results/stage4b-frozen-binary-fore-41d6b-rections-and-Viewer-history-desktop/4b-viewer-original-correction-320.png",
+      "sha256": "e83b31511409c3ce23fa8ea27b80b5dae1a59b15ffd6be7529ce8727f33f1c93"
+    },
+    {
+      "file": "4b-score-proof-mobile.json",
+      "source": "frontend/test-results/stage4b-frozen-binary-fore-41d6b-rections-and-Viewer-history-mobile/4b-score-proof.json",
+      "sha256": "0389c54948241b02dfa9f799e36215d9d15f9c78e75e85031afb5d81213842f3"
+    },
+    {
+      "file": "4b-viewer-original-correction-320-mobile.png",
+      "source": "frontend/test-results/stage4b-frozen-binary-fore-41d6b-rections-and-Viewer-history-mobile/4b-viewer-original-correction-320.png",
+      "sha256": "9a596a0e988ddd47c2e6ce2bf740463a15b91ca1e75c3b1d6363cf0a5d6f4d91"
+    },
+    {
+      "file": "4b-reconsidered-choice-desktop.png",
+      "source": "frontend/test-results/stage4b-reconsideration-pa-cc8b8-clears-old-current-approval-desktop/4b-reconsidered-choice.png",
+      "sha256": "2ca68563b7befd96d603c332679060ef452dec37e693bb8671231bf80af13907"
+    },
+    {
+      "file": "4b-reconsidered-choice-mobile.png",
+      "source": "frontend/test-results/stage4b-reconsideration-pa-cc8b8-clears-old-current-approval-mobile/4b-reconsidered-choice.png",
+      "sha256": "8d3b815dea134d3d6b2aa845817e878ab7032ab48849216336d8816ed3b48683"
+    },
+    {
+      "file": "4b-complete-journey-desktop.png",
+      "source": "frontend/test-results/stage4b-selection-to-hones-49203-lestone-and-not-due-outcome-desktop/4b-complete-journey.png",
+      "sha256": "e5e91e9870e617eaa4192fda5a82b3b876005c53bc69761791d2a338ea7ed4ee"
+    },
+    {
+      "file": "4b-journey-proof-desktop.json",
+      "source": "frontend/test-results/stage4b-selection-to-hones-49203-lestone-and-not-due-outcome-desktop/4b-journey-proof.json",
+      "sha256": "b89bfecdd25f6e5b28cc7d74253b7735825c9dcc52dd6281c1b43db4be8e7434"
+    },
+    {
+      "file": "4b-complete-journey-mobile.png",
+      "source": "frontend/test-results/stage4b-selection-to-hones-49203-lestone-and-not-due-outcome-mobile/4b-complete-journey.png",
+      "sha256": "106510c381134e2c25a10f6cb8c3209dfc9ec3e4b403f6d14ed0196e867c264f"
+    },
+    {
+      "file": "4b-journey-proof-mobile.json",
+      "source": "frontend/test-results/stage4b-selection-to-hones-49203-lestone-and-not-due-outcome-mobile/4b-journey-proof.json",
+      "sha256": "1790d6aeb7059ed81c9e4007c0f495930abbebd05bc4163cc8881c3539ce3ee7"
+    },
+    {
+      "file": "4b-native-200-desktop.json",
+      "source": "frontend/test-results/stage4b-SMART-history-supp-3106e-t-claiming-human-acceptance-desktop/4b-native-200.json",
+      "sha256": "0e5ca9d2ffe9fee2e2d1a31ed9eb0c022676348a413e647e00573cccfbd3aa7d"
+    },
+    {
+      "file": "4b-native-200-desktop.png",
+      "source": "frontend/test-results/stage4b-SMART-history-supp-3106e-t-claiming-human-acceptance-desktop/4b-native-200.png",
+      "sha256": "f57466859abeeee3f018c5da77dbe1105c5dd6cd1894fc90610cac1434c01a98"
+    },
+    {
+      "file": "4b-roadmap-320-desktop.png",
+      "source": "frontend/test-results/stage4b-SMART-history-supp-3106e-t-claiming-human-acceptance-desktop/4b-roadmap-320.png",
+      "sha256": "6aa5eebd76380caf37a13911abd72eb447a3e725a9868ab735cbeadb88daea26"
+    },
+    {
+      "file": "4b-native-200-mobile.json",
+      "source": "frontend/test-results/stage4b-SMART-history-supp-3106e-t-claiming-human-acceptance-mobile/4b-native-200.json",
+      "sha256": "0e5ca9d2ffe9fee2e2d1a31ed9eb0c022676348a413e647e00573cccfbd3aa7d"
+    },
+    {
+      "file": "4b-native-200-mobile.png",
+      "source": "frontend/test-results/stage4b-SMART-history-supp-3106e-t-claiming-human-acceptance-mobile/4b-native-200.png",
+      "sha256": "68574cf59111ead433f9f5aac46c7bc8332d04e0051c765154c572829d9983e0"
+    },
+    {
+      "file": "4b-roadmap-320-mobile.png",
+      "source": "frontend/test-results/stage4b-SMART-history-supp-3106e-t-claiming-human-acceptance-mobile/4b-roadmap-320.png",
+      "sha256": "69a89be23b8853ebeb80c0d83f14a7a579820b1d865cc75aca0a45e50fc5a02e"
+    }
+  ]
+}

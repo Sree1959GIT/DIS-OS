@@ -1,0 +1,258 @@
+{
+  "commit": "5b7c55131c86738f8e6c589c053c9c663f412549",
+  "run_id": 44878591509,
+  "url": "https://github.com/Sree1959GIT/DIS-OS/actions/runs/44878591509",
+  "jobs": [
+    {
+      "id": 136768675712,
+      "name": "foundation (windows-latest)",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 44878591509,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install locked dependencies and browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install Chromium OS libraries",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "All required checks including API and client drift",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 136768675849,
+      "name": "foundation (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 44878591509,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install locked dependencies and browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install Chromium OS libraries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "All required checks including API and client drift",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    }
+  ],
+  "observations": {
+    "windows": "306 backend/59 frontend/1 contract negative passed;86 browser passed,2 retained mobile assertions failed. All12 Stage4B browser tests passed.",
+    "linux": "306 backend/59 frontend/1 contract negative passed;87 browser passed,1 retained mobile cancellation action timed out. All12 Stage4B browser tests passed."
+  },
+  "trace_findings": [
+    {
+      "platform": "Linux",
+      "test": "council.spec.ts:246 mobile",
+      "operation": "Cancel further work pointer click",
+      "evidence": "Locator repeatedly unstable, then detached; no cancellation POST in trace. Run continued to completion.",
+      "change": "Mobile uses actual Tab/focus assertion/Enter. Desktop pointer path and cancellation/rerun assertions retained; no timeout/retry changes."
+    },
+    {
+      "platform": "Windows",
+      "test": "stage4a-fixes.spec.ts:176 mobile20",
+      "evidence": "Selection POST201 and exact selection GET200/current_content_eligibility eligible; snapshot still showed Checking current access when UI assertion expired.",
+      "timing_ms": {
+        "selection_post": 283708.721,
+        "selected_read_start": 284957.198,
+        "selected_read_duration": 708.115,
+        "ui_assertion_start": 283727.612,
+        "ui_assertion_end": 290152.652
+      },
+      "change": "Await actual saved-selection inspection response before unchanged UI assertion."
+    },
+    {
+      "platform": "Windows",
+      "test": "stage4a-fixes.spec.ts:129 mobile21",
+      "evidence": "Run POST202, running GETs then completed GET200/disclosure_allowed true/verification passed. Last response began just beyond5s UI assertion window.",
+      "timing_ms": {
+        "run_start": 283156.939,
+        "last_running_read": 284727.11,
+        "completed_read": 288381.77,
+        "ui_assertion_start": 283170.751,
+        "ui_assertion_end": 288383.984
+      },
+      "change": "Await actual terminal polling response before unchanged completed-status assertion."
+    }
+  ],
+  "limits": "Trace timings support response/UI synchronization and pointer stability diagnoses, not a claim that hosted resource contention is fully characterized. No application authorization/eligibility guard was bypassed. No provider calls.",
+  "log_witnesses": {
+    "windows": [
+      "2026-11-21T07:08:33.6044383Z ======================= 306 passed in 107.62s (0:01:47) =======================\r",
+      "2026-11-21T07:08:35.5930455Z PASS: live OpenAPI matches committed schema.\r",
+      "2026-11-21T07:08:58.1483526Z PASS: generated API client matches OpenAPI.\r",
+      "2026-11-21T07:09:02.3269781Z ✔ the CLI rejects a temporary incompatible schema and leaves committed files unchanged (3673.4394ms)\r",
+      "2026-11-21T07:09:22.3925993Z       Tests  59 passed (59)\r",
+      "2026-11-21T07:15:55.6493676Z     Error: expect(locator).toBeVisible() failed\r",
+      "2026-11-21T07:15:55.6557788Z     Error: expect(locator).toBeVisible() failed\r",
+      "2026-11-21T07:15:55.6614288Z   86 passed (6.4m)\r"
+    ],
+    "linux": [
+      "2026-11-21T07:08:03.7898271Z ======================= 306 passed in 104.70s (0:01:44) ========================",
+      "2026-11-21T07:08:05.5282974Z PASS: live OpenAPI matches committed schema.",
+      "2026-11-21T07:08:18.7890245Z PASS: generated API client matches OpenAPI.",
+      "2026-11-21T07:08:22.1517622Z ✔ the CLI rejects a temporary incompatible schema and leaves committed files unchanged (3105.548278ms)",
+      "2026-11-21T07:08:37.8359382Z       Tests  59 passed (59)",
+      "2026-11-21T07:13:50.0112730Z     Test timeout of 30000ms exceeded.",
+      "2026-11-21T07:13:50.0113801Z     Error: locator.click: Test timeout of 30000ms exceeded.",
+      "2026-11-21T07:13:50.0151114Z   1 failed",
+      "2026-11-21T07:13:50.0153516Z   87 passed (5.1m)"
+    ]
+  }
+}

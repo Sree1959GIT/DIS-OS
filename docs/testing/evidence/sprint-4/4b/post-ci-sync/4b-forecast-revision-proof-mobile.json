@@ -1,0 +1,46 @@
+{
+  "current_input_version": 2,
+  "original_forecast_unchanged": true,
+  "original": {
+    "record_id": "b2f60b8e-1534-4268-925a-69eb3ae26456",
+    "version": 1
+  },
+  "revision": {
+    "record_id": "730bef60-6df9-4a3b-98c2-ed5923d9805c",
+    "version": 1
+  },
+  "exact_calculation": {
+    "calculation": {
+      "record_id": "c532c47c-7afd-4dd9-8508-667b2919bc82",
+      "version": 1
+    },
+    "metric": "p50",
+    "value": "100.000000",
+    "unit": "count",
+    "applicability": "Constant toy only, not real confidence"
+  },
+  "exact_lineage": {
+    "case": {
+      "record_id": "63c8cc0c-160e-4990-92b0-51281870dd83",
+      "version": 1
+    },
+    "council_run": {
+      "record_id": "c06d339b-e87c-4018-bb77-d9a8c5445904",
+      "version": 16
+    },
+    "evidence": [],
+    "calculations": [
+      {
+        "record_id": "c532c47c-7afd-4dd9-8508-667b2919bc82",
+        "version": 1
+      }
+    ],
+    "quantitative_inputs": [
+      {
+        "record_id": "91c5e3de-1bb7-4d8d-acfd-4ded23173c9c",
+        "version": 1
+      }
+    ],
+    "user_assumptions": []
+  }
+}
