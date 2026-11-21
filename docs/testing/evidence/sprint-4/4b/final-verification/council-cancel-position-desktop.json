@@ -1,0 +1,18 @@
+{
+  "project": "desktop",
+  "beforeProgress": {
+    "x": 545.625,
+    "y": 46.328125,
+    "width": 173.171875,
+    "height": 44.78125
+  },
+  "afterProgress": {
+    "x": 545.625,
+    "y": 46.328125,
+    "width": 173.171875,
+    "height": 44.78125
+  },
+  "deltaY": 0,
+  "actualPointerCancellation": true,
+  "acceptedStatus": "cancelled"
+}

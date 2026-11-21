@@ -1,0 +1,18 @@
+{
+  "project": "mobile",
+  "beforeProgress": {
+    "x": 20,
+    "y": 688.0625,
+    "width": 173.171875,
+    "height": 44.78125
+  },
+  "afterProgress": {
+    "x": 20,
+    "y": 688.0625,
+    "width": 173.171875,
+    "height": 44.78125
+  },
+  "deltaY": 0,
+  "actualPointerCancellation": true,
+  "acceptedStatus": "cancelled"
+}

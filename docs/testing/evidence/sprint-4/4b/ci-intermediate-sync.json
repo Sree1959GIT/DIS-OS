@@ -1,0 +1,229 @@
+{
+  "commit": "8f55dfe59e232d91d399e8ad055c95185689add8",
+  "run_id": 44880610717,
+  "url": "https://github.com/Sree1959GIT/DIS-OS/actions/runs/44880610717",
+  "scope": "Intermediate response synchronization; superseded by final pointer-preservation refinement. This success does not verify later source changes.",
+  "jobs": [
+    {
+      "id": 136774867962,
+      "name": "foundation (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 44880610717,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install locked dependencies and browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install Chromium OS libraries",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "All required checks including API and client drift",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 136774868143,
+      "name": "foundation (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 44880610717,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install locked dependencies and browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install Chromium OS libraries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "All required checks including API and client drift",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    }
+  ],
+  "log_witnesses": {
+    "windows": [
+      "2026-11-21T07:31:21.2140420Z   pythonLocation: C:\\hostedtoolcache\\windows\\Python\\3.14.10\\x64\r",
+      "2026-11-21T07:31:21.4300088Z Found in cache @ C:\\hostedtoolcache\\windows\\node\\24.22.3\\x64\r",
+      "2026-11-21T07:31:26.1688473Z   pythonLocation: C:\\hostedtoolcache\\windows\\Python\\3.14.10\\x64\r",
+      "2026-11-21T07:31:28.1984863Z   pythonLocation: C:\\hostedtoolcache\\windows\\Python\\3.14.10\\x64\r",
+      "2026-11-21T07:32:20.4553843Z   pythonLocation: C:\\hostedtoolcache\\windows\\Python\\3.14.10\\x64\r",
+      "2026-11-21T07:34:17.5541450Z ======================= 306 passed in 104.97s (0:01:44) =======================\r",
+      "2026-11-21T07:34:19.2917071Z PASS: live OpenAPI matches committed schema.\r",
+      "2026-11-21T07:34:41.7224024Z PASS: generated API client matches OpenAPI.\r",
+      "2026-11-21T07:34:45.8959671Z ✔ the CLI rejects a temporary incompatible schema and leaves committed files unchanged (3681.644ms)\r",
+      "2026-11-21T07:35:05.5665970Z       Tests  59 passed (59)\r",
+      "2026-11-21T07:41:07.7125483Z   88 passed (5.9m)\r",
+      "2026-11-21T07:41:08.7354586Z PASS: all required DIS-OS gates completed.\r",
+      "2026-11-21T07:41:08.8323522Z   pythonLocation: C:\\hostedtoolcache\\windows\\Python\\3.14.10\\x64\r"
+    ],
+    "linux": [
+      "2026-11-21T07:31:13.6540180Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64",
+      "2026-11-21T07:31:13.8193273Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64",
+      "2026-11-21T07:31:14.3678345Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64",
+      "2026-11-21T07:31:15.5552710Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64",
+      "2026-11-21T07:31:37.4876937Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64",
+      "2026-11-21T07:31:47.5783651Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64",
+      "2026-11-21T07:33:39.8201204Z ======================= 306 passed in 101.24s (0:01:41) ========================",
+      "2026-11-21T07:33:41.5496349Z PASS: live OpenAPI matches committed schema.",
+      "2026-11-21T07:33:55.4708591Z PASS: generated API client matches OpenAPI.",
+      "2026-11-21T07:33:58.7997615Z ✔ the CLI rejects a temporary incompatible schema and leaves committed files unchanged (3069.885092ms)",
+      "2026-11-21T07:34:13.8722848Z       Tests  59 passed (59)",
+      "2026-11-21T07:39:20.7200143Z   88 passed (5.0m)",
+      "2026-11-21T07:39:20.9789114Z PASS: all required DIS-OS gates completed.",
+      "2026-11-21T07:39:21.0343357Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64"
+    ]
+  }
+}

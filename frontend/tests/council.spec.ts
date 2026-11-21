@@ -244,18 +244,44 @@ test('verifier blocks injection; cancellation and explicit amended rerun', async
     .getByLabel('Cancellation reason')
     .fill('Cancel this fictional run before further work');
   const cancel = run.getByRole('button', { name: 'Cancel further work' });
-  if (test.info().project.name === 'mobile') {
-    // Polling progress moves the narrow page during the short simulated run.
-    // Exercise the real keyboard submit path; retain pointer coverage on desktop.
-    await run.getByLabel('Cancellation reason').press('Tab');
-    await expect(cancel).toBeFocused();
-    await page.keyboard.press('Enter');
-  } else {
-    await cancel.click();
-  }
+  const beforeProgress = await cancel.boundingBox();
+  expect(beforeProgress).not.toBeNull();
+  const nextProgress = await page.waitForResponse(
+    (response) =>
+      response.request().method() === 'GET' &&
+      /\/council\/runs\/[0-9a-f-]+$/.test(new URL(response.url()).pathname) &&
+      response.status() === 200,
+  );
+  await nextProgress.finished();
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+  const afterProgress = await cancel.boundingBox();
+  expect(afterProgress).not.toBeNull();
+  expect(Math.abs(afterProgress!.y - beforeProgress!.y)).toBeLessThanOrEqual(1);
+  // Retain real pointer cancellation on both narrow and desktop layouts.
+  await cancel.click();
   await expect(
     run.getByText('Run status: cancelled', { exact: true }),
   ).toBeVisible();
+  await writeFile(
+    test.info().outputPath('council-cancel-position.json'),
+    JSON.stringify(
+      {
+        project: test.info().project.name,
+        beforeProgress,
+        afterProgress,
+        deltaY: Math.abs(afterProgress!.y - beforeProgress!.y),
+        actualPointerCancellation: true,
+        acceptedStatus: 'cancelled',
+      },
+      null,
+      2,
+    ),
+  );
   await page.screenshot({
     path: test.info().outputPath('council-cancelled.png'),
     fullPage: true,

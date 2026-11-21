@@ -1,0 +1,213 @@
+{
+  "fixture_clock_advanced": true,
+  "not_real_longitudinal_evidence": true,
+  "independent_oracle": "(.2^2+.3^2)/2=.065",
+  "original_observation_preserved": {
+    "schema_version": "1.0",
+    "id": "5094a0a5-febc-487e-89ca-838566988731",
+    "tenant_id": "00000000-0000-0000-0000-000000000001",
+    "workspace_id": "00000000-0000-0000-0000-00000000000a",
+    "domain": "decision_outcome_history",
+    "title": "Append-only fictional outcome observation",
+    "source": {
+      "reference": "synthetic:explicit-user-commitment",
+      "kind": "synthetic",
+      "title": "Append-only fictional outcome observation"
+    },
+    "access_class": "internal",
+    "allowed_roles": [
+      "viewer",
+      "analyst",
+      "steward",
+      "auditor"
+    ],
+    "lifecycle": "draft",
+    "authority": "unverified",
+    "owner_id": "00000000-0000-0000-0000-000000000065",
+    "owner_name": "Demo analyst",
+    "freshness": {
+      "created_at": "2026-12-24T07:47:47.091000Z",
+      "effective_at": "2026-12-24T07:47:47.091000Z",
+      "review_at": "2026-12-31T07:47:47.091000Z",
+      "expires_at": "2027-01-30T07:47:47.091000Z"
+    },
+    "evidence_strength": "illustrative",
+    "related_record_ids": [],
+    "version": 1,
+    "audit_event_ids": [
+      "e10a4ea5-1039-4d4d-8792-02a17effc95e"
+    ],
+    "consent": {
+      "purpose": "Explicit fictional decision/forecast commitment",
+      "basis": "synthetic_demo",
+      "external_processing_allowed": false,
+      "reference": "User acknowledged illustrative manual entry",
+      "recorded_at": "2026-12-24T07:47:47.091000Z",
+      "actor_id": "00000000-0000-0000-0000-000000000065"
+    },
+    "retention_basis": "Process lifetime only; all commitments and audit reset on API restart",
+    "approval": null,
+    "projection_version": "4b-1.0",
+    "case_id": "4248441d-31b3-434c-83a4-5e800e2523f3",
+    "revision": "b9b1e88d-0e3b-4e8d-bda9-a6587fc7dcc4",
+    "selection": {
+      "record_id": "24341f79-c1c8-456a-99f8-8a49b97b6293",
+      "version": 1
+    },
+    "comparison": {
+      "record_id": "ffb0947d-1e0a-49b4-a5a8-b3170ab6577e",
+      "version": 1
+    },
+    "lineage": {
+      "case": {
+        "record_id": "4248441d-31b3-434c-83a4-5e800e2523f3",
+        "version": 1
+      },
+      "council_run": {
+        "record_id": "0cb0b6ad-76e6-4e95-9db3-801442adad4e",
+        "version": 14
+      },
+      "evidence": [],
+      "calculations": [],
+      "quantitative_inputs": [],
+      "user_assumptions": []
+    },
+    "reason": "Explicit fictional outcome entry",
+    "assembled_by": "documentation_steward_deterministic_v1",
+    "factual_support_eligible": false,
+    "kind": "outcome_observation",
+    "data": {
+      "forecast": {
+        "record_id": "d56ed7d4-c749-4f66-b2fe-ffda43d6f38b",
+        "version": 1
+      },
+      "state": "observed",
+      "metric": "Pilot event occurs by target end",
+      "population": "Fictional workshop",
+      "context": {
+        "unit": "probability",
+        "currency": null,
+        "horizon_months": 1
+      },
+      "target_start": "2026-11-22T07:47:47.091000Z",
+      "target_end": "2026-12-22T07:47:47.091000Z",
+      "event_time": "2026-12-22T07:47:47Z",
+      "available_at": "2026-12-23T07:47:47Z",
+      "value": "0",
+      "source_reference": "synthetic:manual-browser-observation",
+      "explanation": "Explicit fictional resolution only",
+      "external_changes": "No external changes asserted",
+      "implementation_deviations": "No deviations asserted",
+      "supersedes": null,
+      "checkin": null,
+      "acknowledged_illustrative": true
+    }
+  },
+  "forecasts_unchanged": true,
+  "review": {
+    "method_version": "outcome-scores-1.0",
+    "precision": 40,
+    "rounding": "ROUND_HALF_EVEN; six decimal places",
+    "rows": [
+      {
+        "forecast": {
+          "record_id": "d56ed7d4-c749-4f66-b2fe-ffda43d6f38b",
+          "version": 1
+        },
+        "selection": {
+          "record_id": "24341f79-c1c8-456a-99f8-8a49b97b6293",
+          "version": 1
+        },
+        "metric": "Pilot event occurs by target end",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "probability",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "target_start": "2026-11-22T07:47:47.091000Z",
+        "target_end": "2026-12-22T07:47:47.091000Z",
+        "issued_at": "2026-11-21T07:47:47.114329Z",
+        "point": "0.8",
+        "observation": {
+          "record_id": "d20b6b5c-4280-46ae-80f7-8ecf64b57697",
+          "version": 1
+        },
+        "outcome": "1",
+        "event_time": "2026-12-22T07:47:47Z",
+        "available_at": "2026-12-23T07:47:47Z",
+        "entered_at": "2026-12-24T07:47:47.091000Z",
+        "external_changes": "No external changes asserted",
+        "implementation_deviations": "No deviations asserted",
+        "state": "observed",
+        "exclusion": null,
+        "scored": true
+      },
+      {
+        "forecast": {
+          "record_id": "56e79e79-0a14-4ca8-b7b3-df1c5dbe5246",
+          "version": 1
+        },
+        "selection": {
+          "record_id": "24341f79-c1c8-456a-99f8-8a49b97b6293",
+          "version": 1
+        },
+        "metric": "Pilot event occurs by target end",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "probability",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "target_start": "2026-11-22T07:47:47.144000Z",
+        "target_end": "2026-12-22T07:47:47.144000Z",
+        "issued_at": "2026-11-21T07:47:47.175519Z",
+        "point": "0.3",
+        "observation": {
+          "record_id": "2efc3c8a-f736-4426-9417-fdb7ae83a402",
+          "version": 1
+        },
+        "outcome": "0",
+        "event_time": "2026-12-22T07:47:47Z",
+        "available_at": "2026-12-23T07:47:47Z",
+        "entered_at": "2026-12-24T07:47:47.091000Z",
+        "external_changes": "No external changes asserted",
+        "implementation_deviations": "No deviations asserted",
+        "state": "observed",
+        "exclusion": null,
+        "scored": true
+      }
+    ],
+    "groups": [
+      {
+        "metric": "Pilot event occurs by target end",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "probability",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "resolution_rule": "One if the named event occurs in this exact window; otherwise zero",
+        "method": "brier",
+        "cohort": "original",
+        "n": 2,
+        "denominator": 2,
+        "brier": "0.065000",
+        "mae": null,
+        "rmse": null
+      }
+    ],
+    "total_visible_forecasts": 2,
+    "scored": 2,
+    "excluded": 0,
+    "abstained": false,
+    "limitations": [
+      "Fictional within-session matching/arithmetic only; not real-world calibration or decision accuracy.",
+      "Denominators count matched forecast/outcome pairs, not independent people/events; tiny or selected samples cannot establish adequacy.",
+      "Original and revised forecasts are separate cohorts; each forecast uses only its latest authorized observation/correction.",
+      "No imputation, probability clipping, FX/horizon conversion, causal attribution or unchosen counterfactual outcomes.",
+      "Interval/quantile metrics abstain: no interval/quantile forecast contract is supported. Real sample adequacy/reliability/backtests are not established."
+    ],
+    "checked_at": "2026-12-24T07:47:47.091000Z"
+  }
+}

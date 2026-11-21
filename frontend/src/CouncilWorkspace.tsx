@@ -727,6 +727,39 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
       {run && (
         <article aria-label="Council run">
           <h3 tabIndex={-1}>Simulated run · {run.run.status}</h3>
+          {active && canWrite && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const reason = String(
+                  new FormData(e.currentTarget).get('reason'),
+                );
+                void perform(async (signal) => {
+                  const value = await councilApi.cancel(
+                    role,
+                    id,
+                    run.run.id,
+                    run.run.control_version ?? 1,
+                    reason,
+                    signal,
+                  );
+                  if (!signal.aborted) {
+                    setRun(value);
+                  }
+                });
+              }}
+            >
+              <label>
+                Cancellation reason
+                <input name="reason" required maxLength={4000} />
+              </label>
+              <button disabled={busy}>Cancel further work</button>
+              <p>
+                Cancellation prevents further accepted output; earlier audit
+                writes remain.
+              </p>
+            </form>
+          )}
           <p role="status">Run status: {run.run.status}</p>
           <p>{run.notice}</p>
           {run.run.status === 'partial' && (
@@ -766,39 +799,7 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
               </li>
             ))}
           </ul>
-          {active && canWrite && (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                const reason = String(
-                  new FormData(e.currentTarget).get('reason'),
-                );
-                void perform(async (signal) => {
-                  const value = await councilApi.cancel(
-                    role,
-                    id,
-                    run.run.id,
-                    run.run.control_version ?? 1,
-                    reason,
-                    signal,
-                  );
-                  if (!signal.aborted) {
-                    setRun(value);
-                  }
-                });
-              }}
-            >
-              <label>
-                Cancellation reason
-                <input name="reason" required maxLength={4000} />
-              </label>
-              <button disabled={busy}>Cancel further work</button>
-              <p>
-                Cancellation prevents further accepted output; earlier audit
-                writes remain.
-              </p>
-            </form>
-          )}
+
           <div>
             <h4>
               Execution verification:{' '}
