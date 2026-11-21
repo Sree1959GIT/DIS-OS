@@ -29,7 +29,7 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: `"${python}" -m uvicorn dis_os.api:create_app --factory --host 127.0.0.1 --port ${apiPort}`,
+      command: `"${python}" -m uvicorn tests.browser_server:make_app --factory --host 127.0.0.1 --port ${apiPort}`,
       env: { DIS_OS_WEB_ORIGIN: baseURL },
       cwd: '../backend',
       url: `http://127.0.0.1:${apiPort}/api/health`,

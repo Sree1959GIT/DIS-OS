@@ -42,20 +42,25 @@ export const decisionApi = {
       data,
       signal,
     ),
-  select: (
+  select: async (
     role: Role,
     id: string,
     comparison: string,
     data: SelectionInput,
     signal?: AbortSignal,
-  ) =>
-    request<CommitmentView>(
+  ) => {
+    const result = await request<CommitmentView>(
       role,
       `${base(id)}/comparisons/${encodeURIComponent(comparison)}/selections`,
       'POST',
       data,
       signal,
-    ),
+    );
+    window.dispatchEvent(
+      new CustomEvent('dis-os:selection-changed', { detail: { caseId: id } }),
+    );
+    return result;
+  },
   forecast: (
     role: Role,
     id: string,

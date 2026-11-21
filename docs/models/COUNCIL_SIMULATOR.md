@@ -39,3 +39,7 @@ Comparison/recommendation/dissent/forecasts come from explicit structured user i
 ## Acceptance-review clarification
 
 Standard/Deep run actual bounded orchestration and repeated verification, but their default structured conclusions can be identical across rounds. The simulator does not interpret previous-round feedback or provide extra independent judgment. This is now stated before approval and in the current UI. No provider/template variation, formula change, live model or new quality/accuracy claim accompanies the acceptance fixes.
+
+## Stage4B simulation boundary
+
+Roadmap/risk/outcome workflows use explicit structured user entry and deterministic validation/assembly, not new specialist judgment. No provider SDK, credentials, context/tool grant or live execution was added. Standard/Deep may still repeat fixed conclusions; extra rounds do not demonstrate extra independent judgment. Milestone owners receive no external assignments, and outcome scores cannot validate factual truth or establish an action effect. See [outcome summaries](OUTCOME_SCORES.md) and ADR0012 for the bounded implementation;4C remains unimplemented.

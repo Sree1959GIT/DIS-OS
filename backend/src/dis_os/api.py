@@ -43,6 +43,9 @@ from dis_os.ports import AuditStore, ContextRegistry, IdentityProvider
 from dis_os.quant_routes import register_quant_routes
 from dis_os.quant_service import QuantitativeService
 from dis_os.quant_store import InMemoryQuantitative, QuantitativeStore
+from dis_os.review_routes import register_review_routes
+from dis_os.review_service import ReviewService
+from dis_os.review_store import InMemoryReviews, ReviewStore
 from dis_os.seed import seed_adapters
 
 
@@ -57,6 +60,7 @@ class Services:
     council: CouncilStore | None = None
     specialist_provider: SpecialistProvider | None = None
     decisions: DecisionStore | None = None
+    reviews: ReviewStore | None = None
 
 
 def create_app(services: Services | None = None) -> FastAPI:
@@ -208,6 +212,9 @@ def create_app(services: Services | None = None) -> FastAPI:
     )
     register_council_routes(app, runtime, principal)
     decisions = dependencies.decisions or InMemoryDecisions(council_store, dependencies.audit)
-    register_decision_routes(app, DecisionService(runtime.service, decisions), principal)
+    decision_service = DecisionService(runtime.service, decisions)
+    register_decision_routes(app, decision_service, principal)
+    reviews = dependencies.reviews or InMemoryReviews(decisions, dependencies.audit)
+    register_review_routes(app, ReviewService(decision_service, reviews), principal)
 
     return app

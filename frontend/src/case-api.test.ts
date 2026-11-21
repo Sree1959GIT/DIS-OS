@@ -1,5 +1,32 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { casesApi } from './case-api';
+import { casesApi, request } from './case-api';
+
+it('reports roadmap validation guidance without echoing submitted values', async () => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(
+      async () =>
+        new Response(
+          JSON.stringify({
+            detail: [
+              {
+                loc: ['body', 'data'],
+                msg: 'Value error, Milestone dependencies contain a cycle',
+                input: { owner: 'PRIVATE_SUBMITTED_INPUT' },
+              },
+            ],
+          }),
+          { status: 422 },
+        ),
+    ),
+  );
+  await expect(
+    request('analyst', '/case-a/roadmaps', 'POST', {}),
+  ).rejects.toMatchObject({
+    status: 422,
+    message: 'Milestone dependencies contain a cycle',
+  });
+});
 
 afterEach(() => vi.unstubAllGlobals());
 

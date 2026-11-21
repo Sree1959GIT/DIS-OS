@@ -114,6 +114,8 @@ class ForecastData(Contract):
     forecast_kind: Literal["baseline_conditional_not_causal"] = "baseline_conditional_not_causal"
     metric: Text
     population: Text
+    outcome_type: Literal["binary_event", "continuous_point"] | None = None
+    resolution_rule: Text | None = None
     direction: Literal["increase", "decrease", "maintain"]
     context: Units
     target_start: AwareDatetime
@@ -135,6 +137,15 @@ class ForecastData(Contract):
 
     @model_validator(mode="after")
     def complete(self) -> Self:
+        if (self.outcome_type is None) != (self.resolution_rule is None):
+            raise ValueError("Scoring requires an explicit outcome type and frozen resolution rule")
+        if self.outcome_type == "binary_event" and self.context.unit != "probability":
+            raise ValueError("Binary events require explicit probability units")
+        if self.outcome_type == "continuous_point" and self.context.unit not in (
+            "count",
+            "currency",
+        ):
+            raise ValueError("Continuous outcomes require count or currency units")
         if self.status == "not_estimable":
             if (
                 self.method != "not_estimable"
@@ -174,6 +185,7 @@ class ForecastData(Contract):
 class ForecastCreate(Contract):
     expected_case_version: Annotated[StrictInt, Field(ge=1)]
     expected_selection_version: Literal[1]
+    previous_forecast: EvidenceReference | None = None
     data: ForecastData
     reason: Text
     idempotency_key: UUID
@@ -249,6 +261,7 @@ class SelectionRecord(DecisionMemory):
     comparison: EvidenceReference
     option: Text
     differed_from_recommendation: bool
+    previous_selection: EvidenceReference | None = None
 
 
 class ForecastRecord(DecisionMemory):
@@ -260,6 +273,7 @@ class ForecastRecord(DecisionMemory):
     issued_at: AwareDatetime
     selected_option: bool
     method_identity: Text
+    previous_forecast: EvidenceReference | None = None
 
 
 DecisionRecord = Annotated[

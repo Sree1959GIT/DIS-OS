@@ -22,12 +22,13 @@ from dis_os.council_provider import SimulatedSpecialists
 from dis_os.council_runtime import CouncilRuntime
 from dis_os.decision_contracts import ComparisonRecord
 from dis_os.decision_store import InMemoryDecisions
+from dis_os.review_store import InMemoryReviews
 from tests.test_case_workflows import Clock, headers, new_case, new_excerpt, new_source
 from tests.test_case_workflows import environment as environment
 from tests.test_council import finished, propose, start
 from tests.test_council_acceptance_fixes import domain_tags, scope
 from tests.test_quant_workflows import calculate_input, create_input, input_payload
-from tests.test_stage4a import adaptive, comparison_data, freeze
+from tests.test_stage4a import adaptive, choose, comparison_data, freeze
 
 
 class CapturingProvider(SimulatedSpecialists):
@@ -387,6 +388,7 @@ def test_current_eligibility_and_acl_revocation_withhold_committed_quotes_withou
     base, clock = environment
     council = scope(base)
     decisions = InMemoryDecisions(council.store, base.audit)
+    reviews = InMemoryReviews(decisions, base.audit)
 
     class Quoted(SimulatedSpecialists):
         async def execute(
@@ -416,6 +418,7 @@ def test_current_eligibility_and_acl_revocation_withhold_committed_quotes_withou
                 council=council.store,
                 quantitative=council.quantitative.store,
                 decisions=decisions,
+                reviews=reviews,
                 specialist_provider=Quoted(),
             )
         ),
@@ -486,6 +489,20 @@ def test_current_eligibility_and_acl_revocation_withhold_committed_quotes_withou
         original_record = decisions.get(actor, case.id, record_id)
         assert original_record
         unchanged = original_record.model_dump_json()
+        # Exercise the new workflow boundary with the same isolated eligible quote.
+        # These metadata-only fixtures never change shipped demo provenance.
+        from tests.test_stage4b import approved
+
+        choice = choose(c, case, comparison)["record"]
+        path = f"/api/cases/{case.id}"
+        reviewed = approved(c, path, choice)
+        roadmap_id = UUID(reviewed["plan"]["id"])
+        saved_plan = reviews.get(actor, case.id, roadmap_id)
+        assert saved_plan
+        original_plan = saved_plan.model_dump_json()
+        assert c.get(path + f"/review/records/{roadmap_id}", headers=headers("demo-viewer")).json()[
+            "currently_approved"
+        ]
         assert c.get(
             f"/api/cases/{case.id}/commitments/{record_id}", headers=headers("demo-viewer")
         ).json()["record"]
@@ -498,6 +515,15 @@ def test_current_eligibility_and_acl_revocation_withhold_committed_quotes_withou
             and withheld["current_content_eligibility"] == "withheld"
         )
         assert withheld["record"] is None and withheld["comparison"] is None
+        held_plan = c.get(
+            path + f"/review/records/{roadmap_id}", headers=headers("demo-viewer")
+        ).json()
+        assert held_plan["record"] is None and held_plan["plan"] is None
+        assert held_plan["historical_status"] == "approved"
+        assert held_plan["current_status"] == "withheld" and not held_plan["currently_approved"]
+        assert held_plan["parent"]["historical_execution"] == "passed"
+        retained = reviews.get(actor, case.id, roadmap_id)
+        assert retained and retained.model_dump_json() == original_plan
         current = decisions.get(actor, case.id, record_id)
         assert current and current.model_dump_json() == unchanged
         clock.value = source.record.freshness.created_at
@@ -528,6 +554,8 @@ def test_current_eligibility_and_acl_revocation_withhold_committed_quotes_withou
             f"/api/cases/{case.id}/commitments/{uuid4()}", headers=headers("demo-viewer")
         )
         assert missing.json() == denied.json()
+        denied_plan = c.get(path + f"/review/records/{roadmap_id}", headers=headers("demo-viewer"))
+        assert denied_plan.status_code == 404 and "pilot" not in denied_plan.text.lower()
         assert (
             c.get(f"/api/cases/{case.id}/commitments", headers=headers("demo-viewer")).json() == []
         )

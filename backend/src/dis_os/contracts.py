@@ -41,6 +41,13 @@ type AuditAction = Literal[
     "forecast_committed",
     "decision_history_read",
     "council_run_finished",
+    "roadmap_drafted",
+    "roadmap_confirmed",
+    "roadmap_approved",
+    "roadmap_reconsidered",
+    "milestone_checked_in",
+    "outcome_observed",
+    "outcome_review_read",
 ]
 
 
@@ -191,7 +198,12 @@ class AuditEvent(Contract):
     outcome: Literal["allowed", "denied"]
     resource_version: int | None = Field(default=None, ge=1)
     policy_version: Literal[
-        "business-1.0", "business-1.1", "business-1.2", "business-1.3", "business-1.4"
+        "business-1.0",
+        "business-1.1",
+        "business-1.2",
+        "business-1.3",
+        "business-1.4",
+        "business-1.5",
     ] = "business-1.0"
     case_id: UUID | None = None
     reason: NonEmpty | None = None

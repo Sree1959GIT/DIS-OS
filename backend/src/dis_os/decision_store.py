@@ -6,7 +6,7 @@ from threading import RLock
 from typing import Protocol
 from uuid import UUID
 
-from dis_os.contracts import AuditEvent, Principal, Role
+from dis_os.contracts import AuditEvent, EvidenceReference, Principal, Role
 from dis_os.council_store import CouncilStore
 from dis_os.council_verifier import execution_status
 from dis_os.decision_contracts import (
@@ -24,6 +24,8 @@ class DecisionStore(Protocol):
     def transaction(self) -> AbstractContextManager[None]: ...
     def get(self, actor: Principal, case_id: UUID, record_id: UUID) -> DecisionRecord | None: ...
     def records(self, actor: Principal, case_id: UUID) -> tuple[DecisionRecord, ...]: ...
+    def is_current_selection(self, actor: Principal, case_id: UUID, record_id: UUID) -> bool: ...
+    def latest_selection(self, actor: Principal, case_id: UUID) -> SelectionRecord | None: ...
     def key(self, actor: Principal, case_id: UUID, key: UUID) -> tuple[str, UUID] | None: ...
     def append(
         self, actor: Principal, record: DecisionRecord, event: AuditEvent, key: UUID, digest: str
@@ -66,6 +68,39 @@ class InMemoryDecisions:
             return tuple(
                 r for r in self._records.values() if r.case_id == case_id and can_read(actor, r)
             )
+
+    def is_current_selection(self, actor: Principal, case_id: UUID, record_id: UUID) -> bool:
+        with self.transaction():
+            # Do not fall back to an older visible choice when the latest is hidden.
+            latest = next(
+                (
+                    r
+                    for r in reversed(tuple(self._records.values()))
+                    if isinstance(r, SelectionRecord)
+                    and r.case_id == case_id
+                    and r.tenant_id == actor.tenant_id
+                    and r.workspace_id == actor.workspace_id
+                ),
+                None,
+            )
+            return latest is not None and latest.id == record_id and can_read(actor, latest)
+
+    def latest_selection(self, actor: Principal, case_id: UUID) -> SelectionRecord | None:
+        with self.transaction():
+            latest = next(
+                (
+                    r
+                    for r in reversed(tuple(self._records.values()))
+                    if isinstance(r, SelectionRecord)
+                    and r.case_id == case_id
+                    and r.tenant_id == actor.tenant_id
+                    and r.workspace_id == actor.workspace_id
+                ),
+                None,
+            )
+            if latest is not None and not can_read(actor, latest):
+                raise PermissionError("Selection unavailable")
+            return latest
 
     def append(
         self, actor: Principal, record: DecisionRecord, event: AuditEvent, key: UUID, digest: str
@@ -154,6 +189,24 @@ class InMemoryDecisions:
                         or record.selection.version != selection.version
                     ):
                         raise ValueError("Forecast must bind its exact selection and comparison")
+                    if record.previous_forecast:
+                        previous = self.get(
+                            actor, record.case_id, record.previous_forecast.record_id
+                        )
+                        if (
+                            not isinstance(previous, ForecastRecord)
+                            or previous.version != record.previous_forecast.version
+                            or not set(record.allowed_roles) <= set(previous.allowed_roles)
+                        ):
+                            raise ValueError(
+                                "Forecast revision must retain exact authorized predecessor"
+                            )
+                elif record.previous_selection:
+                    previous_selection = self.latest_selection(actor, record.case_id)
+                    if previous_selection is None or record.previous_selection != EvidenceReference(
+                        record_id=previous_selection.id, version=previous_selection.version
+                    ):
+                        raise ValueError("Selection must bind its exact predecessor")
             self.audit.append(event)
             self._records[record.id] = record
             self._keys[self._key(actor, record.case_id, key)] = digest, record.id

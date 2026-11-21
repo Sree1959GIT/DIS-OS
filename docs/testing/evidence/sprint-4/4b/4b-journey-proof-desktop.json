@@ -1,0 +1,111 @@
+{
+  "case_id": "78ad557a-efbd-45d4-8c4a-5fa02c4619c0",
+  "selection": {
+    "record_id": "e365319b-ddeb-48c9-97ea-50275680ac38",
+    "version": 1
+  },
+  "recommendation": "Stay",
+  "actual_choice": "Expand",
+  "draft_retained_after422": true,
+  "same_form_instance": true,
+  "all_fields_equal_after422": true,
+  "roadmap_records": 2,
+  "history": [
+    {
+      "id": "15f30351-c2d2-4619-9004-389cb0062e73",
+      "version": 1,
+      "revision": "e0853a9b-a2f8-4690-8e88-49a8b2a6cbae",
+      "kind": "roadmap",
+      "created_at": "2026-11-21T06:58:07.569879Z"
+    },
+    {
+      "id": "d71236c0-8a9b-428a-af81-a4d2d107e56e",
+      "version": 1,
+      "revision": "bc967d28-5a4a-40de-8e13-429a4f562ade",
+      "kind": "roadmap",
+      "created_at": "2026-11-21T06:58:14.358125Z"
+    },
+    {
+      "id": "76ad6853-4a63-4fb2-b816-c64dee72e1d6",
+      "version": 1,
+      "revision": "b8abe6b6-9bfe-40d4-9b03-d625704ca8c3",
+      "kind": "roadmap_action",
+      "created_at": "2026-11-21T06:58:14.910409Z"
+    },
+    {
+      "id": "b80134a7-563e-4d16-aa75-232c084463ea",
+      "version": 1,
+      "revision": "63c30e77-5cfb-47ad-89a5-4d9c80bdb918",
+      "kind": "roadmap_action",
+      "created_at": "2026-11-21T06:58:15.157661Z"
+    },
+    {
+      "id": "8dbcbe37-6547-412f-acc9-b1f103df9ed6",
+      "version": 1,
+      "revision": "1b2164e0-7897-4ec3-89b9-2f2687f266f8",
+      "kind": "milestone_checkin",
+      "created_at": "2026-11-21T06:58:16.425337Z"
+    },
+    {
+      "id": "71363115-62a1-4620-ab8f-39a556644b83",
+      "version": 1,
+      "revision": "0fb19ac1-c5c9-4c89-969b-c1c3179725e8",
+      "kind": "outcome_observation",
+      "created_at": "2026-11-21T06:58:17.870114Z"
+    }
+  ],
+  "outcomes": {
+    "method_version": "outcome-scores-1.0",
+    "precision": 40,
+    "rounding": "ROUND_HALF_EVEN; six decimal places",
+    "rows": [
+      {
+        "forecast": {
+          "record_id": "be55aa7b-7da0-4dfc-80b2-465544010c50",
+          "version": 1
+        },
+        "selection": {
+          "record_id": "e365319b-ddeb-48c9-97ea-50275680ac38",
+          "version": 1
+        },
+        "metric": "Accepted pilot reports",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "count",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "target_start": "2026-11-22T06:58:04.582000Z",
+        "target_end": "2026-12-22T06:58:04.582000Z",
+        "issued_at": "2026-11-21T06:58:04.603785Z",
+        "point": "100",
+        "observation": {
+          "record_id": "71363115-62a1-4620-ab8f-39a556644b83",
+          "version": 1
+        },
+        "outcome": null,
+        "event_time": "2026-11-21T06:58:16Z",
+        "available_at": "2026-11-21T06:58:16Z",
+        "entered_at": "2026-11-21T06:58:17.870114Z",
+        "external_changes": "No external changes asserted",
+        "implementation_deviations": "No deviations asserted",
+        "state": "not_yet_due",
+        "exclusion": "Target window has not closed",
+        "scored": false
+      }
+    ],
+    "groups": [],
+    "total_visible_forecasts": 1,
+    "scored": 0,
+    "excluded": 1,
+    "abstained": true,
+    "limitations": [
+      "Fictional within-session matching/arithmetic only; not real-world calibration or decision accuracy.",
+      "Denominators count matched forecast/outcome pairs, not independent people/events; tiny or selected samples cannot establish adequacy.",
+      "Original and revised forecasts are separate cohorts; each forecast uses only its latest authorized observation/correction.",
+      "No imputation, probability clipping, FX/horizon conversion, causal attribution or unchosen counterfactual outcomes.",
+      "Interval/quantile metrics abstain: no interval/quantile forecast contract is supported. Real sample adequacy/reliability/backtests are not established."
+    ],
+    "checked_at": "2026-11-21T06:58:18.191789Z"
+  }
+}

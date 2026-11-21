@@ -68,7 +68,7 @@ function ExactHistory({ comparison }: { comparison: Comparison }) {
   );
 }
 
-function ComparisonHistory({ comparison }: { comparison: Comparison }) {
+export function ComparisonHistory({ comparison }: { comparison: Comparison }) {
   return (
     <>
       <p>

@@ -89,6 +89,38 @@ class DecisionService:
         with self.store.transaction():
             record = self.require(actor, case_id, record_id)
             comparison = self.comparison(actor, record)
+            if isinstance(record, ForecastRecord):
+                selection_parent = self.require(actor, case_id, record.selection.record_id)
+                if (
+                    not isinstance(selection_parent, SelectionRecord)
+                    or selection_parent.version != record.selection.version
+                    or selection_parent.comparison != record.comparison
+                ):
+                    self.cases.fail(actor, case_id, 404, "Exact selection history unavailable")
+                self.view(actor, case_id, selection_parent.id, audit=False)
+            previous = (
+                record.previous_forecast
+                if isinstance(record, ForecastRecord)
+                else record.previous_selection
+                if isinstance(record, SelectionRecord)
+                else None
+            )
+            seen = {record.id}
+            while previous:
+                if previous.record_id in seen or len(seen) > 200:
+                    self.cases.fail(actor, case_id, 404, "Exact predecessor history unavailable")
+                ancestor = self.require(actor, case_id, previous.record_id)
+                if ancestor.version != previous.version or not isinstance(ancestor, type(record)):
+                    self.cases.fail(actor, case_id, 404, "Exact predecessor history unavailable")
+                self.comparison(actor, ancestor)  # ACLs, without releasing predecessor content.
+                seen.add(ancestor.id)
+                previous = (
+                    ancestor.previous_forecast
+                    if isinstance(ancestor, ForecastRecord)
+                    else ancestor.previous_selection
+                    if isinstance(ancestor, SelectionRecord)
+                    else None
+                )
             current = self.council.view(
                 actor, case_id, comparison.lineage.council_run.record_id, audit=False
             )
@@ -441,11 +473,22 @@ class DecisionService:
                 self.cases.fail(
                     actor, case_id, 422, "Explicit choice must be one of the exact compared options"
                 )
+            try:
+                previous_selection = self.store.latest_selection(actor, case_id)
+            except PermissionError:
+                self.cases.fail(actor, case_id, 404, "Selection unavailable")
+            if previous_selection:
+                self.comparison(actor, previous_selection)
+            allowed = tuple(
+                r
+                for r in parent.allowed_roles
+                if previous_selection is None or r in previous_selection.allowed_roles
+            )
             base = self.envelope(
                 actor,
                 case_id,
                 parent.lineage,
-                parent.allowed_roles,
+                allowed,
                 request.reason,
                 parent.freshness.review_at,
                 "Explicit fictional user selection",
@@ -455,6 +498,9 @@ class DecisionService:
                 comparison=EvidenceReference(record_id=parent.id, version=1),
                 option=request.option,
                 differed_from_recommendation=request.option != parent.data.recommended_option,
+                previous_selection=EvidenceReference(record_id=previous_selection.id, version=1)
+                if previous_selection
+                else None,
             )
             return self.append(actor, record, request.idempotency_key, digest)
 
@@ -477,6 +523,42 @@ class DecisionService:
             ):
                 self.cases.fail(actor, case_id, 404, "Selection not found")
             parent = self.usable(actor, case_id, selection, request.expected_case_version)
+            if not self.store.is_current_selection(actor, case_id, selection.id):
+                self.cases.fail(
+                    actor, case_id, 409, "Issue new forecasts for the latest explicit selection"
+                )
+            previous_forecast = None
+            if request.previous_forecast:
+                prior = self.require(actor, case_id, request.previous_forecast.record_id)
+                if (
+                    not isinstance(prior, ForecastRecord)
+                    or prior.version != request.previous_forecast.version
+                ):
+                    self.cases.fail(actor, case_id, 404, "Forecast not found")
+                self.comparison(actor, prior)
+                if (
+                    prior.data.option,
+                    prior.data.metric,
+                    prior.data.population,
+                    prior.data.context,
+                    prior.data.outcome_type,
+                    prior.data.resolution_rule,
+                ) != (
+                    request.data.option,
+                    request.data.metric,
+                    request.data.population,
+                    request.data.context,
+                    request.data.outcome_type,
+                    request.data.resolution_rule,
+                ):
+                    self.cases.fail(
+                        actor,
+                        case_id,
+                        422,
+                        "A forecast revision must preserve the option, metric, population, "
+                        "dimensions and resolution rule",
+                    )
+                previous_forecast = prior
             data, now = request.data, self.cases.clock()
             if (
                 data.option not in parent.snapshot.case.options
@@ -560,7 +642,11 @@ class DecisionService:
                 actor,
                 case_id,
                 parent.lineage,
-                parent.allowed_roles,
+                tuple(
+                    r
+                    for r in parent.allowed_roles
+                    if previous_forecast is None or r in previous_forecast.allowed_roles
+                ),
                 request.reason,
                 data.review_at,
                 "Frozen fictional forecast commitment",
@@ -574,5 +660,6 @@ class DecisionService:
                 issued_at=now,
                 selected_option=data.option == selection.option,
                 method_identity=method_identity,
+                previous_forecast=request.previous_forecast,
             )
             return self.append(actor, record, request.idempotency_key, digest)

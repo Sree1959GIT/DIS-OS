@@ -61,7 +61,10 @@ export async function request<T>(
               e !== null &&
               'loc' in e &&
               Array.isArray(e.loc) &&
-              e.loc.includes('options') &&
+              (e.loc.includes('options') ||
+                /\/(roadmaps|observations|check-ins|forecasts)(?:\/|$)/.test(
+                  path,
+                )) &&
               'msg' in e &&
               typeof e.msg === 'string',
           )

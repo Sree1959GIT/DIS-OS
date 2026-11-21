@@ -641,6 +641,9 @@ export function ForecastForm({
   onSave: Save<Omit<ForecastInput, 'idempotency_key'>>;
 }) {
   const [status, setStatus] = useState<ForecastData['status']>('not_estimable');
+  const [outcomeType, setOutcomeType] = useState<
+    NonNullable<ForecastData['outcome_type']> | ''
+  >('');
   const [method, setMethod] = useState<ForecastData['method']>(
     'explicit_user_estimate',
   );
@@ -683,6 +686,10 @@ export function ForecastForm({
               status,
               metric: value(f, 'forecast-metric'),
               population: value(f, 'forecast-population'),
+              outcome_type: outcomeType || null,
+              resolution_rule: outcomeType
+                ? value(f, 'forecast-resolution')
+                : null,
               direction: value(
                 f,
                 'forecast-direction',
@@ -759,6 +766,30 @@ export function ForecastForm({
         </label>
         <Entry label="Metric definition / event" name="forecast-metric" />
         <Entry label="Population / scope" name="forecast-population" />
+        <label>
+          Outcome type for later scoring
+          <select
+            name="forecast-outcome-type"
+            value={outcomeType}
+            onChange={(e) =>
+              setOutcomeType(e.target.value as typeof outcomeType)
+            }
+          >
+            <option value="">Unclassified — scoring will abstain</option>
+            <option value="binary_event">
+              Resolved binary event (explicit probability)
+            </option>
+            <option value="continuous_point">
+              Continuous point (count or currency)
+            </option>
+          </select>
+        </label>
+        {outcomeType && (
+          <Entry
+            label="Frozen event / measurement resolution rule"
+            name="forecast-resolution"
+          />
+        )}
         <label>
           Metric direction
           <select name="forecast-direction">

@@ -108,3 +108,7 @@ Preflight checks minimum known typed provider payload size and all reservations 
 ## Simulation clarity after acceptance review
 
 The review independently observed identical default Standard/Deep conclusions across actual bounded rounds. The UI and newly saved schedule text now explicitly say these depths demonstrate bounded orchestration and may repeat simulated conclusions; extra rounds do not add independent judgment. No outputs are varied artificially, no new inference occurs and no provider/registry/tool/budget behavior changes. Historical schedules retain their saved text. See ADR0011 and separate acceptance-fix evidence.
+
+## Stage4B manual planning boundary
+
+The authorized4B implementation adds no live specialist, provider SDK, context grant or tool. Existing Decision Planner/Implementation Planner responsibility is realized here through structured explicit user entry, structural validation and deterministic assembly of exact versioned roadmap/outcome records. It is not independent business feasibility or professional judgment. Documentation Steward preserves unknowns, original choice/recommendation/dissent and historical lineage; it cannot select, approve, promote, assign externally or execute. Standard/Deep remain bounded fixed simulations that may repeat conclusions. New workflow data is not recursively injected into provider payloads; retained context filtering/tool and initial-Risk boundaries remain unchanged. See ADR0012 and DATA_SCHEMA for actual user-confirmed workflow contracts;4C remains deferred.
