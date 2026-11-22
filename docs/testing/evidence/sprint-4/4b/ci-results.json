@@ -1,0 +1,240 @@
+{
+  "stage": "Sprint4 Stage4B only",
+  "observed_on": "2026-11-22",
+  "commit": "1f5a7051f389d26a839f54504d491f3d4b3e62cb",
+  "run_id": 44882070564,
+  "url": "https://github.com/Sree1959GIT/DIS-OS/actions/runs/44882070564",
+  "scope": "Final substantive Stage4B source, including original pointer cancellation and control-position regression. Documentation-only closure commit receives its own CI reported in the completion response.",
+  "results_per_platform": {
+    "backend": 306,
+    "frontend_unit": 59,
+    "contract_drift_negative": 1,
+    "browser": 88,
+    "skipped_required_gates": 0,
+    "pass_line": "PASS: all required DIS-OS gates completed."
+  },
+  "jobs": [
+    {
+      "id": 136779319419,
+      "name": "foundation (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 44882070564,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install locked dependencies and browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install Chromium OS libraries",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "All required checks including API and client drift",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 136779319451,
+      "name": "foundation (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 44882070564,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install locked dependencies and browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install Chromium OS libraries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "All required checks including API and client drift",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    }
+  ],
+  "log_witnesses": {
+    "windows": [
+      "2026-11-21T07:50:28.8490548Z Found in cache @ C:\\hostedtoolcache\\windows\\node\\24.22.3\\x64",
+      "2026-11-21T07:53:34.5861383Z ======================= 306 passed in 109.65s (0:01:49) =======================",
+      "2026-11-21T07:53:36.5378825Z PASS: live OpenAPI matches committed schema.",
+      "2026-11-21T07:53:59.4161039Z PASS: generated API client matches OpenAPI.",
+      "2026-11-21T07:54:03.7632444Z ✔ the CLI rejects a temporary incompatible schema and leaves committed files unchanged (3831.4116ms)",
+      "2026-11-21T07:54:23.9627920Z       Tests  59 passed (59)",
+      "2026-11-21T07:55:51.4799442Z   ok 20 [desktop] › tests\\council.spec.ts:213:1 › verifier blocks injection; cancellation and explicit amended rerun (12.9s)",
+      "2026-11-21T07:58:38.0398455Z   ok 64 [mobile] › tests\\council.spec.ts:213:1 › verifier blocks injection; cancellation and explicit amended rerun (17.3s)",
+      "2026-11-21T08:00:11.6476894Z   88 passed (5.6m)",
+      "2026-11-21T08:00:12.0192941Z PASS: all required DIS-OS gates completed."
+    ],
+    "linux": [
+      "2026-11-21T07:50:21.8752930Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64",
+      "2026-11-21T07:52:41.9170029Z ======================== 306 passed in 88.83s (0:01:28) ========================",
+      "2026-11-21T07:52:43.4974199Z PASS: live OpenAPI matches committed schema.",
+      "2026-11-21T07:52:53.7664060Z PASS: generated API client matches OpenAPI.",
+      "2026-11-21T07:52:56.2955406Z ✔ the CLI rejects a temporary incompatible schema and leaves committed files unchanged (2305.415208ms)",
+      "2026-11-21T07:53:08.6830455Z       Tests  59 passed (59)",
+      "2026-11-21T07:54:03.0892101Z   ✓  20 [desktop] › tests/council.spec.ts:213:1 › verifier blocks injection; cancellation and explicit amended rerun (9.1s)",
+      "2026-11-21T07:56:01.6897267Z   ✓  64 [mobile] › tests/council.spec.ts:213:1 › verifier blocks injection; cancellation and explicit amended rerun (14.4s)",
+      "2026-11-21T07:57:06.2508124Z   88 passed (3.8m)",
+      "2026-11-21T07:57:06.4636676Z PASS: all required DIS-OS gates completed."
+    ]
+  },
+  "limitations": [
+    "Fixture-only scores, not real calibration or causal/accuracy evidence",
+    "Simulated specialists, no live provider validation",
+    "Demo identity and restart-reset in-memory storage/audit",
+    "Automated browser/axe/keyboard/zoom is not human screen-reader/comprehension/founder acceptance",
+    "Fresh-machine and path-with-spaces remain unverified"
+  ],
+  "conditional_step": "Chromium OS libraries apply to Linux only; the Windows not-applicable step is not a skipped required gate."
+}
