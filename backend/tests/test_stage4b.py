@@ -1058,3 +1058,41 @@ def test_unresolved_accountable_owner_cannot_be_confirmed(
     assert response.status_code == 422
     current = api.get(path + f"/review/records/{plan['id']}", headers=headers()).json()
     assert not current["currently_approved"] and current["current_status"] == "draft"
+
+
+def test_checkin_whole_second_before_subsecond_creation_is_rejected(
+    api: TestClient, configured: tuple[Services, Clock]
+) -> None:
+    _, clock = configured
+    clock.value = NOW + timedelta(microseconds=750000)
+    path, selection, _ = setup(api)
+    plan = approved(api, path, selection)["plan"]
+    values = {
+        "milestone": "pilot",
+        "status": "in_progress",
+        "decision": "hold",
+        "event_time": NOW.isoformat(),
+        "available_at": NOW.isoformat(),
+        "note": "Fictional subsecond-boundary regression",
+        "warnings": "None asserted",
+        "deviations": "None asserted",
+    }
+    url = path + f"/roadmaps/{plan['id']}/check-ins"
+    rejected = api.post(url, headers=headers(), json=mutation(api, path, data=values))
+    assert rejected.status_code == 422 and "after plan creation" in rejected.text
+    history = api.get(path + "/review", headers=headers()).json()["history"]
+    assert not any(record["kind"] == "milestone_checkin" for record in history)
+    clock.value = NOW + timedelta(seconds=2)
+    later = (NOW + timedelta(seconds=1)).isoformat()
+    accepted = api.post(
+        url,
+        headers=headers(),
+        json=mutation(api, path, data={**values, "event_time": later, "available_at": later}),
+    )
+    assert accepted.status_code == 201, accepted.text
+    saved = accepted.json()["record"]
+    assert saved["data"]["event_time"] == later.replace("+00:00", "Z")
+    assert datetime.fromisoformat(saved["data"]["event_time"]) >= datetime.fromisoformat(
+        plan["freshness"]["created_at"]
+    )
+    assert saved["freshness"]["created_at"] != saved["data"]["event_time"]

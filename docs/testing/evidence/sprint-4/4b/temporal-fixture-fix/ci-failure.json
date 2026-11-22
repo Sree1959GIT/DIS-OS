@@ -1,0 +1,237 @@
+{
+  "commit": "5a35a5c6ced2d62656f3262919d3fece0db99535",
+  "run_id": 44999278923,
+  "url": "https://github.com/Sree1959GIT/DIS-OS/actions/runs/44999278923",
+  "observed_on": "2026-11-22",
+  "scope": "Documentation-only closure exposed an invalid fast whole-second browser fixture; production correctly rejected it.",
+  "jobs": [
+    {
+      "id": 137137020590,
+      "name": "foundation (windows-latest)",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 44999278923,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install locked dependencies and browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install Chromium OS libraries",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "All required checks including API and client drift",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 137137020793,
+      "name": "foundation (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 44999278923,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install locked dependencies and browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install Chromium OS libraries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "All required checks including API and client drift",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    }
+  ],
+  "results": {
+    "windows": {
+      "backend": 306,
+      "frontend_unit": 59,
+      "contract_drift_negative": 1,
+      "browser_passed": 87,
+      "browser_failed": 1
+    },
+    "linux": {
+      "backend": 306,
+      "frontend_unit": 59,
+      "contract_drift_negative": 1,
+      "browser_passed": 88,
+      "browser_failed": 0
+    }
+  },
+  "trace": {
+    "test": "stage4b.spec.ts:21 desktop",
+    "plan_created_at": "2026-11-22T07:45:22.075801Z",
+    "submitted_event_time": "2026-11-22T07:45:22.000Z",
+    "submitted_available_at": "2026-11-22T07:45:22.000Z",
+    "status": 422,
+    "error": "Check-in event/availability must be after plan creation and no later than entry",
+    "consequence": "The UI retained the form with its validation alert; the success-only assertion correctly did not pass."
+  },
+  "correction": "Only test fixtures: use the next whole second after the exact saved plan creation time, await its observation on the real server clock, require actual HTTP201 and chronology, then retain all original UI/history assertions. Add isolated API rejection/acceptance regression. No application validation, clock controls, timeouts, retries or worker changes.",
+  "witnesses": {
+    "windows": [
+      "2026-11-22T07:42:52.2110447Z ======================= 306 passed in 89.77s (0:01:29) ========================",
+      "2026-11-22T07:43:29.7732853Z       Tests  59 passed (59)",
+      "2026-11-22T07:48:05.4935688Z     Error: expect(locator).toBeVisible() failed",
+      "2026-11-22T07:48:05.4990997Z   87 passed (4.5m)"
+    ],
+    "linux": [
+      "2026-11-22T07:42:34.8796752Z ======================== 306 passed in 89.95s (0:01:29) ========================",
+      "2026-11-22T07:43:02.9775565Z       Tests  59 passed (59)",
+      "2026-11-22T07:46:59.1912344Z   88 passed (3.8m)",
+      "2026-11-22T07:46:59.3923322Z PASS: all required DIS-OS gates completed."
+    ]
+  }
+}

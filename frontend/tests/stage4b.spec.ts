@@ -102,6 +102,22 @@ test('selection to honest draft, retained422, confirmed SMART approval, mileston
   await expect(
     p.getByText('Current roadmap status: approved.', { exact: true }),
   ).toBeVisible();
+  // datetime-local uses whole seconds; a fast run can still be within the
+  // plan's creation second. Synchronize to a valid server-observed boundary,
+  // rather than backdating a check-in by truncating subsecond precision.
+  const current = await get(page, fixture.base + '/review');
+  const savedPlan = current.history.findLast(
+    (record: { kind: string }) => record.kind === 'roadmap',
+  );
+  expect(savedPlan).toBeTruthy();
+  const checkinInstant =
+    Math.floor(Date.parse(savedPlan.created_at) / 1000) * 1000 + 1000;
+  await expect
+    .poll(async () =>
+      Date.parse((await get(page, fixture.base + '/review')).checked_at),
+    )
+    .toBeGreaterThanOrEqual(checkinInstant);
+  const checkinTime = new Date(checkinInstant).toISOString();
   const checkin = p.getByRole('form', {
     name: 'Milestone check-in',
     exact: true,
@@ -112,10 +128,12 @@ test('selection to honest draft, retained422, confirmed SMART approval, mileston
     .selectOption('completed');
   await checkin.getByLabel('Explicit check-in decision').selectOption('hold');
   await checkin.getByLabel('Measured acceptance value').fill('1');
-  await checkin.getByLabel('Check-in event time (local)').fill(local(date(0)));
+  await checkin
+    .getByLabel('Check-in event time (local)')
+    .fill(local(checkinTime));
   await checkin
     .getByLabel('Check-in data available at (local)')
-    .fill(local(date(0)));
+    .fill(local(checkinTime));
   await checkin
     .getByLabel('Progress note')
     .fill('One fictional checklist-approved report');
@@ -128,9 +146,23 @@ test('selection to honest draft, retained422, confirmed SMART approval, mileston
   await checkin
     .getByLabel('Check-in reason')
     .fill('Explicit manual progress recording; hold for user review');
+  const acceptedCheckin = page.waitForResponse(
+    (response) =>
+      response.request().method() === 'POST' &&
+      new URL(response.url()).pathname.startsWith(
+        fixture.base + '/roadmaps/',
+      ) &&
+      new URL(response.url()).pathname.endsWith('/check-ins'),
+  );
   await checkin
     .getByRole('button', { name: 'Save milestone check-in' })
     .click();
+  const accepted = await acceptedCheckin;
+  expect(accepted.status(), await accepted.text()).toBe(201);
+  const savedCheckin = await accepted.json();
+  expect(
+    Date.parse(savedCheckin.record.data.event_time),
+  ).toBeGreaterThanOrEqual(Date.parse(savedPlan.created_at));
   await expect(p.getByText(/explicit decision hold/)).toBeVisible();
   await selectAnchor(p, fixture.forecasts[0].id);
   const outcome = p.getByRole('form', { name: 'Append forecast observation' });
@@ -166,6 +198,11 @@ test('selection to honest draft, retained422, confirmed SMART approval, mileston
         draft_retained_after422: true,
         same_form_instance: true,
         all_fields_equal_after422: true,
+        checkin_plan_created_at: savedPlan.created_at,
+        checkin_event_time: savedCheckin.record.data.event_time,
+        checkin_entry_time: savedCheckin.record.freshness.created_at,
+        accepted_checkin: ref(savedCheckin.record),
+        whole_second_boundary_observed_on_server: true,
         roadmap_records: 2,
         history: view.history,
         outcomes: view.outcomes,
