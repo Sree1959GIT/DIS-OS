@@ -6570,6 +6570,16 @@
               }
             ]
           },
+          "existing_plan": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReviewDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "history": {
             "items": {
               "$ref": "#/components/schemas/ReviewSummary"

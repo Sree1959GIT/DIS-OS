@@ -50,10 +50,23 @@ class ReviewService:
     def __init__(self, decisions: DecisionService, store: ReviewStore) -> None:
         self.decisions, self.store, self.cases = decisions, store, decisions.cases
 
-    def fail(self, actor: Principal, case_id: UUID, status: int, message: str) -> NoReturn:
+    def fail(
+        self,
+        actor: Principal,
+        case_id: UUID,
+        status: int,
+        message: str,
+        target: RoadmapRecord | None = None,
+    ) -> NoReturn:
         self.cases.audit.append(
             self.cases.event(
-                actor, "access_denied", case_id, reason=message, policy_version="business-1.5"
+                actor,
+                "access_denied",
+                case_id,
+                target.id if target else None,
+                target.version if target else None,
+                reason=message,
+                policy_version="business-1.5",
             )
         )
         raise WorkflowError(status, message)
@@ -203,16 +216,10 @@ class ReviewService:
                         or len(seen) > 300
                     ):
                         self.fail(actor, case_id, 404, "Outcome history unavailable")
+                    self.authorize_observation_links(actor, case_id, ancestor)
                     seen.add(ancestor.id)
                     previous = ancestor.data.supersedes
-                if record.data.checkin:
-                    linked = self.require(actor, case_id, record.data.checkin)
-                    if (
-                        not isinstance(linked, MilestoneCheckin)
-                        or linked.selection != record.selection
-                    ):
-                        self.fail(actor, case_id, 404, "Linked check-in unavailable")
-                    self.plan(actor, case_id, linked.plan)
+                self.authorize_observation_links(actor, case_id, record)
                 parent_id = parent_record.id
             else:
                 parent_id = selected.id
@@ -225,6 +232,14 @@ class ReviewService:
             historical, current, confirmation = (
                 self.plan_state(actor, plan) if plan else (None, None, None)
             )
+            if isinstance(record, RoadmapAction):
+                historical = (
+                    "confirmed"
+                    if record.action == "confirm"
+                    else "approved"
+                    if record.action == "approve"
+                    else "reconsideration_requested"
+                )
             if not released and plan:
                 current = "withheld"
             issues = list(plan.missing_information) if plan else []
@@ -249,6 +264,17 @@ class ReviewService:
                 missing_information=tuple(issues) if released else (),
                 checked_at=self.cases.clock(),
             )
+
+    def authorize_observation_links(
+        self, actor: Principal, case_id: UUID, record: OutcomeObservation
+    ) -> None:
+        if record.data.checkin:
+            linked = self.require(actor, case_id, record.data.checkin)
+            if not isinstance(linked, MilestoneCheckin) or linked.selection != record.selection:
+                self.fail(actor, case_id, 404, "Linked check-in unavailable")
+            # Reuse complete check-in history and plan/selection release checks.
+            if self.detail(actor, case_id, linked.id, audit=False).record is None:
+                self.fail(actor, case_id, 404, "Linked check-in unavailable")
 
     def read_event(self, actor: Principal, case_id: UUID, record_id: UUID | None = None) -> None:
         self.cases.audit.append(
@@ -315,12 +341,18 @@ class ReviewService:
                 if anchor and isinstance(anchor.record, ForecastRecord)
                 else None
             )
+            existing_plan = None
+            if anchor_selection:
+                latest = self.store.tail(actor, case_id, "roadmap", anchor_selection)
+                if latest:
+                    existing_plan = self.detail(actor, case_id, latest.record_id, audit=False)
             result = ReviewWorkspace(
                 revision=self.store.revision(actor, case_id),
                 case_version=case.version,
                 history=tuple(history),
                 commitments=self.decisions.history(actor, case_id),
                 anchor=anchor,
+                existing_plan=existing_plan,
                 anchor_is_current_selection=bool(
                     anchor_selection
                     and self.decisions.store.is_current_selection(actor, case_id, anchor_selection)
@@ -439,6 +471,7 @@ class ReviewService:
                 409,
                 "Roadmap is not current. Reconsideration requires a new explicit selection "
                 "and new plan; otherwise amend the current revision",
+                target=plan,
             )
         self.decisions.usable(
             actor,
@@ -514,6 +547,7 @@ class ReviewService:
                     case_id,
                     409,
                     "Risk revision changed; inspect and acknowledge this exact plan",
+                    target=plan,
                 )
             selection = self.selection(actor, case_id, plan.selection)
             if request.action in ("confirm", "approve") and detail.missing_information:
@@ -522,6 +556,7 @@ class ReviewService:
                     case_id,
                     422,
                     "Roadmap incomplete: " + "; ".join(detail.missing_information[:4]),
+                    target=plan,
                 )
             if request.action == "confirm":
                 if (
@@ -536,6 +571,7 @@ class ReviewService:
                         422,
                         "Explicit acknowledgement of the displayed risk revision and "
                         "confirmation of the exact chosen option are required",
+                        target=plan,
                     )
             elif request.action == "approve":
                 if (
@@ -544,7 +580,11 @@ class ReviewService:
                     or request.confirmation is None
                 ):
                     self.fail(
-                        actor, case_id, 422, "Approval requires the exact current confirmation"
+                        actor,
+                        case_id,
+                        422,
+                        "Approval requires the exact current confirmation",
+                        target=plan,
                     )
                 confirmation = self.require(actor, case_id, request.confirmation)
                 if (
@@ -561,7 +601,20 @@ class ReviewService:
                         422,
                         "Approval confirmation does not bind this plan, risk revision "
                         "and selection",
+                        target=plan,
                     )
+            elif (
+                request.confirmation is not None
+                or request.acknowledged_risks
+                or request.confirmed_option is not None
+            ):
+                self.fail(
+                    actor,
+                    case_id,
+                    422,
+                    "Reconsideration accepts a reason and exact risk revision only",
+                    target=plan,
+                )
             base = self.envelope(
                 actor, selection, request, "Explicit roadmap " + request.action, plan.allowed_roles
             )
@@ -587,12 +640,22 @@ class ReviewService:
             detail = self.require_current(actor, plan, request)
             if not detail.currently_approved:
                 self.fail(
-                    actor, case_id, 422, "Milestone check-ins require the current approved roadmap"
+                    actor,
+                    case_id,
+                    422,
+                    "Milestone check-ins require the current approved roadmap",
+                    target=plan,
                 )
             data, now = request.data, self.cases.clock()
             milestone = next((m for m in plan.data.milestones if m.key == data.milestone), None)
             if milestone is None:
-                self.fail(actor, case_id, 422, "Milestone must belong to this exact approved plan")
+                self.fail(
+                    actor,
+                    case_id,
+                    422,
+                    "Milestone must belong to this exact approved plan",
+                    target=plan,
+                )
             if (
                 data.event_time > now
                 or data.available_at > now
@@ -605,6 +668,7 @@ class ReviewService:
                     422,
                     "Check-in event/availability must be after plan creation "
                     "and no later than entry",
+                    target=plan,
                 )
             if data.measurement is not None and data.measurement_unit != milestone.acceptance.unit:
                 self.fail(
@@ -612,16 +676,24 @@ class ReviewService:
                     case_id,
                     422,
                     "Measurement unit must match the approved acceptance threshold",
+                    target=plan,
                 )
             if data.status == "completed":
                 if milestone.start_at and data.event_time < milestone.start_at:
-                    self.fail(actor, case_id, 422, "Completion cannot precede the approved start")
+                    self.fail(
+                        actor,
+                        case_id,
+                        422,
+                        "Completion cannot precede the approved start",
+                        target=plan,
+                    )
                 if data.measurement is None or milestone.acceptance.threshold is None:
                     self.fail(
                         actor,
                         case_id,
                         422,
                         "Completion needs the approved measurable acceptance result",
+                        target=plan,
                     )
                 a, b = Decimal(data.measurement), Decimal(milestone.acceptance.threshold)
                 met = (
@@ -633,14 +705,45 @@ class ReviewService:
                 )
                 if not met:
                     self.fail(
-                        actor, case_id, 422, "Measured result does not meet the approved threshold"
+                        actor,
+                        case_id,
+                        422,
+                        "Measured result does not meet the approved threshold",
+                        target=plan,
                     )
                 for dep in milestone.dependencies:
                     last = self.store.tail(actor, case_id, "milestone_checkin", plan.id, dep)
                     prior = self.require(actor, case_id, last) if last else None
                     if not isinstance(prior, MilestoneCheckin) or prior.data.status != "completed":
                         self.fail(
-                            actor, case_id, 422, "Complete approved prerequisite milestones first"
+                            actor,
+                            case_id,
+                            422,
+                            "Complete approved prerequisite milestones first",
+                            target=plan,
+                        )
+                    if prior.data.event_time > data.event_time:
+                        self.fail(
+                            actor,
+                            case_id,
+                            422,
+                            "Completion cannot precede prerequisite completion",
+                            target=plan,
+                        )
+            # A correction must also preserve the event ordering of already completed dependents.
+            for dependent in plan.data.milestones:
+                if data.milestone not in dependent.dependencies:
+                    continue
+                tail = self.store.tail(actor, case_id, "milestone_checkin", plan.id, dependent.key)
+                saved = self.require(actor, case_id, tail) if tail else None
+                if isinstance(saved, MilestoneCheckin) and saved.data.status == "completed":
+                    if data.status != "completed" or data.event_time > saved.data.event_time:
+                        self.fail(
+                            actor,
+                            case_id,
+                            422,
+                            "Revise dependent completions before changing their prerequisite",
+                            target=plan,
                         )
             last = self.store.tail(actor, case_id, "milestone_checkin", plan.id, data.milestone)
             if data.corrects:
@@ -650,10 +753,14 @@ class ReviewService:
                     or corrected.plan != exact(plan)
                     or corrected.data.milestone != data.milestone
                 ):
-                    self.fail(actor, case_id, 404, "Check-in not found")
+                    self.fail(actor, case_id, 404, "Check-in not found", target=plan)
             if data.corrects and data.corrects != last:
                 self.fail(
-                    actor, case_id, 409, "Correct only the latest check-in for this milestone"
+                    actor,
+                    case_id,
+                    409,
+                    "Correct only the latest check-in for this milestone",
+                    target=plan,
                 )
             if last:
                 self.require(actor, case_id, last)

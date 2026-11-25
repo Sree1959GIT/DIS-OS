@@ -1,0 +1,13 @@
+{
+  "factor": 2,
+  "geometry": {
+    "width": 640,
+    "content": 640,
+    "top": 206.40625,
+    "viewport": 450,
+    "focus": true,
+    "open": true,
+    "dpr": 2
+  },
+  "forecast": "0619aaa7-e170-461e-a448-c654cb31e59b"
+}

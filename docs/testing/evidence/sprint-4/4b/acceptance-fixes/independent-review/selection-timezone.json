@@ -1,0 +1,9 @@
+{
+  "offset_dependency_conflict": 422,
+  "old_option": "Expand",
+  "new_option": "Stay",
+  "original_approval": "491346b5-1618-4ef4-bb16-f8dd2b96c4b9",
+  "old_status": "approved",
+  "present_status": "stale",
+  "checkin_refused": 409
+}

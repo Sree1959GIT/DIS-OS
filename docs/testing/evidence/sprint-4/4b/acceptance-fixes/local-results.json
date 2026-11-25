@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-25",
+  "backend": 312,
+  "frontend_unit": 59,
+  "contract_drift_negative": 1,
+  "browser": 90,
+  "required_gates": "PASS: all required DIS-OS gates completed.",
+  "artifacts": [
+    {
+      "file": "4b-chronology-rejected-desktop.png",
+      "sha256": "ba8bdb2a3fab838d0eb60a828b373c8b014b6fbafb0d1f29acbdd3ff46f52b3a"
+    },
+    {
+      "file": "4b-fix-proof-desktop.json",
+      "sha256": "94acf343ee0238311ae429064708a7398f84f849d6d76479f0fbb9c1c521baa4"
+    },
+    {
+      "file": "4b-history-paused-320-desktop.png",
+      "sha256": "8dfce56f7d44896fb17141eefd899a92356b69473c0eb0160158662161753431"
+    },
+    {
+      "file": "4b-overdue-heading-desktop.png",
+      "sha256": "725d04909108c00b86800fcdcc858667b778c08ad65b4e2f1ff48a702b537a3b"
+    },
+    {
+      "file": "4b-chronology-rejected-mobile.png",
+      "sha256": "7eed7014fd577b6921952e5804a25ac2a4c9e90b32540c72bd5b3b373ee2358a"
+    },
+    {
+      "file": "4b-fix-proof-mobile.json",
+      "sha256": "cfc6ff75d8cabd6a25bce9d15b8bfa099a6cf4df97ffebd97c039cbb96cc2a90"
+    },
+    {
+      "file": "4b-history-paused-320-mobile.png",
+      "sha256": "2c9b012c9fd001ea625617ecb9290a204ce5e420ec9082ac8648541e53dc21fe"
+    },
+    {
+      "file": "4b-overdue-heading-mobile.png",
+      "sha256": "ef9fa8bcc302e1bc0ee9a8e7ef10d1e94dd1ff83cb1a7d5a4282df2618646c73"
+    },
+    {
+      "file": "4b-native-200-desktop.json",
+      "sha256": "0e5ca9d2ffe9fee2e2d1a31ed9eb0c022676348a413e647e00573cccfbd3aa7d"
+    },
+    {
+      "file": "4b-native-200-desktop.png",
+      "sha256": "e1f85b4043d8ebb665c25a6c7e49dff331471d8720ff85b0d33af88a3afa5857"
+    },
+    {
+      "file": "4b-roadmap-320-desktop.png",
+      "sha256": "dfc7c01f341702569705a5a35e6823249f0fe61b56045c915b958425c81a737c"
+    },
+    {
+      "file": "4b-native-200-mobile.json",
+      "sha256": "0e5ca9d2ffe9fee2e2d1a31ed9eb0c022676348a413e647e00573cccfbd3aa7d"
+    },
+    {
+      "file": "4b-native-200-mobile.png",
+      "sha256": "e8fed51cb478554c7e247aecd335028687a4c7c5a6b78c0af3a2e67d8b5c78ed"
+    },
+    {
+      "file": "4b-roadmap-320-mobile.png",
+      "sha256": "57c3aa8994a1af497dd3e6595dcfe2ad1d7da50818c050d9e08a53e439b581ce"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "fixture": "isolated positive non-demo policy metadata on fictional text, manually seeded in memory",
+  "cutoff": "2026-12-25T12:00:00+00:00",
+  "scored_before": 1,
+  "mae_before": "4.000000",
+  "after": {
+    "method_version": "outcome-scores-1.0",
+    "precision": 40,
+    "rounding": "ROUND_HALF_EVEN; six decimal places",
+    "rows": [
+      {
+        "forecast": {
+          "record_id": "d8823246-a21f-4cac-851f-ee4ffeee3810",
+          "version": 1
+        },
+        "selection": null,
+        "metric": null,
+        "population": null,
+        "context": null,
+        "target_start": null,
+        "target_end": null,
+        "issued_at": null,
+        "point": null,
+        "observation": null,
+        "outcome": null,
+        "event_time": null,
+        "available_at": null,
+        "entered_at": null,
+        "external_changes": null,
+        "implementation_deviations": null,
+        "state": "withheld",
+        "exclusion": "Current content eligibility/access cannot be established",
+        "scored": false
+      }
+    ],
+    "groups": [],
+    "total_visible_forecasts": 1,
+    "scored": 0,
+    "excluded": 1,
+    "abstained": true,
+    "limitations": [
+      "Fictional within-session matching/arithmetic only; not real-world calibration or decision accuracy.",
+      "Denominators count matched forecast/outcome pairs, not independent people/events; tiny or selected samples cannot establish adequacy.",
+      "Original and revised forecasts are separate cohorts; each forecast uses only its latest authorized observation/correction.",
+      "No imputation, probability clipping, FX/horizon conversion, causal attribution or unchosen counterfactual outcomes.",
+      "Interval/quantile metrics abstain: no interval/quantile forecast contract is supported. Real sample adequacy/reliability/backtests are not established."
+    ],
+    "checked_at": "2026-12-25T12:00:00Z"
+  },
+  "views": {
+    "plan": {
+      "historic": "approved",
+      "current": "withheld",
+      "content_released": false
+    },
+    "approval": {
+      "historic": "approved",
+      "current": "withheld",
+      "content_released": false
+    },
+    "observation": {
+      "historic": null,
+      "current": null,
+      "content_released": false
+    }
+  },
+  "original_unchanged": true
+}

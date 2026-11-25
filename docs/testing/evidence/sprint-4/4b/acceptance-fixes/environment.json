@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-25",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "host_powershell": "7.6.9",
+  "gate_powershell": "5.1.26100.9818",
+  "python": "Python 3.14.7",
+  "node": "v24.22.3",
+  "npm": "11.6.2",
+  "playwright": "Version 1.65.0"
+}

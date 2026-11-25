@@ -1,0 +1,755 @@
+{
+  "before_selection": {
+    "detail": "Selection not found"
+  },
+  "structure_race_and_delta": {
+    "unknown_dependency": 422,
+    "cycle": 422,
+    "end_before_start": 422,
+    "unmatched_resource": 422,
+    "naive_deadline": 422,
+    "invalid_timezone": 422,
+    "unknowns": [
+      "Available resource Workshop allocation: quantity is unknown",
+      "Milestone pilot: owner is missing",
+      "Milestone pilot: acceptance metric is missing",
+      "Milestone pilot: acceptance method is missing",
+      "Milestone pilot: acceptance threshold is missing",
+      "Milestone pilot: acceptance unit is missing"
+    ],
+    "race": [
+      201,
+      409
+    ],
+    "replayed": "16d27f38-bcb8-46b0-a088-21f1d8705f07",
+    "delta": [
+      {
+        "field": "feasibility",
+        "before": "unknown",
+        "after": "conditional",
+        "change": "changed"
+      },
+      {
+        "field": "feasibility_reason",
+        "before": "Need capacity evidence",
+        "after": "Fictional trial only",
+        "change": "changed"
+      },
+      {
+        "field": "resources",
+        "before": "Unknown staff availability",
+        "after": "Eight allocated hours",
+        "change": "changed"
+      },
+      {
+        "field": "dependencies",
+        "before": "Capacity review",
+        "after": "Internal review",
+        "change": "changed"
+      },
+      {
+        "field": "qualitative_risks",
+        "before": "User judgment: capacity may be insufficient",
+        "after": "User judgment: trial could fail",
+        "change": "changed"
+      },
+      {
+        "field": "mitigation",
+        "before": "Obtain a capacity estimate",
+        "after": "Bound the trial",
+        "change": "changed"
+      },
+      {
+        "field": "mitigation_cost",
+        "before": "Not estimable: Supplier estimate is missing",
+        "after": "User estimate 0 USD, 1 months; Explicit fictional estimate only",
+        "change": "changed"
+      },
+      {
+        "field": "residual_risks",
+        "before": "Review may not remove the capacity risk",
+        "after": "Demand remains uncertain",
+        "change": "changed"
+      },
+      {
+        "field": "timing",
+        "before": null,
+        "after": "One-day pilot",
+        "change": "added"
+      },
+      {
+        "field": "uncertainty",
+        "before": "No measured confidence",
+        "after": "No measured confidence",
+        "change": "unchanged"
+      },
+      {
+        "field": "added_risks",
+        "before": null,
+        "after": "Manual receiving delay",
+        "change": "added"
+      },
+      {
+        "field": "removed_risks",
+        "before": null,
+        "after": "Manual review closed procurement concern",
+        "change": "added"
+      }
+    ]
+  },
+  "dependency_chronology": {
+    "parent": {
+      "milestone": "pilot",
+      "status": "completed",
+      "decision": "proceed",
+      "measurement": "1",
+      "measurement_unit": "reports",
+      "event_time": "2026-11-13T17:00:00Z",
+      "available_at": "2026-11-13T17:00:00Z",
+      "note": "Manual fixture",
+      "warnings": "Timing exception",
+      "deviations": "Fictional delay",
+      "corrects": null
+    },
+    "parent_late": true,
+    "dependent_status": 201,
+    "dependent": {
+      "milestone": "release",
+      "status": "completed",
+      "decision": "proceed",
+      "measurement": "1",
+      "measurement_unit": "reports",
+      "event_time": "2026-11-13T16:00:00Z",
+      "available_at": "2026-11-13T16:00:00Z",
+      "note": "Manual fixture",
+      "warnings": "Timing exception",
+      "deviations": "Fictional delay",
+      "corrects": null
+    },
+    "entry": "2026-11-13T18:00:00+00:00"
+  },
+  "historical_vs_current": {
+    "approval_event": "approve",
+    "after_amendment": "approved",
+    "after_reconsideration": "reconsideration_requested",
+    "current": "reconsideration_requested",
+    "earlier_plan": "16d27f38-bcb8-46b0-a088-21f1d8705f07",
+    "new_plan": "e27c9fd4-e917-4ce6-88b6-02a4493e7eb5"
+  },
+  "review_boundary": {
+    "current": "stale",
+    "renewal": {
+      "detail": "Roadmap is not current. Reconsideration requires a new explicit selection and new plan; otherwise amend the current revision"
+    },
+    "new_root_status": 409,
+    "same_selection": "90770183-f974-4695-9b17-e75b02aaea71"
+  },
+  "scoring": {
+    "computed_brier": "25/48",
+    "groups": [
+      {
+        "metric": "Net workshop units",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "probability",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "resolution_rule": "Measure total at target-window end",
+        "method": "brier",
+        "cohort": "original",
+        "n": 3,
+        "denominator": 3,
+        "brier": "0.520833",
+        "mae": null,
+        "rmse": null
+      },
+      {
+        "metric": "Manual pieces",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "count",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "resolution_rule": "Measure total at target-window end",
+        "method": "mae_rmse",
+        "cohort": "original",
+        "n": 2,
+        "denominator": 2,
+        "brier": null,
+        "mae": "4.000000",
+        "rmse": "5.656854"
+      },
+      {
+        "metric": "Extreme inclusive units",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "count",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "resolution_rule": "Measure total at target-window end",
+        "method": "mae_rmse",
+        "cohort": "original",
+        "n": 1,
+        "denominator": 1,
+        "brier": null,
+        "mae": "2000000000000.000000",
+        "rmse": "2000000000000.000000"
+      },
+      {
+        "metric": "Net workshop units",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "probability",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "resolution_rule": "Measure total at target-window end",
+        "method": "brier",
+        "cohort": "revised",
+        "n": 1,
+        "denominator": 1,
+        "brier": "0.062500",
+        "mae": null,
+        "rmse": null
+      }
+    ],
+    "rows": {
+      "zero": {
+        "forecast": {
+          "record_id": "a535885c-1321-46d0-9dc8-2acde2dd8cf8",
+          "version": 1
+        },
+        "selection": {
+          "record_id": "90770183-f974-4695-9b17-e75b02aaea71",
+          "version": 1
+        },
+        "metric": "Net workshop units",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "probability",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "target_start": "2026-11-14T12:00:00Z",
+        "target_end": "2026-12-14T12:00:00Z",
+        "issued_at": "2026-11-13T20:00:00Z",
+        "point": "0",
+        "observation": {
+          "record_id": "ee4dd143-0d2e-4d62-a003-caa489318cac",
+          "version": 1
+        },
+        "outcome": "0",
+        "event_time": "2026-12-14T12:00:00Z",
+        "available_at": "2026-12-15T12:00:00Z",
+        "entered_at": "2026-12-17T12:00:00Z",
+        "external_changes": "No external changes asserted",
+        "implementation_deviations": "No deviations asserted",
+        "state": "observed",
+        "exclusion": null,
+        "scored": true
+      },
+      "one": {
+        "forecast": {
+          "record_id": "920aeada-98fc-4617-b8da-e2f89cc5a364",
+          "version": 1
+        },
+        "selection": {
+          "record_id": "90770183-f974-4695-9b17-e75b02aaea71",
+          "version": 1
+        },
+        "metric": "Net workshop units",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "probability",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "target_start": "2026-11-14T12:00:00Z",
+        "target_end": "2026-12-14T12:00:00Z",
+        "issued_at": "2026-11-13T20:00:00Z",
+        "point": "1",
+        "observation": {
+          "record_id": "2c142104-b9bf-43eb-bf2c-c4fe56cbd683",
+          "version": 1
+        },
+        "outcome": "0",
+        "event_time": "2026-12-14T12:00:00Z",
+        "available_at": "2026-12-15T12:00:00Z",
+        "entered_at": "2026-12-17T12:00:00Z",
+        "external_changes": "No external changes asserted",
+        "implementation_deviations": "No deviations asserted",
+        "state": "observed",
+        "exclusion": null,
+        "scored": true
+      },
+      "quarter": {
+        "forecast": {
+          "record_id": "ea75d700-9c1a-4718-b72a-bb9a601d88d7",
+          "version": 1
+        },
+        "selection": {
+          "record_id": "90770183-f974-4695-9b17-e75b02aaea71",
+          "version": 1
+        },
+        "metric": "Net workshop units",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "probability",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "target_start": "2026-11-14T12:00:00Z",
+        "target_end": "2026-12-14T12:00:00Z",
+        "issued_at": "2026-11-13T20:00:00Z",
+        "point": "0.25",
+        "observation": {
+          "record_id": "767e0849-fab5-45a7-9f57-ce2e7f1f03ab",
+          "version": 1
+        },
+        "outcome": "1",
+        "event_time": "2026-12-14T12:00:00Z",
+        "available_at": "2026-12-14T12:00:00Z",
+        "entered_at": "2026-12-17T12:00:00Z",
+        "external_changes": "No external changes asserted",
+        "implementation_deviations": "No deviations asserted",
+        "state": "observed",
+        "exclusion": null,
+        "scored": true
+      },
+      "missing": {
+        "forecast": {
+          "record_id": "cd3c1b8f-ca51-47ce-9561-76bfdc805bbe",
+          "version": 1
+        },
+        "selection": {
+          "record_id": "90770183-f974-4695-9b17-e75b02aaea71",
+          "version": 1
+        },
+        "metric": "Net workshop units",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "probability",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "target_start": "2026-11-14T12:00:00Z",
+        "target_end": "2026-12-14T12:00:00Z",
+        "issued_at": "2026-11-13T20:00:00Z",
+        "point": "0.7",
+        "observation": {
+          "record_id": "0a246620-1073-4dc1-b194-1b764ef8a976",
+          "version": 1
+        },
+        "outcome": null,
+        "event_time": "2026-12-14T12:00:00Z",
+        "available_at": "2026-12-14T12:00:00Z",
+        "entered_at": "2026-12-17T12:00:00Z",
+        "external_changes": "No external changes asserted",
+        "implementation_deviations": "No deviations asserted",
+        "state": "missing",
+        "exclusion": "Outcome is missing",
+        "scored": false
+      },
+      "censored": {
+        "forecast": {
+          "record_id": "4984a35f-eef9-4230-b713-e68d12feb74d",
+          "version": 1
+        },
+        "selection": {
+          "record_id": "90770183-f974-4695-9b17-e75b02aaea71",
+          "version": 1
+        },
+        "metric": "Net workshop units",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "probability",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "target_start": "2026-11-14T12:00:00Z",
+        "target_end": "2026-12-14T12:00:00Z",
+        "issued_at": "2026-11-13T20:00:00Z",
+        "point": "0.6",
+        "observation": {
+          "record_id": "ea350383-c20e-49fd-8d30-a88889d7eba6",
+          "version": 1
+        },
+        "outcome": null,
+        "event_time": "2026-12-14T12:00:00Z",
+        "available_at": "2026-12-14T12:00:00Z",
+        "entered_at": "2026-12-17T12:00:00Z",
+        "external_changes": "No external changes asserted",
+        "implementation_deviations": "No deviations asserted",
+        "state": "censored",
+        "exclusion": "Outcome is censored",
+        "scored": false
+      },
+      "overdue": {
+        "forecast": {
+          "record_id": "781ec6e9-dc19-4385-975a-2bbf01bd161e",
+          "version": 1
+        },
+        "selection": {
+          "record_id": "90770183-f974-4695-9b17-e75b02aaea71",
+          "version": 1
+        },
+        "metric": "Net workshop units",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "probability",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "target_start": "2026-11-14T12:00:00Z",
+        "target_end": "2026-12-14T12:00:00Z",
+        "issued_at": "2026-11-13T20:00:00Z",
+        "point": "0.2",
+        "observation": {
+          "record_id": "90b8036b-9c6f-46c3-8250-cc5e0aa6ed9e",
+          "version": 1
+        },
+        "outcome": null,
+        "event_time": "2026-11-13T20:18:00Z",
+        "available_at": "2026-11-13T20:18:00Z",
+        "entered_at": "2026-11-13T20:18:00Z",
+        "external_changes": "No external changes asserted",
+        "implementation_deviations": "No deviations asserted",
+        "state": "not_yet_due",
+        "exclusion": "Outcome is overdue_missing (earlier not_yet_due check-in)",
+        "scored": false
+      },
+      "absent": {
+        "forecast": {
+          "record_id": "02e7a9e1-cee2-4450-93fe-c21a1c8f403e",
+          "version": 1
+        },
+        "selection": {
+          "record_id": "90770183-f974-4695-9b17-e75b02aaea71",
+          "version": 1
+        },
+        "metric": "Net workshop units",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "probability",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "target_start": "2026-11-14T12:00:00Z",
+        "target_end": "2026-12-14T12:00:00Z",
+        "issued_at": "2026-11-13T20:00:00Z",
+        "point": "0.55",
+        "observation": null,
+        "outcome": null,
+        "event_time": null,
+        "available_at": null,
+        "entered_at": null,
+        "external_changes": null,
+        "implementation_deviations": null,
+        "state": "missing",
+        "exclusion": "No matched outcome has been entered",
+        "scored": false
+      },
+      "small": {
+        "forecast": {
+          "record_id": "cdc48684-9930-4728-b7bb-9b47452e6c05",
+          "version": 1
+        },
+        "selection": {
+          "record_id": "90770183-f974-4695-9b17-e75b02aaea71",
+          "version": 1
+        },
+        "metric": "Manual pieces",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "count",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "target_start": "2026-11-14T12:00:00Z",
+        "target_end": "2026-12-14T12:00:00Z",
+        "issued_at": "2026-11-13T20:00:00Z",
+        "point": "-3",
+        "observation": {
+          "record_id": "6bac5a59-81cc-44f8-88d2-c4044f8c3961",
+          "version": 1
+        },
+        "outcome": "5",
+        "event_time": "2026-12-14T12:00:00Z",
+        "available_at": "2026-12-15T12:00:00Z",
+        "entered_at": "2026-12-17T12:00:00Z",
+        "external_changes": "No external changes asserted",
+        "implementation_deviations": "No deviations asserted",
+        "state": "observed",
+        "exclusion": null,
+        "scored": true
+      },
+      "identical": {
+        "forecast": {
+          "record_id": "527e4951-2502-4f46-b2d4-4560fae96ecc",
+          "version": 1
+        },
+        "selection": {
+          "record_id": "90770183-f974-4695-9b17-e75b02aaea71",
+          "version": 1
+        },
+        "metric": "Manual pieces",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "count",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "target_start": "2026-11-14T12:00:00Z",
+        "target_end": "2026-12-14T12:00:00Z",
+        "issued_at": "2026-11-13T20:00:00Z",
+        "point": "4",
+        "observation": {
+          "record_id": "aa42afd4-004e-4991-90b9-1c9967291360",
+          "version": 1
+        },
+        "outcome": "4",
+        "event_time": "2026-12-14T12:00:00Z",
+        "available_at": "2026-12-15T12:00:00Z",
+        "entered_at": "2026-12-17T12:00:00Z",
+        "external_changes": "No external changes asserted",
+        "implementation_deviations": "No deviations asserted",
+        "state": "observed",
+        "exclusion": null,
+        "scored": true
+      },
+      "extreme": {
+        "forecast": {
+          "record_id": "d658459d-2385-41db-8db4-60a7621bcb2b",
+          "version": 1
+        },
+        "selection": {
+          "record_id": "90770183-f974-4695-9b17-e75b02aaea71",
+          "version": 1
+        },
+        "metric": "Extreme inclusive units",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "count",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "target_start": "2026-11-14T12:00:00Z",
+        "target_end": "2026-12-14T12:00:00Z",
+        "issued_at": "2026-11-13T20:00:00Z",
+        "point": "-1000000000000",
+        "observation": {
+          "record_id": "b7873b35-97a9-436b-97e4-b770265c75a3",
+          "version": 1
+        },
+        "outcome": "1000000000000",
+        "event_time": "2026-12-14T12:00:00Z",
+        "available_at": "2026-12-15T12:00:00Z",
+        "entered_at": "2026-12-17T12:00:00Z",
+        "external_changes": "No external changes asserted",
+        "implementation_deviations": "No deviations asserted",
+        "state": "observed",
+        "exclusion": null,
+        "scored": true
+      },
+      "alternative": {
+        "forecast": {
+          "record_id": "c9543171-d1b8-4bd0-a6e2-ab21aa525675",
+          "version": 1
+        },
+        "selection": {
+          "record_id": "90770183-f974-4695-9b17-e75b02aaea71",
+          "version": 1
+        },
+        "metric": "Net workshop units",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "probability",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "target_start": "2026-11-14T12:00:00Z",
+        "target_end": "2026-12-14T12:00:00Z",
+        "issued_at": "2026-11-13T20:00:00Z",
+        "point": "0.4",
+        "observation": null,
+        "outcome": null,
+        "event_time": null,
+        "available_at": null,
+        "entered_at": null,
+        "external_changes": null,
+        "implementation_deviations": null,
+        "state": "unobserved_alternative",
+        "exclusion": "Unchosen option: no observed counterfactual is inferred",
+        "scored": false
+      },
+      "revision": {
+        "forecast": {
+          "record_id": "12bd32e9-6d57-4176-b2fe-b245c175ffbe",
+          "version": 1
+        },
+        "selection": {
+          "record_id": "90770183-f974-4695-9b17-e75b02aaea71",
+          "version": 1
+        },
+        "metric": "Net workshop units",
+        "population": "Fictional workshop",
+        "context": {
+          "unit": "probability",
+          "currency": null,
+          "horizon_months": 1
+        },
+        "target_start": "2026-11-14T12:00:00Z",
+        "target_end": "2026-12-14T12:00:00Z",
+        "issued_at": "2026-11-13T20:18:00Z",
+        "point": "0.75",
+        "observation": {
+          "record_id": "50201393-cf5d-472f-a85d-c62a8ce763e9",
+          "version": 1
+        },
+        "outcome": "1",
+        "event_time": "2026-12-14T12:00:00Z",
+        "available_at": "2026-12-15T12:00:00Z",
+        "entered_at": "2026-12-17T12:00:00Z",
+        "external_changes": "No external changes asserted",
+        "implementation_deviations": "No deviations asserted",
+        "state": "observed",
+        "exclusion": null,
+        "scored": true
+      }
+    },
+    "zero_denominator": [],
+    "rejected_matches": {
+      "metric": 422,
+      "population": 422,
+      "context": 422,
+      "target_start": 422,
+      "event_time": 422,
+      "target_end": 422
+    }
+  },
+  "scope_audit": {
+    "read_matrix": {
+      "demo-analyst": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "demo-steward": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "demo-viewer": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "demo-auditor": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "foreign-analyst": [
+        404,
+        404,
+        404,
+        404,
+        404,
+        404,
+        404,
+        404
+      ],
+      "elsewhere-steward": [
+        404,
+        404,
+        404,
+        404,
+        404,
+        404,
+        404,
+        404
+      ]
+    },
+    "other_case": [
+      404,
+      404,
+      404,
+      404,
+      404,
+      404
+    ],
+    "write_checks": 24,
+    "success_audit_records_matched": 7,
+    "approval_denial": {
+      "schema_version": "1.0",
+      "id": "29c8be22-ff6b-4701-a35d-00c94cfd3dd7",
+      "tenant_id": "00000000-0000-0000-0000-000000000001",
+      "workspace_id": "00000000-0000-0000-0000-00000000000a",
+      "actor_id": "00000000-0000-0000-0000-000000000065",
+      "occurred_at": "2026-11-13T12:00:00Z",
+      "action": "access_denied",
+      "resource_id": null,
+      "outcome": "denied",
+      "resource_version": null,
+      "policy_version": "business-1.5",
+      "case_id": "311699f1-f8b8-4852-b284-998d991145db",
+      "reason": "Approval requires the exact current confirmation",
+      "previous_version": null,
+      "from_lifecycle": null,
+      "to_lifecycle": null,
+      "evidence_change": null
+    }
+  },
+  "current_restriction": {
+    "visible_before": 3,
+    "visible_after": 2,
+    "redacted_row": {
+      "forecast": {
+        "record_id": "ea75d700-9c1a-4718-b72a-bb9a601d88d7",
+        "version": 1
+      },
+      "selection": null,
+      "metric": null,
+      "population": null,
+      "context": null,
+      "target_start": null,
+      "target_end": null,
+      "issued_at": null,
+      "point": null,
+      "observation": null,
+      "outcome": null,
+      "event_time": null,
+      "available_at": null,
+      "entered_at": null,
+      "external_changes": null,
+      "implementation_deviations": null,
+      "state": "withheld",
+      "exclusion": "Current content eligibility/access cannot be established",
+      "scored": false
+    },
+    "exact_latest_denied": 404
+  }
+}

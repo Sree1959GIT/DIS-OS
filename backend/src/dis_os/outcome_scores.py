@@ -51,6 +51,8 @@ def score_outcomes(
             if now < forecast.target_end
             else "missing"
         )
+        if observation and state == "not_yet_due" and now >= forecast.target_end:
+            state = "overdue_missing"
         if not forecast.selected_option:
             state, excluded = (
                 "unobserved_alternative",

@@ -513,6 +513,171 @@ def test_milestone_acceptance_dependencies_dates_and_audit(
     assert services.reviews
 
 
+def test_acceptance_event_order_corrections_and_denial_binding(
+    api: TestClient, configured: tuple[Services, Clock]
+) -> None:
+    c = api
+    path, selection, _ = setup(c)
+    d = plan_data()
+    first = d["milestones"][0]
+    first.update(start_at=NOW.isoformat(), deadline=(NOW + timedelta(hours=1)).isoformat())
+    d["milestones"].append(
+        {
+            **first,
+            "key": "second",
+            "dependencies": ["pilot"],
+            "start_at": (NOW + timedelta(hours=1)).isoformat(),
+            "deadline": (NOW + timedelta(days=1)).isoformat(),
+        }
+    )
+    p = draft(c, path, selection, data=d)["record"]
+    url = path + f"/roadmaps/{p['id']}/actions"
+    denied = c.post(
+        url, headers=headers(), json=mutation(c, path, action="approve", risk_hash=p["risk_hash"])
+    )
+    assert denied.status_code == 422
+    event = next(
+        e
+        for e in c.get(path + "/audit", headers=headers("demo-steward")).json()
+        if e["reason"] == "Approval requires the exact current confirmation"
+    )
+    assert (
+        event["resource_id"] == p["id"]
+        and event["resource_version"] == 1
+        and event["outcome"] == "denied"
+    )
+    co = action(
+        c, path, p, "confirm", acknowledged_risks=True, confirmed_option=selection["option"]
+    )
+    ap = action(c, path, p, "approve", confirmation=reference(co["record"]))["record"]
+    configured[1].value = NOW + timedelta(hours=4)
+    checkurl = path + f"/roadmaps/{p['id']}/check-ins"
+
+    def check(key: str, hour: int, **changes: Any) -> Any:
+        data = {
+            "milestone": key,
+            "status": "completed",
+            "decision": "proceed",
+            "measurement": "1",
+            "measurement_unit": "reports",
+            "event_time": (NOW + timedelta(hours=hour)).isoformat(),
+            "available_at": configured[1].value.isoformat(),
+            "note": "Manual fixture",
+            "warnings": "Late fixture",
+            "deviations": "None",
+            **changes,
+        }
+        return c.post(checkurl, headers=headers(), json=mutation(c, path, data=data))
+
+    prerequisite = check("pilot", 3)
+    assert prerequisite.status_code == 201
+    before = c.get(path + "/review", headers=headers()).json()["revision"]
+    assert check("second", 2).status_code == 422
+    assert c.get(path + "/review", headers=headers()).json()["revision"] == before
+    assert check("second", 3).status_code == 201  # equality is permitted
+    assert check("pilot", 4, corrects=reference(prerequisite.json()["record"])).status_code == 422
+    assert check("pilot", 3, status="blocked").status_code == 422
+    action(c, path, p, "reconsider")
+    history = c.get(path + f"/review/records/{ap['id']}", headers=headers()).json()
+    assert history["historical_status"] == "approved"
+    assert (
+        history["current_status"] == "reconsideration_requested"
+        and not history["currently_approved"]
+    )
+    anchor = c.get(
+        path + "/review", headers=headers(), params={"anchor_id": selection["id"]}
+    ).json()
+    assert anchor["existing_plan"]["current_status"] == "reconsideration_requested"
+
+
+@pytest.mark.parametrize("confirmation", [None, "foreign"])
+def test_reconsideration_rejection_has_no_accepted_mutation(
+    api: TestClient, configured: tuple[Services, Clock], confirmation: str | None
+) -> None:
+    c = api
+    path, selection, _ = setup(c)
+    p = approved(c, path, selection)["plan"]
+    state = c.get(path + "/review", headers=headers()).json()
+    payload = mutation(
+        c,
+        path,
+        action="reconsider",
+        risk_hash=p["risk_hash"],
+        confirmation={"record_id": str(uuid4()), "version": 1} if confirmation else reference(p),
+    )
+    res = c.post(path + f"/roadmaps/{p['id']}/actions", headers=headers(), json=payload)
+    assert res.status_code == 422
+    after = c.get(path + "/review", headers=headers()).json()
+    assert after["revision"] == state["revision"] and after["history"] == state["history"]
+    events = c.get(path + "/audit", headers=headers("demo-steward")).json()
+    assert not any(e["action"] == "roadmap_reconsidered" for e in events)
+    payload["confirmation"] = None
+    accepted = c.post(path + f"/roadmaps/{p['id']}/actions", headers=headers(), json=payload)
+    assert accepted.status_code == 201  # rejected payload did not reserve its key
+
+
+@pytest.mark.parametrize("restricted", ["checkin", "plan"])
+def test_older_outcome_link_revocation_and_overdue_state(
+    api: TestClient, configured: tuple[Services, Clock], restricted: str
+) -> None:
+    c = api
+    path, selection, _ = setup(c)
+    p = approved(c, path, selection)["plan"]
+    f = forecast(c, path, selection)
+    services, clock = configured
+    clock.value = NOW + timedelta(hours=2)
+    ck = c.post(
+        path + f"/roadmaps/{p['id']}/check-ins",
+        headers=headers(),
+        json=mutation(
+            c,
+            path,
+            data={
+                "milestone": "pilot",
+                "status": "in_progress",
+                "decision": "hold",
+                "event_time": clock().isoformat(),
+                "available_at": clock().isoformat(),
+                "note": "Manual fixture",
+                "warnings": "None",
+                "deviations": "None",
+            },
+        ),
+    ).json()["record"]
+    pending = observe(
+        c,
+        path,
+        observation(
+            f, None, "not_yet_due", event_time=clock().isoformat(), available_at=clock().isoformat()
+        ),
+    )["record"]
+    clock.value = datetime.fromisoformat(f["target_end"]) + timedelta(days=1)
+    row = c.get(path + "/review", headers=headers()).json()["outcomes"]["rows"][0]
+    assert row["state"] == "overdue_missing" and not row["scored"]
+    original = observe(
+        c, path, observation(f, "90", supersedes=reference(pending), checkin=reference(ck))
+    )["record"]
+    corrected = observe(c, path, observation(f, "91", supersedes=reference(original)))["record"]
+    assert c.get(path + "/review", headers=headers("demo-viewer")).json()["outcomes"]["scored"] == 1
+    assert isinstance(services.reviews, InMemoryReviews)
+    old = services.reviews._records[UUID(ck["id"] if restricted == "checkin" else p["id"])]
+    services.reviews._records[old.id] = old.model_copy(
+        update={"allowed_roles": (Role.ANALYST, Role.STEWARD)}
+    )
+    assert (
+        c.get(
+            path + f"/review/records/{corrected['id']}", headers=headers("demo-viewer")
+        ).status_code
+        == 404
+    )
+    out = c.get(path + "/review", headers=headers("demo-viewer")).json()["outcomes"]
+    assert out["scored"] == 0 and out["groups"] == [] and out["rows"][0]["outcome"] is None
+    assert (
+        c.get(path + f"/review/records/{corrected['id']}", headers=headers()).json()["record"]
+        == corrected
+    )
+
+
 def test_independent_brier_mae_rmse_and_single_latest_correction(
     api: TestClient, configured: tuple[Services, Clock]
 ) -> None:

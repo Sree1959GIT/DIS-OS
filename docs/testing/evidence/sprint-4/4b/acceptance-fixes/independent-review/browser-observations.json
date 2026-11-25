@@ -1,0 +1,20 @@
+{
+  "case": "f7a1e107-5d33-40c2-a1ba-4ea4b7c5b2e4",
+  "option": "Expand",
+  "recommendation": "Stay",
+  "approval": "165c7775-6ac4-4930-9f93-036fa10ad502",
+  "history": "Immutable roadmap action v1; entered 2026-11-22T16:09:58.409627Z. Actor: Demo analyst (00000000-0000-0000-0000-000000000065). Reason: Authorize this exact rehearsal. Synthetic, unverified; factual support ineligible.\n\nIndependent training exercise\n\nCurrent roadmap status: reconsideration requested. Historical status for this immutable revision: reconsideration requested. Currently approved: no.\n\nChosen option: Expand. Exact plan 0562d033-f0f4-4d1a-ab75-eea773c473b5 v1; selection 9e4f5dbd-fe96-45a6-974c-4e547e926149 v1; case v1. Approval is human intent in a demo, not evidence promotion or execution.\n\nMissing information / approval blockers\n\nNo structural approval blockers reported. Business suitability is still a user judgment.\n\nRisk changes from the chosen option's pre-selection assessment\n\nExact structural text/value differences and explicit user-assessed additions/removals; no independent semantic risk discovery. Review milestones, costs and timing below. Risk revision 0861dab1580d binds the whole plan.\n\nOriginal assessment versus roadmap reassessment\nAspect\tBefore selection\tRoadmap revision\nfeasibility · changed\tunknown\tconditional\nfeasibility reason · changed\tNeeds user capacity review\tUser accepts a bounded trial\nresources · changed\tUnknown capacity\tEight allocated hours\ndependencies · changed\tOwner review\tManual owner review\nqualitative risks · changed\tExplicit hypothetical capacity risk\tTrial could fail\nmitigation · changed\tBound a pilot\tBound the trial\nmitigation cost · changed\tNot estimable: No real quote\tUser estimate 0 USD, 1 months; Explicit fictional zero-cost assumption\nresidual risks · changed\tCapacity unknown\tDemand remains unknown\ntiming · added\tNot separately specified\tOne-day pilot\nuncertainty · unchanged\tNo measured confidence\tNo measured confidence\nadded risks · added\tNot separately specified\tReview delay identified by user\nremoved risks · added\tNot separately specified\tNone asserted removed\nDeclared plan resource capacity\nPilot hours: 8 hours over 1 months\nMilestone pilot · One accepted pilot report\n\nExplicit action: approve; risk acknowledgement: not part of this action; option confirmation: see referenced confirmation; confirmation reference: 7f67832e-dd9c-449c-b908-eb49d6fec071.",
+  "offersPausedDraft": true,
+  "narrow": {
+    "width": 320,
+    "content": 320,
+    "focused": "Inspect exact observation d2ebd092-c438-4f62-83fc-2415b56e8f5b"
+  },
+  "zoom": {
+    "width": 640,
+    "content": 640,
+    "dpr": 2
+  },
+  "factor": 2,
+  "overdue": "Pilot event occurs by target end · not yet due\n\nFictional workshop; probability ; horizon 1 months. Window 2026-11-23T16:09:51.215000Z → 2026-12-23T16:09:51.215000Z.\n\nOriginal point: 0.8; matched outcome: not observed. Excluded: Outcome is overdue_missing (earlier not_yet_due check-in)\n\nIssuance: 2026-11-22T16:09:51.234432Z. Event: 2026-11-22T16:17:10Z; data available: 2026-11-22T16:17:10Z; entered: 2026-11-22T16:17:10.847000Z. Late entries/corrections do not rewrite issuance.\n\nExternal changes: No external changes asserted; implementation deviations: No deviations asserted.\n\nInspect exact forecast f3e2abc1-94b6-4aad-aab8-569f0df512f8Inspect exact observation d2ebd092-c438-4f62-83fc-2415b56e8f5b"
+}

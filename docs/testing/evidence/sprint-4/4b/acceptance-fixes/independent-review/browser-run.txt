@@ -1,0 +1,11 @@
+
+Running 4 tests using 1 worker
+
+(node:8112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 .cache\4b-acceptance-20261122-213918\review.spec.ts:7:1 › independent case, separate approvals, progress, reconsideration, outage and history (19.2s)
+  ok 2 .cache\4b-acceptance-20261122-213918\review.spec.ts:98:1 › native zoom focused forecast history with visible rendering (5.3s)
+  ok 3 .cache\4b-acceptance-20261122-213918\review.spec.ts:116:1 › draft ownership across denied recheck, outage retry and late response after case change (5.8s)
+  ok 4 .cache\4b-acceptance-20261122-213918\review.spec.ts:144:1 › chronology of dependent work, historical pair and final observation in browser (4.9s)
+
+  4 passed (42.6s)

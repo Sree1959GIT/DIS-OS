@@ -392,6 +392,7 @@ class ReviewWorkspace(Contract):
     history: tuple[ReviewSummary, ...]
     commitments: tuple[CommitmentSummary, ...]
     anchor: CommitmentView | None
+    existing_plan: ReviewDetail | None = None
     anchor_is_current_selection: bool
     detail: ReviewDetail | None
     outcomes: OutcomeReview

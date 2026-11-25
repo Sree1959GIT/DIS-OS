@@ -3565,6 +3565,7 @@ export interface components {
       /** Commitments */
       commitments: components['schemas']['CommitmentSummary'][];
       detail: components['schemas']['ReviewDetail'] | null;
+      existing_plan?: components['schemas']['ReviewDetail'] | null;
       /** History */
       history: components['schemas']['ReviewSummary'][];
       /** Notice */

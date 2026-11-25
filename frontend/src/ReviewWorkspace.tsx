@@ -515,7 +515,10 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
     anchor?.record?.kind === 'selection' ? anchor.record : null;
   let next =
     'Choose an explicit saved selection or forecast. Create a selection above first if needed, then refresh.';
-  if (detail?.current_status === 'reconsideration_requested')
+  if (
+    (detail ?? data?.existing_plan)?.current_status ===
+    'reconsideration_requested'
+  )
     next =
       'Planning paused. Record a new explicit selection above, then draft a new plan. Previous choices remain unchanged.';
   else if (
@@ -535,6 +538,9 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
   else if (detail?.currently_approved)
     next =
       'Record manual milestone progress; then inspect the frozen forecast and append matched outcome/missingness data.';
+  else if (sourceSelection && data?.existing_plan)
+    next =
+      'A roadmap already exists for this selection. Inspect it below to review its current status and permitted actions.';
   else if (sourceSelection)
     next =
       sourceSelection.lineage.case.version !== workspace.case.version ||
@@ -648,9 +654,20 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
                 )}
               </article>
             )}
+            {sourceSelection && data.existing_plan && (
+              <button
+                type="button"
+                onClick={() =>
+                  inspect('record', data.existing_plan!.summary.id)
+                }
+              >
+                Inspect existing roadmap
+              </button>
+            )}
             {canWrite &&
               sourceSelection &&
               data.anchor_is_current_selection &&
+              !data.existing_plan &&
               sourceSelection.lineage.case.version ===
                 workspace.case.version && (
                 <RoadmapEditor

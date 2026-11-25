@@ -1,0 +1,15 @@
+{
+  "malformed_reconsideration": {
+    "response": 404,
+    "before_count": 3,
+    "after_count": 4,
+    "detail": {
+      "detail": "Review record not found"
+    }
+  },
+  "older_link": {
+    "linked_checkin_status": 404,
+    "correction_status": 200,
+    "scored": 1
+  }
+}

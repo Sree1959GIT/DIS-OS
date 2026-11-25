@@ -1,0 +1,22 @@
+{
+  "case": "961727cf-c995-43de-a173-60aa6009f369",
+  "plan": "6df6efa1-12b1-49c2-9950-7a0f5a32fe81",
+  "events": [
+    {
+      "key": "pilot",
+      "id": "97b8bdcf-1a03-4cf6-bc50-3e51935e72a8",
+      "event": "2026-11-22T18:05:34Z",
+      "entered": "2026-11-22T18:34:21.710000Z",
+      "late": true
+    },
+    {
+      "key": "shipment",
+      "id": "7f353699-ab3c-49a2-9287-892b5b199b36",
+      "event": "2026-11-22T17:22:23Z",
+      "entered": "2026-11-22T18:34:21.710000Z",
+      "late": false
+    }
+  ],
+  "forecast": "9aaf4636-323a-48e1-ae6f-178eafd56f47",
+  "score": "n=1; denominator=1. MAE=6.000000; RMSE=6.000000. These are not measured confidence or independent samples."
+}
