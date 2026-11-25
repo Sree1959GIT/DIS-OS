@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-25",
+  "backend": 312,
+  "frontend_unit": 59,
+  "contract_drift_negative": 1,
+  "browser": 90,
+  "required_gates": "PASS: all required DIS-OS gates completed.",
+  "artifacts": [
+    {
+      "file": "council-cancel-position-desktop.json",
+      "sha256": "c4ecd41a681431a1c6d7986e88b9fa66c88227d4ffa96a5c221fc062830aad58"
+    },
+    {
+      "file": "council-cancelled-desktop.png",
+      "sha256": "6ae2972c278a03282f9af9f5a820f7721c2bc364bb4d088826ed87dac5aa68b6"
+    },
+    {
+      "file": "council-cancel-position-mobile.json",
+      "sha256": "481a3e3e2fc823366b17b5f3af12f41f93fc9ba8e162b3e2f654ce67f147b374"
+    },
+    {
+      "file": "council-cancelled-mobile.png",
+      "sha256": "7122f76ff1e9ff371cb3a81a36879ec5aa833c4c1cd74659d98ffcb438cd955f"
+    },
+    {
+      "file": "4b-chronology-rejected-desktop.png",
+      "sha256": "a9e0e24233855ca15eda552caec53522a43db7d879d30c57c3de933ac1760b42"
+    },
+    {
+      "file": "4b-fix-proof-desktop.json",
+      "sha256": "ae5c6584edded72dcf52787f445336e22152262f384e06f39b22bbf05c6e0aba"
+    },
+    {
+      "file": "4b-history-paused-320-desktop.png",
+      "sha256": "7b17584aa83f661e346d97ab8282b1c3be818cb425452fe90284c7db8a1cd792"
+    },
+    {
+      "file": "4b-overdue-heading-desktop.png",
+      "sha256": "533c878efe070a89e611d7cd915475a82808703152483be25c5a5c163002d701"
+    },
+    {
+      "file": "4b-chronology-rejected-mobile.png",
+      "sha256": "22d72939ea258ebd3f45899ed31347dd04af28bbfe21d6ee678c70097021b154"
+    },
+    {
+      "file": "4b-fix-proof-mobile.json",
+      "sha256": "957aecc7276d2b3850c6a106a9f94ca8252b62e06d7cd3d4ece06a65e5936854"
+    },
+    {
+      "file": "4b-history-paused-320-mobile.png",
+      "sha256": "8ad104bc46f4dffdd989a4eb0d34638cd7d537b978aef144368a3ffb68fd5d19"
+    },
+    {
+      "file": "4b-overdue-heading-mobile.png",
+      "sha256": "ff088407e065200f564db9daa2a258da702b78126ab7a01720efd680c0d84d9f"
+    },
+    {
+      "file": "4b-native-200-desktop.json",
+      "sha256": "0e5ca9d2ffe9fee2e2d1a31ed9eb0c022676348a413e647e00573cccfbd3aa7d"
+    },
+    {
+      "file": "4b-native-200-desktop.png",
+      "sha256": "2dba4913664461c8aff4149fddcbd41aeeef5f63624769c04b5e5e2a768aba01"
+    },
+    {
+      "file": "4b-roadmap-320-desktop.png",
+      "sha256": "daf3f6098364e2defdeaec10aa6b1e0b3688310278415df385f142e2b9951c74"
+    },
+    {
+      "file": "4b-native-200-mobile.json",
+      "sha256": "0e5ca9d2ffe9fee2e2d1a31ed9eb0c022676348a413e647e00573cccfbd3aa7d"
+    },
+    {
+      "file": "4b-native-200-mobile.png",
+      "sha256": "ec3a0d1df85a75e3777b417127ce67f33a89be77a8676ab1a69979d194b80701"
+    },
+    {
+      "file": "4b-roadmap-320-mobile.png",
+      "sha256": "68abb0cd59c1ea77c12cb2b4a08e72a1306435bbdf3dad50e081188f141b0c5c"
+    }
+  ]
+}

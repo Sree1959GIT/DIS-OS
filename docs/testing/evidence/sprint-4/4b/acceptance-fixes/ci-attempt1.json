@@ -1,0 +1,20 @@
+{
+  "commit": "92f56cf345c3c34143df75737bb4bb9972030333",
+  "run": 45573634205,
+  "attempt": 1,
+  "jobs": [
+    {
+      "id": 139066075051,
+      "name": "foundation (ubuntu-latest)",
+      "conclusion": "success"
+    },
+    {
+      "id": 139066075565,
+      "name": "foundation (windows-latest)",
+      "conclusion": "failure"
+    }
+  ],
+  "windows": "312 backend/59 frontend/1 drift passed;88/90 browser;two retained mobile council tests reached30s total timeout;new4B flows passed",
+  "linux": "all gates passed including90 browsers",
+  "rerun_reason": "Trace shows slow navigation/screenshots and total test timeout; assertions and test configuration unchanged."
+}

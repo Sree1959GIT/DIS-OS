@@ -246,6 +246,38 @@ test('verifier blocks injection; cancellation and explicit amended rerun', async
   const cancel = run.getByRole('button', { name: 'Cancel further work' });
   const beforeProgress = await cancel.boundingBox();
   expect(beforeProgress).not.toBeNull();
+  let releaseProgress!: () => void;
+  let progressArrived!: () => void;
+  const held = new Promise<void>((resolve) => {
+    releaseProgress = resolve;
+  });
+  const arrived = new Promise<void>((resolve) => {
+    progressArrived = resolve;
+  });
+  const progressRoute = /\/api\/cases\/[^/]+\/council\/runs\/[^/]+$/;
+  await page.route(
+    progressRoute,
+    async (route) => {
+      const response = await route.fetch();
+      progressArrived();
+      await held;
+      await route.fulfill({ response });
+    },
+    { times: 1 },
+  );
+  await arrived;
+  const duringCheck = await cancel.boundingBox();
+  expect(duringCheck).not.toBeNull();
+  expect(Math.abs(duringCheck!.y - beforeProgress!.y)).toBeLessThanOrEqual(1);
+  await expect(p.getByRole('heading', { name: /Team v/ })).not.toBeVisible();
+  const freshProgress = page.waitForResponse(
+    (response) =>
+      response.request().method() === 'GET' &&
+      progressRoute.test(new URL(response.url()).pathname) &&
+      response.status() === 200,
+  );
+  releaseProgress();
+  await (await freshProgress).finished();
   const nextProgress = await page.waitForResponse(
     (response) =>
       response.request().method() === 'GET' &&

@@ -1,0 +1,22 @@
+{
+  "commit": "92f56cf345c3c34143df75737bb4bb9972030333",
+  "run_id": 45573634205,
+  "attempt": 2,
+  "windows_job": 139101643544,
+  "windows_browser_passed": 89,
+  "windows_browser_failed": 1,
+  "failure": "council cancellation viewport position changed979.5625px",
+  "trace_snapshot_times": [
+    50815.317,
+    50864.811,
+    50919.448
+  ],
+  "observed_scroll_top": [
+    5094,
+    4876,
+    5094
+  ],
+  "snapshot_pending": "Saved team div absent while checking current access",
+  "snapshot_permitted": "Saved team div restored after permitted response",
+  "resolution": "Reserve panel geometry during pending checking with visibility:hidden and inert; preserve denied/error clearing. Hold response regression before pointer cancellation."
+}

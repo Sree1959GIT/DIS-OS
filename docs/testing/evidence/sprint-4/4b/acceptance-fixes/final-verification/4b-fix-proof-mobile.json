@@ -1,0 +1,15 @@
+{
+  "case": "d64fd91d-8c40-41c6-beff-9bce7990a165",
+  "plan": {
+    "record_id": "d1bf16d1-67c3-4103-bf43-5f2cfaeacfb2",
+    "version": 1
+  },
+  "approval": {
+    "record_id": "de040a26-46b0-4722-930a-135219d15c1e",
+    "version": 1
+  },
+  "immutable_approval": true,
+  "chronology_422_retained": true,
+  "paused_form_absent": true,
+  "overdue": "overdue_missing"
+}

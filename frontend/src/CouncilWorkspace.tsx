@@ -341,8 +341,11 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
           </li>
         ))}
       </ul>
-      {plan && !checking && (
-        <div>
+      {plan && (
+        <div
+          style={{ visibility: checking ? 'hidden' : undefined }}
+          inert={checking}
+        >
           <h3>
             Team v{plan.version} · registry v{plan.registry_version}
           </h3>
