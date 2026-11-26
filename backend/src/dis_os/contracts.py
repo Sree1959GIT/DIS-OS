@@ -5,7 +5,7 @@ from enum import StrEnum
 from typing import Annotated, Final, Literal, Self
 from uuid import UUID
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StrictInt, model_validator
 
 SCHEMA_VERSION: Final[Literal["1.0"]] = "1.0"
 NonEmpty = Annotated[str, Field(min_length=1, max_length=500)]
@@ -188,11 +188,19 @@ class ClaimEvidenceChange(Contract):
     replacement: tuple[EvidenceReference, ...] = Field(max_length=30)
 
 
+class RunLimits(Contract):
+    duration_ms: Annotated[StrictInt, Field(ge=100, le=15000)] = 10000
+    token_units: Annotated[StrictInt, Field(ge=256, le=32768)] = 32768
+    cost_microusd: Annotated[StrictInt, Field(ge=0, le=50000)] = 40000
+    concurrency: Annotated[StrictInt, Field(ge=1, le=2)] = 2
+
+
 class DemoConfigurationPin(Contract):
     configuration: EvidenceReference
     digest: str
     activation: EvidenceReference
     default_depth: Literal["quick", "standard", "deep"]
+    limits: RunLimits = RunLimits()
     prompt_version: str
     registry_version: str
     model_reference: str

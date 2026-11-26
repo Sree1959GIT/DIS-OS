@@ -128,6 +128,7 @@ class CouncilService:
                             rounds={"quick": 1, "standard": 2, "deep": 3}[
                                 configuration.default_depth
                             ],
+                            limits=configuration.limits,
                         ),
                     }
                 )

@@ -491,7 +491,134 @@ test('4C keyboard inspection,320px and actual native200% retain usable scoped re
         2,
       ),
     );
+    await q.getByText('Register a demo configuration', { exact: true }).focus();
+    await zoom.page.keyboard.press('Enter');
+    const editor = q.getByRole('form', {
+      name: 'Save demo configuration',
+      exact: true,
+    });
+    await editor
+      .getByRole('combobox', { name: 'Default review depth', exact: true })
+      .selectOption('deep');
+    await editor.getByLabel('Run duration cap (ms)').fill('15000');
+    await editor.getByLabel('Run duration cap (ms)').focus();
+    await zoom.page.keyboard.press('Tab');
+    await expect(editor.getByLabel('Total simulated unit cap')).toBeFocused();
+    expect(
+      await zoom.page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await editor.getByLabel('Run duration cap (ms)').scrollIntoViewIfNeeded();
+    const budgetImage = await session.send('Page.captureScreenshot', {
+      captureBeyondViewport: false,
+      fromSurface: true,
+    });
+    await writeFile(
+      test.info().outputPath('4c-deep-native-200.png'),
+      Buffer.from(budgetImage.data, 'base64'),
+    );
+    await writeFile(
+      test.info().outputPath('4c-deep-native-200.json'),
+      JSON.stringify(
+        {
+          factor: zoom.factor,
+          geometry,
+          keyboard:
+            'Tab from explicit duration cap to total simulated unit cap; no human screen-reader claim',
+        },
+        null,
+        2,
+      ),
+    );
   } finally {
     await zoom.context.close();
   }
+});
+
+test('4C Deep default refuses implicit budget growth and retains explicit-limit correction', async ({
+  page,
+}) => {
+  const c = await seed(page),
+    x = await fixtures(page, c.id),
+    p = await open(page, c.id);
+  await page.setViewportSize({ width: 320, height: 844 });
+  const f = await form(
+    p,
+    'Register a demo configuration',
+    'Save demo configuration',
+  );
+  await f.getByLabel('Configuration title').fill('Explicit Deep bounds');
+  await f
+    .getByRole('combobox', { name: 'Default review depth', exact: true })
+    .selectOption('deep');
+  await submit(page, f, 'Save demo configuration', 'configurations', 422);
+  await expect(p.getByRole('alert')).toContainText('infeasible');
+  await expect(p.getByRole('alert')).toContainText('15000');
+  await expect(f.getByLabel('Configuration title')).toHaveValue(
+    'Explicit Deep bounds',
+  );
+  await expect(f.getByLabel('Run duration cap (ms)')).toHaveValue('10000');
+  await expect(f.getByLabel('Total simulated unit cap')).toHaveValue('32768');
+  await f.getByLabel('Run duration cap (ms)').fill('15000');
+  const config = await submit(
+    page,
+    f,
+    'Save demo configuration',
+    'configurations',
+  );
+  expect(config.record.data.limits).toEqual({
+    duration_ms: 15000,
+    token_units: 32768,
+    cost_microusd: 40000,
+    concurrency: 2,
+  });
+  const report = await api(page, x.path + '/reports', {
+    dataset: ref(x.dataset),
+    rubric: ref(x.rubric),
+    split: ref(x.split),
+    configuration: ref(config),
+  });
+  await api(
+    page,
+    x.path + '/activations',
+    {
+      configuration: ref(config),
+      report: ref(report),
+      expected_active: null,
+      approved: true,
+    },
+    'steward',
+  );
+  const proposed = await page.request.post(
+    '/api/cases/' + c.id + '/council/teams',
+    {
+      headers: { Authorization: 'Bearer demo-analyst' },
+      data: {
+        expected_case_version: 1,
+        reason: 'Inspect explicitly bounded Deep default',
+      },
+    },
+  );
+  expect(proposed.status(), await proposed.text()).toBe(201);
+  const team = await proposed.json();
+  expect(team.adaptive.depth).toBe('deep');
+  expect(team.adaptive.rounds).toBe(3);
+  expect(team.producing_configuration.limits).toEqual(
+    config.record.data.limits,
+  );
+  expect(team.limits).toEqual(config.record.data.limits);
+  expect(team.schedule.scheduled_timeout_ms).toBeLessThanOrEqual(15000);
+  await expect(p.getByRole('alert')).toHaveCount(0);
+  await expect(
+    p.getByRole('article', { name: 'Inspected evaluation' }),
+  ).toContainText(/Run duration cap\s*15000ms/);
+  await page.screenshot({
+    path: test.info().outputPath('4c-deep-explicit-limit.png'),
+  });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
 });

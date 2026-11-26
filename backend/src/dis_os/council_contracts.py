@@ -8,6 +8,7 @@ from pydantic import AwareDatetime, Field, StrictInt, model_validator
 
 from dis_os.case_contracts import CaseClaim, DecisionCase, LinkedEvidenceView, Text
 from dis_os.contracts import ContextDomain, Contract, DemoConfigurationPin, EvidenceReference
+from dis_os.contracts import RunLimits as RunLimits
 from dis_os.quant_contracts import CalculationResult, EngineOutput, EngineSpec, Reproducibility
 
 
@@ -72,13 +73,6 @@ class TeamMember(Contract):
     focus: Text = "Review the selected fictional scenario within this role's limits"
     limits: MemberLimits = MemberLimits()
     simulation: Simulation = "normal"
-
-
-class RunLimits(Contract):
-    duration_ms: Annotated[StrictInt, Field(ge=100, le=15000)] = 10000
-    token_units: Annotated[StrictInt, Field(ge=256, le=32768)] = 32768
-    cost_microusd: Annotated[StrictInt, Field(ge=0, le=50000)] = 40000
-    concurrency: Annotated[StrictInt, Field(ge=1, le=2)] = 2
 
 
 class CouncilRegistry(Contract):

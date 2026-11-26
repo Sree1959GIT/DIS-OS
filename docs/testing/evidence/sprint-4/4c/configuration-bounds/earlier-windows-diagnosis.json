@@ -1,0 +1,12 @@
+{
+  "commit": "7123d07035354a2a70c647a48bc1003982a0e17b",
+  "run": 45778793028,
+  "job": 139768890468,
+  "failure": "One retained mobile Bayesian scenario exceeded total30s;350 backend,68 frontend and97 browser tests passed.",
+  "source_commit_windows_bayesian_seconds": 5.7,
+  "failed_attempt_bayesian_seconds": 33.1,
+  "trace_observation": "No protocol-call assertion errors; expected result/history/Viewer checks reached. Axe runPartial4.54s, clone newPage2.99s and other UI/browser waits consumed budget before final screenshot. Test-runner trace also records slow teardown; durations are not additive across nested spans.",
+  "disposition": "Consistent with transient runner/browser latency. Rerun only failed full Windows job on unchanged commit. No source, assertions, timeout, workers or test-retry settings changed.",
+  "artifact": "artifact.zip",
+  "selected_trace": "trace.zip"
+}

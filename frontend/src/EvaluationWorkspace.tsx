@@ -397,8 +397,11 @@ function Inspection({
         <p>
           Default review depth {d.default_depth}. Prompt {d.prompt_version};
           registry {d.registry_version}; model reference {d.model_reference};
-          engines {d.engine_versions.join(', ')}. Local demo only. Explicit user
-          routing overrides the default.
+          engines {d.engine_versions.join(', ')}. Run duration cap{' '}
+          {d.limits.duration_ms}ms; total simulated units {d.limits.token_units}
+          ; simulated cost cap {d.limits.cost_microusd} micro USD; concurrency{' '}
+          {d.limits.concurrency}. Local demo only. Explicit user routing
+          overrides the default.
         </p>
       )}
       {d?.kind === 'dataset' && (
@@ -660,6 +663,12 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
                         title: value(f, 'title'),
                         default_depth: value(f, 'depth') as
                           'quick' | 'standard' | 'deep',
+                        limits: {
+                          duration_ms: Number(value(f, 'duration')),
+                          token_units: Number(value(f, 'tokens')),
+                          cost_microusd: Number(value(f, 'cost')),
+                          concurrency: Number(value(f, 'concurrency')),
+                        },
                         prompt_version: 'simulated-notes-1.0',
                         registry_version: '1.1',
                         model_reference: 'deterministic-simulator-1.0',
@@ -676,6 +685,36 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
                         <option value="deep">Deep</option>
                       </select>
                     </label>
+                    <Field
+                      label="Run duration cap (ms)"
+                      name="duration"
+                      type="number"
+                      value="10000"
+                    />
+                    <Field
+                      label="Total simulated unit cap"
+                      name="tokens"
+                      type="number"
+                      value="32768"
+                    />
+                    <Field
+                      label="Total simulated cost cap (micro USD)"
+                      name="cost"
+                      type="number"
+                      value="40000"
+                    />
+                    <Field
+                      label="Concurrent specialist cap"
+                      name="concurrency"
+                      type="number"
+                      value="2"
+                    />
+                    <p>
+                      These explicit caps are frozen in the configuration. Deep
+                      with three rounds requires an explicitly entered 15000ms
+                      duration cap. No budget increases automatically. Live
+                      provider time and cost remain unknown.
+                    </p>
                     <p>
                       Only the registered simulated prompt, registry and model
                       references are compatible. No live model can be activated.

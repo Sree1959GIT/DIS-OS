@@ -1,0 +1,790 @@
+{
+  "provenance": "Fresh fictional TestClient API check after4c-1.1 correction; explicit caps and independently enumerated expected schedules; no live provider or real business evidence.",
+  "tiers": [
+    {
+      "configuration": {
+        "schema_version": "1.0",
+        "id": "616f820c-096d-4aea-88d4-f43cfe29dce1",
+        "tenant_id": "00000000-0000-0000-0000-000000000001",
+        "workspace_id": "00000000-0000-0000-0000-00000000000a",
+        "domain": "decision_outcome_history",
+        "title": "Frozen quick work limits",
+        "source": {
+          "reference": "synthetic:evaluation-fixture",
+          "kind": "synthetic",
+          "title": "Frozen quick work limits"
+        },
+        "access_class": "internal",
+        "allowed_roles": [
+          "viewer",
+          "analyst",
+          "steward",
+          "auditor"
+        ],
+        "lifecycle": "draft",
+        "authority": "unverified",
+        "owner_id": "00000000-0000-0000-0000-000000000065",
+        "owner_name": "Demo analyst",
+        "freshness": {
+          "created_at": "2026-11-13T12:00:00Z",
+          "effective_at": "2026-11-13T12:00:00Z",
+          "review_at": "2026-11-20T12:00:00Z",
+          "expires_at": "2036-11-10T12:00:00Z"
+        },
+        "evidence_strength": "illustrative",
+        "related_record_ids": [],
+        "version": 1,
+        "audit_event_ids": [
+          "59e1ff07-71c5-4df8-bfbe-5816e7ad04d6"
+        ],
+        "consent": {
+          "purpose": "Fictional evaluation and demo release",
+          "basis": "synthetic_demo",
+          "external_processing_allowed": false,
+          "reference": "Explicit local fixture evaluation",
+          "recorded_at": "2026-11-13T12:00:00Z",
+          "actor_id": "00000000-0000-0000-0000-000000000065"
+        },
+        "retention_basis": "Process lifetime only; reset on API restart",
+        "approval": null,
+        "projection_version": "4c-1.0",
+        "case_id": "fd62681d-8243-4422-956c-bced75f946dd",
+        "case_version": 1,
+        "factual_support_eligible": false,
+        "reason": "Independent explicit fixture intent",
+        "digest": "be63e8f8e3d3d1bd77f664f2653ef2400851877be7b7f1ee1f84345511673ac7",
+        "references": [],
+        "data": {
+          "kind": "configuration",
+          "title": "Frozen quick work limits",
+          "default_depth": "quick",
+          "limits": {
+            "duration_ms": 10000,
+            "token_units": 32768,
+            "cost_microusd": 40000,
+            "concurrency": 2
+          },
+          "prompt_version": "simulated-notes-1.0",
+          "registry_version": "1.1",
+          "model_reference": "deterministic-simulator-1.0",
+          "engine_versions": [
+            "weighted-1.0",
+            "decision_tree-1.0",
+            "monte_carlo-1.1",
+            "bayesian-1.0",
+            "outcome-scores-1.0"
+          ],
+          "contract_version": "4c-1.1",
+          "mode": "local_demo"
+        }
+      },
+      "report": {
+        "record_id": "58bd23e1-bc98-4018-b0e8-e3fea51c6894",
+        "version": 1
+      },
+      "report_producing_versions": [
+        "simulated-notes-1.0",
+        "1.1",
+        "deterministic-simulator-1.0",
+        "4c-1.1",
+        "weighted-1.0",
+        "decision_tree-1.0",
+        "monte_carlo-1.1",
+        "bayesian-1.0",
+        "outcome-scores-1.0",
+        "identity-preprocessing-1.0",
+        "rolling-origin-1.0",
+        "business-fixtures-1.0",
+        "manual-fixture-rubric-1.0"
+      ],
+      "real_default_gate": "blocked",
+      "activation": {
+        "record_id": "4c759382-67d1-4c61-a10e-811c9fc08530",
+        "version": 1
+      },
+      "team_id": "f175e6b3-54a9-4fb0-876e-9f0426eb8543",
+      "team_limits": {
+        "duration_ms": 10000,
+        "token_units": 32768,
+        "cost_microusd": 40000,
+        "concurrency": 2
+      },
+      "producing_pin": {
+        "configuration": {
+          "record_id": "616f820c-096d-4aea-88d4-f43cfe29dce1",
+          "version": 1
+        },
+        "digest": "be63e8f8e3d3d1bd77f664f2653ef2400851877be7b7f1ee1f84345511673ac7",
+        "activation": {
+          "record_id": "4c759382-67d1-4c61-a10e-811c9fc08530",
+          "version": 1
+        },
+        "default_depth": "quick",
+        "limits": {
+          "duration_ms": 10000,
+          "token_units": 32768,
+          "cost_microusd": 40000,
+          "concurrency": 2
+        },
+        "prompt_version": "simulated-notes-1.0",
+        "registry_version": "1.1",
+        "model_reference": "deterministic-simulator-1.0"
+      },
+      "schedule": {
+        "definition": "One round: initial Risk without peers, scheduled preparation batches, Verifier/server checks, then Advisor. No automatic extra round. Standard and Deep demonstrate bounded orchestration and may repeat simulated conclusions; extra rounds do not add independent judgment.",
+        "phases": [
+          {
+            "round_number": 1,
+            "phase": "initial_risk",
+            "specialists": [
+              "risk_advocate"
+            ]
+          },
+          {
+            "round_number": 1,
+            "phase": "preparation",
+            "specialists": [
+              "business_analyst"
+            ]
+          },
+          {
+            "round_number": 1,
+            "phase": "verifier",
+            "specialists": [
+              "verifier"
+            ]
+          },
+          {
+            "round_number": 1,
+            "phase": "advisor",
+            "specialists": [
+              "advisor"
+            ]
+          }
+        ],
+        "maximum_attempts": 4,
+        "maximum_events": 14,
+        "maximum_simulated_units": 7424,
+        "maximum_simulated_cost_microusd": 7424,
+        "scheduled_timeout_ms": 4000,
+        "provider_time_estimate_ms": null,
+        "provider_cost_estimate_microusd": null,
+        "routing_explanation": [
+          "User selected quick with 1 actual rounds; ceiling 1.",
+          "Subject: Unknown business subject. Impact: unknown (Impact has not been assessed); reversibility: unknown; uncertainty: unknown.",
+          "Available selected context: 0 excerpts and 0 calculations. Gaps are not filled automatically.",
+          "Preferences: No preference supplied; emphasis: balanced. Constraints: Provider duration and cost are unknown.",
+          "High impact, hard-to-reverse choices or high uncertainty merit considering deeper review; this is a routing suggestion, never an automatic configuration change.",
+          "Standard unknowns and Deep retain preparation coverage. Quick or explicitly low-impact/reversible/low-uncertainty Standard starts with business trade-offs; selected evidence, calculations and review emphasis add relevant roles. Overrides are explicit in saved membership.",
+          "Optional applicability: domain SME unknown; adversarial unknown; geopolitical unknown. Software roles are not qualified professionals.",
+          "Provider time and cost estimates are unknown. Scheduled timeout allowances and simulated reservations are limits, not predictions. Queue delays may cause a truthful timeout."
+        ],
+        "omissions": [
+          "Evidence Librarian: omitted from this exact approved team; applicability/coverage must be reviewed by the user.",
+          "Quantitative Analyst: omitted from this exact approved team; applicability/coverage must be reviewed by the user.",
+          "Decision Planner: omitted from this exact approved team; applicability/coverage must be reviewed by the user.",
+          "Domain SME (simulated software): omitted from this exact approved team; applicability/coverage must be reviewed by the user.",
+          "Adversarial Reviewer: omitted from this exact approved team; applicability/coverage must be reviewed by the user.",
+          "Geopolitical Researcher/Analyst (supplied sources only): omitted from this exact approved team; applicability/coverage must be reviewed by the user."
+        ],
+        "suggested_depth": "standard"
+      },
+      "run_id": "393337e9-2202-4e95-9afd-e337c42b5c8c",
+      "run_status": "completed",
+      "completed_rounds": 1,
+      "run_producing_pin": {
+        "configuration": {
+          "record_id": "616f820c-096d-4aea-88d4-f43cfe29dce1",
+          "version": 1
+        },
+        "digest": "be63e8f8e3d3d1bd77f664f2653ef2400851877be7b7f1ee1f84345511673ac7",
+        "activation": {
+          "record_id": "4c759382-67d1-4c61-a10e-811c9fc08530",
+          "version": 1
+        },
+        "default_depth": "quick",
+        "limits": {
+          "duration_ms": 10000,
+          "token_units": 32768,
+          "cost_microusd": 40000,
+          "concurrency": 2
+        },
+        "prompt_version": "simulated-notes-1.0",
+        "registry_version": "1.1",
+        "model_reference": "deterministic-simulator-1.0"
+      },
+      "independent_expected": {
+        "rounds": 1,
+        "scheduled_timeout_ms": 4000,
+        "simulated_units": 7424
+      }
+    },
+    {
+      "configuration": {
+        "schema_version": "1.0",
+        "id": "9c756ee7-7078-4139-8774-f3491f87578f",
+        "tenant_id": "00000000-0000-0000-0000-000000000001",
+        "workspace_id": "00000000-0000-0000-0000-00000000000a",
+        "domain": "decision_outcome_history",
+        "title": "Frozen standard work limits",
+        "source": {
+          "reference": "synthetic:evaluation-fixture",
+          "kind": "synthetic",
+          "title": "Frozen standard work limits"
+        },
+        "access_class": "internal",
+        "allowed_roles": [
+          "viewer",
+          "analyst",
+          "steward",
+          "auditor"
+        ],
+        "lifecycle": "draft",
+        "authority": "unverified",
+        "owner_id": "00000000-0000-0000-0000-000000000065",
+        "owner_name": "Demo analyst",
+        "freshness": {
+          "created_at": "2026-11-13T12:00:00Z",
+          "effective_at": "2026-11-13T12:00:00Z",
+          "review_at": "2026-11-20T12:00:00Z",
+          "expires_at": "2036-11-10T12:00:00Z"
+        },
+        "evidence_strength": "illustrative",
+        "related_record_ids": [],
+        "version": 1,
+        "audit_event_ids": [
+          "fe5b1bde-bd13-42c8-86b2-38102e1a2d92"
+        ],
+        "consent": {
+          "purpose": "Fictional evaluation and demo release",
+          "basis": "synthetic_demo",
+          "external_processing_allowed": false,
+          "reference": "Explicit local fixture evaluation",
+          "recorded_at": "2026-11-13T12:00:00Z",
+          "actor_id": "00000000-0000-0000-0000-000000000065"
+        },
+        "retention_basis": "Process lifetime only; reset on API restart",
+        "approval": null,
+        "projection_version": "4c-1.0",
+        "case_id": "fd62681d-8243-4422-956c-bced75f946dd",
+        "case_version": 1,
+        "factual_support_eligible": false,
+        "reason": "Independent explicit fixture intent",
+        "digest": "58fd037155a910aea5957d141415d7972ca779f9b25dcf5ce9c261ae128b1ec4",
+        "references": [],
+        "data": {
+          "kind": "configuration",
+          "title": "Frozen standard work limits",
+          "default_depth": "standard",
+          "limits": {
+            "duration_ms": 10000,
+            "token_units": 32768,
+            "cost_microusd": 40000,
+            "concurrency": 2
+          },
+          "prompt_version": "simulated-notes-1.0",
+          "registry_version": "1.1",
+          "model_reference": "deterministic-simulator-1.0",
+          "engine_versions": [
+            "weighted-1.0",
+            "decision_tree-1.0",
+            "monte_carlo-1.1",
+            "bayesian-1.0",
+            "outcome-scores-1.0"
+          ],
+          "contract_version": "4c-1.1",
+          "mode": "local_demo"
+        }
+      },
+      "report": {
+        "record_id": "3cd19c26-3aa7-4e4a-bfc4-d5955b6eaa94",
+        "version": 1
+      },
+      "report_producing_versions": [
+        "simulated-notes-1.0",
+        "1.1",
+        "deterministic-simulator-1.0",
+        "4c-1.1",
+        "weighted-1.0",
+        "decision_tree-1.0",
+        "monte_carlo-1.1",
+        "bayesian-1.0",
+        "outcome-scores-1.0",
+        "identity-preprocessing-1.0",
+        "rolling-origin-1.0",
+        "business-fixtures-1.0",
+        "manual-fixture-rubric-1.0"
+      ],
+      "real_default_gate": "blocked",
+      "activation": {
+        "record_id": "7829d15f-25d4-40d4-ba18-ef3072cf2f15",
+        "version": 1
+      },
+      "team_id": "03965639-d5cb-454f-9e0c-826460accad0",
+      "team_limits": {
+        "duration_ms": 10000,
+        "token_units": 32768,
+        "cost_microusd": 40000,
+        "concurrency": 2
+      },
+      "producing_pin": {
+        "configuration": {
+          "record_id": "9c756ee7-7078-4139-8774-f3491f87578f",
+          "version": 1
+        },
+        "digest": "58fd037155a910aea5957d141415d7972ca779f9b25dcf5ce9c261ae128b1ec4",
+        "activation": {
+          "record_id": "7829d15f-25d4-40d4-ba18-ef3072cf2f15",
+          "version": 1
+        },
+        "default_depth": "standard",
+        "limits": {
+          "duration_ms": 10000,
+          "token_units": 32768,
+          "cost_microusd": 40000,
+          "concurrency": 2
+        },
+        "prompt_version": "simulated-notes-1.0",
+        "registry_version": "1.1",
+        "model_reference": "deterministic-simulator-1.0"
+      },
+      "schedule": {
+        "definition": "One round: initial Risk without peers, scheduled preparation batches, Verifier/server checks, then Advisor. No automatic extra round. Standard and Deep demonstrate bounded orchestration and may repeat simulated conclusions; extra rounds do not add independent judgment.",
+        "phases": [
+          {
+            "round_number": 1,
+            "phase": "initial_risk",
+            "specialists": [
+              "risk_advocate"
+            ]
+          },
+          {
+            "round_number": 1,
+            "phase": "preparation",
+            "specialists": [
+              "evidence_librarian",
+              "quantitative_analyst"
+            ]
+          },
+          {
+            "round_number": 1,
+            "phase": "preparation",
+            "specialists": [
+              "business_analyst",
+              "decision_planner"
+            ]
+          },
+          {
+            "round_number": 1,
+            "phase": "verifier",
+            "specialists": [
+              "verifier"
+            ]
+          },
+          {
+            "round_number": 1,
+            "phase": "advisor",
+            "specialists": [
+              "advisor"
+            ]
+          },
+          {
+            "round_number": 2,
+            "phase": "initial_risk",
+            "specialists": [
+              "risk_advocate"
+            ]
+          },
+          {
+            "round_number": 2,
+            "phase": "preparation",
+            "specialists": [
+              "evidence_librarian",
+              "quantitative_analyst"
+            ]
+          },
+          {
+            "round_number": 2,
+            "phase": "preparation",
+            "specialists": [
+              "business_analyst",
+              "decision_planner"
+            ]
+          },
+          {
+            "round_number": 2,
+            "phase": "verifier",
+            "specialists": [
+              "verifier"
+            ]
+          },
+          {
+            "round_number": 2,
+            "phase": "advisor",
+            "specialists": [
+              "advisor"
+            ]
+          }
+        ],
+        "maximum_attempts": 14,
+        "maximum_events": 38,
+        "maximum_simulated_units": 19456,
+        "maximum_simulated_cost_microusd": 19456,
+        "scheduled_timeout_ms": 10000,
+        "provider_time_estimate_ms": null,
+        "provider_cost_estimate_microusd": null,
+        "routing_explanation": [
+          "User selected standard with 2 actual rounds; ceiling 2.",
+          "Subject: Unknown business subject. Impact: unknown (Impact has not been assessed); reversibility: unknown; uncertainty: unknown.",
+          "Available selected context: 0 excerpts and 0 calculations. Gaps are not filled automatically.",
+          "Preferences: No preference supplied; emphasis: balanced. Constraints: Provider duration and cost are unknown.",
+          "High impact, hard-to-reverse choices or high uncertainty merit considering deeper review; this is a routing suggestion, never an automatic configuration change.",
+          "Standard unknowns and Deep retain preparation coverage. Quick or explicitly low-impact/reversible/low-uncertainty Standard starts with business trade-offs; selected evidence, calculations and review emphasis add relevant roles. Overrides are explicit in saved membership.",
+          "Optional applicability: domain SME unknown; adversarial unknown; geopolitical unknown. Software roles are not qualified professionals.",
+          "Provider time and cost estimates are unknown. Scheduled timeout allowances and simulated reservations are limits, not predictions. Queue delays may cause a truthful timeout."
+        ],
+        "omissions": [
+          "Domain SME (simulated software): omitted from this exact approved team; applicability/coverage must be reviewed by the user.",
+          "Adversarial Reviewer: omitted from this exact approved team; applicability/coverage must be reviewed by the user.",
+          "Geopolitical Researcher/Analyst (supplied sources only): omitted from this exact approved team; applicability/coverage must be reviewed by the user."
+        ],
+        "suggested_depth": "standard"
+      },
+      "run_id": "24f2b355-9ca8-43f8-aca5-9a4e5b502d61",
+      "run_status": "completed",
+      "completed_rounds": 2,
+      "run_producing_pin": {
+        "configuration": {
+          "record_id": "9c756ee7-7078-4139-8774-f3491f87578f",
+          "version": 1
+        },
+        "digest": "58fd037155a910aea5957d141415d7972ca779f9b25dcf5ce9c261ae128b1ec4",
+        "activation": {
+          "record_id": "7829d15f-25d4-40d4-ba18-ef3072cf2f15",
+          "version": 1
+        },
+        "default_depth": "standard",
+        "limits": {
+          "duration_ms": 10000,
+          "token_units": 32768,
+          "cost_microusd": 40000,
+          "concurrency": 2
+        },
+        "prompt_version": "simulated-notes-1.0",
+        "registry_version": "1.1",
+        "model_reference": "deterministic-simulator-1.0"
+      },
+      "independent_expected": {
+        "rounds": 2,
+        "scheduled_timeout_ms": 10000,
+        "simulated_units": 19456
+      }
+    },
+    {
+      "configuration": {
+        "schema_version": "1.0",
+        "id": "953d30ba-ffb0-4920-9589-060e09578523",
+        "tenant_id": "00000000-0000-0000-0000-000000000001",
+        "workspace_id": "00000000-0000-0000-0000-00000000000a",
+        "domain": "decision_outcome_history",
+        "title": "Frozen deep work limits",
+        "source": {
+          "reference": "synthetic:evaluation-fixture",
+          "kind": "synthetic",
+          "title": "Frozen deep work limits"
+        },
+        "access_class": "internal",
+        "allowed_roles": [
+          "viewer",
+          "analyst",
+          "steward",
+          "auditor"
+        ],
+        "lifecycle": "draft",
+        "authority": "unverified",
+        "owner_id": "00000000-0000-0000-0000-000000000065",
+        "owner_name": "Demo analyst",
+        "freshness": {
+          "created_at": "2026-11-13T12:00:00Z",
+          "effective_at": "2026-11-13T12:00:00Z",
+          "review_at": "2026-11-20T12:00:00Z",
+          "expires_at": "2036-11-10T12:00:00Z"
+        },
+        "evidence_strength": "illustrative",
+        "related_record_ids": [],
+        "version": 1,
+        "audit_event_ids": [
+          "865035d3-46d1-4118-b353-726011b10bad"
+        ],
+        "consent": {
+          "purpose": "Fictional evaluation and demo release",
+          "basis": "synthetic_demo",
+          "external_processing_allowed": false,
+          "reference": "Explicit local fixture evaluation",
+          "recorded_at": "2026-11-13T12:00:00Z",
+          "actor_id": "00000000-0000-0000-0000-000000000065"
+        },
+        "retention_basis": "Process lifetime only; reset on API restart",
+        "approval": null,
+        "projection_version": "4c-1.0",
+        "case_id": "fd62681d-8243-4422-956c-bced75f946dd",
+        "case_version": 1,
+        "factual_support_eligible": false,
+        "reason": "Independent explicit fixture intent",
+        "digest": "0f23af0b2b024a3124716c6317bf2556517a24f7c4a78139b70106c54d433e6b",
+        "references": [],
+        "data": {
+          "kind": "configuration",
+          "title": "Frozen deep work limits",
+          "default_depth": "deep",
+          "limits": {
+            "duration_ms": 15000,
+            "token_units": 32768,
+            "cost_microusd": 40000,
+            "concurrency": 2
+          },
+          "prompt_version": "simulated-notes-1.0",
+          "registry_version": "1.1",
+          "model_reference": "deterministic-simulator-1.0",
+          "engine_versions": [
+            "weighted-1.0",
+            "decision_tree-1.0",
+            "monte_carlo-1.1",
+            "bayesian-1.0",
+            "outcome-scores-1.0"
+          ],
+          "contract_version": "4c-1.1",
+          "mode": "local_demo"
+        }
+      },
+      "report": {
+        "record_id": "076600a8-c7e2-43b4-a329-5f6c3e4cecae",
+        "version": 1
+      },
+      "report_producing_versions": [
+        "simulated-notes-1.0",
+        "1.1",
+        "deterministic-simulator-1.0",
+        "4c-1.1",
+        "weighted-1.0",
+        "decision_tree-1.0",
+        "monte_carlo-1.1",
+        "bayesian-1.0",
+        "outcome-scores-1.0",
+        "identity-preprocessing-1.0",
+        "rolling-origin-1.0",
+        "business-fixtures-1.0",
+        "manual-fixture-rubric-1.0"
+      ],
+      "real_default_gate": "blocked",
+      "activation": {
+        "record_id": "05ac8390-233e-40df-b118-c3d9b98aaa7a",
+        "version": 1
+      },
+      "team_id": "13d2e4b0-bf48-4a56-b25d-f6bccb5ed3b1",
+      "team_limits": {
+        "duration_ms": 15000,
+        "token_units": 32768,
+        "cost_microusd": 40000,
+        "concurrency": 2
+      },
+      "producing_pin": {
+        "configuration": {
+          "record_id": "953d30ba-ffb0-4920-9589-060e09578523",
+          "version": 1
+        },
+        "digest": "0f23af0b2b024a3124716c6317bf2556517a24f7c4a78139b70106c54d433e6b",
+        "activation": {
+          "record_id": "05ac8390-233e-40df-b118-c3d9b98aaa7a",
+          "version": 1
+        },
+        "default_depth": "deep",
+        "limits": {
+          "duration_ms": 15000,
+          "token_units": 32768,
+          "cost_microusd": 40000,
+          "concurrency": 2
+        },
+        "prompt_version": "simulated-notes-1.0",
+        "registry_version": "1.1",
+        "model_reference": "deterministic-simulator-1.0"
+      },
+      "schedule": {
+        "definition": "One round: initial Risk without peers, scheduled preparation batches, Verifier/server checks, then Advisor. No automatic extra round. Standard and Deep demonstrate bounded orchestration and may repeat simulated conclusions; extra rounds do not add independent judgment.",
+        "phases": [
+          {
+            "round_number": 1,
+            "phase": "initial_risk",
+            "specialists": [
+              "risk_advocate"
+            ]
+          },
+          {
+            "round_number": 1,
+            "phase": "preparation",
+            "specialists": [
+              "evidence_librarian",
+              "quantitative_analyst"
+            ]
+          },
+          {
+            "round_number": 1,
+            "phase": "preparation",
+            "specialists": [
+              "business_analyst",
+              "decision_planner"
+            ]
+          },
+          {
+            "round_number": 1,
+            "phase": "verifier",
+            "specialists": [
+              "verifier"
+            ]
+          },
+          {
+            "round_number": 1,
+            "phase": "advisor",
+            "specialists": [
+              "advisor"
+            ]
+          },
+          {
+            "round_number": 2,
+            "phase": "initial_risk",
+            "specialists": [
+              "risk_advocate"
+            ]
+          },
+          {
+            "round_number": 2,
+            "phase": "preparation",
+            "specialists": [
+              "evidence_librarian",
+              "quantitative_analyst"
+            ]
+          },
+          {
+            "round_number": 2,
+            "phase": "preparation",
+            "specialists": [
+              "business_analyst",
+              "decision_planner"
+            ]
+          },
+          {
+            "round_number": 2,
+            "phase": "verifier",
+            "specialists": [
+              "verifier"
+            ]
+          },
+          {
+            "round_number": 2,
+            "phase": "advisor",
+            "specialists": [
+              "advisor"
+            ]
+          },
+          {
+            "round_number": 3,
+            "phase": "initial_risk",
+            "specialists": [
+              "risk_advocate"
+            ]
+          },
+          {
+            "round_number": 3,
+            "phase": "preparation",
+            "specialists": [
+              "evidence_librarian",
+              "quantitative_analyst"
+            ]
+          },
+          {
+            "round_number": 3,
+            "phase": "preparation",
+            "specialists": [
+              "business_analyst",
+              "decision_planner"
+            ]
+          },
+          {
+            "round_number": 3,
+            "phase": "verifier",
+            "specialists": [
+              "verifier"
+            ]
+          },
+          {
+            "round_number": 3,
+            "phase": "advisor",
+            "specialists": [
+              "advisor"
+            ]
+          }
+        ],
+        "maximum_attempts": 21,
+        "maximum_events": 56,
+        "maximum_simulated_units": 29184,
+        "maximum_simulated_cost_microusd": 29184,
+        "scheduled_timeout_ms": 15000,
+        "provider_time_estimate_ms": null,
+        "provider_cost_estimate_microusd": null,
+        "routing_explanation": [
+          "User selected deep with 3 actual rounds; ceiling 3.",
+          "Subject: Unknown business subject. Impact: unknown (Impact has not been assessed); reversibility: unknown; uncertainty: unknown.",
+          "Available selected context: 0 excerpts and 0 calculations. Gaps are not filled automatically.",
+          "Preferences: No preference supplied; emphasis: balanced. Constraints: Provider duration and cost are unknown.",
+          "High impact, hard-to-reverse choices or high uncertainty merit considering deeper review; this is a routing suggestion, never an automatic configuration change.",
+          "Standard unknowns and Deep retain preparation coverage. Quick or explicitly low-impact/reversible/low-uncertainty Standard starts with business trade-offs; selected evidence, calculations and review emphasis add relevant roles. Overrides are explicit in saved membership.",
+          "Optional applicability: domain SME unknown; adversarial unknown; geopolitical unknown. Software roles are not qualified professionals.",
+          "Provider time and cost estimates are unknown. Scheduled timeout allowances and simulated reservations are limits, not predictions. Queue delays may cause a truthful timeout."
+        ],
+        "omissions": [
+          "Domain SME (simulated software): omitted from this exact approved team; applicability/coverage must be reviewed by the user.",
+          "Adversarial Reviewer: omitted from this exact approved team; applicability/coverage must be reviewed by the user.",
+          "Geopolitical Researcher/Analyst (supplied sources only): omitted from this exact approved team; applicability/coverage must be reviewed by the user."
+        ],
+        "suggested_depth": "standard"
+      },
+      "run_id": "631da706-7389-46f3-8cfd-e8e571228f7d",
+      "run_status": "completed",
+      "completed_rounds": 3,
+      "run_producing_pin": {
+        "configuration": {
+          "record_id": "953d30ba-ffb0-4920-9589-060e09578523",
+          "version": 1
+        },
+        "digest": "0f23af0b2b024a3124716c6317bf2556517a24f7c4a78139b70106c54d433e6b",
+        "activation": {
+          "record_id": "05ac8390-233e-40df-b118-c3d9b98aaa7a",
+          "version": 1
+        },
+        "default_depth": "deep",
+        "limits": {
+          "duration_ms": 15000,
+          "token_units": 32768,
+          "cost_microusd": 40000,
+          "concurrency": 2
+        },
+        "prompt_version": "simulated-notes-1.0",
+        "registry_version": "1.1",
+        "model_reference": "deterministic-simulator-1.0"
+      },
+      "independent_expected": {
+        "rounds": 3,
+        "scheduled_timeout_ms": 15000,
+        "simulated_units": 29184
+      }
+    }
+  ],
+  "implicit_deep_rejection": {
+    "status": 422,
+    "detail": "Configuration is infeasible under its explicit run limits: Infeasible schedule: needs 29184 simulated units, 29184 simulated micro USD and 15000 ms of scheduled timeout allowances. Explicitly amend limits, roles or rounds; coverage was not reduced.",
+    "records_keys_pointer_unchanged": true
+  },
+  "corrected_same_key_status": 201,
+  "unchanged_historical_configurations": true,
+  "result": "PASS: all admitted default tiers execute exact pinned limits/rounds, implicit growth rejected atomically, corrected retry succeeds and previous configurations remain unchanged."
+}

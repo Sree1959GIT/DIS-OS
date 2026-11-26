@@ -1,0 +1,12 @@
+{
+  "baseline": "7123d07035354a2a70c647a48bc1003982a0e17b",
+  "provenance": "Fresh fictional TestClient API probe during Stage4C closure before correction",
+  "config_save": 201,
+  "fixture_report": 201,
+  "activation": 201,
+  "default_depth": "deep",
+  "future_proposal_status": 422,
+  "detail": "Infeasible schedule: needs 29184 simulated units, 29184 simulated micro USD and 15000 ms of scheduled timeout allowances. Explicitly amend limits, roles or rounds; coverage was not reduced.",
+  "original_limit_ms": 10000,
+  "interpretation": "Admitted active config could not produce its default schedule; confirmed compatibility defect."
+}

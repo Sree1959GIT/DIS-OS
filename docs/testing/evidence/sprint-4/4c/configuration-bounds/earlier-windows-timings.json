@@ -1,0 +1,188 @@
+[
+  {
+    "api": "goto",
+    "duration_ms": 1004.3,
+    "error": null,
+    "expression": ""
+  },
+  {
+    "api": "click",
+    "duration_ms": 556.2,
+    "error": null,
+    "expression": ""
+  },
+  {
+    "api": "expect",
+    "duration_ms": 698.2,
+    "error": null,
+    "expression": "to.be.visible"
+  },
+  {
+    "api": "expect",
+    "duration_ms": 660.2,
+    "error": null,
+    "expression": "to.be.focused"
+  },
+  {
+    "api": "reload",
+    "duration_ms": 1188.6,
+    "error": null,
+    "expression": ""
+  },
+  {
+    "api": "expect",
+    "duration_ms": 2777.8,
+    "error": null,
+    "expression": "to.be.visible"
+  },
+  {
+    "api": "selectOption",
+    "duration_ms": 900.6,
+    "error": null,
+    "expression": ""
+  },
+  {
+    "api": "expect",
+    "duration_ms": 1847.2,
+    "error": null,
+    "expression": "to.be.visible"
+  },
+  {
+    "api": "expect",
+    "duration_ms": 766.8,
+    "error": null,
+    "expression": "to.have.count"
+  },
+  {
+    "api": "evaluateExpression",
+    "duration_ms": 8470.7,
+    "error": null,
+    "expression": "({\n  context,\n  options\n}) => {\n  return window.axe.runPartial(context, options);\n}"
+  },
+  {
+    "api": "newPage",
+    "duration_ms": 2995.3,
+    "error": null,
+    "expression": ""
+  },
+  {
+    "api": "evaluateExpression",
+    "duration_ms": 473.5,
+    "error": null,
+    "expression": "(function axeFunction(window) {\n  var global = window;\n  var document = window.document;\n  'use stri"
+  },
+  {
+    "api": "evaluateExpression",
+    "duration_ms": 5400.1,
+    "error": null,
+    "expression": "({\n  options\n}) => {\n  return window.axe.finishRun(JSON.parse(window.partialResults), options);\n}"
+  },
+  {
+    "api": "pw:api",
+    "duration_ms": 772.0,
+    "error": null,
+    "expression": ""
+  },
+  {
+    "api": "fixture",
+    "duration_ms": 2169.2,
+    "error": null,
+    "expression": ""
+  },
+  {
+    "api": "hook",
+    "duration_ms": 2206.0,
+    "error": null,
+    "expression": ""
+  },
+  {
+    "api": "fixture",
+    "duration_ms": 8291.7,
+    "error": null,
+    "expression": ""
+  },
+  {
+    "api": "hook",
+    "duration_ms": 8297.0,
+    "error": null,
+    "expression": ""
+  },
+  {
+    "api": "goto",
+    "duration_ms": 960.3,
+    "error": null,
+    "expression": ""
+  },
+  {
+    "api": "click",
+    "duration_ms": 528.7,
+    "error": null,
+    "expression": ""
+  },
+  {
+    "api": "expect",
+    "duration_ms": 657.1,
+    "error": null,
+    "expression": "to.be.visible"
+  },
+  {
+    "api": "expect",
+    "duration_ms": 642.7,
+    "error": null,
+    "expression": "to.be.focused"
+  },
+  {
+    "api": "reload",
+    "duration_ms": 1175.2,
+    "error": null,
+    "expression": ""
+  },
+  {
+    "api": "expect",
+    "duration_ms": 1615.4,
+    "error": null,
+    "expression": "to.be.visible"
+  },
+  {
+    "api": "selectOption",
+    "duration_ms": 886.8,
+    "error": null,
+    "expression": ""
+  },
+  {
+    "api": "expect",
+    "duration_ms": 1778.3,
+    "error": null,
+    "expression": "to.be.visible"
+  },
+  {
+    "api": "expect",
+    "duration_ms": 738.6,
+    "error": null,
+    "expression": "to.have.count"
+  },
+  {
+    "api": "evaluateExpression",
+    "duration_ms": 4538.7,
+    "error": null,
+    "expression": "({\n  context,\n  options\n}) => {\n  return window.axe.runPartial(context, options);\n}"
+  },
+  {
+    "api": "newPage",
+    "duration_ms": 2994.5,
+    "error": null,
+    "expression": ""
+  },
+  {
+    "api": "evaluateExpression",
+    "duration_ms": 468.7,
+    "error": null,
+    "expression": "(function axeFunction(window) {\n  var global = window;\n  var document = window.document;\n  'use stri"
+  },
+  {
+    "api": "evaluateExpression",
+    "duration_ms": 967.5,
+    "error": null,
+    "expression": "({\n  options\n}) => {\n  return window.axe.finishRun(JSON.parse(window.partialResults), options);\n}"
+  }
+]

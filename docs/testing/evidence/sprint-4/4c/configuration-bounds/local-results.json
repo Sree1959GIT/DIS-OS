@@ -1,0 +1,243 @@
+{
+  "date": "2026-11-26",
+  "baseline": "7123d07035354a2a70c647a48bc1003982a0e17b",
+  "tested_state": "Baseline plus explicit configuration-limits correction included in the closing commit",
+  "configuration_contract": "4c-1.1",
+  "full_gate_exit_code": 0,
+  "full_gate_message": "PASS: all required DIS-OS gates completed.",
+  "backend_tests": 354,
+  "frontend_unit_tests": 68,
+  "contract_drift_negative_tests": 1,
+  "browser_tests": 100,
+  "new_stage4c_backend_tests": 42,
+  "new_stage4c_frontend_tests": 9,
+  "new_stage4c_browser_tests": 10,
+  "skipped_required_gates": 0,
+  "hash_basis": "raw_sha256/raw_bytes identify the archived Windows working files before Git text normalization; repository_sha256/repository_bytes identify the staged/committed Git blobs. before.json is a readable summary of the observed original API probe. Existing project text normalization is unchanged.",
+  "artifacts": [
+    {
+      "file": "4c-deep-explicit-limit-desktop.png",
+      "raw_sha256": "df612f779003c346fd9f4b44164f0081bb6c30674c94a19b2caf492787bec0ab",
+      "raw_bytes": 33732,
+      "repository_sha256": "df612f779003c346fd9f4b44164f0081bb6c30674c94a19b2caf492787bec0ab",
+      "repository_bytes": 33732
+    },
+    {
+      "file": "4c-deep-explicit-limit-mobile.png",
+      "raw_sha256": "22b87bf244cdd67d32d2f593b922c4f7c50e2cfc495e3cdd65c10f894aad74ef",
+      "raw_bytes": 158675,
+      "repository_sha256": "22b87bf244cdd67d32d2f593b922c4f7c50e2cfc495e3cdd65c10f894aad74ef",
+      "repository_bytes": 158675
+    },
+    {
+      "file": "4c-deep-native-200-desktop.json",
+      "raw_sha256": "9117d230043cea4973808bff4c34147ed364e30c28c972ee148e263a8d5f05e0",
+      "raw_bytes": 199,
+      "repository_sha256": "9117d230043cea4973808bff4c34147ed364e30c28c972ee148e263a8d5f05e0",
+      "repository_bytes": 199
+    },
+    {
+      "file": "4c-deep-native-200-desktop.png",
+      "raw_sha256": "1a495a50f81e0ca6c186aac15fd48259bd3fbba8413439c21a6a2ec9e476681e",
+      "raw_bytes": 63585,
+      "repository_sha256": "1a495a50f81e0ca6c186aac15fd48259bd3fbba8413439c21a6a2ec9e476681e",
+      "repository_bytes": 63585
+    },
+    {
+      "file": "4c-deep-native-200-mobile.json",
+      "raw_sha256": "9117d230043cea4973808bff4c34147ed364e30c28c972ee148e263a8d5f05e0",
+      "raw_bytes": 199,
+      "repository_sha256": "9117d230043cea4973808bff4c34147ed364e30c28c972ee148e263a8d5f05e0",
+      "repository_bytes": 199
+    },
+    {
+      "file": "4c-deep-native-200-mobile.png",
+      "raw_sha256": "1a495a50f81e0ca6c186aac15fd48259bd3fbba8413439c21a6a2ec9e476681e",
+      "raw_bytes": 63585,
+      "repository_sha256": "1a495a50f81e0ca6c186aac15fd48259bd3fbba8413439c21a6a2ec9e476681e",
+      "repository_bytes": 63585
+    },
+    {
+      "file": "4c-denied-late-response-desktop.png",
+      "raw_sha256": "56f67b492528c247193308050627770c20b22b75b646e7cc717c172b4f2a4bf5",
+      "raw_bytes": 48088,
+      "repository_sha256": "56f67b492528c247193308050627770c20b22b75b646e7cc717c172b4f2a4bf5",
+      "repository_bytes": 48088
+    },
+    {
+      "file": "4c-denied-late-response-mobile.png",
+      "raw_sha256": "3d1b3627db0874c0e107ea393d396018e3e9b255b49771e8c285bd96c947a607",
+      "raw_bytes": 154161,
+      "repository_sha256": "3d1b3627db0874c0e107ea393d396018e3e9b255b49771e8c285bd96c947a607",
+      "repository_bytes": 154161
+    },
+    {
+      "file": "4c-native-200-desktop.json",
+      "raw_sha256": "d24931b7f098910191173f2e457c6c1eb9ce3ea46553a4be42f04428cfa197bc",
+      "raw_bytes": 187,
+      "repository_sha256": "d24931b7f098910191173f2e457c6c1eb9ce3ea46553a4be42f04428cfa197bc",
+      "repository_bytes": 187
+    },
+    {
+      "file": "4c-native-200-desktop.png",
+      "raw_sha256": "a133706eec51be01c0c5b0cda887f40aa418ed371670ecc78db9ae2e518464be",
+      "raw_bytes": 154853,
+      "repository_sha256": "a133706eec51be01c0c5b0cda887f40aa418ed371670ecc78db9ae2e518464be",
+      "repository_bytes": 154853
+    },
+    {
+      "file": "4c-native-200-mobile.json",
+      "raw_sha256": "d24931b7f098910191173f2e457c6c1eb9ce3ea46553a4be42f04428cfa197bc",
+      "raw_bytes": 187,
+      "repository_sha256": "d24931b7f098910191173f2e457c6c1eb9ce3ea46553a4be42f04428cfa197bc",
+      "repository_bytes": 187
+    },
+    {
+      "file": "4c-native-200-mobile.png",
+      "raw_sha256": "0e4201cf49c8887397dd907976fc570553b1e114ee61a9c677cff834fe5f6cb4",
+      "raw_bytes": 154506,
+      "repository_sha256": "0e4201cf49c8887397dd907976fc570553b1e114ee61a9c677cff834fe5f6cb4",
+      "repository_bytes": 154506
+    },
+    {
+      "file": "4c-report-320-desktop.png",
+      "raw_sha256": "593b6a9290bd35e7813a5e760e729ad818e93ff2c21e956f3fdc57f379f7bb38",
+      "raw_bytes": 42596,
+      "repository_sha256": "593b6a9290bd35e7813a5e760e729ad818e93ff2c21e956f3fdc57f379f7bb38",
+      "repository_bytes": 42596
+    },
+    {
+      "file": "4c-report-320-mobile.png",
+      "raw_sha256": "0202ba840b1fa3a95ebc218415909876873ed03400618dee3dd67f7e614cbbd4",
+      "raw_bytes": 280006,
+      "repository_sha256": "0202ba840b1fa3a95ebc218415909876873ed03400618dee3dd67f7e614cbbd4",
+      "repository_bytes": 280006
+    },
+    {
+      "file": "4c-report-desktop.png",
+      "raw_sha256": "fa7ae89038ee450289fca10ddf014b3d605e9bb7f01ba7acd8a26301a5fab2f5",
+      "raw_bytes": 43474,
+      "repository_sha256": "fa7ae89038ee450289fca10ddf014b3d605e9bb7f01ba7acd8a26301a5fab2f5",
+      "repository_bytes": 43474
+    },
+    {
+      "file": "4c-report-mobile.png",
+      "raw_sha256": "823bb7d8a562077f72e5f4f67dac4de0e2cd462736d73a2f3a8dec4a9818ce3a",
+      "raw_bytes": 146779,
+      "repository_sha256": "823bb7d8a562077f72e5f4f67dac4de0e2cd462736d73a2f3a8dec4a9818ce3a",
+      "repository_bytes": 146779
+    },
+    {
+      "file": "4c-retained422-desktop.png",
+      "raw_sha256": "95dff3191d5f4532ab06185ba98098a7683fcbbff123607284b848540a5b761c",
+      "raw_bytes": 51971,
+      "repository_sha256": "95dff3191d5f4532ab06185ba98098a7683fcbbff123607284b848540a5b761c",
+      "repository_bytes": 51971
+    },
+    {
+      "file": "4c-retained422-mobile.png",
+      "raw_sha256": "2a1b44360026d35211bc6acfec4edfa4fa6c8bd27b9ddb510925569af4fc075a",
+      "raw_bytes": 181170,
+      "repository_sha256": "2a1b44360026d35211bc6acfec4edfa4fa6c8bd27b9ddb510925569af4fc075a",
+      "repository_bytes": 181170
+    },
+    {
+      "file": "4c-unblinded-desktop.png",
+      "raw_sha256": "c4f8d1c9362ed313bf1cf4dde50020194549aed4594e394d1de0e70d27e41ac0",
+      "raw_bytes": 77053,
+      "repository_sha256": "c4f8d1c9362ed313bf1cf4dde50020194549aed4594e394d1de0e70d27e41ac0",
+      "repository_bytes": 77053
+    },
+    {
+      "file": "4c-unblinded-mobile.png",
+      "raw_sha256": "af1729ac34695052783773a435d54f7a4b83561f87e5a57588b368001190ef6a",
+      "raw_bytes": 262592,
+      "repository_sha256": "af1729ac34695052783773a435d54f7a4b83561f87e5a57588b368001190ef6a",
+      "repository_bytes": 262592
+    },
+    {
+      "file": "4c-viewer-release-desktop.png",
+      "raw_sha256": "02df0f26365223607210e53cac4b73430df65fa37eb22516dec87ef6cbf2c97a",
+      "raw_bytes": 92089,
+      "repository_sha256": "02df0f26365223607210e53cac4b73430df65fa37eb22516dec87ef6cbf2c97a",
+      "repository_bytes": 92089
+    },
+    {
+      "file": "4c-viewer-release-mobile.png",
+      "raw_sha256": "04c94a9efd6eb5da50753702943b3b750c569ec362a304d8c82bb1fbf7323c6d",
+      "raw_bytes": 198591,
+      "repository_sha256": "04c94a9efd6eb5da50753702943b3b750c569ec362a304d8c82bb1fbf7323c6d",
+      "repository_bytes": 198591
+    },
+    {
+      "file": "after.json",
+      "raw_sha256": "bf63fbd08cfc40b15d26f42691b548acbeb0be633778e03563f5545f06a32569",
+      "raw_bytes": 30235,
+      "repository_sha256": "db451c38713353ce4fd7ed5c8a3b878711bc7a4c89e7017645f77ef4d8f34361",
+      "repository_bytes": 29445
+    },
+    {
+      "file": "before.json",
+      "raw_sha256": "35c72c59846b329fa1ecb662794e82c0063b14d19a20b204f709de8c7f2151a8",
+      "raw_bytes": 639,
+      "repository_sha256": "35c72c59846b329fa1ecb662794e82c0063b14d19a20b204f709de8c7f2151a8",
+      "repository_bytes": 639
+    },
+    {
+      "file": "earlier-ci.json",
+      "raw_sha256": "cb654e0385ed66606f68dc9fac489ade259978971e7aba644e96b18e897b7377",
+      "raw_bytes": 907,
+      "repository_sha256": "52ea383ec0d9091b1c869e29e5ad2caf06c4be7b20e05a27756db7f1a6d8ca19",
+      "repository_bytes": 893
+    },
+    {
+      "file": "earlier-windows-diagnosis.json",
+      "raw_sha256": "8ada9cff8db4ace93a14be561b458f0bf13baf02f89646abc0617f5ac50d3bbc",
+      "raw_bytes": 903,
+      "repository_sha256": "4ce038f6714168ab214793f97c747687b8dd1ce615dcf565d1228856430aae9e",
+      "repository_bytes": 891
+    },
+    {
+      "file": "earlier-windows-error-context.md",
+      "raw_sha256": "28ddcdd7e4d93dc6850a02e7a8216038312b19d1de71cfb04059bdcaf0624060",
+      "raw_bytes": 17513,
+      "repository_sha256": "28ddcdd7e4d93dc6850a02e7a8216038312b19d1de71cfb04059bdcaf0624060",
+      "repository_bytes": 17513
+    },
+    {
+      "file": "earlier-windows-timings.json",
+      "raw_sha256": "2ff7d9ce0a2408b27893bdba9da23eb1cc68ecc1103dcfbd738706c6097119a9",
+      "raw_bytes": 3975,
+      "repository_sha256": "3b962135e739e3f28896fd634e9dd520fb886630e69a81bfc2b5bc245470a6aa",
+      "repository_bytes": 3787
+    },
+    {
+      "file": "earlier-windows-trace.zip",
+      "raw_sha256": "aedb573b42f106200e528935957942cb1e0c35177650899ab4ce3e13270fba14",
+      "raw_bytes": 2015816,
+      "repository_sha256": "aedb573b42f106200e528935957942cb1e0c35177650899ab4ce3e13270fba14",
+      "repository_bytes": 2015816
+    },
+    {
+      "file": "environment.json",
+      "raw_sha256": "e6c3f59a4e85d21d3b150befd6104cec3779c7f56f7a64d3f6be10ff7f09c86d",
+      "raw_bytes": 584,
+      "repository_sha256": "e6c3f59a4e85d21d3b150befd6104cec3779c7f56f7a64d3f6be10ff7f09c86d",
+      "repository_bytes": 584
+    },
+    {
+      "file": "full-gates.txt",
+      "raw_sha256": "569934840c075ee79b4977a045cb15ada64472af33663fd7a98a0628f1ba3dfa",
+      "raw_bytes": 19110,
+      "repository_sha256": "4f46dce781b0ed0ce24be3c377914fa138232dda071d05daaf6f598697b82979",
+      "repository_bytes": 18898
+    },
+    {
+      "file": "probe.py",
+      "raw_sha256": "afa6e11e02ed950ab21a52944e6fe0898cfdee4f40b0600979662600e19283cd",
+      "raw_bytes": 3986,
+      "repository_sha256": "ba1d58b1dd7b80fecc8045dc5d366be50ec939b0e52f4420c7de0546857fbec6",
+      "repository_bytes": 3985
+    }
+  ]
+}

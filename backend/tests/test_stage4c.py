@@ -909,3 +909,77 @@ def test_saved_team_cannot_start_from_revoked_or_stale_producing_report(
     )
     assert r.status_code == (404 if cause == "revoked" else 422)
     assert c.get(base + "/council/runs", headers=headers()).json() == []
+
+
+@pytest.mark.parametrize(
+    "depth,duration,rounds", [("quick", 10000, 1), ("standard", 10000, 2), ("deep", 15000, 3)]
+)
+def test_every_admitted_configuration_default_has_feasible_pinned_work_limits(
+    evaluation: Evaluation, depth: str, duration: int, rounds: int
+) -> None:
+    c, store, services, clock = evaluation
+    path = create_case(c)
+    dataset, rubric, split, _, _ = artifacts(c, path)
+    limits = {
+        "duration_ms": duration,
+        "token_units": 32768,
+        "cost_microusd": 40000,
+        "concurrency": 2,
+    }
+    config = post(
+        c,
+        path + "/configurations",
+        {"title": "Explicit " + depth + " limits", "default_depth": depth, "limits": limits},
+    )
+    report = post(
+        c,
+        path + "/reports",
+        {
+            "dataset": ref(dataset),
+            "rubric": ref(rubric),
+            "split": ref(split),
+            "configuration": ref(config),
+        },
+    )
+    release(c, path, config, report)
+    case_id = UUID(path.removesuffix("/evaluations").split("/")[-1])
+    team = propose(c, case_id)
+    assert team["adaptive"]["depth"] == depth and team["adaptive"]["rounds"] == rounds
+    assert (
+        team["limits"]
+        == team["adaptive"]["limits"]
+        == team["producing_configuration"]["limits"]
+        == limits
+    )
+    assert team["schedule"]["scheduled_timeout_ms"] <= duration
+    run = finished(c, case_id, start(c, case_id, team)["run"]["id"])
+    assert run["run"]["status"] == "completed" and len(run["run"]["round_results"]) == rounds
+    assert run["run"]["team"]["producing_configuration"]["limits"] == limits
+    assert (
+        c.get(path + "/records/" + config["summary"]["id"], headers=headers()).json()["record"]
+        == config["record"]
+    )
+
+
+def test_infeasible_deep_configuration_rejects_before_write_and_corrected_key_is_usable(
+    evaluation: Evaluation,
+) -> None:
+    c, store, services, clock = evaluation
+    path = create_case(c)
+    request = body(title="Deep explicit bounds", default_depth="deep")
+    before = (dict(store._records), dict(store._keys), dict(store._active))
+    r = c.post(path + "/configurations", headers=headers(), json=request)
+    assert r.status_code == 422 and "15000" in r.text and "infeasible" in r.text.lower()
+    assert (store._records, store._keys, store._active) == before
+    request["limits"] = {
+        "duration_ms": 15000,
+        "token_units": 32768,
+        "cost_microusd": 40000,
+        "concurrency": 2,
+    }
+    corrected = c.post(path + "/configurations", headers=headers(), json=request)
+    assert (
+        corrected.status_code == 201
+        and corrected.json()["record"]["data"]["limits"] == request["limits"]
+    )
+    assert corrected.json()["record"]["data"]["contract_version"] == "4c-1.1"

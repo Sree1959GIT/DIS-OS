@@ -23,6 +23,7 @@ from dis_os.contracts import (
     Role,
     Source,
 )
+from dis_os.council_contracts import AdaptiveReview, CouncilSnapshot
 from dis_os.decision_contracts import ForecastRecord
 from dis_os.evaluation_comparator import ComparatorContext, FixtureComparator
 from dis_os.evaluation_contracts import (
@@ -62,7 +63,9 @@ from dis_os.evaluation_contracts import (
 from dis_os.evaluation_math import cohort_scores, golden_checks, rolling_backtest
 from dis_os.evaluation_store import EvaluationStore
 from dis_os.review_contracts import OutcomeObservation
+from dis_os.review_schedule import schedule_review
 from dis_os.review_service import ReviewService
+from dis_os.specialists import proposed_members
 
 
 def reference(record: EvaluationRecord) -> Ref:
@@ -484,6 +487,33 @@ class EvaluationService:
                 actor, case_id, req, key, "Chronological split", data, (req.dataset,)
             )
 
+    def check_configuration(
+        self, actor: Principal, case_id: UUID, config: ConfigurationData
+    ) -> None:
+        review = AdaptiveReview(
+            depth=config.default_depth,
+            rounds={"quick": 1, "standard": 2, "deep": 3}[config.default_depth],
+            limits=config.limits,
+        )
+        snapshot = CouncilSnapshot(
+            case=self.cases.require_case(actor, case_id),
+            evidence=(),
+            calculations=(),
+            user_assumptions=tuple(
+                c for c in self.cases.store.claims(actor, case_id) if c.kind == "assumption"
+            ),
+            captured_at=self.cases.clock(),
+        )
+        try:
+            schedule_review(review, proposed_members(review), config.limits, snapshot)
+        except ValueError as error:
+            self.fail(
+                actor,
+                case_id,
+                422,
+                "Configuration is infeasible under its explicit run limits: " + str(error),
+            )
+
     def configuration(
         self, actor: Principal, case_id: UUID, req: ConfigurationCreate
     ) -> EvaluationView:
@@ -494,6 +524,7 @@ class EvaluationService:
             data = ConfigurationData(
                 **req.model_dump(exclude={"expected_case_version", "reason", "idempotency_key"})
             )
+            self.check_configuration(actor, case_id, data)
             return self.append(actor, case_id, req, key, req.title, data)
 
     def report(self, actor: Principal, case_id: UUID, req: ReportCreate) -> EvaluationView:
@@ -524,6 +555,7 @@ class EvaluationService:
                 self.fail(
                     actor, case_id, 409, "Split/dataset/current-case versions are incompatible"
                 )
+            self.check_configuration(actor, case_id, config.data)
             actual, baseline, origins = rolling_backtest(dataset.data, split.data)
             goldens = golden_checks(self.cases.clock())
             gates = (
@@ -596,6 +628,7 @@ class EvaluationService:
                     config.data.prompt_version,
                     config.data.registry_version,
                     config.data.model_reference,
+                    config.data.contract_version,
                     *config.data.engine_versions,
                     "identity-preprocessing-1.0",
                     "rolling-origin-1.0",
@@ -855,6 +888,7 @@ class EvaluationService:
                     422,
                     "Current applicable fixture report with a passed demo gate is required",
                 )
+            self.check_configuration(actor, case_id, config.data)
             current = self.store.active(actor, case_id)
             if current != req.expected_active:
                 self.fail(
@@ -932,11 +966,13 @@ class EvaluationService:
                     422,
                     "Active demo evaluation is no longer eligible; explicit recovery required",
                 )
+            self.check_configuration(actor, case_id, config.data)
             return DemoConfigurationPin(
                 configuration=reference(config),
                 digest=config.digest,
                 activation=reference(record),
                 default_depth=config.data.default_depth,
+                limits=config.data.limits,
                 prompt_version=config.data.prompt_version,
                 registry_version=config.data.registry_version,
                 model_reference=config.data.model_reference,
@@ -959,6 +995,7 @@ class EvaluationService:
                 or activation.data.configuration != pin.configuration
                 or report.data.configuration != pin.configuration
                 or config.digest != pin.digest
+                or config.data.limits != pin.limits
                 or report.data.demo_gate != "passed"
                 or not report.freshness.current(self.cases.clock())
                 or report.case_version != self.cases.require_case(actor, case_id).version
@@ -972,3 +1009,4 @@ class EvaluationService:
                         "propose an explicitly reviewed amendment"
                     ),
                 )
+            self.check_configuration(actor, case_id, config.data)

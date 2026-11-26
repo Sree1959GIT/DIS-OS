@@ -13,6 +13,7 @@ from dis_os.contracts import (
     Contract,
     EvidenceReference,
     Lifecycle,
+    RunLimits,
     SourceKind,
 )
 from dis_os.contracts import DemoConfigurationPin as DemoConfigurationPin
@@ -124,6 +125,7 @@ class SplitData(Contract):
 class ConfigurationCreate(EvaluationMutation):
     title: Text
     default_depth: Literal["quick", "standard", "deep"] = "standard"
+    limits: RunLimits = RunLimits()
     prompt_version: Literal["simulated-notes-1.0"] = "simulated-notes-1.0"
     registry_version: Literal["1.1"] = "1.1"
     model_reference: Literal["deterministic-simulator-1.0"] = "deterministic-simulator-1.0"
@@ -133,6 +135,7 @@ class ConfigurationData(Contract):
     kind: Literal["configuration"] = "configuration"
     title: Text
     default_depth: Literal["quick", "standard", "deep"]
+    limits: RunLimits = RunLimits()
     prompt_version: str
     registry_version: str
     model_reference: str
@@ -143,7 +146,7 @@ class ConfigurationData(Contract):
         "bayesian-1.0",
         "outcome-scores-1.0",
     )
-    contract_version: Literal["4c-1.0"] = "4c-1.0"
+    contract_version: Literal["4c-1.0", "4c-1.1"] = "4c-1.1"
     mode: Literal["local_demo"] = "local_demo"
 
 

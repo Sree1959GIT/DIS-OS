@@ -116,3 +116,6 @@ The authorized4B implementation adds no live specialist, provider SDK, context g
 ## Stage4C configuration identity
 
 Future team proposals capture the current case-local approved demo configuration's UUID/version/digest and activation identity, with fixed compatible prompt `simulated-notes-1.0`, registry `1.1` and model reference `deterministic-simulator-1.0`. Its default Quick/Standard/Deep depth affects actual bounded schedule; explicit user routing still wins and exact approval is required. Prior plans/runs retain their pin. Configuration does not expand permitted domains/tools, multiply budgets, upgrade evidence, supply professional judgment or activate a live provider. Standard/Deep may still repeat simulated conclusions. Stale/revoked/case-inapplicable active evaluation blocks new proposals pending explicit eligible recovery. See ADR0014.
+
+
+Configuration4c-1.1 pins the existing RunLimits alongside version identities. All admitted Quick/Standard/Deep defaults must fit their explicitly saved caps. Deep three rounds require an explicitly entered15000ms allowance; no time/unit/cost/concurrency budget increases automatically. New proposals inherit exact saved limits unless the user supplies explicit team overrides; approved actual schedules and old runs retain their original limits.

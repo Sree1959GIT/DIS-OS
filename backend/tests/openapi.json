@@ -2446,6 +2446,15 @@
             "title": "Idempotency Key",
             "type": "string"
           },
+          "limits": {
+            "$ref": "#/components/schemas/RunLimits",
+            "default": {
+              "concurrency": 2,
+              "cost_microusd": 40000,
+              "duration_ms": 10000,
+              "token_units": 32768
+            }
+          },
           "model_reference": {
             "const": "deterministic-simulator-1.0",
             "default": "deterministic-simulator-1.0",
@@ -2490,8 +2499,11 @@
         "additionalProperties": false,
         "properties": {
           "contract_version": {
-            "const": "4c-1.0",
-            "default": "4c-1.0",
+            "default": "4c-1.1",
+            "enum": [
+              "4c-1.0",
+              "4c-1.1"
+            ],
             "title": "Contract Version",
             "type": "string"
           },
@@ -2523,6 +2535,15 @@
             "default": "configuration",
             "title": "Kind",
             "type": "string"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/RunLimits",
+            "default": {
+              "concurrency": 2,
+              "cost_microusd": 40000,
+              "duration_ms": 10000,
+              "token_units": 32768
+            }
           },
           "mode": {
             "const": "local_demo",
@@ -3634,6 +3655,15 @@
           "digest": {
             "title": "Digest",
             "type": "string"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/RunLimits",
+            "default": {
+              "concurrency": 2,
+              "cost_microusd": 40000,
+              "duration_ms": 10000,
+              "token_units": 32768
+            }
           },
           "model_reference": {
             "title": "Model Reference",

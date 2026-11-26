@@ -1963,6 +1963,15 @@ export interface components {
        */
       idempotency_key: string;
       /**
+       * @default {
+       *       "concurrency": 2,
+       *       "cost_microusd": 40000,
+       *       "duration_ms": 10000,
+       *       "token_units": 32768
+       *     }
+       */
+      limits: components['schemas']['RunLimits'];
+      /**
        * Model Reference
        * @default deterministic-simulator-1.0
        * @constant
@@ -1989,10 +1998,10 @@ export interface components {
     ConfigurationData: {
       /**
        * Contract Version
-       * @default 4c-1.0
-       * @constant
+       * @default 4c-1.1
+       * @enum {string}
        */
-      contract_version: '4c-1.0';
+      contract_version: '4c-1.0' | '4c-1.1';
       /**
        * Default Depth
        * @enum {string}
@@ -2014,6 +2023,15 @@ export interface components {
        * @enum {string}
        */
       kind: 'configuration';
+      /**
+       * @default {
+       *       "concurrency": 2,
+       *       "cost_microusd": 40000,
+       *       "duration_ms": 10000,
+       *       "token_units": 32768
+       *     }
+       */
+      limits: components['schemas']['RunLimits'];
       /**
        * Mode
        * @default local_demo
@@ -2590,6 +2608,15 @@ export interface components {
       default_depth: 'quick' | 'standard' | 'deep';
       /** Digest */
       digest: string;
+      /**
+       * @default {
+       *       "concurrency": 2,
+       *       "cost_microusd": 40000,
+       *       "duration_ms": 10000,
+       *       "token_units": 32768
+       *     }
+       */
+      limits: components['schemas']['RunLimits'];
       /** Model Reference */
       model_reference: string;
       /** Prompt Version */
