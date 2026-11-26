@@ -1,6 +1,10 @@
-# DIS-OS — Sprint 4 Stage 4A
+# DIS-OS — Sprint 4 Stage 4C demo engineering
 
-Current milestone: adaptive simulated comparison and immutable decision/forecast commitments, Stage4A only. Standard starts selected with two rounds; Quick/Deep have ceilings one/three. Exact team, work schedule and input approval precede execution. Structured user assessments supply option judgments; an explicit separate user choice can disagree with the recommendation. Forecasts freeze exact lineage or an explicit not-estimable plan. All data remains fictional, process-local and reset on API restart. No roadmaps, outcomes, calibration, live providers or production readiness. See [HANDOVER](docs/planning/HANDOVER.md) and [ADR0010](adr/0010-stage4a-adaptive-commitments.md).
+Current milestone: immutable case-scoped evaluation datasets/rubrics/splits/configurations/reports, availability-safe chronological baselines, blinded fixture assessment/adjudication and explicit demo configuration activation/rollback. Stages4A/4B remain implemented. This request stops after4C, before Sprint5; it does not establish real default-path acceptance or production readiness. See [HANDOVER](docs/planning/HANDOVER.md), [ADR0014](adr/0014-immutable-fixture-evaluations-and-demo-release.md), [evaluation model card](docs/models/EVALUATION_HARNESS.md) and [durable verification](docs/testing/evidence/sprint-4/4c/README.md).
+
+Specialists and both comparator arms remain clearly labelled simulations/fixtures. Reports preserve exact versions, denominators, exclusions and descriptive limits. Real comparator/provider/qualified-human/outcome evidence and adequacy/noninferiority margins are unverified; real default-path release stays blocked. Fixture-approved configuration affects compatible future demo proposals, never evidence authority or a live provider. Ordinary browser routing controls are explicit overrides and every actual team still needs separate approval.
+
+All data, configuration pointers and audit remain fictional, process-local and reset on API restart. Do not enter real or confidential data. Viewer reads permitted history; Analyst/Steward prepare evaluations; a separate Analyst annotates opaque responses; Steward/Auditor adjudicates complete pairs; only Steward explicitly activates/rolls back a compatible local demo configuration. These public demo roles are not production authentication.
 
 The following earlier-sprint notes preserve historical behavior and are superseded by the current schema/registry where stated.
 
@@ -66,10 +70,10 @@ Only loopback clients and hosts are accepted. Do not expose this demo through a 
 ## Project map
 
 - `backend/src/dis_os`: immutable contracts, policy functions, scoped ports, fake adapters, seed and API composition.
-- `frontend/src`: accessible, responsive read-only shell, API boundary and unit checks.
+- `frontend/src`: accessible case/evidence/calculation/council/commitment/roadmap/evaluation workflows, API boundaries and unit checks.
 - `backend/tests`: unit, API contract/OpenAPI snapshot and authorization-negative tests.
 - `frontend/tests`: desktop/mobile Chromium, accessibility, retry and API boundary smoke checks.
 - `docs/architecture`, `docs/governance`, `docs/testing`, `adr`: design and acceptance contracts.
 - `docs/planning/HANDOVER.md`: current completion evidence, limitations and founder acceptance steps.
 
-Calculations, generation, vector retrieval, graph infrastructure, research, voice and autonomous agents remain deferred. Founder-OS, BOLT and the original Sprint 0 folder remain untouched references. Sprint 2 needs a separate request.
+Live providers, vector retrieval, graph infrastructure, research, voice, production identity/storage and autonomous external actions remain deferred. Founder-OS, BOLT and the original Sprint 0 folder remain untouched references. Sprint5 needs a separate request.

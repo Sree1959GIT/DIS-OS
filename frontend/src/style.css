@@ -1022,3 +1022,43 @@ h3 {
     grid-template-columns: 1fr;
   }
 }
+.evaluation-workspace {
+  overflow-wrap: anywhere;
+}
+.evaluation-workspace label {
+  display: block;
+  margin: 12px 0;
+}
+.evaluation-workspace input:not([type='checkbox']),
+.evaluation-workspace select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 9px;
+  font: inherit;
+  color: #233b36;
+  background: white;
+  border: 1px solid #8d9d8d;
+  border-radius: 4px;
+}
+.evaluation-workspace fieldset {
+  min-width: 0;
+  margin: 8px 0;
+}
+.evaluation-workspace button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  margin: 5px 5px 5px 0;
+}
+.evaluation-workspace article {
+  border-left: 3px solid #697e5b;
+  padding: 12px;
+  margin: 16px 0;
+}
+.evaluation-workspace pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}

@@ -85,7 +85,12 @@ class CaseService:
         evidence_change: ClaimEvidenceChange | None = None,
         previous_version: int | None = None,
         policy_version: Literal[
-            "business-1.1", "business-1.2", "business-1.3", "business-1.4", "business-1.5"
+            "business-1.1",
+            "business-1.2",
+            "business-1.3",
+            "business-1.4",
+            "business-1.5",
+            "business-1.6",
         ] = "business-1.1",
     ) -> AuditEvent:
         return AuditEvent(

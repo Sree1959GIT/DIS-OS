@@ -27,6 +27,28 @@ def ref(record: ForecastRecord | OutcomeObservation) -> EvidenceReference:
     return EvidenceReference(record_id=record.id, version=record.version)
 
 
+def matched_pair_metrics(
+    pairs: Sequence[tuple[Decimal, Decimal]], binary: bool
+) -> dict[str, str | None]:
+    """Shared six-place arithmetic. Empty samples abstain without dividing."""
+    if not pairs:
+        return {"brier": None, "mae": None, "rmse": None}
+    with localcontext() as arithmetic:
+        arithmetic.prec, arithmetic.rounding = 40, ROUND_HALF_EVEN
+        n = len(pairs)
+        mse = sum(((p - y) ** 2 for p, y in pairs), Decimal(0)) / n
+
+        def number(value: Decimal) -> str:
+            rounded = value.quantize(Decimal("0.000001"))
+            return format(abs(rounded) if rounded == 0 else rounded, ".6f")
+
+        return {
+            "brier": number(mse) if binary else None,
+            "mae": None if binary else number(sum((abs(p - y) for p, y in pairs), Decimal(0)) / n),
+            "rmse": None if binary else number(mse.sqrt()),
+        }
+
+
 def score_outcomes(
     entries: Sequence[tuple[ForecastRecord, OutcomeObservation | None, bool]], now: datetime
 ) -> OutcomeReview:
@@ -148,14 +170,9 @@ def score_outcomes(
     with localcontext() as arithmetic:
         arithmetic.prec, arithmetic.rounding = 40, ROUND_HALF_EVEN
 
-        def number(value: Decimal) -> str:
-            rounded = value.quantize(Decimal("0.000001"))
-            return format(abs(rounded) if rounded == 0 else rounded, ".6f")
-
         for batch_key, pairs in batches.items():
             f = pairs[0][0]
             n = len(pairs)
-            mse = sum(((p - y) ** 2 for _, p, y in pairs), Decimal(0)) / n
             method: Literal["brier", "mae_rmse"] = (
                 "brier" if f.data.outcome_type == "binary_event" else "mae_rmse"
             )
@@ -169,11 +186,7 @@ def score_outcomes(
                     cohort="revised" if batch_key[-1] == "revised" else "original",
                     n=n,
                     denominator=n,
-                    brier=number(mse) if method == "brier" else None,
-                    mae=number(sum((abs(p - y) for _, p, y in pairs), Decimal(0)) / n)
-                    if method == "mae_rmse"
-                    else None,
-                    rmse=number(mse.sqrt()) if method == "mae_rmse" else None,
+                    **matched_pair_metrics([(p, y) for _, p, y in pairs], method == "brier"),
                 )
             )
     scored = sum(r.scored for r in rows)

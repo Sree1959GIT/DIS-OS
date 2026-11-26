@@ -77,6 +77,131 @@
         "title": "AccessClass",
         "type": "string"
       },
+      "ActivationCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "approved": {
+            "const": true,
+            "title": "Approved",
+            "type": "boolean"
+          },
+          "configuration": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "expected_active": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Active"
+          },
+          "expected_case_version": {
+            "minimum": 1.0,
+            "title": "Expected Case Version",
+            "type": "integer"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "report": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "rollback_to": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "target": {
+            "default": "demo",
+            "enum": [
+              "demo",
+              "real_default"
+            ],
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_case_version",
+          "reason",
+          "idempotency_key",
+          "report",
+          "configuration",
+          "expected_active",
+          "approved"
+        ],
+        "title": "ActivationCreate",
+        "type": "object"
+      },
+      "ActivationData": {
+        "additionalProperties": false,
+        "properties": {
+          "configuration": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "kind": {
+            "const": "activation",
+            "default": "activation",
+            "title": "Kind",
+            "type": "string"
+          },
+          "mode": {
+            "const": "local_demo",
+            "default": "local_demo",
+            "title": "Mode",
+            "type": "string"
+          },
+          "previous_activation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "report": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "rollback_to": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "report",
+          "configuration",
+          "previous_activation",
+          "rollback_to"
+        ],
+        "title": "ActivationData",
+        "type": "object"
+      },
       "AdaptiveReview": {
         "additionalProperties": false,
         "properties": {
@@ -258,7 +383,9 @@
           "roadmap_reconsidered",
           "milestone_checked_in",
           "outcome_observed",
-          "outcome_review_read"
+          "outcome_review_read",
+          "evaluation_written",
+          "evaluation_read"
         ],
         "type": "string"
       },
@@ -331,7 +458,8 @@
               "business-1.2",
               "business-1.3",
               "business-1.4",
-              "business-1.5"
+              "business-1.5",
+              "business-1.6"
             ],
             "title": "Policy Version",
             "type": "string"
@@ -432,6 +560,83 @@
         ],
         "title": "Authority",
         "type": "string"
+      },
+      "BaselineOrigin": {
+        "additionalProperties": false,
+        "properties": {
+          "cohort": {
+            "enum": [
+              "development",
+              "validation",
+              "final"
+            ],
+            "title": "Cohort",
+            "type": "string"
+          },
+          "cutoff": {
+            "format": "date-time",
+            "title": "Cutoff",
+            "type": "string"
+          },
+          "exclusion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exclusion"
+          },
+          "forecast": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "point": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Point"
+          },
+          "purged": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "title": "Purged",
+            "type": "array"
+          },
+          "training_forecasts": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "title": "Training Forecasts",
+            "type": "array"
+          },
+          "training_observations": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "title": "Training Observations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "forecast",
+          "cohort",
+          "cutoff",
+          "training_observations",
+          "training_forecasts",
+          "purged",
+          "point",
+          "exclusion"
+        ],
+        "title": "BaselineOrigin",
+        "type": "object"
       },
       "BayesianSpec": {
         "additionalProperties": false,
@@ -545,6 +750,31 @@
           "model"
         ],
         "title": "BayesianSpec",
+        "type": "object"
+      },
+      "BlindResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "text"
+        ],
+        "title": "BlindResponse",
         "type": "object"
       },
       "CalculationCitation": {
@@ -2193,6 +2423,142 @@
         "title": "ComparisonRecord",
         "type": "object"
       },
+      "ConfigurationCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "default_depth": {
+            "default": "standard",
+            "enum": [
+              "quick",
+              "standard",
+              "deep"
+            ],
+            "title": "Default Depth",
+            "type": "string"
+          },
+          "expected_case_version": {
+            "minimum": 1.0,
+            "title": "Expected Case Version",
+            "type": "integer"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "model_reference": {
+            "const": "deterministic-simulator-1.0",
+            "default": "deterministic-simulator-1.0",
+            "title": "Model Reference",
+            "type": "string"
+          },
+          "prompt_version": {
+            "const": "simulated-notes-1.0",
+            "default": "simulated-notes-1.0",
+            "title": "Prompt Version",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "registry_version": {
+            "const": "1.1",
+            "default": "1.1",
+            "title": "Registry Version",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_case_version",
+          "reason",
+          "idempotency_key",
+          "title"
+        ],
+        "title": "ConfigurationCreate",
+        "type": "object"
+      },
+      "ConfigurationData": {
+        "additionalProperties": false,
+        "properties": {
+          "contract_version": {
+            "const": "4c-1.0",
+            "default": "4c-1.0",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "default_depth": {
+            "enum": [
+              "quick",
+              "standard",
+              "deep"
+            ],
+            "title": "Default Depth",
+            "type": "string"
+          },
+          "engine_versions": {
+            "default": [
+              "weighted-1.0",
+              "decision_tree-1.0",
+              "monte_carlo-1.1",
+              "bayesian-1.0",
+              "outcome-scores-1.0"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "title": "Engine Versions",
+            "type": "array"
+          },
+          "kind": {
+            "const": "configuration",
+            "default": "configuration",
+            "title": "Kind",
+            "type": "string"
+          },
+          "mode": {
+            "const": "local_demo",
+            "default": "local_demo",
+            "title": "Mode",
+            "type": "string"
+          },
+          "model_reference": {
+            "title": "Model Reference",
+            "type": "string"
+          },
+          "prompt_version": {
+            "title": "Prompt Version",
+            "type": "string"
+          },
+          "registry_version": {
+            "title": "Registry Version",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "default_depth",
+          "prompt_version",
+          "registry_version",
+          "model_reference"
+        ],
+        "title": "ConfigurationData",
+        "type": "object"
+      },
       "Consent": {
         "additionalProperties": false,
         "properties": {
@@ -2927,6 +3293,127 @@
         "title": "Criterion",
         "type": "object"
       },
+      "DatasetCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_case_version": {
+            "minimum": 1.0,
+            "title": "Expected Case Version",
+            "type": "integer"
+          },
+          "forecasts": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "maxItems": 40,
+            "title": "Forecasts",
+            "type": "array"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "include_goldens": {
+            "const": true,
+            "default": true,
+            "title": "Include Goldens",
+            "type": "boolean"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_case_version",
+          "reason",
+          "idempotency_key",
+          "title"
+        ],
+        "title": "DatasetCreate",
+        "type": "object"
+      },
+      "DatasetData": {
+        "additionalProperties": false,
+        "properties": {
+          "case_snapshot": {
+            "$ref": "#/components/schemas/DecisionCase"
+          },
+          "development_cases": {
+            "default": [
+              "development-constant-example"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "title": "Development Cases",
+            "type": "array"
+          },
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/EvaluationEntry"
+            },
+            "title": "Entries",
+            "type": "array"
+          },
+          "evidence_class": {
+            "const": "fixture_simulator",
+            "default": "fixture_simulator",
+            "title": "Evidence Class",
+            "type": "string"
+          },
+          "golden_version": {
+            "const": "business-fixtures-1.0",
+            "default": "business-fixtures-1.0",
+            "title": "Golden Version",
+            "type": "string"
+          },
+          "held_out_cases": {
+            "default": [
+              "binary-known-answer",
+              "continuous-known-answer",
+              "zero-denominator",
+              "malformed-number",
+              "synthetic-provenance",
+              "stale-evidence",
+              "foreign-access",
+              "routing",
+              "abstention",
+              "inert-injection",
+              "eligible-policy-control",
+              "routing-applicability",
+              "deterministic-replay"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "title": "Held Out Cases",
+            "type": "array"
+          },
+          "kind": {
+            "const": "dataset",
+            "default": "dataset",
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_snapshot",
+          "entries"
+        ],
+        "title": "DatasetData",
+        "type": "object"
+      },
       "DecisionCase": {
         "additionalProperties": false,
         "properties": {
@@ -3126,6 +3613,53 @@
         "title": "DecisionNode",
         "type": "object"
       },
+      "DemoConfigurationPin": {
+        "additionalProperties": false,
+        "properties": {
+          "activation": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "configuration": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "default_depth": {
+            "enum": [
+              "quick",
+              "standard",
+              "deep"
+            ],
+            "title": "Default Depth",
+            "type": "string"
+          },
+          "digest": {
+            "title": "Digest",
+            "type": "string"
+          },
+          "model_reference": {
+            "title": "Model Reference",
+            "type": "string"
+          },
+          "prompt_version": {
+            "title": "Prompt Version",
+            "type": "string"
+          },
+          "registry_version": {
+            "title": "Registry Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "configuration",
+          "digest",
+          "activation",
+          "default_depth",
+          "prompt_version",
+          "registry_version",
+          "model_reference"
+        ],
+        "title": "DemoConfigurationPin",
+        "type": "object"
+      },
       "EngineOutput": {
         "additionalProperties": false,
         "properties": {
@@ -3173,6 +3707,441 @@
           "what_would_change"
         ],
         "title": "EngineOutput",
+        "type": "object"
+      },
+      "EvaluationEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "forecast": {
+            "$ref": "#/components/schemas/ForecastRecord"
+          },
+          "observations": {
+            "items": {
+              "$ref": "#/components/schemas/OutcomeObservation"
+            },
+            "maxItems": 300,
+            "title": "Observations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "forecast",
+          "observations"
+        ],
+        "title": "EvaluationEntry",
+        "type": "object"
+      },
+      "EvaluationMetric": {
+        "additionalProperties": false,
+        "properties": {
+          "denominator": {
+            "title": "Denominator",
+            "type": "integer"
+          },
+          "evidence_class": {
+            "const": "fixture_simulator",
+            "default": "fixture_simulator",
+            "title": "Evidence Class",
+            "type": "string"
+          },
+          "method": {
+            "title": "Method",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "numerator": {
+            "title": "Numerator",
+            "type": "integer"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "name",
+          "value",
+          "numerator",
+          "denominator",
+          "method"
+        ],
+        "title": "EvaluationMetric",
+        "type": "object"
+      },
+      "EvaluationRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "access_class": {
+            "$ref": "#/components/schemas/AccessClass"
+          },
+          "allowed_roles": {
+            "items": {
+              "$ref": "#/components/schemas/Role"
+            },
+            "minItems": 1,
+            "title": "Allowed Roles",
+            "type": "array"
+          },
+          "approval": {
+            "title": "Approval",
+            "type": "null"
+          },
+          "audit_event_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Audit Event Ids",
+            "type": "array"
+          },
+          "authority": {
+            "const": "unverified",
+            "default": "unverified",
+            "title": "Authority",
+            "type": "string"
+          },
+          "case_id": {
+            "format": "uuid",
+            "title": "Case Id",
+            "type": "string"
+          },
+          "case_version": {
+            "title": "Case Version",
+            "type": "integer"
+          },
+          "consent": {
+            "$ref": "#/components/schemas/CaseConsent"
+          },
+          "data": {
+            "discriminator": {
+              "mapping": {
+                "activation": "#/components/schemas/ActivationData",
+                "configuration": "#/components/schemas/ConfigurationData",
+                "dataset": "#/components/schemas/DatasetData",
+                "pair": "#/components/schemas/PairData",
+                "rating": "#/components/schemas/RatingData",
+                "report": "#/components/schemas/ReportData",
+                "rubric": "#/components/schemas/RubricData",
+                "split": "#/components/schemas/SplitData",
+                "unblind": "#/components/schemas/UnblindData"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DatasetData"
+              },
+              {
+                "$ref": "#/components/schemas/RubricData"
+              },
+              {
+                "$ref": "#/components/schemas/SplitData"
+              },
+              {
+                "$ref": "#/components/schemas/ConfigurationData"
+              },
+              {
+                "$ref": "#/components/schemas/ReportData"
+              },
+              {
+                "$ref": "#/components/schemas/PairData"
+              },
+              {
+                "$ref": "#/components/schemas/RatingData"
+              },
+              {
+                "$ref": "#/components/schemas/UnblindData"
+              },
+              {
+                "$ref": "#/components/schemas/ActivationData"
+              }
+            ],
+            "title": "Data"
+          },
+          "digest": {
+            "title": "Digest",
+            "type": "string"
+          },
+          "domain": {
+            "const": "decision_outcome_history",
+            "default": "decision_outcome_history",
+            "title": "Domain",
+            "type": "string"
+          },
+          "evidence_strength": {
+            "const": "illustrative",
+            "default": "illustrative",
+            "title": "Evidence Strength",
+            "type": "string"
+          },
+          "factual_support_eligible": {
+            "const": false,
+            "default": false,
+            "title": "Factual Support Eligible",
+            "type": "boolean"
+          },
+          "freshness": {
+            "$ref": "#/components/schemas/Freshness"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "lifecycle": {
+            "const": "draft",
+            "default": "draft",
+            "title": "Lifecycle",
+            "type": "string"
+          },
+          "owner_id": {
+            "format": "uuid",
+            "title": "Owner Id",
+            "type": "string"
+          },
+          "owner_name": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Owner Name",
+            "type": "string"
+          },
+          "projection_version": {
+            "const": "4c-1.0",
+            "default": "4c-1.0",
+            "title": "Projection Version",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "title": "References",
+            "type": "array"
+          },
+          "related_record_ids": {
+            "default": [],
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Related Record Ids",
+            "type": "array"
+          },
+          "retention_basis": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Retention Basis",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          },
+          "tenant_id": {
+            "format": "uuid",
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "const": 1,
+            "default": 1,
+            "title": "Version",
+            "type": "integer"
+          },
+          "workspace_id": {
+            "format": "uuid",
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tenant_id",
+          "workspace_id",
+          "title",
+          "source",
+          "access_class",
+          "allowed_roles",
+          "owner_id",
+          "owner_name",
+          "freshness",
+          "audit_event_ids",
+          "consent",
+          "retention_basis",
+          "case_id",
+          "case_version",
+          "reason",
+          "digest",
+          "references",
+          "data"
+        ],
+        "title": "EvaluationRecord",
+        "type": "object"
+      },
+      "EvaluationSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "const": 1,
+            "default": 1,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "created_at"
+        ],
+        "title": "EvaluationSummary",
+        "type": "object"
+      },
+      "EvaluationView": {
+        "additionalProperties": false,
+        "properties": {
+          "checked_at": {
+            "format": "date-time",
+            "title": "Checked At",
+            "type": "string"
+          },
+          "notice": {
+            "title": "Notice",
+            "type": "string"
+          },
+          "pair": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PairView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "record": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvaluationRecord"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "enum": [
+              "available",
+              "withheld"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/EvaluationSummary"
+          }
+        },
+        "required": [
+          "summary",
+          "record",
+          "state",
+          "notice",
+          "checked_at"
+        ],
+        "title": "EvaluationView",
+        "type": "object"
+      },
+      "EvaluationWorkspace": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "checked_at": {
+            "format": "date-time",
+            "title": "Checked At",
+            "type": "string"
+          },
+          "forecasts": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "title": "Forecasts",
+            "type": "array"
+          },
+          "notice": {
+            "title": "Notice",
+            "type": "string"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/EvaluationSummary"
+            },
+            "title": "Records",
+            "type": "array"
+          }
+        },
+        "required": [
+          "records",
+          "forecasts",
+          "active",
+          "notice",
+          "checked_at"
+        ],
+        "title": "EvaluationWorkspace",
         "type": "object"
       },
       "EvidenceReference": {
@@ -3858,6 +4827,69 @@
           "expires_at"
         ],
         "title": "Freshness",
+        "type": "object"
+      },
+      "GateState": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "passed",
+              "failed",
+              "blocked",
+              "unverified"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "state",
+          "reason"
+        ],
+        "title": "GateState",
+        "type": "object"
+      },
+      "GoldenResult": {
+        "additionalProperties": false,
+        "properties": {
+          "actual": {
+            "title": "Actual",
+            "type": "string"
+          },
+          "expected": {
+            "title": "Expected",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "passed",
+              "failed"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "expected",
+          "actual",
+          "state"
+        ],
+        "title": "GoldenResult",
         "type": "object"
       },
       "HTTPValidationError": {
@@ -5248,6 +6280,193 @@
         "title": "OutcomeReview",
         "type": "object"
       },
+      "PairCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_case_version": {
+            "minimum": 1.0,
+            "title": "Expected Case Version",
+            "type": "integer"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "report": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "seed": {
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "token_budget": {
+            "default": 512,
+            "maximum": 4096.0,
+            "minimum": 128.0,
+            "title": "Token Budget",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "expected_case_version",
+          "reason",
+          "idempotency_key",
+          "report",
+          "seed"
+        ],
+        "title": "PairCreate",
+        "type": "object"
+      },
+      "PairData": {
+        "additionalProperties": false,
+        "properties": {
+          "arms": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Arms",
+            "type": "array"
+          },
+          "assignment_nonce": {
+            "title": "Assignment Nonce",
+            "type": "string"
+          },
+          "comparator_version": {
+            "const": "nonrepresentative-fixture-pair-1.0",
+            "default": "nonrepresentative-fixture-pair-1.0",
+            "title": "Comparator Version",
+            "type": "string"
+          },
+          "information_cutoff": {
+            "format": "date-time",
+            "title": "Information Cutoff",
+            "type": "string"
+          },
+          "kind": {
+            "const": "pair",
+            "default": "pair",
+            "title": "Kind",
+            "type": "string"
+          },
+          "provider_identity": {
+            "const": "fixture-no-live-provider",
+            "default": "fixture-no-live-provider",
+            "title": "Provider Identity",
+            "type": "string"
+          },
+          "report": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "responses": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/components/schemas/BlindResponse"
+              },
+              {
+                "$ref": "#/components/schemas/BlindResponse"
+              }
+            ],
+            "title": "Responses",
+            "type": "array"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "snapshot_hash": {
+            "title": "Snapshot Hash",
+            "type": "string"
+          },
+          "token_budget": {
+            "title": "Token Budget",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "report",
+          "seed",
+          "assignment_nonce",
+          "token_budget",
+          "responses",
+          "arms",
+          "snapshot_hash",
+          "information_cutoff"
+        ],
+        "title": "PairData",
+        "type": "object"
+      },
+      "PairView": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "notice": {
+            "title": "Notice",
+            "type": "string"
+          },
+          "report_id": {
+            "format": "uuid",
+            "title": "Report Id",
+            "type": "string"
+          },
+          "responses": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/components/schemas/BlindResponse"
+              },
+              {
+                "$ref": "#/components/schemas/BlindResponse"
+              }
+            ],
+            "title": "Responses",
+            "type": "array"
+          },
+          "rubric": {
+            "$ref": "#/components/schemas/RubricData"
+          },
+          "scored_response_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Scored Response Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "report_id",
+          "rubric",
+          "responses",
+          "scored_response_ids",
+          "notice"
+        ],
+        "title": "PairView",
+        "type": "object"
+      },
       "PlanResource": {
         "additionalProperties": false,
         "properties": {
@@ -5985,6 +7204,213 @@
         "title": "RandomVariable",
         "type": "object"
       },
+      "RatingCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "abstained": {
+            "title": "Abstained",
+            "type": "boolean"
+          },
+          "citations": {
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Citations",
+            "type": "integer"
+          },
+          "cited_claims": {
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Cited Claims",
+            "type": "integer"
+          },
+          "claims_needing_citations": {
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Claims Needing Citations",
+            "type": "integer"
+          },
+          "context_relevance": {
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Context Relevance",
+            "type": "integer"
+          },
+          "expected_case_version": {
+            "minimum": 1.0,
+            "title": "Expected Case Version",
+            "type": "integer"
+          },
+          "fresh_citations": {
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Fresh Citations",
+            "type": "integer"
+          },
+          "freshness_checks": {
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Freshness Checks",
+            "type": "integer"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "material_claims": {
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Material Claims",
+            "type": "integer"
+          },
+          "note": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Note",
+            "type": "string"
+          },
+          "pair": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "response_id": {
+            "format": "uuid",
+            "title": "Response Id",
+            "type": "string"
+          },
+          "unsupported_claims": {
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Unsupported Claims",
+            "type": "integer"
+          },
+          "valid_citations": {
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Valid Citations",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "expected_case_version",
+          "reason",
+          "idempotency_key",
+          "pair",
+          "response_id",
+          "material_claims",
+          "unsupported_claims",
+          "citations",
+          "valid_citations",
+          "claims_needing_citations",
+          "cited_claims",
+          "freshness_checks",
+          "fresh_citations",
+          "context_relevance",
+          "abstained",
+          "note"
+        ],
+        "title": "RatingCreate",
+        "type": "object"
+      },
+      "RatingData": {
+        "additionalProperties": false,
+        "properties": {
+          "abstained": {
+            "title": "Abstained",
+            "type": "boolean"
+          },
+          "assessor_id": {
+            "format": "uuid",
+            "title": "Assessor Id",
+            "type": "string"
+          },
+          "citations": {
+            "title": "Citations",
+            "type": "integer"
+          },
+          "cited_claims": {
+            "title": "Cited Claims",
+            "type": "integer"
+          },
+          "claims_needing_citations": {
+            "title": "Claims Needing Citations",
+            "type": "integer"
+          },
+          "context_relevance": {
+            "title": "Context Relevance",
+            "type": "integer"
+          },
+          "fresh_citations": {
+            "title": "Fresh Citations",
+            "type": "integer"
+          },
+          "freshness_checks": {
+            "title": "Freshness Checks",
+            "type": "integer"
+          },
+          "human_comprehension": {
+            "title": "Human Comprehension",
+            "type": "null"
+          },
+          "kind": {
+            "const": "rating",
+            "default": "rating",
+            "title": "Kind",
+            "type": "string"
+          },
+          "material_claims": {
+            "title": "Material Claims",
+            "type": "integer"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "pair": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "response_id": {
+            "format": "uuid",
+            "title": "Response Id",
+            "type": "string"
+          },
+          "task_time_seconds": {
+            "title": "Task Time Seconds",
+            "type": "null"
+          },
+          "unsupported_claims": {
+            "title": "Unsupported Claims",
+            "type": "integer"
+          },
+          "valid_citations": {
+            "title": "Valid Citations",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "pair",
+          "response_id",
+          "material_claims",
+          "unsupported_claims",
+          "citations",
+          "valid_citations",
+          "claims_needing_citations",
+          "cited_claims",
+          "freshness_checks",
+          "fresh_citations",
+          "context_relevance",
+          "abstained",
+          "note",
+          "assessor_id"
+        ],
+        "title": "RatingData",
+        "type": "object"
+      },
       "RegistryResponse": {
         "additionalProperties": false,
         "properties": {
@@ -6038,6 +7464,179 @@
           "relation"
         ],
         "title": "Relationship",
+        "type": "object"
+      },
+      "ReportCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "configuration": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "dataset": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "expected_case_version": {
+            "minimum": 1.0,
+            "title": "Expected Case Version",
+            "type": "integer"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "rubric": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "split": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          }
+        },
+        "required": [
+          "expected_case_version",
+          "reason",
+          "idempotency_key",
+          "dataset",
+          "rubric",
+          "split",
+          "configuration"
+        ],
+        "title": "ReportCreate",
+        "type": "object"
+      },
+      "ReportData": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline_scores": {
+            "$ref": "#/components/schemas/OutcomeReview"
+          },
+          "configuration": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "dataset": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "default_path_gate": {
+            "const": "blocked",
+            "default": "blocked",
+            "title": "Default Path Gate",
+            "type": "string"
+          },
+          "demo_gate": {
+            "enum": [
+              "passed",
+              "failed"
+            ],
+            "title": "Demo Gate",
+            "type": "string"
+          },
+          "evidence_class": {
+            "const": "fixture_simulator",
+            "default": "fixture_simulator",
+            "title": "Evidence Class",
+            "type": "string"
+          },
+          "final_baseline_scores": {
+            "$ref": "#/components/schemas/OutcomeReview"
+          },
+          "final_scores": {
+            "$ref": "#/components/schemas/OutcomeReview"
+          },
+          "forecast_scores": {
+            "$ref": "#/components/schemas/OutcomeReview"
+          },
+          "gates": {
+            "items": {
+              "$ref": "#/components/schemas/GateState"
+            },
+            "title": "Gates",
+            "type": "array"
+          },
+          "goldens": {
+            "items": {
+              "$ref": "#/components/schemas/GoldenResult"
+            },
+            "title": "Goldens",
+            "type": "array"
+          },
+          "harness_version": {
+            "const": "evaluation-1.0",
+            "default": "evaluation-1.0",
+            "title": "Harness Version",
+            "type": "string"
+          },
+          "kind": {
+            "const": "report",
+            "default": "report",
+            "title": "Kind",
+            "type": "string"
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/EvaluationMetric"
+            },
+            "title": "Metrics",
+            "type": "array"
+          },
+          "origins": {
+            "items": {
+              "$ref": "#/components/schemas/BaselineOrigin"
+            },
+            "title": "Origins",
+            "type": "array"
+          },
+          "producing_versions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Producing Versions",
+            "type": "array"
+          },
+          "rubric": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "runtime": {
+            "title": "Runtime",
+            "type": "string"
+          },
+          "split": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "uncertainty_method": {
+            "const": "descriptive_only_no_sampling_inference",
+            "default": "descriptive_only_no_sampling_inference",
+            "title": "Uncertainty Method",
+            "type": "string"
+          },
+          "validation_scores": {
+            "$ref": "#/components/schemas/OutcomeReview"
+          }
+        },
+        "required": [
+          "dataset",
+          "rubric",
+          "split",
+          "configuration",
+          "goldens",
+          "forecast_scores",
+          "baseline_scores",
+          "validation_scores",
+          "final_scores",
+          "final_baseline_scores",
+          "metrics",
+          "origins",
+          "gates",
+          "runtime",
+          "producing_versions",
+          "demo_gate"
+        ],
+        "title": "ReportData",
         "type": "object"
       },
       "Reproducibility": {
@@ -7393,6 +8992,162 @@
         "title": "RoleActivity",
         "type": "object"
       },
+      "RubricCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "adequacy_statement": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Adequacy Statement",
+            "type": "string"
+          },
+          "comprehension_margin": {
+            "anyOf": [
+              {
+                "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comprehension Margin"
+          },
+          "expected_case_version": {
+            "minimum": 1.0,
+            "title": "Expected Case Version",
+            "type": "integer"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "minimum_fixture_cases": {
+            "default": 10,
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Minimum Fixture Cases",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "timing_margin": {
+            "anyOf": [
+              {
+                "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timing Margin"
+          },
+          "title": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "uncertainty_method": {
+            "const": "descriptive_only_no_sampling_inference",
+            "default": "descriptive_only_no_sampling_inference",
+            "title": "Uncertainty Method",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_case_version",
+          "reason",
+          "idempotency_key",
+          "title",
+          "adequacy_statement"
+        ],
+        "title": "RubricCreate",
+        "type": "object"
+      },
+      "RubricData": {
+        "additionalProperties": false,
+        "properties": {
+          "adequacy_statement": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Adequacy Statement",
+            "type": "string"
+          },
+          "comprehension_margin": {
+            "anyOf": [
+              {
+                "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comprehension Margin"
+          },
+          "kind": {
+            "const": "rubric",
+            "default": "rubric",
+            "title": "Kind",
+            "type": "string"
+          },
+          "minimum_fixture_cases": {
+            "title": "Minimum Fixture Cases",
+            "type": "integer"
+          },
+          "real_sample_adequacy": {
+            "const": "unverified",
+            "default": "unverified",
+            "title": "Real Sample Adequacy",
+            "type": "string"
+          },
+          "timing_margin": {
+            "anyOf": [
+              {
+                "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timing Margin"
+          },
+          "title": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "uncertainty_method": {
+            "title": "Uncertainty Method",
+            "type": "string"
+          },
+          "version_name": {
+            "const": "manual-fixture-rubric-1.0",
+            "default": "manual-fixture-rubric-1.0",
+            "title": "Version Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "adequacy_statement",
+          "uncertainty_method",
+          "timing_margin",
+          "comprehension_margin",
+          "minimum_fixture_cases"
+        ],
+        "title": "RubricData",
+        "type": "object"
+      },
       "RunLimits": {
         "additionalProperties": false,
         "properties": {
@@ -8335,6 +10090,156 @@
         "title": "SpecialistOutput",
         "type": "object"
       },
+      "SplitCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "baseline": {
+            "default": "last_observed",
+            "enum": [
+              "last_observed",
+              "past_base_rate",
+              "constant"
+            ],
+            "title": "Baseline",
+            "type": "string"
+          },
+          "constant": {
+            "anyOf": [
+              {
+                "pattern": "^-?(?:0|[1-9][0-9]{0,12})(?:\\.[0-9]{1,12})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Constant"
+          },
+          "dataset": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "development_end": {
+            "format": "date-time",
+            "title": "Development End",
+            "type": "string"
+          },
+          "embargo_hours": {
+            "default": 0,
+            "maximum": 8760.0,
+            "minimum": 0.0,
+            "title": "Embargo Hours",
+            "type": "integer"
+          },
+          "expected_case_version": {
+            "minimum": 1.0,
+            "title": "Expected Case Version",
+            "type": "integer"
+          },
+          "final_start": {
+            "format": "date-time",
+            "title": "Final Start",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_case_version",
+          "reason",
+          "idempotency_key",
+          "dataset",
+          "development_end",
+          "final_start",
+          "as_of"
+        ],
+        "title": "SplitCreate",
+        "type": "object"
+      },
+      "SplitData": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "baseline": {
+            "title": "Baseline",
+            "type": "string"
+          },
+          "constant": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Constant"
+          },
+          "dataset": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "development_end": {
+            "format": "date-time",
+            "title": "Development End",
+            "type": "string"
+          },
+          "embargo_hours": {
+            "title": "Embargo Hours",
+            "type": "integer"
+          },
+          "final_period_policy": {
+            "const": "never_fit_on_validation_or_final",
+            "default": "never_fit_on_validation_or_final",
+            "title": "Final Period Policy",
+            "type": "string"
+          },
+          "final_start": {
+            "format": "date-time",
+            "title": "Final Start",
+            "type": "string"
+          },
+          "kind": {
+            "const": "split",
+            "default": "split",
+            "title": "Kind",
+            "type": "string"
+          },
+          "preprocessing": {
+            "const": "identity_no_imputation_no_tuning",
+            "default": "identity_no_imputation_no_tuning",
+            "title": "Preprocessing",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset",
+          "development_end",
+          "final_start",
+          "as_of",
+          "embargo_hours",
+          "baseline",
+          "constant"
+        ],
+        "title": "SplitData",
+        "type": "object"
+      },
       "StartCouncil": {
         "additionalProperties": false,
         "properties": {
@@ -8494,6 +10399,16 @@
               }
             ],
             "title": "Previous Run Id"
+          },
+          "producing_configuration": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DemoConfigurationPin"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "reason": {
             "maxLength": 500,
@@ -8753,6 +10668,135 @@
           "root"
         ],
         "title": "TreeSpec",
+        "type": "object"
+      },
+      "UnblindCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_case_version": {
+            "minimum": 1.0,
+            "title": "Expected Case Version",
+            "type": "integer"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "pair": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_case_version",
+          "reason",
+          "idempotency_key",
+          "pair"
+        ],
+        "title": "UnblindCreate",
+        "type": "object"
+      },
+      "UnblindData": {
+        "additionalProperties": false,
+        "properties": {
+          "assignment_nonce": {
+            "title": "Assignment Nonce",
+            "type": "string"
+          },
+          "comparator_version": {
+            "title": "Comparator Version",
+            "type": "string"
+          },
+          "gates": {
+            "items": {
+              "$ref": "#/components/schemas/GateState"
+            },
+            "title": "Gates",
+            "type": "array"
+          },
+          "kind": {
+            "const": "unblind",
+            "default": "unblind",
+            "title": "Kind",
+            "type": "string"
+          },
+          "mapping": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Mapping",
+            "type": "array"
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/EvaluationMetric"
+            },
+            "title": "Metrics",
+            "type": "array"
+          },
+          "pair": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "ratings": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/components/schemas/EvidenceReference"
+              },
+              {
+                "$ref": "#/components/schemas/EvidenceReference"
+              }
+            ],
+            "title": "Ratings",
+            "type": "array"
+          },
+          "response_ids": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "format": "uuid",
+                "type": "string"
+              }
+            ],
+            "title": "Response Ids",
+            "type": "array"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "pair",
+          "ratings",
+          "seed",
+          "assignment_nonce",
+          "mapping",
+          "response_ids",
+          "gates",
+          "comparator_version",
+          "metrics"
+        ],
+        "title": "UnblindData",
         "type": "object"
       },
       "Units": {
@@ -11672,6 +13716,601 @@
           }
         ],
         "summary": "Start"
+      }
+    },
+    "/api/cases/{case_id}/evaluations": {
+      "get": {
+        "operationId": "workspace_api_cases__case_id__evaluations_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationWorkspace"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Workspace"
+      }
+    },
+    "/api/cases/{case_id}/evaluations/activations": {
+      "post": {
+        "operationId": "activate_api_cases__case_id__evaluations_activations_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActivationCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Activate"
+      }
+    },
+    "/api/cases/{case_id}/evaluations/configurations": {
+      "post": {
+        "operationId": "configuration_api_cases__case_id__evaluations_configurations_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfigurationCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Configuration"
+      }
+    },
+    "/api/cases/{case_id}/evaluations/datasets": {
+      "post": {
+        "operationId": "dataset_api_cases__case_id__evaluations_datasets_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DatasetCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Dataset"
+      }
+    },
+    "/api/cases/{case_id}/evaluations/pairs": {
+      "post": {
+        "operationId": "pair_api_cases__case_id__evaluations_pairs_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Pair"
+      }
+    },
+    "/api/cases/{case_id}/evaluations/ratings": {
+      "post": {
+        "operationId": "rating_api_cases__case_id__evaluations_ratings_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RatingCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Rating"
+      }
+    },
+    "/api/cases/{case_id}/evaluations/records/{record_id}": {
+      "get": {
+        "operationId": "read_api_cases__case_id__evaluations_records__record_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "record_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Record Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Read"
+      }
+    },
+    "/api/cases/{case_id}/evaluations/reports": {
+      "post": {
+        "operationId": "report_api_cases__case_id__evaluations_reports_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Report"
+      }
+    },
+    "/api/cases/{case_id}/evaluations/rubrics": {
+      "post": {
+        "operationId": "rubric_api_cases__case_id__evaluations_rubrics_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RubricCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Rubric"
+      }
+    },
+    "/api/cases/{case_id}/evaluations/splits": {
+      "post": {
+        "operationId": "split_api_cases__case_id__evaluations_splits_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SplitCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Split"
+      }
+    },
+    "/api/cases/{case_id}/evaluations/unblindings": {
+      "post": {
+        "operationId": "unblind_api_cases__case_id__evaluations_unblindings_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnblindCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluationView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Unblind"
       }
     },
     "/api/cases/{case_id}/excerpts": {

@@ -153,6 +153,18 @@ function Snapshot({ plan }: { plan: Plan }) {
         Captured {plan.snapshot.captured_at}. Later edits do not alter these
         inputs.
       </p>
+      {plan.producing_configuration && (
+        <p>
+          Producing demo configuration{' '}
+          {plan.producing_configuration.configuration.record_id} v
+          {plan.producing_configuration.configuration.version}; activation{' '}
+          {plan.producing_configuration.activation.record_id}; prompt{' '}
+          {plan.producing_configuration.prompt_version}; registry{' '}
+          {plan.producing_configuration.registry_version}; model reference{' '}
+          {plan.producing_configuration.model_reference}. Explicit routing may
+          override its default depth.
+        </p>
+      )}
       {plan.snapshot.evidence.map((e) => (
         <details key={`${e.excerpt.record.id}:${e.excerpt.record.version}`}>
           <summary>
@@ -308,6 +320,11 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
             onChange={setProposalReview}
             proposal
           />
+          <p className="hint">
+            These explicit routing settings override the active demo
+            configuration's default depth. The returned team records its
+            producing configuration and actual schedule for separate approval.
+          </p>
           <EvidencePicker memory={workspace.memory} />
           <label>
             Saved calculations (optional)

@@ -1,0 +1,98 @@
+{
+  "source": ".cache\\4b-recheck-20261126",
+  "baseline": "b05651e460bf18fd3d6b33ed02a0b02380645964",
+  "review_date": "2026-11-26",
+  "copied_artifacts": [
+    {
+      "file": "api-results.json",
+      "original_sha256": "ebb2322497ef114d3c3cb463358e802e1058dab4cc6116b27fe26c7764b09101",
+      "bytes": 5390
+    },
+    {
+      "file": "browser-draft-run.txt",
+      "original_sha256": "1d934bf11d3fc7aab434b947c456a2e26f1d5cec969295e56a28f49ddaeda368",
+      "bytes": 338
+    },
+    {
+      "file": "browser-proof.json",
+      "original_sha256": "455ecb705027ad313933bd3cf6ac71e944bd6db138f6b7951c180505351a494e",
+      "bytes": 463
+    },
+    {
+      "file": "browser-run.txt",
+      "original_sha256": "1c58ee29b855dd9339ba6a435b696b9ee468304d5b5cf6e7f1ff2cede74f62c2",
+      "bytes": 339
+    },
+    {
+      "file": "cancel-during-check.png",
+      "original_sha256": "9aadbc20b8318e6a4181c7b3a4941b8f07bc25775ccf231884ad3f7d795ca754",
+      "bytes": 70586
+    },
+    {
+      "file": "cancel-proof.json",
+      "original_sha256": "bed03e0f99f604a09c4bb29cfbc66ffae9a700f778501903c2cd1ba859c2c732",
+      "bytes": 429
+    },
+    {
+      "file": "cancelled-after-late-response.png",
+      "original_sha256": "bd7ae84b63b81d552244c88ae6639fc86507b527d52bbf0e2c47dad118f43cf1",
+      "bytes": 71156
+    },
+    {
+      "file": "historical-approval.png",
+      "original_sha256": "e8307e66ccc16b7eb53d034af9737d10e5a1f9f6449eb6a7da8fabc7180c8edb",
+      "bytes": 67284
+    },
+    {
+      "file": "isolated_browser.py",
+      "original_sha256": "a59ab905efed4a01a97f8e34d5a639abf9dca99baf23ee9f0ff2da6457bdc54d",
+      "bytes": 1949
+    },
+    {
+      "file": "pause-during-edit.png",
+      "original_sha256": "3530c2b766973cc5e3df13209eae8ae1ea42c7ddda4e2a85650ba206b352d0d7",
+      "bytes": 56454
+    },
+    {
+      "file": "playwright.config.ts",
+      "original_sha256": "497c2ce53f03c1f882945994920944a0193beb1f4bb319b3369b383039684282",
+      "bytes": 448
+    },
+    {
+      "file": "probe.py",
+      "original_sha256": "ed18dcc24cc505dffed6aa9709befa8600344cc1a7ef3321ed03c0afe0f5d73d",
+      "bytes": 9599
+    },
+    {
+      "file": "REPORT.md",
+      "original_sha256": "4f4712e491df7835082085e5363f92a68d85daab02be0ad851fb3a80df32002f",
+      "bytes": 9243
+    },
+    {
+      "file": "review.spec.ts",
+      "original_sha256": "7a6a520fc8bc11179a3fc5c3b0b865cb1ba2fc38ac971f1d8c3f7ba709241a9a",
+      "bytes": 9384
+    },
+    {
+      "file": "review_server.py",
+      "original_sha256": "27c9769adfeeea408f250341d3746ae412770a5d3f2130fa5ced1e8686f6e662",
+      "bytes": 1190
+    },
+    {
+      "file": "vite.mjs",
+      "original_sha256": "672838d92f20b85218c356acd17a03a5405c31820f8409a6f031a9bd94b69ef1",
+      "bytes": 324
+    },
+    {
+      "file": "withheld-milestone_checkin.png",
+      "original_sha256": "b4f58ab86969cb524390b3f7a2275965d9db5993d2a262fee13251071fb79ba8",
+      "bytes": 65036
+    },
+    {
+      "file": "withheld-roadmap.png",
+      "original_sha256": "ca23f016db5f2b63bad578c1410dc86496b030e566e3956efa002cca40b62019",
+      "bytes": 60981
+    }
+  ],
+  "transformation": "REPORT.md project links rebased to durable location; other copied bytes unchanged. Original cache files untouched."
+}

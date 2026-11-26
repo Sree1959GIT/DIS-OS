@@ -2,15 +2,18 @@
 
 import hashlib
 import json
+from collections.abc import Callable
+from contextlib import AbstractContextManager, nullcontext
 from typing import Any, Literal, overload
 from uuid import UUID, uuid4
 
 from dis_os.case_contracts import LinkedEvidenceView
 from dis_os.case_options import option_correction
 from dis_os.case_service import CaseService, WorkflowError
-from dis_os.contracts import EvidenceReference, Principal
+from dis_os.contracts import DemoConfigurationPin, EvidenceReference, Principal
 from dis_os.council_context import calculation_context, require_domains
 from dis_os.council_contracts import (
+    AdaptiveReview,
     AssumptionContext,
     CalculationContext,
     CancelCouncil,
@@ -59,6 +62,13 @@ class CouncilService:
         self, cases: CaseService, quantitative: QuantitativeService, store: CouncilStore
     ) -> None:
         self.cases, self.quantitative, self.store = cases, quantitative, store
+        self.configuration: Callable[[Principal, UUID], DemoConfigurationPin | None] = (
+            lambda actor, case_id: None
+        )
+        self.configuration_transaction: Callable[[], AbstractContextManager[None]] = nullcontext
+        self.validate_configuration: Callable[[Principal, UUID, DemoConfigurationPin], None] = (
+            lambda actor, case_id, pin: None
+        )
 
     def registry(self, actor: Principal, case_id: UUID, adaptive: bool = False) -> CouncilRegistry:
         self.cases.require_case(actor, case_id)
@@ -106,103 +116,123 @@ class CouncilService:
         return tuple(visible)
 
     def propose(self, actor: Principal, case_id: UUID, request: ProposalInput) -> TeamPlan:
-        with self.store.transaction():
-            case = self.cases.require_case(actor, case_id)
-            self.cases.require_write(actor, case_id)
-            self.cases.check_version(actor, case_id, request.expected_case_version, case.version)
-            if correction := option_correction(case.options):
-                self.cases.fail(actor, case_id, 422, correction)
-            if len(self.store.plans(actor, case_id)) >= 20:
-                self.cases.fail(actor, case_id, 422, "Demo limit: twenty team proposals per case")
-            if request.previous_run_id:
-                previous = self.state(actor, case_id, request.previous_run_id)
-                if previous.record.status not in TERMINAL:
+        with self.configuration_transaction():
+            # Capture immutable configuration before the council lock; explicit user routing wins.
+            configuration = self.configuration(actor, case_id)
+            if configuration and request.adaptive is None:
+                request = ProposalInput.model_validate(
+                    {
+                        **request.model_dump(),
+                        "adaptive": AdaptiveReview(
+                            depth=configuration.default_depth,
+                            rounds={"quick": 1, "standard": 2, "deep": 3}[
+                                configuration.default_depth
+                            ],
+                        ),
+                    }
+                )
+            with self.store.transaction():
+                case = self.cases.require_case(actor, case_id)
+                self.cases.require_write(actor, case_id)
+                self.cases.check_version(
+                    actor, case_id, request.expected_case_version, case.version
+                )
+                if correction := option_correction(case.options):
+                    self.cases.fail(actor, case_id, 422, correction)
+                if len(self.store.plans(actor, case_id)) >= 20:
+                    self.cases.fail(
+                        actor, case_id, 422, "Demo limit: twenty team proposals per case"
+                    )
+                if request.previous_run_id:
+                    previous = self.state(actor, case_id, request.previous_run_id)
+                    if previous.record.status not in TERMINAL:
+                        self.cases.fail(
+                            actor,
+                            case_id,
+                            409,
+                            "Cancel or finish the previous run before proposing an amendment",
+                        )
+                evidence = tuple(
+                    self.cases.inspect_reference(actor, case_id, ref) for ref in request.evidence
+                )
+                calculations = tuple(
+                    self.quantitative.result(actor, case_id, ref.record_id)
+                    for ref in request.calculations
+                )
+                if any(
+                    ref.version != calc.version
+                    for ref, calc in zip(request.calculations, calculations, strict=True)
+                ):
+                    self.cases.fail(actor, case_id, 422, "Calculation version not found")
+                if len(set((r.record_id, r.version) for r in request.evidence)) != len(
+                    request.evidence
+                ) or len(set(request.calculations)) != len(request.calculations):
+                    self.cases.fail(actor, case_id, 422, "Select each exact reference only once")
+                snapshot = CouncilSnapshot(
+                    case=case,
+                    evidence=evidence,
+                    calculations=calculations,
+                    user_assumptions=tuple(
+                        c for c in self.cases.store.claims(actor, case_id) if c.kind == "assumption"
+                    ),
+                    captured_at=self.cases.clock(),
+                )
+                if units(snapshot.model_dump(mode="json")) > 5000:
                     self.cases.fail(
                         actor,
                         case_id,
-                        409,
-                        "Cancel or finish the previous run before proposing an amendment",
+                        422,
+                        "Snapshot exceeds twenty thousand UTF-8 bytes; select less context",
                     )
-            evidence = tuple(
-                self.cases.inspect_reference(actor, case_id, ref) for ref in request.evidence
-            )
-            calculations = tuple(
-                self.quantitative.result(actor, case_id, ref.record_id)
-                for ref in request.calculations
-            )
-            if any(
-                ref.version != calc.version
-                for ref, calc in zip(request.calculations, calculations, strict=True)
-            ):
-                self.cases.fail(actor, case_id, 422, "Calculation version not found")
-            if len(set((r.record_id, r.version) for r in request.evidence)) != len(
-                request.evidence
-            ) or len(set(request.calculations)) != len(request.calculations):
-                self.cases.fail(actor, case_id, 422, "Select each exact reference only once")
-            snapshot = CouncilSnapshot(
-                case=case,
-                evidence=evidence,
-                calculations=calculations,
-                user_assumptions=tuple(
-                    c for c in self.cases.store.claims(actor, case_id) if c.kind == "assumption"
-                ),
-                captured_at=self.cases.clock(),
-            )
-            if units(snapshot.model_dump(mode="json")) > 5000:
-                self.cases.fail(
+                members = proposed_members(
+                    request.adaptive,
+                    has_evidence=bool(snapshot.evidence),
+                    has_calculations=bool(snapshot.calculations),
+                )
+                limits = request.adaptive.limits if request.adaptive else RunLimits()
+                try:
+                    schedule = (
+                        schedule_review(request.adaptive, members, limits, snapshot)
+                        if request.adaptive
+                        else None
+                    )
+                except ValueError as error:
+                    self.cases.fail(actor, case_id, 422, str(error))
+                plan_id = uuid4()
+                event = self.cases.event(
                     actor,
+                    "council_team_proposed",
                     case_id,
-                    422,
-                    "Snapshot exceeds twenty thousand UTF-8 bytes; select less context",
+                    plan_id,
+                    1,
+                    request.reason,
+                    policy_version="business-1.3",
                 )
-            members = proposed_members(
-                request.adaptive,
-                has_evidence=bool(snapshot.evidence),
-                has_calculations=bool(snapshot.calculations),
-            )
-            limits = request.adaptive.limits if request.adaptive else RunLimits()
-            try:
-                schedule = (
-                    schedule_review(request.adaptive, members, limits, snapshot)
-                    if request.adaptive
-                    else None
+                plan = TeamPlan(
+                    producing_configuration=configuration,
+                    id=plan_id,
+                    tenant_id=actor.tenant_id,
+                    workspace_id=actor.workspace_id,
+                    case_id=case_id,
+                    owner_id=actor.subject_id,
+                    created_at=event.occurred_at,
+                    version=1,
+                    members=members,
+                    schema_version="4.0" if request.adaptive else "3.0",
+                    registry_version="1.1" if request.adaptive else "1.0",
+                    adaptive=request.adaptive,
+                    schedule=schedule,
+                    limits=limits,
+                    snapshot=snapshot,
+                    previous_run_id=request.previous_run_id,
+                    reason=request.reason,
+                    audit_event_id=event.id,
                 )
-            except ValueError as error:
-                self.cases.fail(actor, case_id, 422, str(error))
-            plan_id = uuid4()
-            event = self.cases.event(
-                actor,
-                "council_team_proposed",
-                case_id,
-                plan_id,
-                1,
-                request.reason,
-                policy_version="business-1.3",
-            )
-            plan = TeamPlan(
-                id=plan_id,
-                tenant_id=actor.tenant_id,
-                workspace_id=actor.workspace_id,
-                case_id=case_id,
-                owner_id=actor.subject_id,
-                created_at=event.occurred_at,
-                version=1,
-                members=members,
-                schema_version="4.0" if request.adaptive else "3.0",
-                registry_version="1.1" if request.adaptive else "1.0",
-                adaptive=request.adaptive,
-                schedule=schedule,
-                limits=limits,
-                snapshot=snapshot,
-                previous_run_id=request.previous_run_id,
-                reason=request.reason,
-                audit_event_id=event.id,
-            )
-            try:
-                self.store.save_plan(actor, plan, event)
-            except ValueError as error:
-                self.cases.fail(actor, case_id, 422, str(error))
-            return plan
+                try:
+                    self.store.save_plan(actor, plan, event)
+                except ValueError as error:
+                    self.cases.fail(actor, case_id, 422, str(error))
+                return plan
 
     def revise(
         self, actor: Principal, case_id: UUID, plan_id: UUID, request: TeamUpdate
@@ -363,7 +393,7 @@ class CouncilService:
     def approve(
         self, actor: Principal, case_id: UUID, plan_id: UUID, request: StartCouncil
     ) -> tuple[RunState, bool]:
-        with self.store.transaction():
+        with self.configuration_transaction(), self.store.transaction():
             self.cases.require_case(actor, case_id)
             self.cases.require_write(actor, case_id)
             digest = hashlib.sha256((str(plan_id) + request.model_dump_json()).encode()).hexdigest()
@@ -375,6 +405,8 @@ class CouncilService:
                     )
                 return self.state(actor, case_id, found[1]), False
             plan = self.plan(actor, case_id, plan_id)
+            if plan.producing_configuration:
+                self.validate_configuration(actor, case_id, plan.producing_configuration)
             self.cases.check_version(actor, case_id, request.expected_team_version, plan.version)
             self.cases.check_version(
                 actor,

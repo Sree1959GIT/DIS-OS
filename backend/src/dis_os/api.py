@@ -38,6 +38,9 @@ from dis_os.council_store import CouncilStore, InMemoryCouncil
 from dis_os.decision_routes import register_decision_routes
 from dis_os.decision_service import DecisionService
 from dis_os.decision_store import DecisionStore, InMemoryDecisions
+from dis_os.evaluation_routes import register_evaluation_routes
+from dis_os.evaluation_service import EvaluationService
+from dis_os.evaluation_store import EvaluationStore, InMemoryEvaluations
 from dis_os.policy import can_audit
 from dis_os.ports import AuditStore, ContextRegistry, IdentityProvider
 from dis_os.quant_routes import register_quant_routes
@@ -61,6 +64,7 @@ class Services:
     specialist_provider: SpecialistProvider | None = None
     decisions: DecisionStore | None = None
     reviews: ReviewStore | None = None
+    evaluations: EvaluationStore | None = None
 
 
 def create_app(services: Services | None = None) -> FastAPI:
@@ -215,6 +219,13 @@ def create_app(services: Services | None = None) -> FastAPI:
     decision_service = DecisionService(runtime.service, decisions)
     register_decision_routes(app, decision_service, principal)
     reviews = dependencies.reviews or InMemoryReviews(decisions, dependencies.audit)
-    register_review_routes(app, ReviewService(decision_service, reviews), principal)
+    review_service = ReviewService(decision_service, reviews)
+    register_review_routes(app, review_service, principal)
+    evaluation_store = dependencies.evaluations or InMemoryEvaluations(reviews, dependencies.audit)
+    evaluations = EvaluationService(review_service, evaluation_store)
+    register_evaluation_routes(app, evaluations, principal)
+    runtime.service.configuration = evaluations.current_configuration
+    runtime.service.configuration_transaction = evaluation_store.transaction
+    runtime.service.validate_configuration = evaluations.validate_configuration
 
     return app

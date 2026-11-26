@@ -48,6 +48,8 @@ type AuditAction = Literal[
     "milestone_checked_in",
     "outcome_observed",
     "outcome_review_read",
+    "evaluation_written",
+    "evaluation_read",
 ]
 
 
@@ -186,6 +188,16 @@ class ClaimEvidenceChange(Contract):
     replacement: tuple[EvidenceReference, ...] = Field(max_length=30)
 
 
+class DemoConfigurationPin(Contract):
+    configuration: EvidenceReference
+    digest: str
+    activation: EvidenceReference
+    default_depth: Literal["quick", "standard", "deep"]
+    prompt_version: str
+    registry_version: str
+    model_reference: str
+
+
 class AuditEvent(Contract):
     schema_version: Literal["1.0"] = SCHEMA_VERSION
     id: UUID
@@ -204,6 +216,7 @@ class AuditEvent(Contract):
         "business-1.3",
         "business-1.4",
         "business-1.5",
+        "business-1.6",
     ] = "business-1.0"
     case_id: UUID | None = None
     reason: NonEmpty | None = None

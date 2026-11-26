@@ -380,6 +380,193 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/cases/{case_id}/evaluations': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Workspace */
+    get: operations['workspace_api_cases__case_id__evaluations_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/evaluations/activations': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Activate */
+    post: operations['activate_api_cases__case_id__evaluations_activations_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/evaluations/configurations': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Configuration */
+    post: operations['configuration_api_cases__case_id__evaluations_configurations_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/evaluations/datasets': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Dataset */
+    post: operations['dataset_api_cases__case_id__evaluations_datasets_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/evaluations/pairs': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Pair */
+    post: operations['pair_api_cases__case_id__evaluations_pairs_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/evaluations/ratings': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Rating */
+    post: operations['rating_api_cases__case_id__evaluations_ratings_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/evaluations/records/{record_id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Read */
+    get: operations['read_api_cases__case_id__evaluations_records__record_id__get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/evaluations/reports': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Report */
+    post: operations['report_api_cases__case_id__evaluations_reports_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/evaluations/rubrics': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Rubric */
+    post: operations['rubric_api_cases__case_id__evaluations_rubrics_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/evaluations/splits': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Split */
+    post: operations['split_api_cases__case_id__evaluations_splits_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/evaluations/unblindings': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Unblind */
+    post: operations['unblind_api_cases__case_id__evaluations_unblindings_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/cases/{case_id}/excerpts': {
     parameters: {
       query?: never;
@@ -715,6 +902,52 @@ export interface components {
      * @enum {string}
      */
     AccessClass: 'internal' | 'restricted';
+    /** ActivationCreate */
+    ActivationCreate: {
+      /**
+       * Approved
+       * @constant
+       */
+      approved: true;
+      configuration: components['schemas']['EvidenceReference'];
+      /** Expected Active */
+      expected_active: string | null;
+      /** Expected Case Version */
+      expected_case_version: number;
+      /**
+       * Idempotency Key
+       * Format: uuid
+       */
+      idempotency_key: string;
+      /** Reason */
+      reason: string;
+      report: components['schemas']['EvidenceReference'];
+      rollback_to?: components['schemas']['EvidenceReference'] | null;
+      /**
+       * Target
+       * @default demo
+       * @enum {string}
+       */
+      target: 'demo' | 'real_default';
+    };
+    /** ActivationData */
+    ActivationData: {
+      configuration: components['schemas']['EvidenceReference'];
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: 'activation';
+      /**
+       * Mode
+       * @default local_demo
+       * @constant
+       */
+      mode: 'local_demo';
+      previous_activation: components['schemas']['EvidenceReference'] | null;
+      report: components['schemas']['EvidenceReference'];
+      rollback_to: components['schemas']['EvidenceReference'] | null;
+    };
     /** AdaptiveReview */
     AdaptiveReview: {
       /**
@@ -844,7 +1077,9 @@ export interface components {
       | 'roadmap_reconsidered'
       | 'milestone_checked_in'
       | 'outcome_observed'
-      | 'outcome_review_read';
+      | 'outcome_review_read'
+      | 'evaluation_written'
+      | 'evaluation_read';
     /** AuditEvent */
     AuditEvent: {
       action: components['schemas']['AuditAction'];
@@ -883,7 +1118,8 @@ export interface components {
         | 'business-1.2'
         | 'business-1.3'
         | 'business-1.4'
-        | 'business-1.5';
+        | 'business-1.5'
+        | 'business-1.6';
       /** Previous Version */
       previous_version?: number | null;
       /** Reason */
@@ -915,6 +1151,30 @@ export interface components {
      * @enum {string}
      */
     Authority: 'unverified' | 'reviewed' | 'authoritative';
+    /** BaselineOrigin */
+    BaselineOrigin: {
+      /**
+       * Cohort
+       * @enum {string}
+       */
+      cohort: 'development' | 'validation' | 'final';
+      /**
+       * Cutoff
+       * Format: date-time
+       */
+      cutoff: string;
+      /** Exclusion */
+      exclusion: string | null;
+      forecast: components['schemas']['EvidenceReference'];
+      /** Point */
+      point: string | null;
+      /** Purged */
+      purged: components['schemas']['EvidenceReference'][];
+      /** Training Forecasts */
+      training_forecasts: components['schemas']['EvidenceReference'][];
+      /** Training Observations */
+      training_observations: components['schemas']['EvidenceReference'][];
+    };
     /** BayesianSpec */
     BayesianSpec: {
       /** Alpha */
@@ -942,6 +1202,18 @@ export interface components {
       successes?: number | null;
       /** Trials */
       trials?: number | null;
+    };
+    /** BlindResponse */
+    BlindResponse: {
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Label */
+      label: string;
+      /** Text */
+      text: string;
     };
     /** CalculationCitation */
     CalculationCitation: {
@@ -1675,6 +1947,88 @@ export interface components {
        */
       workspace_id: string;
     };
+    /** ConfigurationCreate */
+    ConfigurationCreate: {
+      /**
+       * Default Depth
+       * @default standard
+       * @enum {string}
+       */
+      default_depth: 'quick' | 'standard' | 'deep';
+      /** Expected Case Version */
+      expected_case_version: number;
+      /**
+       * Idempotency Key
+       * Format: uuid
+       */
+      idempotency_key: string;
+      /**
+       * Model Reference
+       * @default deterministic-simulator-1.0
+       * @constant
+       */
+      model_reference: 'deterministic-simulator-1.0';
+      /**
+       * Prompt Version
+       * @default simulated-notes-1.0
+       * @constant
+       */
+      prompt_version: 'simulated-notes-1.0';
+      /** Reason */
+      reason: string;
+      /**
+       * Registry Version
+       * @default 1.1
+       * @constant
+       */
+      registry_version: '1.1';
+      /** Title */
+      title: string;
+    };
+    /** ConfigurationData */
+    ConfigurationData: {
+      /**
+       * Contract Version
+       * @default 4c-1.0
+       * @constant
+       */
+      contract_version: '4c-1.0';
+      /**
+       * Default Depth
+       * @enum {string}
+       */
+      default_depth: 'quick' | 'standard' | 'deep';
+      /**
+       * Engine Versions
+       * @default [
+       *       "weighted-1.0",
+       *       "decision_tree-1.0",
+       *       "monte_carlo-1.1",
+       *       "bayesian-1.0",
+       *       "outcome-scores-1.0"
+       *     ]
+       */
+      engine_versions: string[];
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: 'configuration';
+      /**
+       * Mode
+       * @default local_demo
+       * @constant
+       */
+      mode: 'local_demo';
+      /** Model Reference */
+      model_reference: string;
+      /** Prompt Version */
+      prompt_version: string;
+      /** Registry Version */
+      registry_version: string;
+      /** Title */
+      title: string;
+    };
     /** Consent */
     Consent: {
       /**
@@ -2063,6 +2417,80 @@ export interface components {
       /** Weight */
       weight: string;
     };
+    /** DatasetCreate */
+    DatasetCreate: {
+      /** Expected Case Version */
+      expected_case_version: number;
+      /**
+       * Forecasts
+       * @default []
+       */
+      forecasts: components['schemas']['EvidenceReference'][];
+      /**
+       * Idempotency Key
+       * Format: uuid
+       */
+      idempotency_key: string;
+      /**
+       * Include Goldens
+       * @default true
+       * @constant
+       */
+      include_goldens: true;
+      /** Reason */
+      reason: string;
+      /** Title */
+      title: string;
+    };
+    /** DatasetData */
+    DatasetData: {
+      case_snapshot: components['schemas']['DecisionCase'];
+      /**
+       * Development Cases
+       * @default [
+       *       "development-constant-example"
+       *     ]
+       */
+      development_cases: string[];
+      /** Entries */
+      entries: components['schemas']['EvaluationEntry'][];
+      /**
+       * Evidence Class
+       * @default fixture_simulator
+       * @constant
+       */
+      evidence_class: 'fixture_simulator';
+      /**
+       * Golden Version
+       * @default business-fixtures-1.0
+       * @constant
+       */
+      golden_version: 'business-fixtures-1.0';
+      /**
+       * Held Out Cases
+       * @default [
+       *       "binary-known-answer",
+       *       "continuous-known-answer",
+       *       "zero-denominator",
+       *       "malformed-number",
+       *       "synthetic-provenance",
+       *       "stale-evidence",
+       *       "foreign-access",
+       *       "routing",
+       *       "abstention",
+       *       "inert-injection",
+       *       "eligible-policy-control",
+       *       "routing-applicability",
+       *       "deterministic-replay"
+       *     ]
+       */
+      held_out_cases: string[];
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: 'dataset';
+    };
     /** DecisionCase */
     DecisionCase: {
       /** @default internal */
@@ -2151,6 +2579,24 @@ export interface components {
       name: string;
       payoff?: components['schemas']['Measure'] | null;
     };
+    /** DemoConfigurationPin */
+    DemoConfigurationPin: {
+      activation: components['schemas']['EvidenceReference'];
+      configuration: components['schemas']['EvidenceReference'];
+      /**
+       * Default Depth
+       * @enum {string}
+       */
+      default_depth: 'quick' | 'standard' | 'deep';
+      /** Digest */
+      digest: string;
+      /** Model Reference */
+      model_reference: string;
+      /** Prompt Version */
+      prompt_version: string;
+      /** Registry Version */
+      registry_version: string;
+    };
     /** EngineOutput */
     EngineOutput: {
       /** Details */
@@ -2163,6 +2609,203 @@ export interface components {
       warnings: string[];
       /** What Would Change */
       what_would_change: string[];
+    };
+    /** EvaluationEntry */
+    EvaluationEntry: {
+      forecast: components['schemas']['ForecastRecord'];
+      /** Observations */
+      observations: components['schemas']['OutcomeObservation'][];
+    };
+    /** EvaluationMetric */
+    EvaluationMetric: {
+      /** Denominator */
+      denominator: number;
+      /**
+       * Evidence Class
+       * @default fixture_simulator
+       * @constant
+       */
+      evidence_class: 'fixture_simulator';
+      /** Method */
+      method: string;
+      /** Name */
+      name: string;
+      /** Numerator */
+      numerator: number;
+      /** Value */
+      value: string | null;
+    };
+    /** EvaluationRecord */
+    EvaluationRecord: {
+      access_class: components['schemas']['AccessClass'];
+      /** Allowed Roles */
+      allowed_roles: components['schemas']['Role'][];
+      /** Approval */
+      approval?: null;
+      /** Audit Event Ids */
+      audit_event_ids: string[];
+      /**
+       * Authority
+       * @default unverified
+       * @constant
+       */
+      authority: 'unverified';
+      /**
+       * Case Id
+       * Format: uuid
+       */
+      case_id: string;
+      /** Case Version */
+      case_version: number;
+      consent: components['schemas']['CaseConsent'];
+      /** Data */
+      data:
+        | components['schemas']['DatasetData']
+        | components['schemas']['RubricData']
+        | components['schemas']['SplitData']
+        | components['schemas']['ConfigurationData']
+        | components['schemas']['ReportData']
+        | components['schemas']['PairData']
+        | components['schemas']['RatingData']
+        | components['schemas']['UnblindData']
+        | components['schemas']['ActivationData'];
+      /** Digest */
+      digest: string;
+      /**
+       * Domain
+       * @default decision_outcome_history
+       * @constant
+       */
+      domain: 'decision_outcome_history';
+      /**
+       * Evidence Strength
+       * @default illustrative
+       * @constant
+       */
+      evidence_strength: 'illustrative';
+      /**
+       * Factual Support Eligible
+       * @default false
+       * @constant
+       */
+      factual_support_eligible: false;
+      freshness: components['schemas']['Freshness'];
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /**
+       * Lifecycle
+       * @default draft
+       * @constant
+       */
+      lifecycle: 'draft';
+      /**
+       * Owner Id
+       * Format: uuid
+       */
+      owner_id: string;
+      /** Owner Name */
+      owner_name: string;
+      /**
+       * Projection Version
+       * @default 4c-1.0
+       * @constant
+       */
+      projection_version: '4c-1.0';
+      /** Reason */
+      reason: string;
+      /** References */
+      references: components['schemas']['EvidenceReference'][];
+      /**
+       * Related Record Ids
+       * @default []
+       */
+      related_record_ids: string[];
+      /** Retention Basis */
+      retention_basis: string;
+      /**
+       * Schema Version
+       * @default 1.0
+       * @constant
+       */
+      schema_version: '1.0';
+      source: components['schemas']['Source'];
+      /**
+       * Tenant Id
+       * Format: uuid
+       */
+      tenant_id: string;
+      /** Title */
+      title: string;
+      /**
+       * Version
+       * @default 1
+       * @constant
+       */
+      version: 1;
+      /**
+       * Workspace Id
+       * Format: uuid
+       */
+      workspace_id: string;
+    };
+    /** EvaluationSummary */
+    EvaluationSummary: {
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Kind */
+      kind: string;
+      /** Title */
+      title: string;
+      /**
+       * Version
+       * @default 1
+       * @constant
+       */
+      version: 1;
+    };
+    /** EvaluationView */
+    EvaluationView: {
+      /**
+       * Checked At
+       * Format: date-time
+       */
+      checked_at: string;
+      /** Notice */
+      notice: string;
+      pair?: components['schemas']['PairView'] | null;
+      record: components['schemas']['EvaluationRecord'] | null;
+      /**
+       * State
+       * @enum {string}
+       */
+      state: 'available' | 'withheld';
+      summary: components['schemas']['EvaluationSummary'];
+    };
+    /** EvaluationWorkspace */
+    EvaluationWorkspace: {
+      active: components['schemas']['EvidenceReference'] | null;
+      /**
+       * Checked At
+       * Format: date-time
+       */
+      checked_at: string;
+      /** Forecasts */
+      forecasts: components['schemas']['EvidenceReference'][];
+      /** Notice */
+      notice: string;
+      /** Records */
+      records: components['schemas']['EvaluationSummary'][];
     };
     /** EvidenceReference */
     EvidenceReference: {
@@ -2456,6 +3099,32 @@ export interface components {
        * Format: date-time
        */
       review_at: string;
+    };
+    /** GateState */
+    GateState: {
+      /** Name */
+      name: string;
+      /** Reason */
+      reason: string;
+      /**
+       * State
+       * @enum {string}
+       */
+      state: 'passed' | 'failed' | 'blocked' | 'unverified';
+    };
+    /** GoldenResult */
+    GoldenResult: {
+      /** Actual */
+      actual: string;
+      /** Expected */
+      expected: string;
+      /** Name */
+      name: string;
+      /**
+       * State
+       * @enum {string}
+       */
+      state: 'passed' | 'failed';
     };
     /** HealthResponse */
     HealthResponse: {
@@ -3052,6 +3721,90 @@ export interface components {
       /** Total Visible Forecasts */
       total_visible_forecasts: number;
     };
+    /** PairCreate */
+    PairCreate: {
+      /** Expected Case Version */
+      expected_case_version: number;
+      /**
+       * Idempotency Key
+       * Format: uuid
+       */
+      idempotency_key: string;
+      /** Reason */
+      reason: string;
+      report: components['schemas']['EvidenceReference'];
+      /** Seed */
+      seed: number;
+      /**
+       * Token Budget
+       * @default 512
+       */
+      token_budget: number;
+    };
+    /** PairData */
+    PairData: {
+      /** Arms */
+      arms: [string, string];
+      /** Assignment Nonce */
+      assignment_nonce: string;
+      /**
+       * Comparator Version
+       * @default nonrepresentative-fixture-pair-1.0
+       * @constant
+       */
+      comparator_version: 'nonrepresentative-fixture-pair-1.0';
+      /**
+       * Information Cutoff
+       * Format: date-time
+       */
+      information_cutoff: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: 'pair';
+      /**
+       * Provider Identity
+       * @default fixture-no-live-provider
+       * @constant
+       */
+      provider_identity: 'fixture-no-live-provider';
+      report: components['schemas']['EvidenceReference'];
+      /** Responses */
+      responses: [
+        components['schemas']['BlindResponse'],
+        components['schemas']['BlindResponse'],
+      ];
+      /** Seed */
+      seed: number;
+      /** Snapshot Hash */
+      snapshot_hash: string;
+      /** Token Budget */
+      token_budget: number;
+    };
+    /** PairView */
+    PairView: {
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Notice */
+      notice: string;
+      /**
+       * Report Id
+       * Format: uuid
+       */
+      report_id: string;
+      /** Responses */
+      responses: [
+        components['schemas']['BlindResponse'],
+        components['schemas']['BlindResponse'],
+      ];
+      rubric: components['schemas']['RubricData'];
+      /** Scored Response Ids */
+      scored_response_ids: string[];
+    };
     /** PlanResource */
     PlanResource: {
       /** Currency */
@@ -3300,6 +4053,91 @@ export interface components {
       /** Probability */
       probability?: string | null;
     };
+    /** RatingCreate */
+    RatingCreate: {
+      /** Abstained */
+      abstained: boolean;
+      /** Citations */
+      citations: number;
+      /** Cited Claims */
+      cited_claims: number;
+      /** Claims Needing Citations */
+      claims_needing_citations: number;
+      /** Context Relevance */
+      context_relevance: number;
+      /** Expected Case Version */
+      expected_case_version: number;
+      /** Fresh Citations */
+      fresh_citations: number;
+      /** Freshness Checks */
+      freshness_checks: number;
+      /**
+       * Idempotency Key
+       * Format: uuid
+       */
+      idempotency_key: string;
+      /** Material Claims */
+      material_claims: number;
+      /** Note */
+      note: string;
+      pair: components['schemas']['EvidenceReference'];
+      /** Reason */
+      reason: string;
+      /**
+       * Response Id
+       * Format: uuid
+       */
+      response_id: string;
+      /** Unsupported Claims */
+      unsupported_claims: number;
+      /** Valid Citations */
+      valid_citations: number;
+    };
+    /** RatingData */
+    RatingData: {
+      /** Abstained */
+      abstained: boolean;
+      /**
+       * Assessor Id
+       * Format: uuid
+       */
+      assessor_id: string;
+      /** Citations */
+      citations: number;
+      /** Cited Claims */
+      cited_claims: number;
+      /** Claims Needing Citations */
+      claims_needing_citations: number;
+      /** Context Relevance */
+      context_relevance: number;
+      /** Fresh Citations */
+      fresh_citations: number;
+      /** Freshness Checks */
+      freshness_checks: number;
+      /** Human Comprehension */
+      human_comprehension?: null;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: 'rating';
+      /** Material Claims */
+      material_claims: number;
+      /** Note */
+      note: string;
+      pair: components['schemas']['EvidenceReference'];
+      /**
+       * Response Id
+       * Format: uuid
+       */
+      response_id: string;
+      /** Task Time Seconds */
+      task_time_seconds?: null;
+      /** Unsupported Claims */
+      unsupported_claims: number;
+      /** Valid Citations */
+      valid_citations: number;
+    };
     /** RegistryResponse */
     RegistryResponse: {
       /** Records */
@@ -3325,6 +4163,80 @@ export interface components {
       relation: 'supports' | 'supersedes' | 'derived_from' | 'contradicts';
       /** Version */
       version: number;
+    };
+    /** ReportCreate */
+    ReportCreate: {
+      configuration: components['schemas']['EvidenceReference'];
+      dataset: components['schemas']['EvidenceReference'];
+      /** Expected Case Version */
+      expected_case_version: number;
+      /**
+       * Idempotency Key
+       * Format: uuid
+       */
+      idempotency_key: string;
+      /** Reason */
+      reason: string;
+      rubric: components['schemas']['EvidenceReference'];
+      split: components['schemas']['EvidenceReference'];
+    };
+    /** ReportData */
+    ReportData: {
+      baseline_scores: components['schemas']['OutcomeReview'];
+      configuration: components['schemas']['EvidenceReference'];
+      dataset: components['schemas']['EvidenceReference'];
+      /**
+       * Default Path Gate
+       * @default blocked
+       * @constant
+       */
+      default_path_gate: 'blocked';
+      /**
+       * Demo Gate
+       * @enum {string}
+       */
+      demo_gate: 'passed' | 'failed';
+      /**
+       * Evidence Class
+       * @default fixture_simulator
+       * @constant
+       */
+      evidence_class: 'fixture_simulator';
+      final_baseline_scores: components['schemas']['OutcomeReview'];
+      final_scores: components['schemas']['OutcomeReview'];
+      forecast_scores: components['schemas']['OutcomeReview'];
+      /** Gates */
+      gates: components['schemas']['GateState'][];
+      /** Goldens */
+      goldens: components['schemas']['GoldenResult'][];
+      /**
+       * Harness Version
+       * @default evaluation-1.0
+       * @constant
+       */
+      harness_version: 'evaluation-1.0';
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: 'report';
+      /** Metrics */
+      metrics: components['schemas']['EvaluationMetric'][];
+      /** Origins */
+      origins: components['schemas']['BaselineOrigin'][];
+      /** Producing Versions */
+      producing_versions: string[];
+      rubric: components['schemas']['EvidenceReference'];
+      /** Runtime */
+      runtime: string;
+      split: components['schemas']['EvidenceReference'];
+      /**
+       * Uncertainty Method
+       * @default descriptive_only_no_sampling_inference
+       * @constant
+       */
+      uncertainty_method: 'descriptive_only_no_sampling_inference';
+      validation_scores: components['schemas']['OutcomeReview'];
     };
     /** Reproducibility */
     Reproducibility: {
@@ -3987,6 +4899,69 @@ export interface components {
        */
       token_units: number;
     };
+    /** RubricCreate */
+    RubricCreate: {
+      /** Adequacy Statement */
+      adequacy_statement: string;
+      /** Comprehension Margin */
+      comprehension_margin?: string | null;
+      /** Expected Case Version */
+      expected_case_version: number;
+      /**
+       * Idempotency Key
+       * Format: uuid
+       */
+      idempotency_key: string;
+      /**
+       * Minimum Fixture Cases
+       * @default 10
+       */
+      minimum_fixture_cases: number;
+      /** Reason */
+      reason: string;
+      /** Timing Margin */
+      timing_margin?: string | null;
+      /** Title */
+      title: string;
+      /**
+       * Uncertainty Method
+       * @default descriptive_only_no_sampling_inference
+       * @constant
+       */
+      uncertainty_method: 'descriptive_only_no_sampling_inference';
+    };
+    /** RubricData */
+    RubricData: {
+      /** Adequacy Statement */
+      adequacy_statement: string;
+      /** Comprehension Margin */
+      comprehension_margin: string | null;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: 'rubric';
+      /** Minimum Fixture Cases */
+      minimum_fixture_cases: number;
+      /**
+       * Real Sample Adequacy
+       * @default unverified
+       * @constant
+       */
+      real_sample_adequacy: 'unverified';
+      /** Timing Margin */
+      timing_margin: string | null;
+      /** Title */
+      title: string;
+      /** Uncertainty Method */
+      uncertainty_method: string;
+      /**
+       * Version Name
+       * @default manual-fixture-rubric-1.0
+       * @constant
+       */
+      version_name: 'manual-fixture-rubric-1.0';
+    };
     /** RunLimits */
     RunLimits: {
       /**
@@ -4388,6 +5363,89 @@ export interface components {
        */
       uncertainties: components['schemas']['CouncilNote'][];
     };
+    /** SplitCreate */
+    SplitCreate: {
+      /**
+       * As Of
+       * Format: date-time
+       */
+      as_of: string;
+      /**
+       * Baseline
+       * @default last_observed
+       * @enum {string}
+       */
+      baseline: 'last_observed' | 'past_base_rate' | 'constant';
+      /** Constant */
+      constant?: string | null;
+      dataset: components['schemas']['EvidenceReference'];
+      /**
+       * Development End
+       * Format: date-time
+       */
+      development_end: string;
+      /**
+       * Embargo Hours
+       * @default 0
+       */
+      embargo_hours: number;
+      /** Expected Case Version */
+      expected_case_version: number;
+      /**
+       * Final Start
+       * Format: date-time
+       */
+      final_start: string;
+      /**
+       * Idempotency Key
+       * Format: uuid
+       */
+      idempotency_key: string;
+      /** Reason */
+      reason: string;
+    };
+    /** SplitData */
+    SplitData: {
+      /**
+       * As Of
+       * Format: date-time
+       */
+      as_of: string;
+      /** Baseline */
+      baseline: string;
+      /** Constant */
+      constant: string | null;
+      dataset: components['schemas']['EvidenceReference'];
+      /**
+       * Development End
+       * Format: date-time
+       */
+      development_end: string;
+      /** Embargo Hours */
+      embargo_hours: number;
+      /**
+       * Final Period Policy
+       * @default never_fit_on_validation_or_final
+       * @constant
+       */
+      final_period_policy: 'never_fit_on_validation_or_final';
+      /**
+       * Final Start
+       * Format: date-time
+       */
+      final_start: string;
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: 'split';
+      /**
+       * Preprocessing
+       * @default identity_no_imputation_no_tuning
+       * @constant
+       */
+      preprocessing: 'identity_no_imputation_no_tuning';
+    };
     /** StartCouncil */
     StartCouncil: {
       /**
@@ -4489,6 +5547,8 @@ export interface components {
       owner_id: string;
       /** Previous Run Id */
       previous_run_id?: string | null;
+      producing_configuration?:
+        components['schemas']['DemoConfigurationPin'] | null;
       /** Reason */
       reason: string;
       /**
@@ -4577,6 +5637,47 @@ export interface components {
        */
       engine: 'decision_tree';
       root: components['schemas']['DecisionNode-Output'];
+    };
+    /** UnblindCreate */
+    UnblindCreate: {
+      /** Expected Case Version */
+      expected_case_version: number;
+      /**
+       * Idempotency Key
+       * Format: uuid
+       */
+      idempotency_key: string;
+      pair: components['schemas']['EvidenceReference'];
+      /** Reason */
+      reason: string;
+    };
+    /** UnblindData */
+    UnblindData: {
+      /** Assignment Nonce */
+      assignment_nonce: string;
+      /** Comparator Version */
+      comparator_version: string;
+      /** Gates */
+      gates: components['schemas']['GateState'][];
+      /**
+       * @description discriminator enum property added by openapi-typescript
+       * @enum {string}
+       */
+      kind: 'unblind';
+      /** Mapping */
+      mapping: [string, string];
+      /** Metrics */
+      metrics: components['schemas']['EvaluationMetric'][];
+      pair: components['schemas']['EvidenceReference'];
+      /** Ratings */
+      ratings: [
+        components['schemas']['EvidenceReference'],
+        components['schemas']['EvidenceReference'],
+      ];
+      /** Response Ids */
+      response_ids: [string, string];
+      /** Seed */
+      seed: number;
     };
     /** Units */
     Units: {
@@ -6604,6 +7705,384 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  workspace_api_cases__case_id__evaluations_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EvaluationWorkspace'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  activate_api_cases__case_id__evaluations_activations_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ActivationCreate'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EvaluationView'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  configuration_api_cases__case_id__evaluations_configurations_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ConfigurationCreate'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EvaluationView'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  dataset_api_cases__case_id__evaluations_datasets_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['DatasetCreate'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EvaluationView'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  pair_api_cases__case_id__evaluations_pairs_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PairCreate'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EvaluationView'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  rating_api_cases__case_id__evaluations_ratings_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RatingCreate'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EvaluationView'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  read_api_cases__case_id__evaluations_records__record_id__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+        record_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EvaluationView'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  report_api_cases__case_id__evaluations_reports_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ReportCreate'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EvaluationView'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  rubric_api_cases__case_id__evaluations_rubrics_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RubricCreate'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EvaluationView'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  split_api_cases__case_id__evaluations_splits_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SplitCreate'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EvaluationView'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  unblind_api_cases__case_id__evaluations_unblindings_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UnblindCreate'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EvaluationView'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
         };
       };
     };

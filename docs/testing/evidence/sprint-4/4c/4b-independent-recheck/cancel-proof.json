@@ -1,0 +1,20 @@
+{
+  "case": "ceff9c3b-a3b0-465b-b694-f20cf7e8c261",
+  "run": "b0caa5bb-2917-424e-a4bc-cd213064a9c0",
+  "before": {
+    "x": 524.875,
+    "y": 46.078125,
+    "width": 173.171875,
+    "height": 44.78125
+  },
+  "during": {
+    "x": 524.875,
+    "y": 46.078125,
+    "width": 173.171875,
+    "height": 44.78125
+  },
+  "delta": 0,
+  "cancel_status": 200,
+  "late_response_did_not_restore_running": true,
+  "pending_team_hidden": true
+}

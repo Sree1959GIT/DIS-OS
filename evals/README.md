@@ -4,9 +4,9 @@ Sprint 0 uses deterministic synthetic fixtures in `backend/src/dis_os/seed.py` a
 
 Golden decision evaluations, blinded retrieval-first versus Decision Memory comparison, calibration and release thresholds belong to Sprint 4. No evaluation result is fabricated here. Future datasets must be versioned, tenant-scoped, privacy-reviewed and held separate from production records.
 
-## Approved Sprint 4 evaluation specification — not implemented
+## Approved Sprint 4 evaluation protocol — real acceptance remains unverified
 
-[ADR0009](../adr/0009-adaptive-review-and-longitudinal-decision-contracts.md) preserves all original evaluation requirements and stages them with the roadmap/outcome workflows. This is a protocol, not a dataset, executable harness, measured result or default-path acceptance. [Architecture](../docs/DIS_OS_REARCHITECTURE.md#evaluation-gate) thresholds remain unchanged.
+[ADR0009](../adr/0009-adaptive-review-and-longitudinal-decision-contracts.md) preserves all original evaluation requirements and stages them with the roadmap/outcome workflows. This protocol governs the subsequently authorized Stage4C fixture harness. Fixture mechanics are implemented; representative comparator, human/provider/outcome evidence and real default-path acceptance remain unverified. [Architecture](../docs/DIS_OS_REARCHITECTURE.md#evaluation-gate) thresholds remain unchanged.
 
 ### Evidence classes and report identity
 
@@ -47,3 +47,7 @@ Persistent records, durable audit/recovery and appropriate consent are prerequis
 ## Stage4B implemented descriptive summary boundary
 
 The authorized roadmap/outcome loop implements [outcome-scores-1.0](../docs/models/OUTCOME_SCORES.md): exact matched binary Brier and compatible continuous MAE/RMSE, denominators/exclusions, original/revised cohorts and abstention at zero. Append-only observations/corrections and separate event/availability/entry times preserve original forecast issuance. Independent literal numerical fixtures and case-local fake-clock browser flows verify arithmetic/matching only. They do not establish real calibration, sample adequacy, causal effects or default-path improvement. Dynamic authorized summaries are not Stage4C frozen evaluation reports. The chronological backtest, blinded comparator, golden/routing/reliability reports, human/noninferiority gates and controlled configuration promotion/rollback specified above remain unimplemented and require a new4C request.
+
+## Stage4C actual implementation
+
+[ADR0014](../adr/0014-immutable-fixture-evaluations-and-demo-release.md) and [model card](../docs/models/EVALUATION_HARNESS.md) specify the implemented case-scoped immutable fixtures/reports, rolling-origin development-only baselines, blinded annotation/adjudication and controlled simulator-only configuration release. The worked numeric examples above are now literal golden oracles and independent regressions; they remain fictional, not observed business outcomes. The browser exposes report identities/denominators/exclusions and blocked/unverified gates. Real protocol thresholds above remain unchanged; all applicable real default-path gates are blocked until adequate real evidence exists. No Stage5 work or production readiness claim.

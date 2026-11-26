@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-26",
+  "baseline": "b05651e460bf18fd3d6b33ed02a0b02380645964",
+  "tested_state": "Baseline plus task changes subsequently included in the closing implementation commit",
+  "full_gate_exit_code": 0,
+  "full_gate_message": "PASS: all required DIS-OS gates completed.",
+  "backend_tests": 350,
+  "frontend_unit_tests": 68,
+  "contract_drift_negative_tests": 1,
+  "browser_tests": 98,
+  "new_stage4c_backend_tests": 38,
+  "new_stage4c_frontend_tests": 9,
+  "new_stage4c_browser_tests": 8,
+  "fresh_api_denial_probes": 23,
+  "skipped_required_gates": 0,
+  "artifacts": [
+    {
+      "file": "4c-denied-late-response-desktop.png",
+      "bytes": 48087,
+      "sha256": "0d0d87f252c25883ebe96f00ac3341d90e5173c10f96cc1f9fbc391ca18b62dd"
+    },
+    {
+      "file": "4c-denied-late-response-mobile.png",
+      "bytes": 154173,
+      "sha256": "a1a0e070cfe704a062b7e040e0953a9e33f6534e3f9994746c51249c3eaf8967"
+    },
+    {
+      "file": "4c-native-200-desktop.json",
+      "bytes": 187,
+      "sha256": "d24931b7f098910191173f2e457c6c1eb9ce3ea46553a4be42f04428cfa197bc"
+    },
+    {
+      "file": "4c-native-200-desktop.png",
+      "bytes": 154677,
+      "sha256": "2dc26179c20415149fb4d6071bd2de06c6febaf6aea88d81576780f783221340"
+    },
+    {
+      "file": "4c-native-200-mobile.json",
+      "bytes": 187,
+      "sha256": "d24931b7f098910191173f2e457c6c1eb9ce3ea46553a4be42f04428cfa197bc"
+    },
+    {
+      "file": "4c-native-200-mobile.png",
+      "bytes": 152963,
+      "sha256": "ff4cafb57094315124aa41f2064a09e77c69979fbe5870af272c2ed06c0d9715"
+    },
+    {
+      "file": "4c-report-320-desktop.png",
+      "bytes": 42691,
+      "sha256": "a74ffd1c4f32fab28aba7cb7ce8956a0784e6bc86f07b418e694f49f6ac0ffa3"
+    },
+    {
+      "file": "4c-report-320-mobile.png",
+      "bytes": 279554,
+      "sha256": "f122265d62ec76cfbb352c768a32e7a1b43d929dfdcfaf1cca9b760ad00ec41e"
+    },
+    {
+      "file": "4c-report-desktop.png",
+      "bytes": 43474,
+      "sha256": "fa7ae89038ee450289fca10ddf014b3d605e9bb7f01ba7acd8a26301a5fab2f5"
+    },
+    {
+      "file": "4c-report-mobile.png",
+      "bytes": 159930,
+      "sha256": "524fe61f86907efe2fb10c1a9f2f02604b5055c4e21a376dc0f04bd97355c760"
+    },
+    {
+      "file": "4c-retained422-desktop.png",
+      "bytes": 52234,
+      "sha256": "459120ace6b202ba90a8155387e4ffcc9b46d941a111b65c8cd125598473bdf9"
+    },
+    {
+      "file": "4c-retained422-mobile.png",
+      "bytes": 181855,
+      "sha256": "bab885395598331b77b8a78fe79699edd8f9d7f072490ee49dc8998d62fedde0"
+    },
+    {
+      "file": "4c-unblinded-desktop.png",
+      "bytes": 80776,
+      "sha256": "c887c8f9fdeeaaf325d7e406157ade59d0e2cfeb7d3fea034417d13976b8f551"
+    },
+    {
+      "file": "4c-unblinded-mobile.png",
+      "bytes": 262626,
+      "sha256": "d1bb1142283ad82710d2862763d09674c0a9655a16a17435e386ad134b0c9e0b"
+    },
+    {
+      "file": "4c-viewer-release-desktop.png",
+      "bytes": 92236,
+      "sha256": "ef748cbb3a9400d6ff34494d84ccf6686e1fa993492c21e5b006a0551c4feeea"
+    },
+    {
+      "file": "4c-viewer-release-mobile.png",
+      "bytes": 196209,
+      "sha256": "224a382470606d2094f2b41065154130afda6637e207633666a1e384466e5994"
+    },
+    {
+      "file": "environment.json",
+      "bytes": 584,
+      "sha256": "714f02466010e1e57e3fb74ad73652962e0d89d78cfa3ad4919d0ba87d5e88e9"
+    },
+    {
+      "file": "full-gates.txt",
+      "bytes": 18707,
+      "sha256": "4d81ea4f47208cb2f76b31e4746f595468459b5beddf379dd4932e132b6f1fac"
+    },
+    {
+      "file": "probe.py",
+      "bytes": 6348,
+      "sha256": "a4dec813b626bd6d3dff16c5ccd9d9d468672779780ebb6def8478937ab7d9af"
+    },
+    {
+      "file": "worked-examples.json",
+      "bytes": 220965,
+      "sha256": "07f0b349c134e1b4a3d66c9dc6faa62b8aa675a1923fb2e5725e2a78fe875936"
+    }
+  ],
+  "unverified": [
+    "separate independent Stage4C acceptance review",
+    "human screen-reader/comprehension",
+    "founder manual acceptance and zoom",
+    "fresh-machine/path-with-spaces",
+    "representative comparator/qualified labels",
+    "live provider/billing/cancellation",
+    "real longitudinal outcomes/calibration",
+    "real default-path release"
+  ]
+}

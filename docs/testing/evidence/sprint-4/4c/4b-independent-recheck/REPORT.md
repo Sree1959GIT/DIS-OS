@@ -1,0 +1,46 @@
+# Independent Stage 4B acceptance recheck
+
+**PASS for the requested fix scenarios. No new confirmed defect was found.**
+
+Reviewed26 November2026 on clean main at **b05651e460bf18fd3d6b33ed02a0b02380645964**. All results below are new observations using fictional cases and disposable adapters. Fresh browser services used loopback ports19206/15206 and stopped after the checks. Existing source, documentation and evidence were preserved.
+
+| Item | Result | Actual observation |
+| --- | --- | --- |
+| Prerequisite chronology | **PASS** | Earlier dependent completion returned422 with identical business resources, workflow revisions and idempotency map before/after. Equal event times, including +05:30 representation of the same UTC instant, were accepted. A later completion was accepted with distinct late server entry. Moving the prerequisite after the completed dependent, or withdrawing its completion, returned422 without business mutation. |
+| Atomic/concurrent chronology | **PASS** | Competing dependent writes from one revision returned201/409. A separate race between prerequisite correction and conflicting dependent completion also returned201/409. Rebased on the winning state, the loser returned422 with unchanged business state. The service/adapter transaction locks cover validation, audit binding and append. |
+| Rejected reconsideration | **PASS** | Wrong-kind and nonexistent confirmation references, risk-acknowledgement fields and option-confirmation fields each returned422. Resource contents, revision map and idempotency map remained identical. Each request added exactly one legitimate denial audit. A corrected request reused the last rejected request's key and succeeded201. An exact replay returned the identical accepted record. |
+| Historical authorization | **PASS** | A four-entry observation chain was built, with a check-in linked only from an older entry. Independently excluding Viewer from that check-in and its plan produced404 on latest historical inspection, zero scored pairs, no score groups, redacted row values and hidden protected-chain history. Analyst retained access. Restoring the test ACL restored the original records identically in decoded JSON. Browser inspection, withholding and recovery passed for both restrictions. |
+| Authorized-target denial audit | **PASS** | Premature approval returned422 and its denial bound the exact authorized plan ID/version1. A foreign-tenant request returned404 and its denial omitted resource and case targets. |
+| Paused selection and concurrent editing | **PASS** | Reopening a paused selection offered existing-plan inspection and no draft. When another request paused an approved plan while its amendment form was open, saving the obsolete amendment returned409. The UI cleared the draft/content and showed “Workflow changed. Refresh and explicitly reopen the latest revision”. Refresh/reopen presented the paused state. This deliberately clears an obsolete draft; retention applies to recoverable same-context validation errors under the documented contract. |
+| Overdue heading | **PASS** | At exactly the forecast target end, the browser heading became “overdue missing”. The original pending observation still read not_yet_due by exact historical ID. |
+| Earlier approval versus present status | **PASS** | After reconsideration, the earlier approval kept identical record content and historical approved status. Current status was reconsideration_requested and currently_approved was false in API and browser. |
+| Cancellation during refresh | **PASS** | A fresh all-slow simulated team was explicitly approved and started. The browser held a real running-status refresh response. During the pending check the team panel was hidden/inert and analysis was withheld, while the cancel button remained enabled and moved0px. Pointer cancellation returned200. Releasing the older running response did not restore the running state. Advisor output remained unavailable. |
+
+## Reproduction steps and evidence
+
+**Chronology and write integrity.** Run the isolated [API probe](probe.py) with the existing backend environment and backend on PYTHONPATH. The probe constructs a valid two-milestone plan from explicit fictional values, confirms/approves it through HTTP, then tests dependent events before/equal/after the prerequisite. Its configured server clock distinguishes event time from delayed entry time. It snapshots complete workflow resources, idempotency entries and revision maps around rejected writes. It separately races two kinds of conflicting writes and retries the loser on fresh state. Malformed reconsideration variants use fresh keys, followed by a corrected same-key submission and exact replay. [Observed API results](api-results.json)
+
+**Historical reads and aggregate withholding.** The same API probe makes four observation entries with exact predecessor references. It removes Viewer from the older linked plan, verifies direct reads and aggregates, restores it, then repeats for the older check-in. Each restriction changes only disposable in-memory fixture membership. The original workflow records and their relationships are checked after restoration. The redacted score row contains the already-authorized forecast reference and withholding explanation, with no metric, population, values, observation reference or contribution. Exact denied reads return the generic Review record not found error. The missing observation IDs are absent from scoped history. No protected content leak was observed. [Row/error/denominator evidence](api-results.json)
+
+**Browser reproduction.** The new [browser scenarios](review.spec.ts) use fresh cases and real app routes. The cache-only [test server](review_server.py) adds a disposable ACL control alongside the existing case-local fictional clock. These controls are outside application source and production routes. The browser creates a three-value correction sequence after an initial pending observation, displays the latest entry as Viewer, revokes older parents one at a time, refreshes and verifies content/history/score removal. Restoration recovers the original latest entry. A separate case pauses the roadmap after the amendment editor is open. A third case executes real cancellation while a running-state GET response is held and then delivered late. [First browser run](browser-run.txt) · [Cancellation run](browser-draft-run.txt) · [Browser assertions and case IDs](browser-proof.json) · [Cancellation geometry](cancel-proof.json)
+
+Screenshots inspected during this recheck
+
+- [Pause during editing and obsolete-draft error](pause-during-edit.png)
+- [Historical approval after reconsideration](historical-approval.png)
+- [Withheld after older plan restriction](withheld-roadmap.png)
+- [Withheld after older check-in restriction](withheld-milestone_checkin.png)
+- [Enabled cancellation during access checking](cancel-during-check.png)
+- [Cancelled state after the late response](cancelled-after-late-response.png)
+
+Relevant enforcement was inspected directly in [review service](../../../../../../backend/src/dis_os/review_service.py), [transactional review adapter](../../../../../../backend/src/dis_os/review_store.py), [score row state](../../../../../../backend/src/dis_os/outcome_scores.py), [roadmap browser flow](../../../../../../frontend/src/ReviewWorkspace.tsx), [request ownership and clearing](../../../../../../frontend/src/useReview.ts), [council checking/cancellation layout](../../../../../../frontend/src/CouncilWorkspace.tsx) and [council ownership/denial clearing](../../../../../../frontend/src/useCouncilHistory.ts). The recheck uses fixture constructors and form-opening helpers to establish data, with independent requests and assertions. It does not invoke the project's existing regression test functions as acceptance evidence.
+
+## Evidence boundaries
+
+The committed full local gate and the25 November Windows/Linux CI results are **historical** for this review. They recorded312 backend tests,59 frontend unit tests,1 drift-negative and90 browser tests. The previous completion report linked [Windows](https://github.com/Sree1959GIT/DIS-OS/actions/runs/45587865363/job/139113996335) and [Linux](https://github.com/Sree1959GIT/DIS-OS/actions/runs/45587865363/job/139113996837). This recheck ran new API probes and two new desktop Chromium scenarios, without a full-suite or hosted-CI rerun.
+
+**UNVERIFIED in this focused review** are human screen-reader/comprehension, founder manual acceptance, fresh-machine/path-with-spaces, new mobile/native200% acceptance, continuous server-push revocation, production identity/storage and real longitudinal/provider/calibration behavior. Prior automated mobile/zoom evidence remains historical. Access restriction was administered through disposable adapter controls because production administration/persistence is outside Stage4B. Browser cancellation exercised pending-access withholding; actual historical-access denials were separately exercised through the real API and browser.
+
+The working tree remained clean at the requested commit. No founder service was started, restarted or erased. No source/documents/existing evidence were edited, dependencies installed, commits made or pushed. Stage4C work was not undertaken. New artifacts are confined to this cache folder.
+
+

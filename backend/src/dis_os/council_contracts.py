@@ -7,7 +7,7 @@ from uuid import UUID
 from pydantic import AwareDatetime, Field, StrictInt, model_validator
 
 from dis_os.case_contracts import CaseClaim, DecisionCase, LinkedEvidenceView, Text
-from dis_os.contracts import ContextDomain, Contract, EvidenceReference
+from dis_os.contracts import ContextDomain, Contract, DemoConfigurationPin, EvidenceReference
 from dis_os.quant_contracts import CalculationResult, EngineOutput, EngineSpec, Reproducibility
 
 
@@ -175,6 +175,7 @@ class CouncilSnapshot(Contract):
 
 
 class TeamPlan(Contract):
+    producing_configuration: DemoConfigurationPin | None = None
     schema_version: Literal["3.0", "4.0"] = "3.0"
     id: UUID
     tenant_id: UUID

@@ -1,0 +1,189 @@
+{
+  "denial_audit": {
+    "authorized": {
+      "schema_version": "1.0",
+      "id": "ba1d7c91-c341-421c-a56d-7eabf088760e",
+      "tenant_id": "00000000-0000-0000-0000-000000000001",
+      "workspace_id": "00000000-0000-0000-0000-00000000000a",
+      "actor_id": "00000000-0000-0000-0000-000000000065",
+      "occurred_at": "2026-11-13T12:00:00Z",
+      "action": "access_denied",
+      "resource_id": "320c336c-423b-4fb1-88e6-66a4b1f366e8",
+      "outcome": "denied",
+      "resource_version": 1,
+      "policy_version": "business-1.5",
+      "case_id": "899f4b63-6fad-4610-9735-c77cadaff359",
+      "reason": "Approval requires the exact current confirmation",
+      "previous_version": null,
+      "from_lifecycle": null,
+      "to_lifecycle": null,
+      "evidence_change": null
+    },
+    "inaccessible": {
+      "schema_version": "1.0",
+      "id": "4f1e1f20-40d3-45c0-856c-37776835c83d",
+      "tenant_id": "00000000-0000-0000-0000-000000000002",
+      "workspace_id": "00000000-0000-0000-0000-000000000014",
+      "actor_id": "58ce63c7-a2cd-4c03-9861-b5bb251f1dfb",
+      "occurred_at": "2026-11-13T12:00:00Z",
+      "action": "access_denied",
+      "resource_id": null,
+      "outcome": "denied",
+      "resource_version": null,
+      "policy_version": "business-1.1",
+      "case_id": null,
+      "reason": "Case not found",
+      "previous_version": null,
+      "from_lifecycle": null,
+      "to_lifecycle": null,
+      "evidence_change": null
+    }
+  },
+  "chronology": {
+    "earlier": 422,
+    "equal_offset": "2026-11-13T20:30:00+05:30",
+    "saved_equal": "2026-11-13T20:30:00+05:30",
+    "later": "2026-11-13T16:00:00Z",
+    "entry": "2026-11-13T19:00:00Z",
+    "invalidating_correction": 422,
+    "withdrawal": 422,
+    "rejected_state_unchanged": true,
+    "concurrent": [
+      201,
+      409
+    ]
+  },
+  "reconsideration": {
+    "malformed": [
+      {
+        "fields": {
+          "confirmation": {
+            "record_id": "320c336c-423b-4fb1-88e6-66a4b1f366e8",
+            "version": 1
+          }
+        },
+        "status": 422,
+        "audit_actions": [
+          "access_denied"
+        ]
+      },
+      {
+        "fields": {
+          "confirmation": {
+            "record_id": "8b76d90d-9c59-4397-9f37-56a70cc91d3b",
+            "version": 1
+          }
+        },
+        "status": 422,
+        "audit_actions": [
+          "access_denied"
+        ]
+      },
+      {
+        "fields": {
+          "acknowledged_risks": true
+        },
+        "status": 422,
+        "audit_actions": [
+          "access_denied"
+        ]
+      },
+      {
+        "fields": {
+          "confirmed_option": "Expand"
+        },
+        "status": 422,
+        "audit_actions": [
+          "access_denied"
+        ]
+      }
+    ],
+    "corrected_same_key": 201,
+    "exact_replay": 201,
+    "historical": "approved",
+    "current": "reconsideration_requested"
+  },
+  "historical_authorization": {
+    "chain_length": 4,
+    "before_denominator": 1,
+    "restrictions": [
+      {
+        "target_kind": "roadmap",
+        "exact_status": 404,
+        "error": {
+          "detail": "Review record not found"
+        },
+        "rows": [
+          {
+            "forecast": {
+              "record_id": "858bdda9-9528-4b3d-87eb-29e496ced191",
+              "version": 1
+            },
+            "selection": null,
+            "metric": null,
+            "population": null,
+            "context": null,
+            "target_start": null,
+            "target_end": null,
+            "issued_at": null,
+            "point": null,
+            "observation": null,
+            "outcome": null,
+            "event_time": null,
+            "available_at": null,
+            "entered_at": null,
+            "external_changes": null,
+            "implementation_deviations": null,
+            "state": "withheld",
+            "exclusion": "Current content eligibility/access cannot be established",
+            "scored": false
+          }
+        ],
+        "denominator_groups": []
+      },
+      {
+        "target_kind": "milestone_checkin",
+        "exact_status": 404,
+        "error": {
+          "detail": "Review record not found"
+        },
+        "rows": [
+          {
+            "forecast": {
+              "record_id": "858bdda9-9528-4b3d-87eb-29e496ced191",
+              "version": 1
+            },
+            "selection": null,
+            "metric": null,
+            "population": null,
+            "context": null,
+            "target_start": null,
+            "target_end": null,
+            "issued_at": null,
+            "point": null,
+            "observation": null,
+            "outcome": null,
+            "event_time": null,
+            "available_at": null,
+            "entered_at": null,
+            "external_changes": null,
+            "implementation_deviations": null,
+            "state": "withheld",
+            "exclusion": "Current content eligibility/access cannot be established",
+            "scored": false
+          }
+        ],
+        "denominator_groups": []
+      }
+    ],
+    "originals_preserved": true
+  },
+  "concurrent_cross_milestone": {
+    "statuses": [
+      201,
+      409
+    ],
+    "rebased_loser": 422,
+    "rejection_atomic": true
+  }
+}
