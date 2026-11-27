@@ -739,3 +739,52 @@ New configuration contract4c-1.1 stores the existing typed duration/unit/simulat
 Targeted42 backend checks pass, including actual execution of all three admitted default depths with exact producing limits. The corrected full `scripts/check.ps1` returned0/PASS with354 backend tests,68 frontend tests,1 intentional drift-negative and100 browser tests, including all required format/lint/type/setup/live OpenAPI/generated/build gates without skips. [Latest durable evidence](../testing/evidence/sprint-4/4c/configuration-bounds/README.md) preserves original reproduction, fresh API execution of all tiers, transcript, environment, screenshots/native geometry and raw/repository hashes. Ten targeted browser scenarios also passed. Native budget-control assertions reuse the existing owned200% window; no original zoom/overflow/deadline assertion was changed. The normally pushed closing commit receives fresh Windows/Linux CI, followed to completion and reported with exact links. Independent Stage4C acceptance remains separate. Founder recheck: save Deep at10000ms and expect a retained draft/clear infeasibility error; explicitly set15000ms and save, evaluate, approve/release, then inspect a future three-round proposal and its exact pin. Check unchanged total token/cost/concurrency limits and separate team approval. Ordinary browser team routing fields explicitly override configured defaults.
 
 The preceding7123d07 Windows CI attempt had one retained mobile Bayesian total30-second timeout, with350 backend/68 frontend/97 browser passes. Trace inspection showed no numerical/access/assertion failure and unusually slow browser/axe operations; the prior same-code scenario passed in5.7s. An unchanged full Windows job rerun passed350/68/98; Linux passed350/68/98. No assertion, timeout, worker or test retry policy was weakened. This CI timing event is separate from the confirmed Deep compatibility defect. Supplemental traces/diagnosis, earlier exact CI links and new configuration-bound verification are preserved separately under sprint-4/4c/configuration-bounds. Human/environment/real-provider/outcome/default-path release limits remain unverified/blocked. No founder services/data were restarted and Sprint5 is not started.
+
+
+### Stage4C independent acceptance fixes — 27 November 2026
+
+The six findings against ed1e986bb0c818054da41c56dbde6d2aa120426c are addressed in evaluation-1.1 and comparator1.1. The original independent review is preserved verbatim with source hashes under testing/evidence/sprint-4/4c/acceptance-fixes/independent-review. New fix verification is separate under acceptance-fixes/verification. The cache originals remain intact.
+
+The comparator uses the exact authorized historical case revision entered by its cutoff and retains both arms' identical typed input snapshot. Missing/inaccessible historical context fails closed. The case-only boundary excludes nested forecast/source/outcome/calculation content. Assessors see neutral responses plus common cutoff/version/digest. Report origins exclude future forecasts and their later correction lineage. Both forecast and baseline candidate totals reconcile with scored plus explicit excluded rows. Exact Fraction comparisons implement inclusive15% relative unsupported reduction and10 percentage-point precision increase. Display rounding never determines a gate.
+
+A Steward-only scoped UUID/version cursor supplies concurrency state when the old active content is withheld. Replacement still requires explicit approval, an accessible current exact report/config and expected-active CAS. Historical pins, denied-content withholding and authorized ancestor rollback remain. Response preparation and its mandatory audit occur before mutation commit. A mutation-audit or preparation-audit failure leaves no accepted resource/key/pointer. A successful preparation audit can remain as a truthful preparation event if a subsequent mutation fails. A replay whose required inspection audit fails returns503 explicitly stating that the request already committed and how to retry its original key. The client clears protected content and reports a known commitment truthfully when a subsequent refresh fails. ADR0014 records details and in-memory limitations.
+
+Fresh API probes reproduced the original six paths with corrected outcomes, including exact threshold counts, no post-cutoff origins, baseline exclusions, revoked-parent recovery and pre/post-commit audit fault handling. Full local and hosted results are recorded in the closing evidence and task report after completion. The final evidence distinguishes these fresh checks from historical implementation counts and the original independent review. An intermediate browser run exposed an introduced punctuation encoding error; the original Unicode text was restored, with existing selectors, assertions and deadlines retained. No test was weakened or disabled.
+
+Founder recheck with existing loopback services and fictional data
+
+1. Complete and save a fixture evaluation report, then revise the case question. Create a pair using the earlier saved report and inspect the original wording and its common historical version/cutoff/digest. Missing cutoff history must produce a clear refusal. No date entry can backdate server entry time.
+2. Select held-out observed forecasts without development history. Inspect the same candidate count in both score views, with explicit baseline exclusions and reasons. Inspect older datasets separately as full authorized history.
+3. Annotate a fixture pair with baseline20/31 unsupported,1/11 valid citations and candidate17/31 unsupported,21/110 valid citations. After authorized adjudication the two fixture thresholds pass exactly. Real default-path remains blocked.
+4. In an isolated fixture with revoked active parents, a Steward sees content withheld and can explicitly approve an independently accessible replacement using the server cursor. A concurrent replacement requires refresh/reapproval. Ordinary demo UI has no ACL mutation workflow.
+5. Verify Viewer restrictions, keyboard use,320px and manual200% zoom. If a confirmed write succeeds and inspection fails, expect the committed message and protected content cleared, followed by safe refresh. Audit fault injection belongs in isolated test services.
+
+All data/audit/configuration reset on restart. No founder services were restarted or reused. Real comparator/provider/human/outcome evidence, real sample adequacy/noninferiority margins and real default-path acceptance remain blocked/unverified. Human screen-reader/comprehension, founder manual zoom, fresh-machine/path-with-spaces checks remain outstanding. No Sprint5 work is included.
+
+Final historical authorization review also added exact retained-case reauthorization for every dataset/pair read. The regression captures case v2 with a v1 cutoff, then revokes v1 and checks Steward withholding while an authorized Analyst retains access. Cutoff resolution cannot exceed the dataset capture version. The final full gates are rerun after this correction.
+
+
+For founder acceptance against the new code while preserving an existing API's in-memory cases, start a separate disposable API and web session. Existing API processes use the code they imported at startup. The standard API launch script has no automatic reload. Use fictional data in the new session and leave the founder's existing processes running.
+
+API terminal from C:\DIS-OS
+
+```powershell
+$env:DIS_OS_WEB_ORIGIN = 'http://127.0.0.1:25173'
+Set-Location C:\DIS-OS\backend
+.\.venv\Scripts\python.exe -m uvicorn dis_os.api:create_app --factory --host 127.0.0.1 --port 28000
+```
+
+Web terminal from C:\DIS-OS with the documented Node24 environment
+
+```powershell
+$env:DIS_OS_API_PORT = '28000'
+$env:DIS_OS_WEB_PORT = '25173'
+Set-Location C:\DIS-OS\frontend
+npm run dev
+```
+
+Open http://127.0.0.1:25173/?view=cases and apply the fictional recheck steps above. These ports must be unused. Stopping only these disposable sessions resets their own data. [Fix verification](../testing/evidence/sprint-4/4c/acceptance-fixes/verification/README.md) records API/browser proofs, environment and full gates. The normally pushed closing commit receives fresh Windows/Linux CI, whose exact run links and results are returned in the task report.
+
+A retained mobile evidence-history keyboard failure repeated under the full suite. Its trace showed73 earlier case-list entries before the selected-case controls. The test helper now establishes a selected-case starting point at the existing Reload case button, then retains real Tab traversal, the120-key bound and original inspector focus assertion. Active-page checks support parallel native-zoom windows. The target is never directly focused. The two mobile history/zoom scenarios passed together. Traces, actual case-list population and diagnosis are preserved with the fix evidence. No product focus behavior, timeout, worker or retry setting changed. The complete gates are rerun after the fixture correction.
+
+Final local closure on27 November2026 returned0/PASS from the complete scripts/check.ps1. Actual results are363 backend,69 frontend unit,1 intentional contract-drift rejection and102 browser passes, with every required format/lint/type/setup/OpenAPI/generated/build gate and no skips. All six fixes pass fresh API/browser reproduction. The selected-case keyboard fixture also passes its original full mobile historical-link scenario. [Actual final evidence](../testing/evidence/sprint-4/4c/acceptance-fixes/verification/README.md) includes transcript, runtime versions, role/scope/audit probes, exact counts, source hashes and screenshots. No tool installation, founder-service restart or data reset occurred. The closing commit is normally pushed and its fresh Windows/Linux CI is followed to completion in the task report. All real-release, provider, human and environmental limitations above remain. Stop before Sprint5.

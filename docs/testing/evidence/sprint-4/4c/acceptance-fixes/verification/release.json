@@ -1,0 +1,167 @@
+{
+  "bounds": [
+    [
+      {
+        "duration_ms": 14999
+      },
+      422,
+      "Configuration is infeasible under its explicit run limits: Infeasible schedule: needs 29184 simulated units, 29184 simulated micro USD and 15000 ms of scheduled timeout allowances. Explicitly amend limits, roles or rounds; coverage was not reduced."
+    ],
+    [
+      {
+        "duration_ms": 15001
+      },
+      422,
+      [
+        {
+          "type": "less_than_equal",
+          "loc": [
+            "body",
+            "limits",
+            "duration_ms"
+          ],
+          "msg": "Input should be less than or equal to 15000",
+          "input": 15001,
+          "ctx": {
+            "le": 15000
+          }
+        }
+      ]
+    ],
+    [
+      {
+        "duration_ms": "15000"
+      },
+      422,
+      [
+        {
+          "type": "int_type",
+          "loc": [
+            "body",
+            "limits",
+            "duration_ms"
+          ],
+          "msg": "Input should be a valid integer",
+          "input": "15000"
+        }
+      ]
+    ],
+    [
+      {
+        "duration_ms": 15000,
+        "token_units": 20000
+      },
+      422,
+      "Configuration is infeasible under its explicit run limits: Infeasible schedule: needs 29184 simulated units, 29184 simulated micro USD and 15000 ms of scheduled timeout allowances. Explicitly amend limits, roles or rounds; coverage was not reduced."
+    ],
+    [
+      {
+        "duration_ms": 15000,
+        "cost_microusd": 25000
+      },
+      422,
+      "Configuration is infeasible under its explicit run limits: Infeasible schedule: needs 29184 simulated units, 29184 simulated micro USD and 15000 ms of scheduled timeout allowances. Explicitly amend limits, roles or rounds; coverage was not reduced."
+    ],
+    [
+      {
+        "duration_ms": 15000,
+        "concurrency": 3
+      },
+      422,
+      [
+        {
+          "type": "less_than_equal",
+          "loc": [
+            "body",
+            "limits",
+            "concurrency"
+          ],
+          "msg": "Input should be less than or equal to 2",
+          "input": 3,
+          "ctx": {
+            "le": 2
+          }
+        }
+      ]
+    ],
+    [
+      {
+        "duration_ms": 15000
+      },
+      201,
+      null
+    ]
+  ],
+  "duplicate": "0ab80e91-1294-4676-ab6d-b81ca625fe63",
+  "race": [
+    201,
+    409
+  ],
+  "first_audit": [
+    {
+      "schema_version": "1.0",
+      "id": "af3f760f-e2f0-4e17-acab-b760fc19a24a",
+      "tenant_id": "00000000-0000-0000-0000-000000000001",
+      "workspace_id": "00000000-0000-0000-0000-00000000000a",
+      "actor_id": "00000000-0000-0000-0000-000000000066",
+      "occurred_at": "2026-11-13T12:00:00Z",
+      "action": "evaluation_written",
+      "resource_id": "0ab80e91-1294-4676-ab6d-b81ca625fe63",
+      "outcome": "allowed",
+      "resource_version": 1,
+      "policy_version": "business-1.6",
+      "case_id": "ba32b1a6-26e3-4ffd-bcbd-dddd02dfd7de",
+      "reason": "Cedar unique authorization",
+      "previous_version": null,
+      "from_lifecycle": null,
+      "to_lifecycle": null,
+      "evidence_change": null
+    }
+  ],
+  "old_run_pin": {
+    "configuration": {
+      "record_id": "57c67dba-c376-4794-aa47-014d7c710dc7",
+      "version": 1
+    },
+    "digest": "65435d812e3ac76fe047c4798258dcf3702f237f1b00b717d3d7b364563e8bc4",
+    "activation": {
+      "record_id": "4d034676-c69b-4d20-9017-24a3dce6493b",
+      "version": 1
+    },
+    "default_depth": "deep",
+    "limits": {
+      "duration_ms": 15000,
+      "token_units": 32768,
+      "cost_microusd": 40000,
+      "concurrency": 2
+    },
+    "prompt_version": "simulated-notes-1.0",
+    "registry_version": "1.1",
+    "model_reference": "deterministic-simulator-1.0"
+  },
+  "overrides": {
+    "duration_ms": 5000,
+    "token_units": 32768,
+    "cost_microusd": 40000,
+    "concurrency": 2
+  },
+  "mismatched": 422,
+  "atomic_rollback_rejection": true,
+  "rollback": "97fb66c3-8ade-4a29-beff-056f521c053f",
+  "revoked": 404,
+  "stale": 422,
+  "visible_active_after_revocation": null,
+  "recovery_cursor_after_revocation": {
+    "record_id": "97fb66c3-8ade-4a29-beff-056f521c053f",
+    "version": 1
+  },
+  "recovery_from_visible_workspace": 201,
+  "recovered_activation": "008f47a2-e827-42e3-ba3d-dd510dc180d5",
+  "foreign_ids_checked": 6,
+  "denials": {
+    "demo-viewer": 403,
+    "demo-auditor": 403,
+    "foreign-analyst": 404,
+    "elsewhere-analyst": 404
+  }
+}

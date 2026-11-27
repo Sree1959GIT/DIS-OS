@@ -1,0 +1,63 @@
+{
+  "exact_baseline": "2/3",
+  "expected_brier": "1/9",
+  "observed": {
+    "metric": "Fictional batch passes",
+    "population": "Fictional workshop",
+    "context": {
+      "unit": "probability",
+      "currency": null,
+      "horizon_months": 1
+    },
+    "resolution_rule": "Measure total at target-window end",
+    "method": "brier",
+    "cohort": "original",
+    "n": 1,
+    "denominator": 1,
+    "brier": "0.111111",
+    "mae": null,
+    "rmse": null
+  },
+  "origin": {
+    "forecast": {
+      "record_id": "29d6efe3-5bb1-4962-8f73-aa98c8012b49",
+      "version": 1
+    },
+    "cohort": "final",
+    "cutoff": "2026-12-23T12:00:00Z",
+    "training_observations": [
+      {
+        "record_id": "50f54a92-29a5-46ab-9cb2-adcd21d5cc6b",
+        "version": 1
+      },
+      {
+        "record_id": "571fc9d1-d100-4aaa-a736-5c40a3966faf",
+        "version": 1
+      },
+      {
+        "record_id": "a0f41771-1bb9-41d3-b276-d784ab4744a2",
+        "version": 1
+      }
+    ],
+    "training_forecasts": [
+      {
+        "record_id": "6e6290f3-4009-49fa-ab5e-fe7030567dba",
+        "version": 1
+      },
+      {
+        "record_id": "9ed1f584-4c99-42a6-97d7-f5c1092ed736",
+        "version": 1
+      },
+      {
+        "record_id": "a5103c6c-bf57-4255-83ce-8e5a72b6598c",
+        "version": 1
+      }
+    ],
+    "purged": [],
+    "point": "0.666666666667",
+    "exclusion": null
+  },
+  "incompatible_constant": {
+    "detail": "Constant baseline requires compatible dimensions and binary values in [0,1]"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "case_count": 73,
+  "response_sha256": "5e9b9737f76ed226e048233b9cf5c185ece9edd3ad33f1c469daaef92c154ad6",
+  "source_trace_sha256": "c6613dec8ba3589410d0c2477c0e0381832fb32d116f0644db30104e995c1ce6",
+  "observation": "Original mobile failure loaded73 accessible cases. Session picker precedes the case list. The old120-Tab helper traversed the growing list before the selected-case controls.",
+  "correction": "The fixture starts at the existing Reload case button, then retains real Tab input,120-key ceiling and exact inspector focus assertion. No target element is programmatically focused."
+}

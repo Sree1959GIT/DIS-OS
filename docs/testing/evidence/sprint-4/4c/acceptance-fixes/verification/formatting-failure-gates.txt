@@ -1,0 +1,51 @@
+PASS: PowerShell setup regression checks (five boundaries and native invocation).
+61 files already formatted
+All checks passed!
+Success: no issues found in 61 source files
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\DIS-OS\backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 363 items
+
+tests\test_authorization.py ................................             [  8%]
+tests\test_case_workflows.py ........................................... [ 20%]
+....                                                                     [ 21%]
+tests\test_contracts.py ......                                           [ 23%]
+tests\test_council.py ......................                             [ 29%]
+tests\test_council_acceptance_fixes.py ...........                       [ 32%]
+tests\test_engines.py .................................................. [ 46%]
+........                                                                 [ 48%]
+tests\test_policy.py .............................                       [ 56%]
+tests\test_quant_workflows.py ....................                       [ 61%]
+tests\test_stage4a.py ...........................                        [ 69%]
+tests\test_stage4a_acceptance_fixes.py ............                      [ 72%]
+tests\test_stage4a_boundaries.py .......                                 [ 74%]
+tests\test_stage4b.py .........................................          [ 85%]
+tests\test_stage4c.py ..........................................         [ 97%]
+tests\test_stage4c_fixes.py .........                                    [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\_pytest\cacheprovider.py:487
+  C:\DIS-OS\backend\.venv\Lib\site-packages\_pytest\cacheprovider.py:487: PytestCacheWarning: cache could not write path C:\DIS-OS\backend\.pytest_cache\v\cache\nodeids: [Errno 13] Permission denied: 'C:\\DIS-OS\\backend\\.pytest_cache\\v\\cache\\nodeids'
+    config.cache.set("cache/nodeids", sorted(str(n) for n in self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 363 passed, 1 warning in 325.88s (0:05:25) ==================
+PASS: live OpenAPI matches committed schema.
+
+> dis-os-shell@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+[warn] tests/stage4c.spec.ts
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+npm failed with exit code 1
+At C:\DIS-OS\scripts\common.ps1:12 char:9
++         throw "$Tool failed with exit code $LASTEXITCODE"
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (npm failed with exit code 1:String) [], RuntimeException
+    + FullyQualifiedErrorId : npm failed with exit code 1
+ 

@@ -1,0 +1,126 @@
+[
+  {
+    "tag": "exact thresholds",
+    "id": "24ece5db-624b-4fa9-b11b-8f86f54b1d22",
+    "mapping": [
+      "retrieval_first_fixture",
+      "decision_memory_fixture"
+    ],
+    "baseline": [
+      31,
+      20,
+      11,
+      1
+    ],
+    "candidate": [
+      31,
+      17,
+      110,
+      21
+    ],
+    "expected": [
+      "passed",
+      "passed",
+      "blocked"
+    ],
+    "actual": [
+      "failed",
+      "failed",
+      "blocked"
+    ],
+    "stable": true
+  },
+  {
+    "tag": "zero and ceiling",
+    "id": "abfb8937-560d-4997-8ffa-b0135cec1677",
+    "mapping": [
+      "decision_memory_fixture",
+      "retrieval_first_fixture"
+    ],
+    "baseline": [
+      10,
+      0,
+      10,
+      10
+    ],
+    "candidate": [
+      10,
+      0,
+      10,
+      10
+    ],
+    "expected": [
+      "blocked",
+      "blocked",
+      "blocked"
+    ],
+    "actual": [
+      "blocked",
+      "blocked",
+      "blocked"
+    ],
+    "stable": true
+  },
+  {
+    "tag": "undefined",
+    "id": "0b4ef2f5-099b-4598-bbf4-85aef9fe0238",
+    "mapping": [
+      "retrieval_first_fixture",
+      "decision_memory_fixture"
+    ],
+    "baseline": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "expected": [
+      "blocked",
+      "blocked",
+      "blocked"
+    ],
+    "actual": [
+      "blocked",
+      "blocked",
+      "blocked"
+    ],
+    "stable": true
+  },
+  {
+    "tag": "interior thresholds",
+    "id": "7b841f50-43b3-47cb-8f15-95b5dd15d603",
+    "mapping": [
+      "decision_memory_fixture",
+      "retrieval_first_fixture"
+    ],
+    "baseline": [
+      10,
+      3,
+      10,
+      8
+    ],
+    "candidate": [
+      10,
+      4,
+      10,
+      6
+    ],
+    "expected": [
+      "failed",
+      "failed",
+      "blocked"
+    ],
+    "actual": [
+      "failed",
+      "failed",
+      "blocked"
+    ],
+    "stable": true
+  }
+]

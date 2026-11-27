@@ -1,0 +1,6 @@
+chronology and arithmetic saved
+PASS: excluded future origin and post-cutoff references are absent
+PASS: both arms use the authorized cutoff case snapshot
+exact-threshold row [(['passed', 'passed', 'blocked'], ['passed', 'passed', 'blocked'])]
+release, scope and recovery saved
+39 scope checks; separately injected pre/post-commit audit faults; stale saved-team start

@@ -10,7 +10,28 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 
 async function tabTo(page: Page, target: Locator) {
+  await page.bringToFront();
+  // Start within the selected case, after the independently growing case list.
+  await page.getByRole('button', { name: 'Reload case', exact: true }).focus();
+  await test.info().attach('keyboard-page-state', {
+    body: JSON.stringify(
+      await page.evaluate(() => ({
+        focused: document.hasFocus(),
+        activeTag: document.activeElement?.tagName,
+        caseButtons: document
+          .querySelector('section[aria-label="Case list"]')
+          ?.querySelectorAll('button').length,
+      })),
+    ),
+    contentType: 'application/json',
+  });
   for (let i = 0; i < 120; i++) {
+    // Keep input on this page while parallel workers open native-zoom windows.
+    // Traversal still uses real Tab keys and the original 120-key bound.
+    await page.bringToFront();
+    await expect
+      .poll(() => page.evaluate(() => document.hasFocus()))
+      .toBe(true);
     if (await target.evaluate((el) => el === document.activeElement)) return;
     await page.keyboard.press('Tab');
   }

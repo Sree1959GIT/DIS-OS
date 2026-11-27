@@ -1,0 +1,19 @@
+{
+  "stale": 409,
+  "not_approved": 422,
+  "request_override": 422,
+  "current_start": 202,
+  "frozen_limits": {
+    "duration_ms": 6300,
+    "token_units": 32768,
+    "cost_microusd": 40000,
+    "concurrency": 2
+  },
+  "producing_limits": {
+    "duration_ms": 10000,
+    "token_units": 32768,
+    "cost_microusd": 40000,
+    "concurrency": 2
+  },
+  "run_status": "completed"
+}

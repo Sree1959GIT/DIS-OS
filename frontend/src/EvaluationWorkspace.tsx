@@ -130,6 +130,12 @@ function Scoring({
         Rubric {pair.rubric.title}. {pair.rubric.adequacy_statement}.
         Uncertainty method {pair.rubric.uncertainty_method}.
       </p>
+      <p>
+        Information cutoff{' '}
+        {pair.information_cutoff ?? 'Legacy snapshot unavailable'}. Frozen case
+        version {pair.case_version ?? 'unavailable'}. Common input digest{' '}
+        {pair.snapshot_hash ?? 'unavailable'}.
+      </p>
       {pair.responses.map((response) => (
         <article key={response.id}>
           <h4>{response.label}</h4>
@@ -304,7 +310,8 @@ function Inspection({
             <section key={label} aria-label={label}>
               <h4>{label}</h4>
               <p>
-                {score.scored} scored pairs; {score.excluded} exclusions;{' '}
+                {score.total_visible_forecasts} candidates; {score.scored}{' '}
+                scored pairs; {score.excluded} exclusions;{' '}
                 {score.abstained
                   ? 'scoring abstains'
                   : 'descriptive fixture arithmetic'}
@@ -338,6 +345,11 @@ function Inspection({
             </section>
           ))}
           <h4>Origin-specific baseline lineage</h4>
+          <p>
+            Both score views start with the same held-out forecasts issued by
+            the as-of time. Each candidate is scored or explicitly excluded.
+            Compare scored coverage and exact pairs before comparing scores.
+          </p>
           <ul>
             {d.origins.map((o) => (
               <li key={o.forecast.record_id}>
@@ -473,9 +485,18 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
           <>
             <p>{data.notice}</p>
             <p>
-              Active demo activation {data.active?.record_id ?? 'none'}. The
-              current case scopes every record and release.
+              Active demo activation{' '}
+              {data.active?.record_id ??
+                (data.activation_cursor ? 'content withheld' : 'none')}
+              . The current case scopes every record and release.
             </p>
+            {!data.active && data.activation_cursor && (
+              <p>
+                Current activation content is withheld. Explicitly approve an
+                accessible replacement to recover. The server retains a scoped
+                concurrency cursor.
+              </p>
+            )}
             {!canWrite && (
               <p>
                 Read-only evaluation setup.{' '}
@@ -808,7 +829,9 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
                       save('activations', {
                         configuration: ref(value(f, 'configuration')),
                         report: ref(value(f, 'report')),
-                        expected_active: data.active?.record_id ?? null,
+                        expected_active:
+                          (data.activation_cursor ?? data.active)?.record_id ??
+                          null,
                         approved: true,
                         target: 'demo',
                         rollback_to: value(f, 'rollback')

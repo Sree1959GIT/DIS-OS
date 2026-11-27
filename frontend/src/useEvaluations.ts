@@ -135,6 +135,7 @@ export function useEvaluations(
       expected_case_version: caseVersion,
       idempotency_key: key,
     } as Inputs[K];
+    let committed = false;
     try {
       const created = await evaluationApi.create(
         role,
@@ -143,6 +144,9 @@ export function useEvaluations(
         body,
         token.signal,
       );
+      committed = true;
+      if (!owns(token)) return;
+      selected.current = created.summary.id;
       const fresh = await evaluationApi.load(role, caseId, token.signal);
       const detail = await evaluationApi.read(
         role,
@@ -197,7 +201,11 @@ export function useEvaluations(
       setData(null);
       setView(null);
       setEpoch((x) => x + 1);
-      setStatus('');
+      setStatus(
+        committed
+          ? 'The evaluation was committed. Current inspection is unavailable. Retry / refresh evaluations to inspect it safely.'
+          : '',
+      );
       setError(
         failure instanceof Error
           ? failure.message

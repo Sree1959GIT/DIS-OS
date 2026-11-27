@@ -1,0 +1,238 @@
+{
+  "scope_matrix": [
+    [
+      "datasets",
+      "demo-auditor",
+      403
+    ],
+    [
+      "datasets",
+      "demo-viewer",
+      403
+    ],
+    [
+      "datasets",
+      "foreign-analyst",
+      404
+    ],
+    [
+      "datasets",
+      "elsewhere-analyst",
+      404
+    ],
+    [
+      "rubrics",
+      "demo-auditor",
+      403
+    ],
+    [
+      "rubrics",
+      "demo-viewer",
+      403
+    ],
+    [
+      "rubrics",
+      "foreign-analyst",
+      404
+    ],
+    [
+      "rubrics",
+      "elsewhere-analyst",
+      404
+    ],
+    [
+      "splits",
+      "demo-auditor",
+      403
+    ],
+    [
+      "splits",
+      "demo-viewer",
+      403
+    ],
+    [
+      "splits",
+      "foreign-analyst",
+      404
+    ],
+    [
+      "splits",
+      "elsewhere-analyst",
+      404
+    ],
+    [
+      "configurations",
+      "demo-auditor",
+      403
+    ],
+    [
+      "configurations",
+      "demo-viewer",
+      403
+    ],
+    [
+      "configurations",
+      "foreign-analyst",
+      404
+    ],
+    [
+      "configurations",
+      "elsewhere-analyst",
+      404
+    ],
+    [
+      "reports",
+      "demo-auditor",
+      403
+    ],
+    [
+      "reports",
+      "demo-viewer",
+      403
+    ],
+    [
+      "reports",
+      "foreign-analyst",
+      404
+    ],
+    [
+      "reports",
+      "elsewhere-analyst",
+      404
+    ],
+    [
+      "pairs",
+      "demo-analyst",
+      403
+    ],
+    [
+      "pairs",
+      "demo-auditor",
+      403
+    ],
+    [
+      "pairs",
+      "demo-viewer",
+      403
+    ],
+    [
+      "pairs",
+      "foreign-steward",
+      404
+    ],
+    [
+      "pairs",
+      "elsewhere-steward",
+      404
+    ],
+    [
+      "ratings",
+      "demo-steward",
+      403
+    ],
+    [
+      "ratings",
+      "demo-auditor",
+      403
+    ],
+    [
+      "ratings",
+      "demo-viewer",
+      403
+    ],
+    [
+      "ratings",
+      "foreign-analyst",
+      404
+    ],
+    [
+      "ratings",
+      "elsewhere-analyst",
+      404
+    ],
+    [
+      "unblindings",
+      "demo-analyst",
+      403
+    ],
+    [
+      "unblindings",
+      "demo-viewer",
+      403
+    ],
+    [
+      "unblindings",
+      "foreign-steward",
+      404
+    ],
+    [
+      "unblindings",
+      "elsewhere-steward",
+      404
+    ],
+    [
+      "activations",
+      "demo-analyst",
+      403
+    ],
+    [
+      "activations",
+      "demo-auditor",
+      403
+    ],
+    [
+      "activations",
+      "demo-viewer",
+      403
+    ],
+    [
+      "activations",
+      "foreign-steward",
+      404
+    ],
+    [
+      "activations",
+      "elsewhere-steward",
+      404
+    ]
+  ],
+  "rejected_without_business_state_change": true,
+  "before_commit_audit_refusal": 500,
+  "before_commit_state_unchanged": true,
+  "after_commit_read_audit_refusal": 500,
+  "after_response_audit_failure": {
+    "records_delta": 0,
+    "keys_delta": 0,
+    "active": null
+  },
+  "committed_after_recovery": {
+    "records_delta": 1,
+    "keys_delta": 1,
+    "active": "a3d90744-debb-466e-bc95-c467de1db56a"
+  },
+  "same_key_retry": 201,
+  "write_events": [
+    {
+      "schema_version": "1.0",
+      "id": "e8ad4b0e-8b7c-485f-ba56-455476742940",
+      "tenant_id": "00000000-0000-0000-0000-000000000001",
+      "workspace_id": "00000000-0000-0000-0000-00000000000a",
+      "actor_id": "00000000-0000-0000-0000-000000000066",
+      "occurred_at": "2026-11-13T12:00:00Z",
+      "action": "evaluation_written",
+      "resource_id": "a3d90744-debb-466e-bc95-c467de1db56a",
+      "outcome": "allowed",
+      "resource_version": 1,
+      "policy_version": "business-1.6",
+      "case_id": "a620d668-02d9-4835-b738-f9970cba13af",
+      "reason": "Independent fictional review",
+      "previous_version": null,
+      "from_lifecycle": null,
+      "to_lifecycle": null,
+      "evidence_change": null
+    }
+  ],
+  "stale_team_denied": {
+    "detail": "Producing evaluation is no longer eligible; propose an explicitly reviewed amendment"
+  }
+}

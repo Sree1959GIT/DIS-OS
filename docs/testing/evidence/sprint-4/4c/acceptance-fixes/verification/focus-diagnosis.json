@@ -1,0 +1,12 @@
+{
+  "original_sha256": "c6613dec8ba3589410d0c2477c0e0381832fb32d116f0644db30104e995c1ce6",
+  "failure": "Retained mobile evidence-history Tab traversal did not focus the linked-v1 inspector within120 Tabs. Existing inspection locator resolved.",
+  "network_status_counts": {
+    "-1": 27,
+    "101": 2,
+    "200": 121,
+    "201": 4
+  },
+  "unchanged_isolated_recheck": "PASS,1 test,7.3s scenario,12.2s suite",
+  "cause": "Unproven. The affected case/claim component and test assertions were unchanged by this task. No deadline/worker/retry/Tab-count changes. Full suite rerun required."
+}

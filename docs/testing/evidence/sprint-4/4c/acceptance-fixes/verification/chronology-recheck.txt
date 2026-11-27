@@ -1,0 +1,3 @@
+chronology and arithmetic saved
+PASS: excluded future origin and post-cutoff references are absent
+PASS: both arms use the authorized cutoff case snapshot

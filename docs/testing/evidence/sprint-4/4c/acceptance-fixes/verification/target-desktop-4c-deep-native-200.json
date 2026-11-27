@@ -1,0 +1,9 @@
+{
+  "factor": 2,
+  "geometry": {
+    "width": 640,
+    "scrollWidth": 640,
+    "dpr": 2
+  },
+  "keyboard": "Tab from explicit duration cap to total simulated unit cap; no human screen-reader claim"
+}

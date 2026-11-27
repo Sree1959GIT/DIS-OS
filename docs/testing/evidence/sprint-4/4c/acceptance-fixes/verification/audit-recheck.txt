@@ -1,0 +1,1 @@
+39 scope checks; separately injected pre/post-commit audit faults; stale saved-team start

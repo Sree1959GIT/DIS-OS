@@ -1771,6 +1771,21 @@ export interface components {
         | null;
       summary: components['schemas']['CommitmentSummary'];
     };
+    /** ComparatorContext */
+    ComparatorContext: {
+      case: components['schemas']['DecisionCase'];
+      /** Configuration Hash */
+      configuration_hash: string;
+      /**
+       * Cutoff
+       * Format: date-time
+       */
+      cutoff: string;
+      /** Snapshot Hash */
+      snapshot_hash: string;
+      /** Token Budget */
+      token_budget: number;
+    };
     /** ComparisonCreate */
     ComparisonCreate: {
       /**
@@ -2821,6 +2836,7 @@ export interface components {
     };
     /** EvaluationWorkspace */
     EvaluationWorkspace: {
+      activation_cursor?: components['schemas']['EvidenceReference'] | null;
       active: components['schemas']['EvidenceReference'] | null;
       /**
        * Checked At
@@ -3774,17 +3790,21 @@ export interface components {
       arms: [string, string];
       /** Assignment Nonce */
       assignment_nonce: string;
+      case_snapshot?: components['schemas']['DecisionCase'] | null;
       /**
        * Comparator Version
-       * @default nonrepresentative-fixture-pair-1.0
-       * @constant
+       * @default nonrepresentative-fixture-pair-1.1
+       * @enum {string}
        */
-      comparator_version: 'nonrepresentative-fixture-pair-1.0';
+      comparator_version:
+        | 'nonrepresentative-fixture-pair-1.0'
+        | 'nonrepresentative-fixture-pair-1.1';
       /**
        * Information Cutoff
        * Format: date-time
        */
       information_cutoff: string;
+      input_snapshot?: components['schemas']['ComparatorContext'] | null;
       /**
        * @description discriminator enum property added by openapi-typescript
        * @enum {string}
@@ -3811,11 +3831,15 @@ export interface components {
     };
     /** PairView */
     PairView: {
+      /** Case Version */
+      case_version?: number | null;
       /**
        * Id
        * Format: uuid
        */
       id: string;
+      /** Information Cutoff */
+      information_cutoff?: string | null;
       /** Notice */
       notice: string;
       /**
@@ -3831,6 +3855,8 @@ export interface components {
       rubric: components['schemas']['RubricData'];
       /** Scored Response Ids */
       scored_response_ids: string[];
+      /** Snapshot Hash */
+      snapshot_hash?: string | null;
     };
     /** PlanResource */
     PlanResource: {
@@ -4238,10 +4264,10 @@ export interface components {
       goldens: components['schemas']['GoldenResult'][];
       /**
        * Harness Version
-       * @default evaluation-1.0
-       * @constant
+       * @default evaluation-1.1
+       * @enum {string}
        */
-      harness_version: 'evaluation-1.0';
+      harness_version: 'evaluation-1.0' | 'evaluation-1.1';
       /**
        * @description discriminator enum property added by openapi-typescript
        * @enum {string}

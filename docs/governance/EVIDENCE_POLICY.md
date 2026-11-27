@@ -73,3 +73,6 @@ Roadmaps, confirmations, approvals, check-ins, forecast revisions and observatio
 ## Stage4C evaluation and release
 
 Evaluation datasets/reports, blinded fixture responses/annotations and demo configuration activations are synthetic, illustrative Decision/Outcome History. A mechanics score or Steward configuration approval never supplies canonical authority, professional validation or real factual support. Whole-report access reauthorizes exact forecast/correction/evidence parents; inaccessible lineage withholds the dependent aggregate without altering historical records. Actual observations and forecast issuance/availability remain separate from fictional test clocks. Real comparator/provider/human/outcome evidence, adequate samples and agreed uncertainty/noninferiority remain unverified/blocked for real default-path release. See ADR0014 and the evaluation model card.
+
+
+Stage4C acceptance corrections use evaluation-1.1 with exact cutoff case-only comparator snapshots, no future-origin lineage, complete baseline exclusion rows, rational threshold comparisons, a Steward-only scoped activation recovery cursor, and response preparation/audit before commit. ADR0014 specifies the contracts and failure semantics. Legacy immutable records remain unchanged. Real default-path release and real provider/human/outcome evidence remain blocked/unverified.

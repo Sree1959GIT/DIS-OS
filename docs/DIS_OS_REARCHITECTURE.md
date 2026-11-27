@@ -132,3 +132,6 @@ The fixed goldens and fixture adapter establish engineering mechanics only. Real
 
 
 Configuration4c-1.1 freezes existing run work limits with the versioned simulator configuration. The existing scheduler validates feasibility before save, reporting and release; future proposals inherit exact caps. Deep three rounds require an explicit15000ms duration allowance. No budget increases automatically and no historical configuration/run is rewritten. See the configuration-bounds evidence linked from the Stage4C index.
+
+
+Stage4C evaluation-1.1 corrects historical cutoff snapshots, report exclusion accounting, exact threshold decisions, scoped release recovery and precommit response/audit preparation. See ADR0014. Real default-path release remains blocked.

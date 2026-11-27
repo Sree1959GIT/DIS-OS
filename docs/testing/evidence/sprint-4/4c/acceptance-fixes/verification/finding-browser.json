@@ -1,0 +1,103 @@
+{
+  "cutoffText": "Fictional harness response. Objective: How should we test the two coatings? Explicit assumption: supplied inputs are illustrative. Missing professional/live evidence requires user review.",
+  "gate": "unsupported claim reduction fixture · passed",
+  "pointerLabel": "Active demo activation content withheld. The current case scopes every record and release.",
+  "recovery": [
+    201,
+    {
+      "summary": {
+        "id": "83037030-ab42-44c3-b14b-bb1503f074ca",
+        "version": 1,
+        "kind": "activation",
+        "title": "Explicit demo configuration activation",
+        "created_at": "2027-01-02T12:00:00Z"
+      },
+      "record": {
+        "schema_version": "1.0",
+        "id": "83037030-ab42-44c3-b14b-bb1503f074ca",
+        "tenant_id": "00000000-0000-0000-0000-000000000001",
+        "workspace_id": "00000000-0000-0000-0000-00000000000a",
+        "domain": "decision_outcome_history",
+        "title": "Explicit demo configuration activation",
+        "source": {
+          "reference": "synthetic:evaluation-fixture",
+          "kind": "synthetic",
+          "title": "Explicit demo configuration activation"
+        },
+        "access_class": "internal",
+        "allowed_roles": [
+          "viewer",
+          "analyst",
+          "steward",
+          "auditor"
+        ],
+        "lifecycle": "draft",
+        "authority": "unverified",
+        "owner_id": "00000000-0000-0000-0000-000000000066",
+        "owner_name": "Demo steward",
+        "freshness": {
+          "created_at": "2027-01-02T12:00:00Z",
+          "effective_at": "2027-01-02T12:00:00Z",
+          "review_at": "2027-01-09T12:00:00Z",
+          "expires_at": "2036-12-30T12:00:00Z"
+        },
+        "evidence_strength": "illustrative",
+        "related_record_ids": [],
+        "version": 1,
+        "audit_event_ids": [
+          "b13f96ad-1dfe-49e7-b6ae-f4923e1f48a3"
+        ],
+        "consent": {
+          "purpose": "Fictional evaluation and demo release",
+          "basis": "synthetic_demo",
+          "external_processing_allowed": false,
+          "reference": "Explicit local fixture evaluation",
+          "recorded_at": "2027-01-02T12:00:00Z",
+          "actor_id": "00000000-0000-0000-0000-000000000066"
+        },
+        "retention_basis": "Process lifetime only; reset on API restart",
+        "approval": null,
+        "projection_version": "4c-1.0",
+        "case_id": "cddd35dc-84be-4310-8157-7f29057938da",
+        "case_version": 1,
+        "factual_support_eligible": false,
+        "reason": "Recover with eligible reviewed fixture",
+        "digest": "fe059131c170f1b88a16b24ea1565dba5cb0d68184e2c258db354e96800ae1cd",
+        "references": [
+          {
+            "record_id": "d747ed75-9b2c-40f6-b851-98bf740fd0cb",
+            "version": 1
+          },
+          {
+            "record_id": "20adbf39-7726-4704-8cf0-40ec654d3625",
+            "version": 1
+          }
+        ],
+        "data": {
+          "kind": "activation",
+          "report": {
+            "record_id": "d747ed75-9b2c-40f6-b851-98bf740fd0cb",
+            "version": 1
+          },
+          "configuration": {
+            "record_id": "20adbf39-7726-4704-8cf0-40ec654d3625",
+            "version": 1
+          },
+          "previous_activation": {
+            "record_id": "c521c653-50af-483b-b0cd-ae013073172b",
+            "version": 1
+          },
+          "rollback_to": null,
+          "mode": "local_demo"
+        }
+      },
+      "pair": null,
+      "state": "available",
+      "notice": "Synthetic demo evaluation. All records, active configuration and audit reset on API restart.",
+      "checked_at": "2027-01-02T12:00:00Z"
+    },
+    "c521c653-50af-483b-b0cd-ae013073172b"
+  ],
+  "actual": "All held-out forecast pairs\n\n2 candidates; 2 scored pairs; 0 exclusions; descriptive fixture arithmetic.\n\nNet workshop units; count /1 months; original; n=2, denominator=2; MAE=6.000000; RMSE=7.211103.\n\nExact pairs and exclusions",
+  "baseline": "All held-out baseline pairs\n\n2 candidates; 0 scored pairs; 2 exclusions; scoring abstains.\n\nExact pairs and exclusions"
+}

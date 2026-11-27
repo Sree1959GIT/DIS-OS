@@ -18,6 +18,7 @@ from dis_os.contracts import (
 )
 from dis_os.contracts import DemoConfigurationPin as DemoConfigurationPin
 from dis_os.decision_contracts import ForecastRecord
+from dis_os.evaluation_comparator import ComparatorContext
 from dis_os.quant_contracts import DecimalText
 from dis_os.review_contracts import OutcomeObservation, OutcomeReview
 
@@ -206,7 +207,7 @@ class ReportData(Contract):
     origins: tuple[BaselineOrigin, ...]
     gates: tuple[GateState, ...]
     runtime: str
-    harness_version: Literal["evaluation-1.0"] = "evaluation-1.0"
+    harness_version: Literal["evaluation-1.0", "evaluation-1.1"] = "evaluation-1.1"
     producing_versions: tuple[str, ...]
     evidence_class: Literal["fixture_simulator"] = "fixture_simulator"
     uncertainty_method: Literal["descriptive_only_no_sampling_inference"] = (
@@ -237,9 +238,11 @@ class PairData(Contract):
     responses: tuple[BlindResponse, BlindResponse]
     # Private mapping is never returned by general read/history/scoring routes.
     arms: tuple[str, str]
-    comparator_version: Literal["nonrepresentative-fixture-pair-1.0"] = (
-        "nonrepresentative-fixture-pair-1.0"
-    )
+    comparator_version: Literal[
+        "nonrepresentative-fixture-pair-1.0", "nonrepresentative-fixture-pair-1.1"
+    ] = "nonrepresentative-fixture-pair-1.1"
+    case_snapshot: DecisionCase | None = None
+    input_snapshot: ComparatorContext | None = None
     snapshot_hash: str
     information_cutoff: AwareDatetime
     provider_identity: Literal["fixture-no-live-provider"] = "fixture-no-live-provider"
@@ -382,6 +385,9 @@ class PairView(Contract):
     responses: tuple[BlindResponse, BlindResponse]
     scored_response_ids: tuple[UUID, ...]
     notice: str
+    information_cutoff: AwareDatetime | None = None
+    snapshot_hash: str | None = None
+    case_version: int | None = None
 
 
 class EvaluationView(Contract):
@@ -397,5 +403,6 @@ class EvaluationWorkspace(Contract):
     records: tuple[EvaluationSummary, ...]
     forecasts: tuple[Ref, ...]
     active: Ref | None
+    activation_cursor: Ref | None = None
     notice: str
     checked_at: AwareDatetime

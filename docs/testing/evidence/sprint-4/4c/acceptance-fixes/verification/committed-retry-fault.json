@@ -1,0 +1,7 @@
+{
+  "status": 503,
+  "detail": {
+    "detail": "This request already committed. Required inspection audit is unavailable. Retry the same idempotency key after recovery; no duplicate was created."
+  },
+  "same_key_after_recovery": 201
+}

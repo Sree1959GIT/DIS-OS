@@ -7,6 +7,96 @@ const ref = (v: { summary: { id: string } }) => ({
   record_id: v.summary.id,
   version: 1,
 });
+
+test('4C withheld release cursor recovers without disclosing its content', async ({
+  page,
+}) => {
+  const c = await seed(page),
+    x = await fixtures(page, c.id);
+  const first = await api(
+    page,
+    x.path + '/activations',
+    {
+      configuration: ref(x.configuration),
+      report: ref(x.report),
+      expected_active: null,
+      approved: true,
+    },
+    'steward',
+  );
+  const p = await open(page, c.id, 'steward');
+  await page.route('**' + x.path, async (route) => {
+    const response = await route.fetch();
+    const data = await response.json();
+    await route.fulfill({
+      json: {
+        ...data,
+        active: null,
+        activation_cursor: ref(first),
+        records: data.records.filter(
+          (v: { id: string }) => v.id !== first.summary.id,
+        ),
+      },
+    });
+  });
+  await p.getByRole('button', { name: 'Retry / refresh evaluations' }).click();
+  await expect(
+    p.getByText(/Current activation content is withheld/),
+  ).toBeVisible();
+  const f = await form(
+    p,
+    'Approve demo activation or rollback',
+    'Activate approved demo configuration',
+  );
+  await f
+    .getByRole('combobox', { name: 'Activation configuration', exact: true })
+    .selectOption(x.configuration.summary.id);
+  await f
+    .getByRole('combobox', { name: 'Activation report', exact: true })
+    .selectOption(x.report.summary.id);
+  await f.getByRole('checkbox').check();
+  const result = await submit(
+    page,
+    f,
+    'Activate approved demo configuration',
+    'activations',
+  );
+  expect(result.record.data.previous_activation).toEqual(ref(first));
+  await page.unroute('**' + x.path);
+  const editor = await form(
+    p,
+    'Register a demo configuration',
+    'Save demo configuration',
+  );
+  await editor
+    .getByLabel('Configuration title')
+    .fill('Committed before inspection outage');
+  await editor
+    .getByLabel('Evaluation action reason')
+    .fill('Explicit fictional intent');
+  await page.route('**' + x.path, (route) =>
+    route.fulfill({
+      status: 503,
+      json: { detail: 'Injected post-commit inspection outage' },
+    }),
+  );
+  const saved = page.waitForResponse(
+    (r) =>
+      r.request().method() === 'POST' && r.url().endsWith('/configurations'),
+  );
+  await editor.getByRole('button').click();
+  expect((await saved).status()).toBe(201);
+  await expect(p.getByRole('status')).toContainText('was committed');
+  await expect(p.getByRole('form')).toHaveCount(0);
+  await page.unroute('**' + x.path);
+  await p.getByRole('button', { name: 'Retry / refresh evaluations' }).click();
+  await expect(
+    p.getByRole('article', { name: 'Inspected evaluation' }),
+  ).toContainText('Committed before inspection outage');
+  await page.screenshot({
+    path: test.info().outputPath('4c-recovered-cursor.png'),
+  });
+});
 const intent = (extra: object) => ({
   expected_case_version: 1,
   idempotency_key: crypto.randomUUID(),

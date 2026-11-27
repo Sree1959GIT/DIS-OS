@@ -2,6 +2,7 @@
 
 from collections.abc import Iterator
 from contextlib import AbstractContextManager, contextmanager
+from datetime import datetime
 from threading import RLock
 from typing import Protocol
 from uuid import UUID
@@ -24,6 +25,9 @@ class CaseRepository(Protocol):
     def transaction(self) -> AbstractContextManager[None]: ...
     def cases(self, actor: Principal) -> tuple[DecisionCase, ...]: ...
     def case(self, actor: Principal, case_id: UUID) -> DecisionCase | None: ...
+    def case_at(
+        self, actor: Principal, case_id: UUID, cutoff: datetime, version: int | None = None
+    ) -> DecisionCase | None: ...
     def memories(self, actor: Principal, case_id: UUID) -> tuple[CaseMemory, ...]: ...
     def memory(
         self, actor: Principal, case_id: UUID, record_id: UUID, version: int | None = None
@@ -57,6 +61,22 @@ class InMemoryCases:
         with self.transaction():
             versions = self._cases.get(case_id)
             return versions[-1] if versions and case_visible(actor, versions[-1]) else None
+
+    def case_at(
+        self, actor: Principal, case_id: UUID, cutoff: datetime, version: int | None = None
+    ) -> DecisionCase | None:
+        with self.transaction():
+            if self.case(actor, case_id) is None:
+                return None
+            historical = next(
+                (
+                    v
+                    for v in reversed(self._cases[case_id])
+                    if v.updated_at <= cutoff and (version is None or v.version == version)
+                ),
+                None,
+            )
+            return historical if historical and case_visible(actor, historical) else None
 
     def memories(self, actor: Principal, case_id: UUID) -> tuple[CaseMemory, ...]:
         with self.transaction():

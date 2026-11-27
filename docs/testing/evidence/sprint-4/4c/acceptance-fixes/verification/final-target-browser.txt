@@ -1,0 +1,31 @@
+[WebServer] INFO:     Started server process [22176]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:14576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 12 tests using 2 workers
+
+(node:18220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [desktop] › tests\stage4c.spec.ts:11:1 › 4C withheld release cursor recovers without disclosing its content (7.5s)
+  ok  2 [desktop] › tests\stage4c.spec.ts:210:1 › 4C setup through report preserves422 draft, exact histories and fixture blockers (11.2s)
+  ok  4 [desktop] › tests\stage4c.spec.ts:444:1 › 4C delayed history cannot restore content after a newer access denial (4.9s)
+  ok  3 [desktop] › tests\stage4c.spec.ts:313:1 › 4C blind assessment, separate adjudication and approved demo promotion/rollback (15.4s)
+  ok  6 [desktop] › tests\stage4c.spec.ts:629:1 › 4C Deep default refuses implicit budget growth and retains explicit-limit correction (6.1s)
+  ok  5 [desktop] › tests\stage4c.spec.ts:501:1 › 4C keyboard inspection,320px and actual native200% retain usable scoped reports (14.8s)
+(node:17088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  7 [mobile] › tests\stage4c.spec.ts:11:1 › 4C withheld release cursor recovers without disclosing its content (6.8s)
+  ok  8 [mobile] › tests\stage4c.spec.ts:210:1 › 4C setup through report preserves422 draft, exact histories and fixture blockers (12.0s)
+  ok 10 [mobile] › tests\stage4c.spec.ts:444:1 › 4C delayed history cannot restore content after a newer access denial (5.5s)
+  ok  9 [mobile] › tests\stage4c.spec.ts:313:1 › 4C blind assessment, separate adjudication and approved demo promotion/rollback (17.5s)
+  ok 12 [mobile] › tests\stage4c.spec.ts:629:1 › 4C Deep default refuses implicit budget growth and retains explicit-limit correction (4.4s)
+  ok 11 [mobile] › tests\stage4c.spec.ts:501:1 › 4C keyboard inspection,320px and actual native200% retain usable scoped reports (14.3s)
+
+  12 passed (1.3m)

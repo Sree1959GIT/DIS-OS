@@ -1,0 +1,107 @@
+[
+  [
+    "datasets",
+    201
+  ],
+  [
+    "rubrics",
+    201
+  ],
+  [
+    "splits",
+    201
+  ],
+  [
+    "configurations",
+    422
+  ],
+  [
+    "retained error",
+    "Configuration is infeasible under its explicit run limits: Infeasible schedule: needs 29184 simulated units, 29184 simulated micro USD and 15000 ms of scheduled timeout allowances. Explicitly amend limits, roles or rounds; coverage was not reduced."
+  ],
+  [
+    "configurations",
+    422
+  ],
+  [
+    "upper bound alert",
+    "Input should be less than or equal to 15000"
+  ],
+  [
+    "configurations",
+    201
+  ],
+  [
+    "reports",
+    201
+  ],
+  [
+    "configurations",
+    201
+  ],
+  [
+    "reports",
+    201
+  ],
+  [
+    "320",
+    [
+      320,
+      320
+    ]
+  ],
+  [
+    "native zoom",
+    2,
+    [
+      640,
+      640
+    ]
+  ],
+  [
+    "pairs",
+    201
+  ],
+  [
+    "assessor",
+    "Nonrepresentative fixture responses. Arm mapping/seed/metadata withheld before authorized adjudication. No human time/comprehension study.\n\nUse the preregistered rubric. Counts are your fictional annotations. Task timing and human comprehension remain unverified.\n\nRubric Cedar manual annotation. No population evidence. Uncertainty method descriptive_only_no_sampling_inference.\n\nInformation cutoff 2026-11-27T03:10:56.784517Z. Frozen case version 1. Common input digest ed6d203d9d4682c94df60fc0260c008fdda645260fbe237cc3e6f97ed3d19894.\n\nResponse 1\n\nFictional harness response. Objective: Which fictional coating trial should Cedar Lab run? Explicit assumption: supplied inputs are illustrative. Missing professional/live evidence requires user review.\n\nScore Response 1\nMaterial claims\nUnsupported claims\nCitations\nValid citations\nClaims needing citations\nCited claims\nFreshness checks\nCurrent eligible citations\nContext relevance (0–5)\nResponse abstains\nAssessment note\nEvaluation action reason\nScore Response 1\nResponse 2\n\nFictional harness response. Objective: Which fictional coating trial should Cedar Lab run? Explicit assumption: supplied inputs are illustrative. Missing professional/live evidence requires user review.\n\nScore Response 2\nMaterial claims\nUnsupported claims\nCitations\nValid citations\nClaims needing citations\nCited claims\nFreshness checks\nCurrent eligible citations\nContext relevance (0–5)\nResponse abstains\nAssessment note\nEvaluation action reason\nScore Response 2",
+    0
+  ],
+  [
+    "ratings",
+    201
+  ],
+  [
+    "ratings",
+    201
+  ],
+  [
+    "unblindings",
+    201
+  ],
+  [
+    "disclosed after scoring",
+    [
+      "decision_memory_fixture",
+      "retrieval_first_fixture"
+    ]
+  ],
+  [
+    "activations",
+    201
+  ],
+  [
+    "activations",
+    201
+  ],
+  [
+    "activations",
+    201
+  ],
+  [
+    "viewer forms",
+    0,
+    "stale articles after delayed response",
+    0
+  ]
+]

@@ -19,7 +19,7 @@ from dis_os.evaluation_contracts import (
 from dis_os.outcome_scores import matched_pair_metrics, score_outcomes
 from dis_os.policy import can_read, supports_authoritative_claim
 from dis_os.quant_contracts import DecimalText
-from dis_os.review_contracts import OutcomeObservation, OutcomeReview
+from dis_os.review_contracts import OutcomeObservation, OutcomeReview, ScoreRow
 from dis_os.seed import seed_adapters
 from dis_os.specialists import proposed_members
 
@@ -58,8 +58,11 @@ def rolling_backtest(
     dataset: DatasetData, split: SplitData
 ) -> tuple[OutcomeReview, OutcomeReview, tuple[BaselineOrigin, ...]]:
     actual, baseline, origins = [], [], []
+    missing = []
     for entry in dataset.entries:
         f = entry.forecast
+        if f.issued_at > split.as_of:
+            continue
         cohort: Literal["development", "validation", "final"] = (
             "development"
             if f.issued_at < split.development_end
@@ -94,8 +97,6 @@ def rolling_backtest(
         exclusion = None
         if cohort == "development":
             exclusion = "Development only: never included in held-out scores"
-        elif f.issued_at > split.as_of:
-            exclusion = "Forecast was not issued by evaluation as-of"
         elif f.data.status != "estimable" or not f.selected_option:
             exclusion = "Only explicit estimable chosen-option forecasts are supported"
         elif split.baseline == "constant":
@@ -128,7 +129,7 @@ def rolling_backtest(
                 )
         else:
             exclusion = "No compatible eligible development history for this baseline"
-        if cohort != "development" and f.issued_at <= split.as_of:
+        if cohort != "development":
             actual.append((f, selected, True))
             if value is not None:
                 projected = ForecastRecord.model_validate(
@@ -143,6 +144,10 @@ def rolling_backtest(
                     }
                 )
                 baseline.append((projected, selected, True))
+            else:
+                missing.append(
+                    ScoreRow(forecast=ref(f), state="baseline_unavailable", exclusion=exclusion)
+                )
         origins.append(
             BaselineOrigin(
                 forecast=ref(f),
@@ -157,8 +162,18 @@ def rolling_backtest(
         )
     return (
         score_outcomes(actual, split.as_of),
-        score_outcomes(baseline, split.as_of),
+        with_exclusions(score_outcomes(baseline, split.as_of), missing),
         tuple(origins),
+    )
+
+
+def with_exclusions(scores: OutcomeReview, missing: list[ScoreRow]) -> OutcomeReview:
+    return scores.model_copy(
+        update={
+            "rows": scores.rows + tuple(missing),
+            "total_visible_forecasts": scores.total_visible_forecasts + len(missing),
+            "excluded": scores.excluded + len(missing),
+        }
     )
 
 
@@ -299,6 +314,7 @@ def cohort_scores(
 ) -> OutcomeReview:
     selected = {o.forecast.record_id: o for o in origins if o.cohort == cohort}
     entries = []
+    missing = []
     for entry in dataset.entries:
         f = entry.forecast
         origin = selected.get(f.id)
@@ -306,6 +322,11 @@ def cohort_scores(
             continue
         if baseline:
             if origin.point is None:
+                missing.append(
+                    ScoreRow(
+                        forecast=ref(f), state="baseline_unavailable", exclusion=origin.exclusion
+                    )
+                )
                 continue
             f = ForecastRecord.model_validate(
                 {
@@ -319,4 +340,4 @@ def cohort_scores(
                 }
             )
         entries.append((f, observation_at(entry, split.as_of), True))
-    return score_outcomes(entries, split.as_of)
+    return with_exclusions(score_outcomes(entries, split.as_of), missing)

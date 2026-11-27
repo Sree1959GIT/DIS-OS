@@ -1,0 +1,59 @@
+{
+  "path": "/api/cases/44fb1046-cb7f-4e72-b70f-28212956badc",
+  "pair": "50f5cbbd-8f63-474b-ab72-ce0e423f23d5",
+  "unblind": "a319dcf2-01ae-43ed-9ccd-472646b0ca98",
+  "cutoff": "2026-11-13T12:00:00Z",
+  "last_edit": "2026-11-22T12:00:00Z",
+  "path2": "/api/cases/0f3b6d80-8a66-4378-92b2-ac8fc70fdeda",
+  "replacement": "beecef02-4783-4caf-ae35-e967b5796880",
+  "release_report": "e3a80e35-7421-4a8c-8dbd-aca45987ec48",
+  "path3": "/api/cases/513a4789-e073-4a42-84bf-583255bee54b",
+  "missing_report": "39f24b6c-a7f8-46e6-98b0-50c2e307bcbf",
+  "missing_data": {
+    "method_version": "outcome-scores-1.0",
+    "precision": 40,
+    "rounding": "ROUND_HALF_EVEN; six decimal places",
+    "rows": [],
+    "groups": [],
+    "total_visible_forecasts": 0,
+    "scored": 0,
+    "excluded": 0,
+    "abstained": true,
+    "limitations": [
+      "Fictional within-session matching/arithmetic only; not real-world calibration or decision accuracy.",
+      "Denominators count matched forecast/outcome pairs, not independent people/events; tiny or selected samples cannot establish adequacy.",
+      "Original and revised forecasts are separate cohorts; each forecast uses only its latest authorized observation/correction.",
+      "No imputation, probability clipping, FX/horizon conversion, causal attribution or unchosen counterfactual outcomes.",
+      "Interval/quantile metrics abstain: no interval/quantile forecast contract is supported. Real sample adequacy/reliability/backtests are not established."
+    ],
+    "checked_at": "2027-01-02T12:00:00Z"
+  },
+  "origins": [
+    {
+      "forecast": {
+        "record_id": "d700b238-dcce-4ad4-ba85-656c0e3fa2c0",
+        "version": 1
+      },
+      "cohort": "final",
+      "cutoff": "2026-11-22T12:00:00Z",
+      "training_observations": [],
+      "training_forecasts": [],
+      "purged": [],
+      "point": null,
+      "exclusion": "No compatible eligible development history for this baseline"
+    },
+    {
+      "forecast": {
+        "record_id": "224169f6-13f6-478f-a9b5-c4e518d80b71",
+        "version": 1
+      },
+      "cohort": "final",
+      "cutoff": "2026-11-22T12:00:00Z",
+      "training_observations": [],
+      "training_forecasts": [],
+      "purged": [],
+      "point": null,
+      "exclusion": "No compatible eligible development history for this baseline"
+    }
+  ]
+}

@@ -43,6 +43,27 @@ beforeEach(() => {
   vi.spyOn(evaluationApi, 'read').mockImplementation(async () => view());
 });
 afterEach(() => vi.restoreAllMocks());
+it('reports a committed mutation truthfully when subsequent inspection fails', async () => {
+  const { result } = renderHook(() => useEvaluations('analyst', 'case-a', 1));
+  await waitFor(() => expect(result.current.busy).toBe(false));
+  vi.spyOn(evaluationApi, 'create').mockResolvedValue(view());
+  vi.mocked(evaluationApi.load).mockRejectedValueOnce(
+    new ApiError(503, 'Audit read unavailable'),
+  );
+  await act(() =>
+    result.current.save('datasets', {
+      title: 'Fictional snapshot',
+      forecasts: [],
+      include_goldens: true,
+      reason: 'Explicit intent',
+    }),
+  );
+  expect(result.current.status).toContain('was committed');
+  expect(result.current.data).toBeNull();
+  expect(result.current.view).toBeNull();
+  await act(() => result.current.refresh());
+  expect(result.current.view?.summary.id).toBe(view().summary.id);
+});
 it('preserves drafts/selection on recoverable422 and clears obsolete errors on corrected success', async () => {
   const { result } = renderHook(() => useEvaluations('analyst', 'case-a', 1));
   await waitFor(() => expect(result.current.busy).toBe(false));

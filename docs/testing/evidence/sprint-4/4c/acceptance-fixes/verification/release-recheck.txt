@@ -1,0 +1,2 @@
+exact-threshold row [(['passed', 'passed', 'blocked'], ['passed', 'passed', 'blocked'])]
+release, scope and recovery saved

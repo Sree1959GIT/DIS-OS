@@ -1,0 +1,9 @@
+{
+  "factor": 2,
+  "geometry": {
+    "width": 640,
+    "scrollWidth": 640,
+    "dpr": 2
+  },
+  "limits": "Automated browser/axe checks, not human screen-reader/comprehension acceptance"
+}

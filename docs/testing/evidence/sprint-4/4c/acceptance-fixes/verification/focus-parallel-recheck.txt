@@ -1,0 +1,17 @@
+[WebServer] INFO:     Started server process [25920]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:17088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 2 workers
+
+(node:10052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21776) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [mobile] › tests\evidence-history.spec.ts:192:1 › inspects exact history and preserves links with keyboard operation at native 200% zoom (13.8s)
+  ok 2 [mobile] › tests\evidence-history.spec.ts:271:1 › preserves historical links on wording edits and audits an explicit current-version selection (14.5s)
+
+  2 passed (19.9s)

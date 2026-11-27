@@ -1,0 +1,36 @@
+{
+  "cutoff": "2026-12-23T12:00:00Z",
+  "later_case_updated_at": "2027-03-26T12:00:00Z",
+  "dataset": "63517c5e-7665-47bd-8cc3-d58023648948",
+  "pair": {
+    "id": "60627e35-15fb-4eb1-a40a-aac8348933a9",
+    "report_id": "d5fd36ac-8120-45bc-a4df-238bbe8d37cc",
+    "rubric": {
+      "kind": "rubric",
+      "title": "Fictional protocol",
+      "adequacy_statement": "No human data; descriptive only",
+      "uncertainty_method": "descriptive_only_no_sampling_inference",
+      "timing_margin": null,
+      "comprehension_margin": null,
+      "minimum_fixture_cases": 10,
+      "version_name": "manual-fixture-rubric-1.0",
+      "real_sample_adequacy": "unverified"
+    },
+    "responses": [
+      {
+        "id": "e0ded4da-4499-4374-bef6-9e3f6f934aaa",
+        "label": "Response 1",
+        "text": "Fictional harness response. Objective: Which trial won? HINDSIGHT-MARKER-719 Explicit assumption: supplied inputs are illustrative. Missing professional/live evidence requires user review."
+      },
+      {
+        "id": "67798df0-2f37-48db-96cb-91e9cfbc7299",
+        "label": "Response 2",
+        "text": "Fictional harness response. Objective: Which trial won? HINDSIGHT-MARKER-719 Explicit assumption: supplied inputs are illustrative. Missing professional/live evidence requires user review."
+      }
+    ],
+    "scored_response_ids": [],
+    "notice": "Nonrepresentative fixture responses. Arm mapping/seed/metadata withheld before authorized adjudication. No human time/comprehension study."
+  },
+  "stored_cutoff": "2026-12-23 12:00:00+00:00",
+  "observed": "later wording displayed in both arms"
+}

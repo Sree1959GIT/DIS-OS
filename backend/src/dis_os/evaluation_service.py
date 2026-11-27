@@ -6,6 +6,7 @@ import platform
 import secrets
 from datetime import timedelta
 from decimal import ROUND_HALF_EVEN, Decimal, localcontext
+from fractions import Fraction
 from random import Random
 from typing import NoReturn
 from uuid import UUID, uuid4
@@ -13,6 +14,7 @@ from uuid import UUID, uuid4
 from dis_os import __version__
 from dis_os.case_contracts import CaseConsent
 from dis_os.case_service import WorkflowError
+from dis_os.case_store import case_visible
 from dis_os.contracts import (
     AccessClass,
     Authority,
@@ -162,6 +164,13 @@ class EvaluationService:
             self.fail(actor, case_id, 404, "Evaluation record unavailable")
         for parent in r.references:
             self.require(actor, case_id, parent, seen | {r.id})
+        if isinstance(r.data, (PairData, DatasetData)) and r.data.case_snapshot is not None:
+            snapshot = r.data.case_snapshot
+            historical = self.cases.store.case_at(
+                actor, case_id, snapshot.updated_at, snapshot.version
+            )
+            if historical is None or not case_visible(actor, snapshot):
+                self.fail(actor, case_id, 404, "Evaluation record unavailable")
         if isinstance(r.data, DatasetData):
             for entry in r.data.entries:
                 try:
@@ -175,9 +184,16 @@ class EvaluationService:
                     self.fail(actor, case_id, 404, "Evaluation record unavailable")
         return r
 
-    def view(self, actor: Principal, case_id: UUID, record_id: UUID) -> EvaluationView:
+    def view(
+        self,
+        actor: Principal,
+        case_id: UUID,
+        record_id: UUID,
+        pending: EvaluationRecord | None = None,
+        committed_replay: bool = False,
+    ) -> EvaluationView:
         with self.store.transaction():
-            r = self.require(actor, case_id, Ref(record_id=record_id, version=1))
+            r = pending or self.require(actor, case_id, Ref(record_id=record_id, version=1))
             pair = None
             if isinstance(r.data, PairData):
                 report = self.require(actor, case_id, r.data.report)
@@ -189,6 +205,9 @@ class EvaluationService:
                     id=r.id,
                     report_id=report.id,
                     rubric=rubric.data,
+                    information_cutoff=r.data.information_cutoff,
+                    snapshot_hash=r.data.snapshot_hash,
+                    case_version=r.data.case_snapshot.version if r.data.case_snapshot else None,
                     responses=r.data.responses,
                     scored_response_ids=tuple(
                         s.data.response_id for s in scores if isinstance(s.data, RatingData)
@@ -199,17 +218,27 @@ class EvaluationService:
                         "time/comprehension study."
                     ),
                 )
-            self.cases.audit.append(
-                self.cases.event(
-                    actor,
-                    "evaluation_read",
-                    case_id,
-                    r.id,
-                    1,
-                    "Inspect authorized evaluation",
-                    policy_version="business-1.6",
-                )
+            read_event = self.cases.event(
+                actor,
+                "evaluation_read",
+                case_id,
+                r.id,
+                1,
+                "Prepare evaluation mutation response"
+                if pending
+                else "Inspect authorized evaluation",
+                policy_version="business-1.6",
             )
+            try:
+                self.cases.audit.append(read_event)
+            except Exception as error:
+                if committed_replay:
+                    raise WorkflowError(
+                        503,
+                        "This request already committed. Required inspection audit is unavailable. "
+                        "Retry the same idempotency key after recovery; no duplicate was created.",
+                    ) from error
+                raise
             return EvaluationView(
                 summary=summary(r),
                 record=None if pair else r,
@@ -256,6 +285,9 @@ class EvaluationService:
                 records=tuple(rows),
                 forecasts=tuple(forecasts),
                 active=visible_active,
+                activation_cursor=Ref(record_id=active, version=1)
+                if active and actor.role == Role.STEWARD
+                else None,
                 notice=(
                     "Fixture engineering only. Real comparator, human study, live "
                     "providers, longitudinal outcomes and real default-path release "
@@ -281,7 +313,7 @@ class EvaluationService:
         if existing:
             if existing[0] != request_hash:
                 self.fail(actor, case_id, 409, "Idempotency key belongs to a different request")
-            return request_hash, self.view(actor, case_id, existing[1])
+            return request_hash, self.view(actor, case_id, existing[1], committed_replay=True)
         self.cases.check_version(actor, case_id, req.expected_case_version, case.version)
         return request_hash, None
 
@@ -364,13 +396,14 @@ class EvaluationService:
         )
         if len(record.model_dump_json().encode()) > 2000000:
             self.fail(actor, case_id, 422, "Evaluation exceeds2MB; reduce selected snapshots")
+        response = self.view(actor, case_id, record.id, pending=record)
         try:
             self.store.append(
                 actor, record, event, req.idempotency_key, request_hash, expected_active
             )
         except ValueError as error:
             self.fail(actor, case_id, 409, str(error))
-        return self.view(actor, case_id, record.id)
+        return response
 
     def dataset(self, actor: Principal, case_id: UUID, req: DatasetCreate) -> EvaluationView:
         with self.store.transaction():
@@ -622,7 +655,7 @@ class EvaluationService:
                 gates=gates,
                 runtime=(
                     f"Python{platform.python_version()}; DIS-OS{__version__}; Decimal40 "
-                    "half-even; evaluation-1.0"
+                    "half-even; evaluation-1.1"
                 ),
                 producing_versions=(
                     config.data.prompt_version,
@@ -631,7 +664,7 @@ class EvaluationService:
                     config.data.contract_version,
                     *config.data.engine_versions,
                     "identity-preprocessing-1.0",
-                    "rolling-origin-1.0",
+                    "rolling-origin-1.1",
                     dataset.data.golden_version,
                     rubric.data.version_name,
                 ),
@@ -665,9 +698,16 @@ class EvaluationService:
             arms = ["retrieval_first_fixture", "decision_memory_fixture"]
             random.shuffle(arms)
             config = self.require(actor, case_id, report.data.configuration)
+            cutoff = report.data.forecast_scores.checked_at
+            case_snapshot = self.cases.store.case_at(actor, case_id, cutoff)
+            if case_snapshot is None or case_snapshot.version > dataset.data.case_snapshot.version:
+                self.fail(actor, case_id, 422, "No authorized case snapshot exists at the cutoff")
+            # The comparator receives only this typed case projection. Forecasts,
+            # outcomes, sources and their nested lineage never enter its payload.
+            snapshot_hash = digest(case_snapshot.model_dump(mode="json"))
             context = ComparatorContext(
-                case=dataset.data.case_snapshot,
-                snapshot_hash=dataset.digest,
+                case=case_snapshot,
+                snapshot_hash=snapshot_hash,
                 cutoff=report.data.forecast_scores.checked_at,
                 configuration_hash=config.digest,
                 token_budget=req.token_budget,
@@ -687,7 +727,9 @@ class EvaluationService:
                 token_budget=req.token_budget,
                 responses=(responses[0], responses[1]),
                 arms=(arms[0], arms[1]),
-                snapshot_hash=dataset.digest,
+                case_snapshot=case_snapshot,
+                input_snapshot=context,
+                snapshot_hash=snapshot_hash,
                 information_cutoff=report.data.forecast_scores.checked_at,
             )
             return self.append(
@@ -760,12 +802,20 @@ class EvaluationService:
                     return Decimal(n) / d if d else None
 
             a, b = (
-                ratio(baseline.unsupported_claims, baseline.material_claims),
-                ratio(candidate.unsupported_claims, candidate.material_claims),
+                Fraction(baseline.unsupported_claims, baseline.material_claims)
+                if baseline.material_claims
+                else None,
+                Fraction(candidate.unsupported_claims, candidate.material_claims)
+                if candidate.material_claims
+                else None,
             )
             x, y = (
-                ratio(baseline.valid_citations, baseline.citations),
-                ratio(candidate.valid_citations, candidate.citations),
+                Fraction(baseline.valid_citations, baseline.citations)
+                if baseline.citations
+                else None,
+                Fraction(candidate.valid_citations, candidate.citations)
+                if candidate.citations
+                else None,
             )
             with localcontext() as ctx:
                 ctx.prec, ctx.rounding = 40, ROUND_HALF_EVEN
@@ -775,7 +825,7 @@ class EvaluationService:
                         state="blocked"
                         if a is None or a == 0 or b is None
                         else "passed"
-                        if (a - b) / a >= Decimal(".15")
+                        if (a - b) / a >= Fraction(15, 100)
                         else "failed",
                         reason=(
                             "15% relative threshold; zero/undefined baseline blocks; "
@@ -785,9 +835,9 @@ class EvaluationService:
                     GateState(
                         name="citation_precision_fixture",
                         state="blocked"
-                        if x is None or y is None or x > Decimal(".9")
+                        if x is None or y is None or x > Fraction(9, 10)
                         else "passed"
-                        if y - x >= Decimal(".10")
+                        if y - x >= Fraction(1, 10)
                         else "failed",
                         reason=(
                             "10 percentage points; ceiling/undefined baseline blocks; "

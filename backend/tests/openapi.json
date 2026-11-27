@@ -2047,6 +2047,40 @@
         "title": "CommitmentView",
         "type": "object"
       },
+      "ComparatorContext": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "$ref": "#/components/schemas/DecisionCase"
+          },
+          "configuration_hash": {
+            "title": "Configuration Hash",
+            "type": "string"
+          },
+          "cutoff": {
+            "format": "date-time",
+            "title": "Cutoff",
+            "type": "string"
+          },
+          "snapshot_hash": {
+            "title": "Snapshot Hash",
+            "type": "string"
+          },
+          "token_budget": {
+            "title": "Token Budget",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "case",
+          "snapshot_hash",
+          "cutoff",
+          "configuration_hash",
+          "token_budget"
+        ],
+        "title": "ComparatorContext",
+        "type": "object"
+      },
       "ComparisonCreate": {
         "additionalProperties": false,
         "properties": {
@@ -4130,6 +4164,16 @@
       "EvaluationWorkspace": {
         "additionalProperties": false,
         "properties": {
+          "activation_cursor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "active": {
             "anyOf": [
               {
@@ -6377,9 +6421,22 @@
             "title": "Assignment Nonce",
             "type": "string"
           },
+          "case_snapshot": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DecisionCase"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "comparator_version": {
-            "const": "nonrepresentative-fixture-pair-1.0",
-            "default": "nonrepresentative-fixture-pair-1.0",
+            "default": "nonrepresentative-fixture-pair-1.1",
+            "enum": [
+              "nonrepresentative-fixture-pair-1.0",
+              "nonrepresentative-fixture-pair-1.1"
+            ],
             "title": "Comparator Version",
             "type": "string"
           },
@@ -6387,6 +6444,16 @@
             "format": "date-time",
             "title": "Information Cutoff",
             "type": "string"
+          },
+          "input_snapshot": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ComparatorContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "kind": {
             "const": "pair",
@@ -6446,10 +6513,33 @@
       "PairView": {
         "additionalProperties": false,
         "properties": {
+          "case_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Version"
+          },
           "id": {
             "format": "uuid",
             "title": "Id",
             "type": "string"
+          },
+          "information_cutoff": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Information Cutoff"
           },
           "notice": {
             "title": "Notice",
@@ -6484,6 +6574,17 @@
             },
             "title": "Scored Response Ids",
             "type": "array"
+          },
+          "snapshot_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot Hash"
           }
         },
         "required": [
@@ -7596,8 +7697,11 @@
             "type": "array"
           },
           "harness_version": {
-            "const": "evaluation-1.0",
-            "default": "evaluation-1.0",
+            "default": "evaluation-1.1",
+            "enum": [
+              "evaluation-1.0",
+              "evaluation-1.1"
+            ],
             "title": "Harness Version",
             "type": "string"
           },

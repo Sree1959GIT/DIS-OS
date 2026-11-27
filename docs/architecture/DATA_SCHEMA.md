@@ -182,3 +182,6 @@ Private pair snapshots contain order/seed/server nonce/comparator/budget/cutoff/
 
 
 Configuration4c-1.1 adds immutable existing RunLimits to ConfigurationCreate/Data and producing pins: duration100–15000ms, total simulated units256–32768, simulated micro-USD0–50000, concurrency1–2. Defaults remain10000/32768/40000/2. The scheduler rejects infeasible caps before config/report/release writes; future proposals copy these exact values. Legacy4c-1.0 uses the prior10000ms default; current infeasible release is denied without rewriting history. No implicit per-round budget multiplication.
+
+
+Stage4C acceptance corrections use evaluation-1.1 with exact cutoff case-only comparator snapshots, no future-origin lineage, complete baseline exclusion rows, rational threshold comparisons, a Steward-only scoped activation recovery cursor, and response preparation/audit before commit. ADR0014 specifies the contracts and failure semantics. Legacy immutable records remain unchanged. Real default-path release and real provider/human/outcome evidence remain blocked/unverified.

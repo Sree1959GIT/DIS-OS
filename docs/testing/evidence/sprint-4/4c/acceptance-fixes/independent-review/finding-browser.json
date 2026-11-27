@@ -1,0 +1,14 @@
+{
+  "cutoffText": "Fictional harness response. Objective: March-only notebook says Clay won the fictional trial Explicit assumption: supplied inputs are illustrative. Missing professional/live evidence requires user review.",
+  "gate": "unsupported claim reduction fixture · failed",
+  "pointerLabel": "Active demo activation none. The current case scopes every record and release.",
+  "conflict": [
+    409,
+    {
+      "detail": "Active configuration changed; inspect and reapprove"
+    },
+    null
+  ],
+  "actual": "All held-out forecast pairs\n\n2 scored pairs; 0 exclusions; descriptive fixture arithmetic.\n\nNet workshop units; count /1 months; original; n=2, denominator=2; MAE=6.000000; RMSE=7.211103.\n\nExact pairs and exclusions",
+  "baseline": "All held-out baseline pairs\n\n0 scored pairs; 0 exclusions; scoring abstains.\n\nExact pairs and exclusions"
+}

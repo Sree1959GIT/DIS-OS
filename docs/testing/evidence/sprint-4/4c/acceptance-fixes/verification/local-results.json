@@ -1,0 +1,86 @@
+{
+  "baseline": "ed1e986bb0c818054da41c56dbde6d2aa120426c",
+  "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\check.ps1",
+  "exit_code": 0,
+  "backend_passed": 363,
+  "frontend_unit_passed": 69,
+  "intentional_contract_drift_rejections": 1,
+  "browser_passed": 102,
+  "required_gates_skipped": 0,
+  "targeted_new_backend_passed": 9,
+  "targeted_stage4c_browser_passed": 12,
+  "retained_parallel_mobile_history_and_zoom_passed": 2,
+  "test_policy": "No changed deadlines, workers, retries or original target-focus/120-Tab assertions. The retained keyboard fixture has a defined selected-case start.",
+  "final_keyboard_states": [
+    {
+      "focused": true,
+      "activeTag": "BUTTON",
+      "caseButtons": 23
+    },
+    {
+      "focused": true,
+      "activeTag": "BUTTON",
+      "caseButtons": 23
+    },
+    {
+      "focused": true,
+      "activeTag": "BUTTON",
+      "caseButtons": 25
+    },
+    {
+      "focused": true,
+      "activeTag": "BUTTON",
+      "caseButtons": 25
+    },
+    {
+      "focused": true,
+      "activeTag": "BUTTON",
+      "caseButtons": 25
+    },
+    {
+      "focused": true,
+      "activeTag": "BUTTON",
+      "caseButtons": 25
+    },
+    {
+      "focused": true,
+      "activeTag": "BUTTON",
+      "caseButtons": 25
+    },
+    {
+      "focused": true,
+      "activeTag": "BUTTON",
+      "caseButtons": 72
+    },
+    {
+      "focused": true,
+      "activeTag": "BUTTON",
+      "caseButtons": 72
+    },
+    {
+      "focused": true,
+      "activeTag": "BUTTON",
+      "caseButtons": 73
+    },
+    {
+      "focused": true,
+      "activeTag": "BUTTON",
+      "caseButtons": 73
+    },
+    {
+      "focused": true,
+      "activeTag": "BUTTON",
+      "caseButtons": 73
+    },
+    {
+      "focused": true,
+      "activeTag": "BUTTON",
+      "caseButtons": 74
+    },
+    {
+      "focused": true,
+      "activeTag": "BUTTON",
+      "caseButtons": 74
+    }
+  ]
+}

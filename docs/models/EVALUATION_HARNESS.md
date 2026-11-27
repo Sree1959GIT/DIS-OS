@@ -1,4 +1,4 @@
-# Stage4C evaluation model card — evaluation-1.0
+# Stage4C evaluation model card — evaluation-1.1
 
 Applicability: descriptive fictional business fixtures and within-session forecast/outcome engineering. No improved accuracy, real calibration, professional expertise, causal inference or production readiness claim. [ADR0014](../../adr/0014-immutable-fixture-evaluations-and-demo-release.md) defines access, chronology, blinding and release semantics.
 
@@ -26,3 +26,22 @@ Restart resets datasets/reports/active configuration/audit. Supply fictional dat
 
 
 Configuration4c-1.1 freezes explicit existing run limits and checks actual scheduler feasibility at save/report/activation/default/start boundaries. A new Deep default with an unchanged10000ms cap is rejected, not silently shortened or granted extra budget. Explicit15000ms supports three rounds within the unchanged unit/cost/concurrency caps. Configurations and producing pins retain these values; explicit team overrides remain separately approved. This changes configuration input/compatibility contracts, not arithmetic formulas or real-provider limits.
+
+
+## Stage4C independent acceptance corrections — 27 November 2026
+
+Six findings from the preserved independent review against ed1e986 are addressed by evaluation-1.1. Existing immutable evaluation-1.0 reports keep their original outputs and versions.
+
+Comparator context is an explicit case-only projection. The server resolves the latest case revision entered by the declared cutoff and requires both current case access and access to that exact historical revision. An unavailable historical revision fails closed, without substitution. No forecast, outcome, source, evidence or nested calculation lineage enters this fixture provider payload. Both arms receive the identical retained typed input snapshot, cutoff, configuration digest and declared output budget. Assessor views show only the common cutoff, historical case version and input digest alongside neutral responses. Assignment seeds, arm mapping and provider identities retain their prior restrictions. Configuration identity describes the evaluated runtime and is not historical business evidence.
+
+Report candidates are selected dataset forecasts issued by the as-of cutoff in validation or final periods. Development forecasts remain training candidates only. Later forecasts are omitted from report origins and score rows, including their correction/purge/training references. Full frozen datasets and historical audit remain separately authorized inspection records. For each candidate, both forecast and baseline views contain either a scored pair or a documented exclusion. Unavailable baseline predictions have baseline_unavailable rows with reasons. Thus candidate totals equal scored plus excluded in each view. Scored denominators may differ, remain explicit, and never imply matched comparator coverage. No baseline prediction is imputed. Rolling-origin1.1 retains entry/availability cutoffs and purge/embargo rules.
+
+Fixture threshold decisions use exact integer fractions. Relative unsupported reduction is at least3/20 and precision increase is at least1/10, compared before display rounding. Zero/undefined baseline and precision-ceiling handling remain blocked. These arithmetic checks never authorize real release.
+
+A currently authorized Steward receives an activation_cursor containing only the scoped active activation UUID/version, even when its parent content is withheld. The cursor supplies concurrency identity for an explicit replacement. The browser explicitly approves a separately accessible replacement using that cursor. Existing expected-active CAS, idempotency, current report/config validation and rollback authorization remain mandatory. The cursor changes after another activation and stale requests receive409. No automatic fallback occurs and revoked content remains withheld.
+
+Mutation response construction, authorization and its required evaluation_read preparation audit happen before the store commit. Failure there or in the mandatory evaluation_written audit prevents resource/key/pointer acceptance. The prepared read audit describes response preparation and can remain when a subsequent mutation fails. After the required mutation audit the adapter installs the record, idempotency entry and pointer under its existing lock, then returns the already prepared response. It performs no post-commit read/audit. Independent inspection still requires its own audit and can fail. The client reports a confirmed committed mutation truthfully if its later refresh fails, clears protected content, and offers safe refresh. Same-key retries retain the original result. This in-memory transaction model provides no production durability guarantee.
+
+A same-key replay whose required inspection audit fails returns503 explicitly stating that the mutation already committed. The read audit remains mandatory. Successful recovery returns the original record. New pairs use comparator1.1; original comparator1.0 and evaluation1.0 records retain their historical identities.
+
+Every dataset and saved pair read reauthorizes the exact retained case version, as well as current case access. Revoking that historical version withholds the dependent artifact without rewriting its snapshots. Case resolution is also bounded by the dataset capture version, so a later revision cannot enter an older capture through equal timestamps.
