@@ -1,0 +1,34 @@
+{
+  "files": {
+    "index.html": {
+      "bytes": 587,
+      "gzip_bytes": 348
+    },
+    "prototype.html": {
+      "bytes": 627,
+      "gzip_bytes": 358
+    },
+    "assets\\app-BwzPKAnK.css": {
+      "bytes": 14310,
+      "gzip_bytes": 3625
+    },
+    "assets\\app-RRA4xTKb.js": {
+      "bytes": 187417,
+      "gzip_bytes": 49539
+    },
+    "assets\\client-BaUToD7D.js": {
+      "bytes": 222440,
+      "gzip_bytes": 69303
+    },
+    "assets\\prototype-B7iQXuDs.css": {
+      "bytes": 12513,
+      "gzip_bytes": 3192
+    },
+    "assets\\prototype-H3x-awcI.js": {
+      "bytes": 19260,
+      "gzip_bytes": 5608
+    }
+  },
+  "note": "Current production build. Shared React client chunk is required by both entries; it must be counted in cold-load totals. No Astryx install/bundle measured. No controlled baseline size delta claimed.",
+  "app_loads_prototype": false
+}

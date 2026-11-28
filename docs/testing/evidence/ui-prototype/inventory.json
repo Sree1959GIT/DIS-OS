@@ -1,0 +1,87 @@
+{
+  "case": {
+    "text": "CURRENT CASE · VERSION 1\n\nOffice expansion\n\nShould we expand the workshop?\n\nReload case\nOptions\nStay\nExpand\nConstraints\nStay within the approved budget\nWhat to add next\nRecord a claim or explicitly labelled assumption\nEdit question, options and constraints\nQuantitative analysis\n\nCompare stated preferences, evaluate payoffs, simulate explicit assumptions or update a documented probability model.\n\nCalculations and quantitative inputs\nSpecialist council\n\nDeterministic simulated specialists · no live model. Fictional data only. Runs and audit reset when the API restarts.\n\nApprove exact inputs and roles before work starts. Risk forms initial dissent before peers; shared inputs and simulator do not establish independence or authority. Standard and Deep demonstrate bounded orchestration and may repeat simulated conclusions; extra rounds do not add independent judgment.\n\nRetry / refresh council history\nPropose a specialist team\nReview depth and routing assumptions\n\nCorrect unknowns before approval. These are user assessments, not inferred facts. Provider time and cost estimates: unknown. Usage allowances below are simulated limits.\n\nReview depth\nQuick assessment\nStandard review\nDeep review\nActual review rounds\nBusiness subject\nDecision impact\nunknown\nlow\nmedium\nhigh\nImpact rationale\nReversibility\nunknown\nreversible\npartly reversible\nhard to reverse\nUncertainty level\nunknown\nlow\nmedium\nhigh\nReview emphasis\nbalanced\nevidence\nquantitative\nrisk\nReview preferences\nTime and cost constraints\nDomain SME applicability\nUnknown — no automatic role inclusion\nNot needed\nRequested for this business decision\nAdversarial review applicability\nUnknown — no automatic role inclusion\nNot needed\nRequested for this business decision\nGeopolitical review applicability\nUnknown — no automatic role inclusion\nNot needed\nRequested for this business decision\n\nOptional specialists are simulated software, not qualified professionals. Geopolitical review uses neutral supplied-source business conditions only; interpretations are not source facts or legal applicability. No research, persuasion or external action.\n\nPer-attempt timeout allowance (ms)\nPreparation allowance per attempt\nRisk allowance per attempt\nVerifier and Advisor allowance per attempt\nWhole-run deadline (ms)\nWhole-run simulated unit cap\nWhole-run simulated micro USD cap\n\nNew adaptive proposals reserve zero automatic retries by default. Limits are not multiplied by depth. Infeasible schedules are rejected; changing roles, rounds or limits must be explicit.\n\nThese explicit routing settings override the active demo configuration's default depth. The returned team records its producing configuration and actual schedule for separate approval.\n\nEvidence excerpts (optional for an assumption)\nCapacity excerpt · v1\nLinks retain the version you select. Use Ctrl or Command for multiple excerpts.\nSaved calculations (optional)\nFictional scenario · c2464052-3a3b-4db6-9aba-def20a8f30ff v1\nProposal / amendment reason\nPropose team\nSaved teams\nInspect team v1 · 745f4f35-dfbb-4d62-9b40-3b10f889c6cf\nRun history\nInspect completed run · 68e7777c-4454-4906-934b-79a3b56f77c7\nDecision commitments · Stage 4A\nCompare options and freeze commitments\nRoadmaps and outcome review · Stage 4B\nPlan the chosen option and review outcomes\nEvaluation and demo release · Stage 4C\nEvaluate snapshots and inspect demo releases\nSources & evidence\n\nManual entries only. References are recorded as text; no URLs are fetched. Review actions never run automatically.\n\nAdd a manual source\nCapture an evidence excerpt\nManual capacity note\nsource · draft · v1\n\nNot eligible for factual support · current\n\nExpiry: not yet due.\n\nChoose an available lifecycle action and enter a review reason\n\nSource and review details\nReview Manual capacity note\nLifecycle action\nMark extracted\nReview reason\nApply lifecycle action\nEdit draft details\nCapacity excerpt\nexcerpt · draft · v1\nWorkshop capacity is constrained during the demo period.\nLocation: Section 2, paragraph 1\n\nNot eligible for factual support · current\n\nExpiry: not yet due.\n\nChoose an available lifecycle action and enter a review reason\n\nSource and review details\nReview Capacity excerpt\nLifecycle action\nMark extracted\nReview reason\nApply lifecycle action\nEdit draft details\nClaims & assumptions\n\nThis demo cannot establish real factual claims. Save uncertain statements as explicit assumptions, even after a demo review.\n\nAdd a claim or assumption\n\nNo statements recorded. Label assumptions before relying on them.\n\nCase audit history\n\nAudit access requires a steward or auditor demo session.",
+    "bounds": {
+      "x": 587.109375,
+      "y": -0.109375,
+      "width": 808.875,
+      "height": 5581.390625
+    },
+    "forms": 9
+  },
+  "evidence": {
+    "text": "Sources & evidence\n\nManual entries only. References are recorded as text; no URLs are fetched. Review actions never run automatically.\n\nAdd a manual source\nAdd source\nSource title\nSource reference (not fetched)\nSource origin\nManually supplied reference\nSynthetic example\nConsent or permission reference\nReview by (UTC)\nExpires (UTC)\nSource access\nAll permitted case roles\nAnalyst, steward and auditor only\nSave source\nCapture an evidence excerpt\nManual capacity note\nsource · draft · v1\n\nNot eligible for factual support · current\n\nExpiry: not yet due.\n\nChoose an available lifecycle action and enter a review reason\n\nSource and review details\nReview Manual capacity note\nLifecycle action\nMark extracted\nReview reason\nApply lifecycle action\nEdit draft details\nCapacity excerpt\nexcerpt · draft · v1\nWorkshop capacity is constrained during the demo period.\nLocation: Section 2, paragraph 1\n\nNot eligible for factual support · current\n\nExpiry: not yet due.\n\nChoose an available lifecycle action and enter a review reason\n\nSource and review details\nReview Capacity excerpt\nLifecycle action\nMark extracted\nReview reason\nApply lifecycle action\nEdit draft details",
+    "bounds": {
+      "x": 587.109375,
+      "y": 19.75,
+      "width": 808.875,
+      "height": 2102.8125
+    },
+    "forms": 6
+  },
+  "calculations": {
+    "text": "Quantitative analysis\n\nCompare stated preferences, evaluate payoffs, simulate explicit assumptions or update a documented probability model.\n\nCalculations and quantitative inputs\n\nLocal illustrative scenarios only. No model supplies missing values. All inputs, history and results reset when the API restarts. A successful calculation never makes evidence authoritative.\n\nPrepare a new quantitative scenario\nSaved quantitative inputs\nSaved scenario\nSelect saved inputs\nFictional scenario · latest v1\nCalculation history\nOpen calculation 1: Fictional scenario · input v1\nweighted · 11/13/2026, 12:00:00 PM UTC",
+    "bounds": {
+      "x": 587.109375,
+      "y": 20.171875,
+      "width": 808.875,
+      "height": 494.78125
+    },
+    "forms": 1
+  },
+  "council": {
+    "text": "Specialist council\n\nDeterministic simulated specialists · no live model. Fictional data only. Runs and audit reset when the API restarts.\n\nApprove exact inputs and roles before work starts. Risk forms initial dissent before peers; shared inputs and simulator do not establish independence or authority. Standard and Deep demonstrate bounded orchestration and may repeat simulated conclusions; extra rounds do not add independent judgment.\n\nRetry / refresh council history\nPropose a specialist team\nReview depth and routing assumptions\n\nCorrect unknowns before approval. These are user assessments, not inferred facts. Provider time and cost estimates: unknown. Usage allowances below are simulated limits.\n\nReview depth\nQuick assessment\nStandard review\nDeep review\nActual review rounds\nBusiness subject\nDecision impact\nunknown\nlow\nmedium\nhigh\nImpact rationale\nReversibility\nunknown\nreversible\npartly reversible\nhard to reverse\nUncertainty level\nunknown\nlow\nmedium\nhigh\nReview emphasis\nbalanced\nevidence\nquantitative\nrisk\nReview preferences\nTime and cost constraints\nDomain SME applicability\nUnknown — no automatic role inclusion\nNot needed\nRequested for this business decision\nAdversarial review applicability\nUnknown — no automatic role inclusion\nNot needed\nRequested for this business decision\nGeopolitical review applicability\nUnknown — no automatic role inclusion\nNot needed\nRequested for this business decision\n\nOptional specialists are simulated software, not qualified professionals. Geopolitical review uses neutral supplied-source business conditions only; interpretations are not source facts or legal applicability. No research, persuasion or external action.\n\nPer-attempt timeout allowance (ms)\nPreparation allowance per attempt\nRisk allowance per attempt\nVerifier and Advisor allowance per attempt\nWhole-run deadline (ms)\nWhole-run simulated unit cap\nWhole-run simulated micro USD cap\n\nNew adaptive proposals reserve zero automatic retries by default. Limits are not multiplied by depth. Infeasible schedules are rejected; changing roles, rounds or limits must be explicit.\n\nThese explicit routing settings override the active demo configuration's default depth. The returned team records its producing configuration and actual schedule for separate approval.\n\nEvidence excerpts (optional for an assumption)\nCapacity excerpt · v1\nLinks retain the version you select. Use Ctrl or Command for multiple excerpts.\nSaved calculations (optional)\nFictional scenario · c2464052-3a3b-4db6-9aba-def20a8f30ff v1\nProposal / amendment reason\nPropose team\nSaved teams\nInspect team v1 · 745f4f35-dfbb-4d62-9b40-3b10f889c6cf\nRun history\nInspect completed run · 68e7777c-4454-4906-934b-79a3b56f77c7",
+    "bounds": {
+      "x": 587.109375,
+      "y": 19.953125,
+      "width": 808.875,
+      "height": 2733.078125
+    },
+    "forms": 1
+  },
+  "choice": {
+    "text": "Decision commitments · Stage 4A\nCompare options and freeze commitments\n\nFictional, in-memory commitments and append-only audit reset when the API restarts. Documentation Steward assembles exact structured user entries; it invents no facts or professional judgment.\n\nRetry / refresh commitment history\nImmutable commitment history\nInspect comparison · bda97dda-89dd-4d8b-bee2-c447ec8532fc v1 · case v1\nInspect selection · f5cf6b7b-9b69-4aee-a97b-2f23d0f6d1c7 v1 · case v1\nInspect forecast · 5039d429-536c-455e-b182-a37f22e85433 v1 · case v1\nCompare every option before selection\n\nStructured user assessments and deterministic record assembly. No software specialist establishes feasibility or professional judgment. Unknowns need an explicit explanation. A saved comparison is immutable; changes create a separate record.\n\nExecution-verified council snapshot\nChoose an exact currently releasable run\ncompleted · 68e7777c-4454-4906-934b-79a3b56f77c7 v14 · case v1\nLoad fictional comparison example (replaces unsaved fields)\nComparison objective\nOption: Stay\nFeasibility\nUnknown\nConditional\nFeasible (user assessment)\nInfeasible (user assessment)\nFeasibility rationale\nResources required\nDependencies\nQualitative risks (user judgment)\nJustified quantitative risk (optional)\nExact saved metric\nNo justified saved metric / not estimable\n\nOnly the exact saved metric is copied. These are conditional calculations, not measured real-world confidence. Preference scores are not quantified risk or outcome forecasts.\n\nQuantitative applicability / missing inputs\nMitigation\nMitigation cost\nCost basis\nNot estimable\nExplicit user estimate\nCost justification or missing evidence\nResidual risks\nMissing information / evidence plan\nOption: Expand\nFeasibility\nUnknown\nConditional\nFeasible (user assessment)\nInfeasible (user assessment)\nFeasibility rationale\nResources required\nDependencies\nQualitative risks (user judgment)\nJustified quantitative risk (optional)\nExact saved metric\nNo justified saved metric / not estimable\n\nOnly the exact saved metric is copied. These are conditional calculations, not measured real-world confidence. Preference scores are not quantified risk or outcome forecasts.\n\nQuantitative applicability / missing inputs\nMitigation\nMitigation cost\nCost basis\nNot estimable\nExplicit user estimate\nCost justification or missing evidence\nResidual risks\nMissing information / evidence plan\nOriginal recommendation (user assessment)\nUndecided — explain why\nStay\nExpand\nRecommendation rationale\nDissent / challenge to the preferred option\nComparison uncertainty\nLeading indicator\nComparison review date/time (local)\nWhat would change this comparison\nAssumption name\nAssumption value\nAssumption unit or qualitative basis\nI acknowledge these are fictional user assessments, not verified facts.\nComparison save reason\nFreeze comparison",
+    "bounds": {
+      "x": 587.109375,
+      "y": 20.03125,
+      "width": 808.875,
+      "height": 4281.1875
+    },
+    "forms": 1
+  },
+  "roadmap": {
+    "text": "Roadmaps and outcome review · Stage 4B\nPlan the chosen option and review outcomes\nRetry / refresh roadmap and outcomes\n\nFictional manual roadmap/outcome records only; no external assignments or execution. Specialists remain simulated. All records and audit reset on API restart; arithmetic is not factual authority, causality or real calibration.\n\nNext action: Choose an explicit saved selection or forecast. Create a selection above first if needed, then refresh.\n\nRoadmap / outcome history\nInspect an exact selection or forecast\nChoose a saved record\nselection · f5cf6b7b-9b69-4aee-a97b-2f23d0f6d1c7 v1 · case v1\nforecast · 5039d429-536c-455e-b182-a37f22e85433 v1 · case v1\nInspect roadmap · 7667a638-493a-42b4-bf21-955fe39161e6 v1\nInspect roadmap action · 74b8284b-5e1c-41dd-84f4-762b083ed5f8 v1\nInspect roadmap action · 026038fe-885d-4f3b-96fb-8dd0a413a5cd v1\nFrozen forecast versus matched outcomes\n\n1 authorized forecast records; 0 scored pairs; 1 exclusions. No supported matched pairs: scoring abstains.\n\nNet workshop units · not yet due\n\nFictional workshop; count ; horizon 1 months. Window 2026-11-14T12:00:00Z → 2026-12-14T12:00:00Z.\n\nOriginal point: 100; matched outcome: not observed. Excluded: Target window has not closed\n\nIssuance: 2026-11-13T12:00:00Z. Event: none; data available: none; entered: none. Late entries/corrections do not rewrite issuance.\n\nInspect exact forecast 5039d429-536c-455e-b182-a37f22e85433\nScoring method, exclusions and limitations",
+    "bounds": {
+      "x": 587.109375,
+      "y": 20.21875,
+      "width": 808.875,
+      "height": 893.9375
+    },
+    "forms": 0
+  },
+  "evaluation": {
+    "text": "Evaluation and demo release · Stage 4C\nEvaluate snapshots and inspect demo releases\nRetry / refresh evaluations\n\nFixture engineering only. Real comparator, human study, live providers, longitudinal outcomes and real default-path release remain unverified/blocked. Restart resets every evaluation and activation.\n\nActive demo activation none. The current case scopes every record and release.\n\nEvaluation history\ndataset · Cedar cohort · 4378fe9a-2aed-4ab3-91dc-4066bb32b4eb\nrubric · Fictional protocol · 273fe326-6d44-45ac-a74e-9c723e42aca0\nsplit · Chronological split · 74141779-2eb5-4dda-aff6-e99602e689fb\nconfiguration · Cedar quick · e229f228-099b-4054-a24f-f3c7a408c0d0\nreport · Immutable fixture evaluation report · bb9f111b-8edd-44e4-901a-618ca9758fa6\nFreeze a dataset\nPreregister a rubric\nDeclare a chronological split\nRegister a demo configuration\nRun a frozen evaluation",
+    "bounds": {
+      "x": 587.109375,
+      "y": 20.15625,
+      "width": 808.875,
+      "height": 797.6875
+    },
+    "forms": 5
+  },
+  "page": {
+    "height": 12692,
+    "headings": [
+      "Your cases",
+      "Office expansion",
+      "Quantitative analysis",
+      "Specialist council",
+      "Decision commitments · Stage 4A",
+      "Roadmaps and outcome review · Stage 4B",
+      "Evaluation and demo release · Stage 4C",
+      "Sources & evidence",
+      "Claims & assumptions",
+      "Case audit history"
+    ]
+  }
+}

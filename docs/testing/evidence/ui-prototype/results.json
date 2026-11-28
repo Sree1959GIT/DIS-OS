@@ -1,0 +1,26 @@
+{
+  "baseline": "4396176d7df0f3a27818be3a1e2f660a4770869b",
+  "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/check.ps1",
+  "exit_code": 0,
+  "backend_passed": 363,
+  "frontend_unit_passed": 69,
+  "intentional_drift_negative_passed": 1,
+  "browser_passed": 106,
+  "required_gates_skipped": 0,
+  "new_prototype_browser_passed": 4,
+  "initial_focused": {
+    "journey_passed": 2,
+    "axe_failed": 2,
+    "cause": "New prototype banner lacked a landmark; corrected with named region"
+  },
+  "corrected_focused": 4,
+  "final_focused_before_visual_fix": {
+    "passed": 4,
+    "duration_seconds": 20.4
+  },
+  "visual_corrections": "Nonwrapping stage numbers and CDP native viewport capture, verified by final full gate. Final frontend changes preceded all frontend gates.",
+  "no_retries_or_timeout_worker_changes": true,
+  "founder_design_approval": false,
+  "human_acceptance": "unverified",
+  "windows_cleanup_cause": "unverified"
+}

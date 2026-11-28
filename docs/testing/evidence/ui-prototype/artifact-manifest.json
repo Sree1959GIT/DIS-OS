@@ -1,0 +1,320 @@
+{
+  "normalization": "Existing Git attributes normalize text to LF; binary PNGs unchanged. Captures contain fictional data only.",
+  "files": [
+    {
+      "path": "docs/testing/evidence/ui-prototype/bundle-measurements.json",
+      "capture_bytes": 898,
+      "capture_sha256": "00a2e285e36b54d4edf7feea38db0efcbc08ab5cda8981ab6af21e5bf9ea0a56",
+      "repository_normalized_bytes": 865,
+      "repository_normalized_sha256": "c1c263080f13ea194118c951f71138e86b629833d44490b3fb3deef01ebd4292"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/environment.json",
+      "capture_bytes": 346,
+      "capture_sha256": "f1a4590653b4090995169e81894c39c1292da0a108459410e6e1fb266b39ad0f",
+      "repository_normalized_bytes": 329,
+      "repository_normalized_sha256": "7b2485d27a7c3780d28c630f3ab0ea22772df7bd049e698f2d8fecb99e96b3fd"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/full-gates.txt",
+      "capture_bytes": 20407,
+      "capture_sha256": "80af96ad7abfa1833040c276cc2785c78d6da4f07484a613d9934b3ad213c948",
+      "repository_normalized_bytes": 20184,
+      "repository_normalized_sha256": "f2635df9856e635c5d83bd6263c370af9d683e3c6155e487bcf4ec3ea17be759"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/history-inventory.json",
+      "capture_bytes": 33052,
+      "capture_sha256": "2a4ac25ec056e4af746392b66b6f1be60b9cc9dc7caea71492e3cdf2e8702a89",
+      "repository_normalized_bytes": 33052,
+      "repository_normalized_sha256": "2a4ac25ec056e4af746392b66b6f1be60b9cc9dc7caea71492e3cdf2e8702a89"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/inventory.json",
+      "capture_bytes": 16309,
+      "capture_sha256": "84721eef45ba23834dafd65048c9f82ecfa3913147421893009c011c1a67720c",
+      "repository_normalized_bytes": 16309,
+      "repository_normalized_sha256": "84721eef45ba23834dafd65048c9f82ecfa3913147421893009c011c1a67720c"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/mobile-prototype-native-200.json",
+      "capture_bytes": 198,
+      "capture_sha256": "7848a527ec8abb43096d95d1d748dc8b57ad423bf9a74fdcc0575fca55bb042c",
+      "repository_normalized_bytes": 198,
+      "repository_normalized_sha256": "7848a527ec8abb43096d95d1d748dc8b57ad423bf9a74fdcc0575fca55bb042c"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/prototype-native-200.json",
+      "capture_bytes": 198,
+      "capture_sha256": "7848a527ec8abb43096d95d1d748dc8b57ad423bf9a74fdcc0575fca55bb042c",
+      "repository_normalized_bytes": 198,
+      "repository_normalized_sha256": "7848a527ec8abb43096d95d1d748dc8b57ad423bf9a74fdcc0575fca55bb042c"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/README.md",
+      "capture_bytes": 5891,
+      "capture_sha256": "2437f5b5ed7afdeed4369001e8a03795961476dcafb7041653fd4b09da00bb58",
+      "repository_normalized_bytes": 5891,
+      "repository_normalized_sha256": "2437f5b5ed7afdeed4369001e8a03795961476dcafb7041653fd4b09da00bb58"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/record-inventory.json",
+      "capture_bytes": 33063,
+      "capture_sha256": "d0cfeaade36b1e2da93658eb1bd5ea8e62a0518ac8333dcf461f502cf3164da9",
+      "repository_normalized_bytes": 33063,
+      "repository_normalized_sha256": "d0cfeaade36b1e2da93658eb1bd5ea8e62a0518ac8333dcf461f502cf3164da9"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/results.json",
+      "capture_bytes": 984,
+      "capture_sha256": "a3272eff343c802e95e8163d31ef2645f7c92785e3e308e5626b4e617e46ec38",
+      "repository_normalized_bytes": 959,
+      "repository_normalized_sha256": "3da21cb98f3c399fa8ed5669e6c491caed71bf5b3e15638535466cfd9fdf47cb"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/initial-axe-failure/prototype-both-prototype-a-55ba9-out-human-acceptance-claims-desktop.md",
+      "capture_bytes": 15200,
+      "capture_sha256": "627b77b81d2d453baf1ca01dcc2e5119dfc0c239b83519af209801a8331a36f8",
+      "repository_normalized_bytes": 15200,
+      "repository_normalized_sha256": "627b77b81d2d453baf1ca01dcc2e5119dfc0c239b83519af209801a8331a36f8"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/initial-axe-failure/prototype-both-prototype-a-55ba9-out-human-acceptance-claims-mobile.md",
+      "capture_bytes": 15200,
+      "capture_sha256": "627b77b81d2d453baf1ca01dcc2e5119dfc0c239b83519af209801a8331a36f8",
+      "repository_normalized_bytes": 15200,
+      "repository_normalized_sha256": "627b77b81d2d453baf1ca01dcc2e5119dfc0c239b83519af209801a8331a36f8"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/mobile-prototype-analytical-320.png",
+      "capture_bytes": 669786,
+      "capture_sha256": "29ab5db724c3218e33ae4e36d970e04c201a384de38106c487e48938707f2c73",
+      "repository_normalized_bytes": 669786,
+      "repository_normalized_sha256": "29ab5db724c3218e33ae4e36d970e04c201a384de38106c487e48938707f2c73"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/mobile-prototype-analytical-desktop.png",
+      "capture_bytes": 741485,
+      "capture_sha256": "23cd65070c25f6101a99c4dd18e5693edf7c5b4e4a37aad3d28f6267678219c4",
+      "repository_normalized_bytes": 741485,
+      "repository_normalized_sha256": "23cd65070c25f6101a99c4dd18e5693edf7c5b4e4a37aad3d28f6267678219c4"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/mobile-prototype-editorial-320.png",
+      "capture_bytes": 697914,
+      "capture_sha256": "aacdc260e511395a5a488495b17f8d7d069009d7ff39dbcd4a731169603323bc",
+      "repository_normalized_bytes": 697914,
+      "repository_normalized_sha256": "aacdc260e511395a5a488495b17f8d7d069009d7ff39dbcd4a731169603323bc"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/mobile-prototype-editorial-desktop.png",
+      "capture_bytes": 771415,
+      "capture_sha256": "d6c99142f8b662443ef18a88112033f39295d0abd8a47e5dbe4e9e906a07decb",
+      "repository_normalized_bytes": 771415,
+      "repository_normalized_sha256": "d6c99142f8b662443ef18a88112033f39295d0abd8a47e5dbe4e9e906a07decb"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/mobile-prototype-native-200.png",
+      "capture_bytes": 65269,
+      "capture_sha256": "a5ca5bb49ac2e9f5d9c2bc78819d6600832d7f41785ad9798f2bec8bfddeba1b",
+      "repository_normalized_bytes": 65269,
+      "repository_normalized_sha256": "a5ca5bb49ac2e9f5d9c2bc78819d6600832d7f41785ad9798f2bec8bfddeba1b"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/mobile-prototype-roadmap.png",
+      "capture_bytes": 676452,
+      "capture_sha256": "5f273a5eb1d13caced2dc1afc2c31da7853caff379137cd790d10f3a3e1e9d5d",
+      "repository_normalized_bytes": 676452,
+      "repository_normalized_sha256": "5f273a5eb1d13caced2dc1afc2c31da7853caff379137cd790d10f3a3e1e9d5d"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/prototype-analytical-320.png",
+      "capture_bytes": 128421,
+      "capture_sha256": "f84423196c5f5c85f21a40e884838049fe53b259f6933a22effea14e5f72d166",
+      "repository_normalized_bytes": 128421,
+      "repository_normalized_sha256": "f84423196c5f5c85f21a40e884838049fe53b259f6933a22effea14e5f72d166"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/prototype-analytical-desktop.png",
+      "capture_bytes": 148761,
+      "capture_sha256": "d26bf674af72b11d3bacfadeb5255a106a881f8adcf6b1bf950f3ff67f9365b0",
+      "repository_normalized_bytes": 148761,
+      "repository_normalized_sha256": "d26bf674af72b11d3bacfadeb5255a106a881f8adcf6b1bf950f3ff67f9365b0"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/prototype-editorial-320.png",
+      "capture_bytes": 133400,
+      "capture_sha256": "035dfdfe00843c6a344b3fbb3b847f9410b7bd00f9194d536c0012039a15c38a",
+      "repository_normalized_bytes": 133400,
+      "repository_normalized_sha256": "035dfdfe00843c6a344b3fbb3b847f9410b7bd00f9194d536c0012039a15c38a"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/prototype-editorial-desktop.png",
+      "capture_bytes": 151013,
+      "capture_sha256": "56b0df1d47eb4d27ad618f4c42b2e784c05cb15551a19bad4b578f48d8cedd2e",
+      "repository_normalized_bytes": 151013,
+      "repository_normalized_sha256": "56b0df1d47eb4d27ad618f4c42b2e784c05cb15551a19bad4b578f48d8cedd2e"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/prototype-native-200.png",
+      "capture_bytes": 65269,
+      "capture_sha256": "a5ca5bb49ac2e9f5d9c2bc78819d6600832d7f41785ad9798f2bec8bfddeba1b",
+      "repository_normalized_bytes": 65269,
+      "repository_normalized_sha256": "a5ca5bb49ac2e9f5d9c2bc78819d6600832d7f41785ad9798f2bec8bfddeba1b"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/prototype-roadmap.png",
+      "capture_bytes": 159939,
+      "capture_sha256": "f04bb4b974a54343241020ab14dbd00ca341bdb3fe0e254f7c8c07dcdb270bec",
+      "repository_normalized_bytes": 159939,
+      "repository_normalized_sha256": "f04bb4b974a54343241020ab14dbd00ca341bdb3fe0e254f7c8c07dcdb270bec"
+    },
+    {
+      "path": "docs/design/discovery/screens/calculations.png",
+      "capture_bytes": 64567,
+      "capture_sha256": "f1bbddd626ca6101a99da6e9c8e6d208d297512a160ffb7fb3e9710d9c722933",
+      "repository_normalized_bytes": 64567,
+      "repository_normalized_sha256": "f1bbddd626ca6101a99da6e9c8e6d208d297512a160ffb7fb3e9710d9c722933"
+    },
+    {
+      "path": "docs/design/discovery/screens/case.png",
+      "capture_bytes": 63650,
+      "capture_sha256": "9de18a29f85ce5173b71dfeb01c1b861c41999f16842f1a979112161b4bd5e7e",
+      "repository_normalized_bytes": 63650,
+      "repository_normalized_sha256": "9de18a29f85ce5173b71dfeb01c1b861c41999f16842f1a979112161b4bd5e7e"
+    },
+    {
+      "path": "docs/design/discovery/screens/choice.png",
+      "capture_bytes": 58777,
+      "capture_sha256": "ec038e8a4db3b8fb25b19192dbd12c3e91584aab068783defc05ea341154b908",
+      "repository_normalized_bytes": 58777,
+      "repository_normalized_sha256": "ec038e8a4db3b8fb25b19192dbd12c3e91584aab068783defc05ea341154b908"
+    },
+    {
+      "path": "docs/design/discovery/screens/council.png",
+      "capture_bytes": 51714,
+      "capture_sha256": "c5061adc6e2ba00c868173168e7b3a46082d02ec9534bd4e96de6f52a5e7dea4",
+      "repository_normalized_bytes": 51714,
+      "repository_normalized_sha256": "c5061adc6e2ba00c868173168e7b3a46082d02ec9534bd4e96de6f52a5e7dea4"
+    },
+    {
+      "path": "docs/design/discovery/screens/evaluation.png",
+      "capture_bytes": 44416,
+      "capture_sha256": "6d0fcf9859b73466a6ae9a13484dd64bb02c182e3ab05cbf36e6cf0c5a48bc4e",
+      "repository_normalized_bytes": 44416,
+      "repository_normalized_sha256": "6d0fcf9859b73466a6ae9a13484dd64bb02c182e3ab05cbf36e6cf0c5a48bc4e"
+    },
+    {
+      "path": "docs/design/discovery/screens/evidence.png",
+      "capture_bytes": 39941,
+      "capture_sha256": "ae2851d377b5f23aac06ac17d0be69369589efa80704ba333214e17ffbd45040",
+      "repository_normalized_bytes": 39941,
+      "repository_normalized_sha256": "ae2851d377b5f23aac06ac17d0be69369589efa80704ba333214e17ffbd45040"
+    },
+    {
+      "path": "docs/design/discovery/screens/history-calculations.png",
+      "capture_bytes": 50766,
+      "capture_sha256": "22df1416ec7ccb7d73e304116a109de695ed938dc08a66e24a49ce744875bcb5",
+      "repository_normalized_bytes": 50766,
+      "repository_normalized_sha256": "22df1416ec7ccb7d73e304116a109de695ed938dc08a66e24a49ce744875bcb5"
+    },
+    {
+      "path": "docs/design/discovery/screens/history-case.png",
+      "capture_bytes": 63650,
+      "capture_sha256": "9de18a29f85ce5173b71dfeb01c1b861c41999f16842f1a979112161b4bd5e7e",
+      "repository_normalized_bytes": 63650,
+      "repository_normalized_sha256": "9de18a29f85ce5173b71dfeb01c1b861c41999f16842f1a979112161b4bd5e7e"
+    },
+    {
+      "path": "docs/design/discovery/screens/history-choice.png",
+      "capture_bytes": 61126,
+      "capture_sha256": "cf7ce23026c3362fa64a7360a3350223d643f15243692161c3bf99cf951138df",
+      "repository_normalized_bytes": 61126,
+      "repository_normalized_sha256": "cf7ce23026c3362fa64a7360a3350223d643f15243692161c3bf99cf951138df"
+    },
+    {
+      "path": "docs/design/discovery/screens/history-council.png",
+      "capture_bytes": 51805,
+      "capture_sha256": "be134e3ca1f9cba855606ac55a0982c16d39aeeaab907624090ee0da2423177c",
+      "repository_normalized_bytes": 51805,
+      "repository_normalized_sha256": "be134e3ca1f9cba855606ac55a0982c16d39aeeaab907624090ee0da2423177c"
+    },
+    {
+      "path": "docs/design/discovery/screens/history-evaluation.png",
+      "capture_bytes": 92361,
+      "capture_sha256": "ff973db05ab1c3b7d7f1593e07f40530ce23a54a3cf273a361ffc3c91e704741",
+      "repository_normalized_bytes": 92361,
+      "repository_normalized_sha256": "ff973db05ab1c3b7d7f1593e07f40530ce23a54a3cf273a361ffc3c91e704741"
+    },
+    {
+      "path": "docs/design/discovery/screens/history-evidence.png",
+      "capture_bytes": 39888,
+      "capture_sha256": "ad0c4d963d86d5a2f414897f6785ec79a3ed25e6fc7dea0e04ee5e3e6739b4a3",
+      "repository_normalized_bytes": 39888,
+      "repository_normalized_sha256": "ad0c4d963d86d5a2f414897f6785ec79a3ed25e6fc7dea0e04ee5e3e6739b4a3"
+    },
+    {
+      "path": "docs/design/discovery/screens/history-roadmap.png",
+      "capture_bytes": 78000,
+      "capture_sha256": "f8d5d1e9f812034c35194a0329aea40bc47eefa5392806de10cad69c95fa5858",
+      "repository_normalized_bytes": 78000,
+      "repository_normalized_sha256": "f8d5d1e9f812034c35194a0329aea40bc47eefa5392806de10cad69c95fa5858"
+    },
+    {
+      "path": "docs/design/discovery/screens/record-calculations.png",
+      "capture_bytes": 64229,
+      "capture_sha256": "c82bce070f0e2528350df92d941329712afe9dd31150d862742e75a02859de92",
+      "repository_normalized_bytes": 64229,
+      "repository_normalized_sha256": "c82bce070f0e2528350df92d941329712afe9dd31150d862742e75a02859de92"
+    },
+    {
+      "path": "docs/design/discovery/screens/record-case.png",
+      "capture_bytes": 63650,
+      "capture_sha256": "9de18a29f85ce5173b71dfeb01c1b861c41999f16842f1a979112161b4bd5e7e",
+      "repository_normalized_bytes": 63650,
+      "repository_normalized_sha256": "9de18a29f85ce5173b71dfeb01c1b861c41999f16842f1a979112161b4bd5e7e"
+    },
+    {
+      "path": "docs/design/discovery/screens/record-choice.png",
+      "capture_bytes": 65296,
+      "capture_sha256": "fe06e520096f62f9572886d1f88a74ada2576a6845f5a66713e29fe94cc10e1d",
+      "repository_normalized_bytes": 65296,
+      "repository_normalized_sha256": "fe06e520096f62f9572886d1f88a74ada2576a6845f5a66713e29fe94cc10e1d"
+    },
+    {
+      "path": "docs/design/discovery/screens/record-council.png",
+      "capture_bytes": 104834,
+      "capture_sha256": "141b16a54f1db4dfa56c89fb30551cb56cec1e8f8af5f51b1760cdae7fdedc1b",
+      "repository_normalized_bytes": 104834,
+      "repository_normalized_sha256": "141b16a54f1db4dfa56c89fb30551cb56cec1e8f8af5f51b1760cdae7fdedc1b"
+    },
+    {
+      "path": "docs/design/discovery/screens/record-evaluation.png",
+      "capture_bytes": 86358,
+      "capture_sha256": "7ce7db09309c93474e97f00637a8033664cc6f043e4ea3b0df133f0885d27ea4",
+      "repository_normalized_bytes": 86358,
+      "repository_normalized_sha256": "7ce7db09309c93474e97f00637a8033664cc6f043e4ea3b0df133f0885d27ea4"
+    },
+    {
+      "path": "docs/design/discovery/screens/record-evidence.png",
+      "capture_bytes": 39913,
+      "capture_sha256": "e83a5e82b26a52509b7db18bd47cc95d083830ad168ed68524c70d30c6aedea9",
+      "repository_normalized_bytes": 39913,
+      "repository_normalized_sha256": "e83a5e82b26a52509b7db18bd47cc95d083830ad168ed68524c70d30c6aedea9"
+    },
+    {
+      "path": "docs/design/discovery/screens/record-roadmap.png",
+      "capture_bytes": 82967,
+      "capture_sha256": "f0a507ed60ded7642e95855c60f40b624896014600cf1b2b488bf6c9c9885df3",
+      "repository_normalized_bytes": 82967,
+      "repository_normalized_sha256": "f0a507ed60ded7642e95855c60f40b624896014600cf1b2b488bf6c9c9885df3"
+    },
+    {
+      "path": "docs/design/discovery/screens/roadmap.png",
+      "capture_bytes": 50280,
+      "capture_sha256": "6354a7ff6f47119d2d877b1acc1f16655b93dc7006fbe6b43143b3cf533057da",
+      "repository_normalized_bytes": 50280,
+      "repository_normalized_sha256": "6354a7ff6f47119d2d877b1acc1f16655b93dc7006fbe6b43143b3cf533057da"
+    }
+  ]
+}
