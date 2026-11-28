@@ -1,0 +1,699 @@
+[
+  {
+    "preceding_risk_delay": 0,
+    "total_budget_ms": 100,
+    "record": {
+      "schema_version": "3.1",
+      "id": "3144752b-8a8b-4176-b5ed-128abddd0897",
+      "tenant_id": "00000000-0000-0000-0000-000000000001",
+      "workspace_id": "00000000-0000-0000-0000-00000000000a",
+      "case_id": "b4ce941d-2cb0-4ece-8423-0afa00c347cc",
+      "actor_id": "00000000-0000-0000-0000-000000000065",
+      "team": {
+        "producing_configuration": null,
+        "schema_version": "3.0",
+        "id": "667e0baf-8b98-4e5a-b1be-63274f47d1e2",
+        "tenant_id": "00000000-0000-0000-0000-000000000001",
+        "workspace_id": "00000000-0000-0000-0000-00000000000a",
+        "case_id": "b4ce941d-2cb0-4ece-8423-0afa00c347cc",
+        "owner_id": "00000000-0000-0000-0000-000000000065",
+        "created_at": "2026-11-13T12:00:00Z",
+        "version": 2,
+        "registry_version": "1.0",
+        "members": [
+          {
+            "specialist": "evidence_librarian",
+            "registry_version": "1.0",
+            "focus": "Inspect selected exact-version evidence and identify provenance gaps.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          },
+          {
+            "specialist": "quantitative_analyst",
+            "registry_version": "1.0",
+            "focus": "Reference selected immutable calculation metrics without inventing numbers.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          },
+          {
+            "specialist": "business_analyst",
+            "registry_version": "1.0",
+            "focus": "Review case assumptions and trade-offs without turning them into facts.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          },
+          {
+            "specialist": "risk_advocate",
+            "registry_version": "1.0",
+            "focus": "Form initial dissent before seeing any other specialist conclusions.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          },
+          {
+            "specialist": "decision_planner",
+            "registry_version": "1.0",
+            "focus": "Propose human-controlled next steps, never execute them.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          },
+          {
+            "specialist": "verifier",
+            "registry_version": "1.0",
+            "focus": "Review outputs; the server enforces factual and lineage verification.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          },
+          {
+            "specialist": "advisor",
+            "registry_version": "1.0",
+            "focus": "Select verified items only; never add claims or authority.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          }
+        ],
+        "limits": {
+          "duration_ms": 100,
+          "token_units": 32768,
+          "cost_microusd": 40000,
+          "concurrency": 2
+        },
+        "snapshot": {
+          "case": {
+            "title": "Office expansion",
+            "question": "Should we expand the workshop?",
+            "options": [
+              "Stay",
+              "Expand"
+            ],
+            "constraints": [
+              "Stay within the approved budget"
+            ],
+            "access_class": "internal",
+            "id": "b4ce941d-2cb0-4ece-8423-0afa00c347cc",
+            "tenant_id": "00000000-0000-0000-0000-000000000001",
+            "workspace_id": "00000000-0000-0000-0000-00000000000a",
+            "owner_id": "00000000-0000-0000-0000-000000000065",
+            "allowed_roles": [
+              "viewer",
+              "analyst",
+              "steward",
+              "auditor"
+            ],
+            "created_at": "2026-11-13T12:00:00Z",
+            "updated_at": "2026-11-13T12:00:00Z",
+            "version": 1,
+            "audit_event_ids": [
+              "804d7e00-e0f7-49cf-a160-ed2910514c66"
+            ]
+          },
+          "evidence": [],
+          "calculations": [],
+          "user_assumptions": [],
+          "captured_at": "2026-11-13T12:00:00Z"
+        },
+        "previous_run_id": null,
+        "reason": "Bounded diagnostic, unchanged100ms budget",
+        "audit_event_id": "9fba8c00-757c-411c-8103-ed22b2ac3b1c",
+        "adaptive": null,
+        "schedule": null
+      },
+      "previous_run_id": null,
+      "provider": "deterministic_simulator",
+      "simulated": true,
+      "live_provider_verified": false,
+      "authority": "unverified",
+      "factual_support_eligible": false,
+      "context_domain": "risk_dissent",
+      "consent_basis": "synthetic_demo",
+      "retention_basis": "Process-local fictional demonstration; reset on restart",
+      "version": 15,
+      "control_version": 1,
+      "status": "timed_out",
+      "created_at": "2026-11-13T12:00:00Z",
+      "finished_at": "2026-11-13T12:00:00Z",
+      "reason": "Approve simulated review",
+      "activities": [
+        {
+          "specialist": "evidence_librarian",
+          "round_number": 1,
+          "status": "completed",
+          "attempts": 1,
+          "message": "Structured output passed server verification",
+          "token_units": 4096,
+          "cost_microusd": 4096
+        },
+        {
+          "specialist": "quantitative_analyst",
+          "round_number": 1,
+          "status": "completed",
+          "attempts": 1,
+          "message": "Structured output passed server verification",
+          "token_units": 4096,
+          "cost_microusd": 4096
+        },
+        {
+          "specialist": "business_analyst",
+          "round_number": 1,
+          "status": "completed",
+          "attempts": 1,
+          "message": "Structured output passed server verification",
+          "token_units": 4096,
+          "cost_microusd": 4096
+        },
+        {
+          "specialist": "risk_advocate",
+          "round_number": 1,
+          "status": "completed",
+          "attempts": 1,
+          "message": "Structured output passed server verification",
+          "token_units": 4096,
+          "cost_microusd": 4096
+        },
+        {
+          "specialist": "decision_planner",
+          "round_number": 1,
+          "status": "completed",
+          "attempts": 1,
+          "message": "Structured output passed server verification",
+          "token_units": 4096,
+          "cost_microusd": 4096
+        },
+        {
+          "specialist": "verifier",
+          "round_number": 1,
+          "status": "interrupted",
+          "attempts": 1,
+          "message": "Interrupted after an attempt began; accepted writes remain",
+          "token_units": 4096,
+          "cost_microusd": 4096
+        },
+        {
+          "specialist": "advisor",
+          "round_number": 1,
+          "status": "cancelled",
+          "attempts": 0,
+          "message": "Not started: run finished before an attempt",
+          "token_units": 0,
+          "cost_microusd": 0
+        }
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "occurred_at": "2026-11-13T12:00:00Z",
+          "specialist": null,
+          "status": "queued",
+          "message": "User approved this exact team and snapshot",
+          "audit_event_id": "8dd132c8-ae76-4277-ac10-2ba11c261c98",
+          "round_number": 1
+        },
+        {
+          "sequence": 2,
+          "occurred_at": "2026-11-13T12:00:00Z",
+          "specialist": null,
+          "status": "running",
+          "message": "Risk assessment begins before peer conclusions",
+          "audit_event_id": "e7e9891e-0b30-43f2-891d-e7f5238efcec",
+          "round_number": 1
+        },
+        {
+          "sequence": 3,
+          "occurred_at": "2026-11-13T12:00:00Z",
+          "specialist": "risk_advocate",
+          "status": "running",
+          "message": "Bounded simulated attempt started",
+          "audit_event_id": "c42dc36c-5a3e-4fb4-a5f6-a06ad21a2104",
+          "round_number": 1
+        },
+        {
+          "sequence": 4,
+          "occurred_at": "2026-11-13T12:00:00Z",
+          "specialist": "risk_advocate",
+          "status": "completed",
+          "message": "Structured output passed server verification",
+          "audit_event_id": "93393f31-2079-4ec2-a3e4-79d9bbc98d47",
+          "round_number": 1
+        },
+        {
+          "sequence": 5,
+          "occurred_at": "2026-11-13T12:00:00Z",
+          "specialist": "evidence_librarian",
+          "status": "running",
+          "message": "Bounded simulated attempt started",
+          "audit_event_id": "0624b551-af34-4cb7-9ae3-b519d2fc3924",
+          "round_number": 1
+        },
+        {
+          "sequence": 6,
+          "occurred_at": "2026-11-13T12:00:00Z",
+          "specialist": "quantitative_analyst",
+          "status": "running",
+          "message": "Bounded simulated attempt started",
+          "audit_event_id": "b54fd366-46b9-4a8b-89d6-b5b7a8f1cf2d",
+          "round_number": 1
+        },
+        {
+          "sequence": 7,
+          "occurred_at": "2026-11-13T12:00:00Z",
+          "specialist": "evidence_librarian",
+          "status": "completed",
+          "message": "Structured output passed server verification",
+          "audit_event_id": "66f67f72-be50-4cd7-b883-da753d7acaac",
+          "round_number": 1
+        },
+        {
+          "sequence": 8,
+          "occurred_at": "2026-11-13T12:00:00Z",
+          "specialist": "quantitative_analyst",
+          "status": "completed",
+          "message": "Structured output passed server verification",
+          "audit_event_id": "19c9aabe-7d58-4166-b16b-df2d22e9406d",
+          "round_number": 1
+        },
+        {
+          "sequence": 9,
+          "occurred_at": "2026-11-13T12:00:00Z",
+          "specialist": "business_analyst",
+          "status": "running",
+          "message": "Bounded simulated attempt started",
+          "audit_event_id": "88818c69-f511-43ac-8eb6-d3ff7ecb534e",
+          "round_number": 1
+        },
+        {
+          "sequence": 10,
+          "occurred_at": "2026-11-13T12:00:00Z",
+          "specialist": "decision_planner",
+          "status": "running",
+          "message": "Bounded simulated attempt started",
+          "audit_event_id": "01579aa9-8c88-4835-9a14-381e449ba370",
+          "round_number": 1
+        },
+        {
+          "sequence": 11,
+          "occurred_at": "2026-11-13T12:00:00Z",
+          "specialist": "business_analyst",
+          "status": "completed",
+          "message": "Structured output passed server verification",
+          "audit_event_id": "48e6c766-d4a8-4f9a-9b63-760981d7e4a7",
+          "round_number": 1
+        },
+        {
+          "sequence": 12,
+          "occurred_at": "2026-11-13T12:00:00Z",
+          "specialist": "decision_planner",
+          "status": "completed",
+          "message": "Structured output passed server verification",
+          "audit_event_id": "9cd82fb6-7f9b-4d48-ad79-c9a0cb5302a0",
+          "round_number": 1
+        },
+        {
+          "sequence": 13,
+          "occurred_at": "2026-11-13T12:00:00Z",
+          "specialist": null,
+          "status": "running",
+          "message": "Verification phase started; no output released",
+          "audit_event_id": "85b9ade6-bab8-4ca8-a187-3c7954a144e6",
+          "round_number": 1
+        },
+        {
+          "sequence": 14,
+          "occurred_at": "2026-11-13T12:00:00Z",
+          "specialist": "verifier",
+          "status": "running",
+          "message": "Bounded simulated attempt started",
+          "audit_event_id": "fcc87c01-46da-41d7-90c2-c5664701db5d",
+          "round_number": 1
+        },
+        {
+          "sequence": 15,
+          "occurred_at": "2026-11-13T12:00:00Z",
+          "specialist": null,
+          "status": "timed_out",
+          "message": "Run finished; accepted audit writes remain",
+          "audit_event_id": "796baffd-9441-4afd-bf07-512a8b45b0ad",
+          "round_number": 1
+        }
+      ],
+      "verification": null,
+      "verification_status": "interrupted",
+      "outputs": [],
+      "advisor": null,
+      "token_units": 24576,
+      "simulated_cost_microusd": 24576,
+      "external_cost_microusd": 0,
+      "current_round": 1,
+      "round_results": []
+    },
+    "events": [
+      {
+        "role": "risk_advocate",
+        "entered": 109354.8838038
+      },
+      {
+        "role": "evidence_librarian",
+        "entered": 109354.8873634
+      },
+      {
+        "role": "quantitative_analyst",
+        "entered": 109354.8875901
+      },
+      {
+        "role": "business_analyst",
+        "entered": 109354.8910828
+      },
+      {
+        "role": "decision_planner",
+        "entered": 109354.8912835
+      },
+      {
+        "role": "verifier",
+        "entered": 109354.9119925
+      }
+    ],
+    "released": false
+  },
+  {
+    "preceding_risk_delay": 0.15,
+    "total_budget_ms": 100,
+    "record": {
+      "schema_version": "3.1",
+      "id": "8ef270f5-6497-42a8-9bc9-f426379a2fab",
+      "tenant_id": "00000000-0000-0000-0000-000000000001",
+      "workspace_id": "00000000-0000-0000-0000-00000000000a",
+      "case_id": "dd555a8f-29fe-47d0-bdc8-b8f8933436f3",
+      "actor_id": "00000000-0000-0000-0000-000000000065",
+      "team": {
+        "producing_configuration": null,
+        "schema_version": "3.0",
+        "id": "dfc27247-a527-4b5b-8ca9-5de1b8ecdcb9",
+        "tenant_id": "00000000-0000-0000-0000-000000000001",
+        "workspace_id": "00000000-0000-0000-0000-00000000000a",
+        "case_id": "dd555a8f-29fe-47d0-bdc8-b8f8933436f3",
+        "owner_id": "00000000-0000-0000-0000-000000000065",
+        "created_at": "2026-11-13T12:00:00Z",
+        "version": 2,
+        "registry_version": "1.0",
+        "members": [
+          {
+            "specialist": "evidence_librarian",
+            "registry_version": "1.0",
+            "focus": "Inspect selected exact-version evidence and identify provenance gaps.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          },
+          {
+            "specialist": "quantitative_analyst",
+            "registry_version": "1.0",
+            "focus": "Reference selected immutable calculation metrics without inventing numbers.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          },
+          {
+            "specialist": "business_analyst",
+            "registry_version": "1.0",
+            "focus": "Review case assumptions and trade-offs without turning them into facts.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          },
+          {
+            "specialist": "risk_advocate",
+            "registry_version": "1.0",
+            "focus": "Form initial dissent before seeing any other specialist conclusions.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          },
+          {
+            "specialist": "decision_planner",
+            "registry_version": "1.0",
+            "focus": "Propose human-controlled next steps, never execute them.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          },
+          {
+            "specialist": "verifier",
+            "registry_version": "1.0",
+            "focus": "Review outputs; the server enforces factual and lineage verification.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          },
+          {
+            "specialist": "advisor",
+            "registry_version": "1.0",
+            "focus": "Select verified items only; never add claims or authority.",
+            "limits": {
+              "timeout_ms": 1000,
+              "token_units": 4096,
+              "cost_microusd": 4096,
+              "retries": 1
+            },
+            "simulation": "normal"
+          }
+        ],
+        "limits": {
+          "duration_ms": 100,
+          "token_units": 32768,
+          "cost_microusd": 40000,
+          "concurrency": 2
+        },
+        "snapshot": {
+          "case": {
+            "title": "Office expansion",
+            "question": "Should we expand the workshop?",
+            "options": [
+              "Stay",
+              "Expand"
+            ],
+            "constraints": [
+              "Stay within the approved budget"
+            ],
+            "access_class": "internal",
+            "id": "dd555a8f-29fe-47d0-bdc8-b8f8933436f3",
+            "tenant_id": "00000000-0000-0000-0000-000000000001",
+            "workspace_id": "00000000-0000-0000-0000-00000000000a",
+            "owner_id": "00000000-0000-0000-0000-000000000065",
+            "allowed_roles": [
+              "viewer",
+              "analyst",
+              "steward",
+              "auditor"
+            ],
+            "created_at": "2026-11-13T12:00:00Z",
+            "updated_at": "2026-11-13T12:00:00Z",
+            "version": 1,
+            "audit_event_ids": [
+              "a41332ca-9749-40ca-823e-2d1a725fe886"
+            ]
+          },
+          "evidence": [],
+          "calculations": [],
+          "user_assumptions": [],
+          "captured_at": "2026-11-13T12:00:00Z"
+        },
+        "previous_run_id": null,
+        "reason": "Bounded diagnostic, unchanged100ms budget",
+        "audit_event_id": "e2a4b9d4-eb82-4211-af8c-7d823e933c2f",
+        "adaptive": null,
+        "schedule": null
+      },
+      "previous_run_id": null,
+      "provider": "deterministic_simulator",
+      "simulated": true,
+      "live_provider_verified": false,
+      "authority": "unverified",
+      "factual_support_eligible": false,
+      "context_domain": "risk_dissent",
+      "consent_basis": "synthetic_demo",
+      "retention_basis": "Process-local fictional demonstration; reset on restart",
+      "version": 4,
+      "control_version": 1,
+      "status": "timed_out",
+      "created_at": "2026-11-13T12:00:00Z",
+      "finished_at": "2026-11-13T12:00:00Z",
+      "reason": "Approve simulated review",
+      "activities": [
+        {
+          "specialist": "evidence_librarian",
+          "round_number": 1,
+          "status": "cancelled",
+          "attempts": 0,
+          "message": "Not started: run finished before an attempt",
+          "token_units": 0,
+          "cost_microusd": 0
+        },
+        {
+          "specialist": "quantitative_analyst",
+          "round_number": 1,
+          "status": "cancelled",
+          "attempts": 0,
+          "message": "Not started: run finished before an attempt",
+          "token_units": 0,
+          "cost_microusd": 0
+        },
+        {
+          "specialist": "business_analyst",
+          "round_number": 1,
+          "status": "cancelled",
+          "attempts": 0,
+          "message": "Not started: run finished before an attempt",
+          "token_units": 0,
+          "cost_microusd": 0
+        },
+        {
+          "specialist": "risk_advocate",
+          "round_number": 1,
+          "status": "interrupted",
+          "attempts": 1,
+          "message": "Interrupted after an attempt began; accepted writes remain",
+          "token_units": 4096,
+          "cost_microusd": 4096
+        },
+        {
+          "specialist": "decision_planner",
+          "round_number": 1,
+          "status": "cancelled",
+          "attempts": 0,
+          "message": "Not started: run finished before an attempt",
+          "token_units": 0,
+          "cost_microusd": 0
+        },
+        {
+          "specialist": "verifier",
+          "round_number": 1,
+          "status": "cancelled",
+          "attempts": 0,
+          "message": "Not started: run finished before an attempt",
+          "token_units": 0,
+          "cost_microusd": 0
+        },
+        {
+          "specialist": "advisor",
+          "round_number": 1,
+          "status": "cancelled",
+          "attempts": 0,
+          "message": "Not started: run finished before an attempt",
+          "token_units": 0,
+          "cost_microusd": 0
+        }
+      ],
+      "events": [
+        {
+          "sequence": 1,
+          "occurred_at": "2026-11-13T12:00:00Z",
+          "specialist": null,
+          "status": "queued",
+          "message": "User approved this exact team and snapshot",
+          "audit_event_id": "4245086a-6df0-40f5-abca-1761082fd970",
+          "round_number": 1
+        },
+        {
+          "sequence": 2,
+          "occurred_at": "2026-11-13T12:00:00Z",
+          "specialist": null,
+          "status": "running",
+          "message": "Risk assessment begins before peer conclusions",
+          "audit_event_id": "0c782458-864c-4ee9-a899-d761124b273e",
+          "round_number": 1
+        },
+        {
+          "sequence": 3,
+          "occurred_at": "2026-11-13T12:00:00Z",
+          "specialist": "risk_advocate",
+          "status": "running",
+          "message": "Bounded simulated attempt started",
+          "audit_event_id": "8d777270-a498-4e31-8f32-d54d33069279",
+          "round_number": 1
+        },
+        {
+          "sequence": 4,
+          "occurred_at": "2026-11-13T12:00:00Z",
+          "specialist": null,
+          "status": "timed_out",
+          "message": "Run finished; accepted audit writes remain",
+          "audit_event_id": "9da8c0f8-6ed2-4f22-ba3a-4387f3453fb4",
+          "round_number": 1
+        }
+      ],
+      "verification": null,
+      "verification_status": "not_started",
+      "outputs": [],
+      "advisor": null,
+      "token_units": 4096,
+      "simulated_cost_microusd": 4096,
+      "external_cost_microusd": 0,
+      "current_round": 1,
+      "round_results": []
+    },
+    "events": [
+      {
+        "role": "risk_advocate",
+        "entered": 109355.2690855
+      }
+    ],
+    "released": false
+  }
+]

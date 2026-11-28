@@ -1,0 +1,56 @@
+FAILURES ===================================
+2026-11-28T05:09:44.8931623Z _ test_execution_verification_and_release_states[verifier-0.5-False-100-timed_out-interrupted] _
+2026-11-28T05:09:44.8932003Z 
+2026-11-28T05:09:44.8935683Z environment = (Services(identity=<dis_os.adapters.DemoIdentity object at 0x0000021F7D3B08C0>, registry=<dis_os.adapters.InMemoryRegi...ne, reviews=None, evaluations=None), Clock(value=datetime.datetime(2026, 11, 13, 12, 0, tzinfo=datetime.timezone.utc)))
+2026-11-28T05:09:44.8936966Z phase = <Specialist.VERIFIER: 'verifier'>, delay = 0.5, fail = False
+2026-11-28T05:09:44.8937469Z duration = 100, expected = 'timed_out', verification = 'interrupted'
+2026-11-28T05:09:44.8937745Z 
+2026-11-28T05:09:44.8937918Z     @pytest.mark.parametrize(
+2026-11-28T05:09:44.8938330Z         "phase,delay,fail,duration,expected,verification",
+2026-11-28T05:09:44.8938706Z         [
+2026-11-28T05:09:44.8939079Z             (Specialist.RISK, 0.5, False, 100, "timed_out", "not_started"),
+2026-11-28T05:09:44.8939561Z             (Specialist.RISK, 1.5, False, 10000, "timed_out", "not_started"),
+2026-11-28T05:09:44.8940051Z             (Specialist.VERIFIER, 0.5, False, 100, "timed_out", "interrupted"),
+2026-11-28T05:09:44.8940566Z             (Specialist.VERIFIER, 0, True, 10000, "failed", "interrupted"),
+2026-11-28T05:09:44.8941053Z             (Specialist.BUSINESS, 0, True, 10000, "partial", "passed"),
+2026-11-28T05:09:44.8941426Z         ],
+2026-11-28T05:09:44.8941672Z     )
+2026-11-28T05:09:44.8941991Z     def test_execution_verification_and_release_states(
+2026-11-28T05:09:44.8942407Z         environment: tuple[Services, Clock],
+2026-11-28T05:09:44.8942730Z         phase: Specialist,
+2026-11-28T05:09:44.8943011Z         delay: float,
+2026-11-28T05:09:44.8946990Z         fail: bool,
+2026-11-28T05:09:44.8947291Z         duration: int,
+2026-11-28T05:09:44.8947582Z         expected: str,
+2026-11-28T05:09:44.8947855Z         verification: str,
+2026-11-28T05:09:44.8948132Z     ) -> None:
+2026-11-28T05:09:44.8948454Z         provider = BoundaryProvider(phase, delay, fail)
+2026-11-28T05:09:44.8948920Z         services = replace(environment[0], specialist_provider=provider)
+2026-11-28T05:09:44.8949354Z         with TestClient(
+2026-11-28T05:09:44.8949791Z             create_app(services), base_url="http://localhost", client=("127.0.0.1", 50000)
+2026-11-28T05:09:44.8950231Z         ) as c:
+2026-11-28T05:09:44.8950514Z             case = new_case(c)
+2026-11-28T05:09:44.8950846Z             plan = propose(c, case.id)
+2026-11-28T05:09:44.8951163Z             response = c.put(
+2026-11-28T05:09:44.8951540Z                 f"/api/cases/{case.id}/council/teams/{plan['id']}",
+2026-11-28T05:09:44.8952320Z                 headers=headers(),
+2026-11-28T05:09:44.8952682Z                 json={
+2026-11-28T05:09:44.8952980Z                     "expected_version": 1,
+2026-11-28T05:09:44.8953323Z                     "members": plan["members"],
+2026-11-28T05:09:44.8953714Z                     "limits": {**plan["limits"], "duration_ms": duration},
+2026-11-28T05:09:44.8954133Z                     "reason": "Explicit regression deadline",
+2026-11-28T05:09:44.8954510Z                 },
+2026-11-28T05:09:44.8954759Z             )
+2026-11-28T05:09:44.8955044Z             assert response.status_code == 200
+2026-11-28T05:09:44.8955498Z             view = finished(c, case.id, start(c, case.id, response.json())["run"]["id"])
+2026-11-28T05:09:44.8955982Z             record = view["run"]
+2026-11-28T05:09:44.8956470Z >           assert record["status"] == expected and record["verification_status"] == verification
+2026-11-28T05:09:44.8956995Z E           AssertionError: assert ('timed_out' == 'timed_out'
+2026-11-28T05:09:44.8957335Z E             
+2026-11-28T05:09:44.8957670Z E               timed_out and 'not_started' == 'interrupted'
+2026-11-28T05:09:44.8958033Z E             
+2026-11-28T05:09:44.8958303Z E             - interrupted
+2026-11-28T05:09:44.8958594Z E             + not_started)
+2026-11-28T05:09:44.8958791Z 
+2026-11-28T05:09:44.8959014Z tests\test_council_acceptance_fixes.py:448: AssertionError
+2026-11-28T05:09:44.8959522Z =========================== 

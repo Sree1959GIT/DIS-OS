@@ -1,0 +1,155 @@
+{
+  "note": "Final evidence state after recording first CI failure; original artifact-manifest retains source7f5dfd6 capture identities. Text normalized by existing Git attributes.",
+  "files": [
+    {
+      "path": "docs/testing/evidence/ui-prototype/artifact-manifest.json",
+      "repository_bytes": 16393,
+      "repository_sha256": "1da801bd00c85514dbd1be54999f2a1aa9ff9ac2ed6b628f6183a1736bf13b3f"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/bundle-measurements.json",
+      "repository_bytes": 865,
+      "repository_sha256": "c1c263080f13ea194118c951f71138e86b629833d44490b3fb3deef01ebd4292"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/environment.json",
+      "repository_bytes": 329,
+      "repository_sha256": "7b2485d27a7c3780d28c630f3ab0ea22772df7bd049e698f2d8fecb99e96b3fd"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/full-gates.txt",
+      "repository_bytes": 20184,
+      "repository_sha256": "f2635df9856e635c5d83bd6263c370af9d683e3c6155e487bcf4ec3ea17be759"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/history-inventory.json",
+      "repository_bytes": 33052,
+      "repository_sha256": "2a4ac25ec056e4af746392b66b6f1be60b9cc9dc7caea71492e3cdf2e8702a89"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/inventory.json",
+      "repository_bytes": 16309,
+      "repository_sha256": "84721eef45ba23834dafd65048c9f82ecfa3913147421893009c011c1a67720c"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/mobile-prototype-native-200.json",
+      "repository_bytes": 198,
+      "repository_sha256": "7848a527ec8abb43096d95d1d748dc8b57ad423bf9a74fdcc0575fca55bb042c"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/prototype-native-200.json",
+      "repository_bytes": 198,
+      "repository_sha256": "7848a527ec8abb43096d95d1d748dc8b57ad423bf9a74fdcc0575fca55bb042c"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/README.md",
+      "repository_bytes": 9083,
+      "repository_sha256": "794f22efb49f37dac4a6f20112c6af9f41d14a98a66a2b58c500d3b02abbfee0"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/record-inventory.json",
+      "repository_bytes": 33063,
+      "repository_sha256": "d0cfeaade36b1e2da93658eb1bd5ea8e62a0518ac8333dcf461f502cf3164da9"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/results.json",
+      "repository_bytes": 959,
+      "repository_sha256": "3da21cb98f3c399fa8ed5669e6c491caed71bf5b3e15638535466cfd9fdf47cb"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/ci-diagnostic/deadline-diagnostic.json",
+      "repository_bytes": 23255,
+      "repository_sha256": "334fecedaf066c7b39cc352a5d62121b2b8847a30447e321e3b470743e655213"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/ci-diagnostic/deadline_probe.py",
+      "repository_bytes": 2042,
+      "repository_sha256": "4ecad4706b70f1a844b4a89c54414c5c285494d8328ad60548c873fd81a53232"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/ci-diagnostic/first-ci.json",
+      "repository_bytes": 755,
+      "repository_sha256": "c041d5e94529d5b930783dee14aeaf11c25c1282718ae5aff37c617176d13969"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/ci-diagnostic/linux-first-pass.txt",
+      "repository_bytes": 326,
+      "repository_sha256": "4df61cfa57a82edddb1a9bec24703248fd113943d5424002f142b4350ea3b614"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/ci-diagnostic/windows-first-failure.txt",
+      "repository_bytes": 4203,
+      "repository_sha256": "3e3ebb016aab5e4d342f2ce92db0e40eb6ff4aab95758b1a4630c9adbda2c784"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/initial-axe-failure/prototype-both-prototype-a-55ba9-out-human-acceptance-claims-desktop.md",
+      "repository_bytes": 15200,
+      "repository_sha256": "627b77b81d2d453baf1ca01dcc2e5119dfc0c239b83519af209801a8331a36f8"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/initial-axe-failure/prototype-both-prototype-a-55ba9-out-human-acceptance-claims-mobile.md",
+      "repository_bytes": 15200,
+      "repository_sha256": "627b77b81d2d453baf1ca01dcc2e5119dfc0c239b83519af209801a8331a36f8"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/mobile-prototype-analytical-320.png",
+      "repository_bytes": 669786,
+      "repository_sha256": "29ab5db724c3218e33ae4e36d970e04c201a384de38106c487e48938707f2c73"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/mobile-prototype-analytical-desktop.png",
+      "repository_bytes": 741485,
+      "repository_sha256": "23cd65070c25f6101a99c4dd18e5693edf7c5b4e4a37aad3d28f6267678219c4"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/mobile-prototype-editorial-320.png",
+      "repository_bytes": 697914,
+      "repository_sha256": "aacdc260e511395a5a488495b17f8d7d069009d7ff39dbcd4a731169603323bc"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/mobile-prototype-editorial-desktop.png",
+      "repository_bytes": 771415,
+      "repository_sha256": "d6c99142f8b662443ef18a88112033f39295d0abd8a47e5dbe4e9e906a07decb"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/mobile-prototype-native-200.png",
+      "repository_bytes": 65269,
+      "repository_sha256": "a5ca5bb49ac2e9f5d9c2bc78819d6600832d7f41785ad9798f2bec8bfddeba1b"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/mobile-prototype-roadmap.png",
+      "repository_bytes": 676452,
+      "repository_sha256": "5f273a5eb1d13caced2dc1afc2c31da7853caff379137cd790d10f3a3e1e9d5d"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/prototype-analytical-320.png",
+      "repository_bytes": 128421,
+      "repository_sha256": "f84423196c5f5c85f21a40e884838049fe53b259f6933a22effea14e5f72d166"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/prototype-analytical-desktop.png",
+      "repository_bytes": 148761,
+      "repository_sha256": "d26bf674af72b11d3bacfadeb5255a106a881f8adcf6b1bf950f3ff67f9365b0"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/prototype-editorial-320.png",
+      "repository_bytes": 133400,
+      "repository_sha256": "035dfdfe00843c6a344b3fbb3b847f9410b7bd00f9194d536c0012039a15c38a"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/prototype-editorial-desktop.png",
+      "repository_bytes": 151013,
+      "repository_sha256": "56b0df1d47eb4d27ad618f4c42b2e784c05cb15551a19bad4b578f48d8cedd2e"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/prototype-native-200.png",
+      "repository_bytes": 65269,
+      "repository_sha256": "a5ca5bb49ac2e9f5d9c2bc78819d6600832d7f41785ad9798f2bec8bfddeba1b"
+    },
+    {
+      "path": "docs/testing/evidence/ui-prototype/screens/prototype-roadmap.png",
+      "repository_bytes": 159939,
+      "repository_sha256": "f04bb4b974a54343241020ab14dbd00ca341bdb3fe0e254f7c8c07dcdb270bec"
+    }
+  ]
+}

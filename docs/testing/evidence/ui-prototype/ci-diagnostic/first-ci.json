@@ -1,0 +1,23 @@
+{
+  "source_commit": "7f5dfd6a4a0e413f29b071bb368df6c4b158e16e",
+  "run": 46110599155,
+  "windows": {
+    "job": 140873036380,
+    "conclusion": "failure",
+    "backend_passed": 362,
+    "backend_failed": 1,
+    "frontend_gates": "not reached",
+    "failure": "Retained100ms Verifier scenario expected interrupted but observed not_started; run correctly timed_out"
+  },
+  "linux": {
+    "job": 140873036552,
+    "full_gate": "PASS: all required DIS-OS gates completed.",
+    "backend_passed": 363,
+    "frontend_passed": 69,
+    "browser_passed": 106
+  },
+  "failed_jobs_rerun": false,
+  "diagnostic_cases": 2,
+  "production_or_test_behavior_changed": false,
+  "cause": "Timing-dependent phase-entry assumption; exact hosted scheduling cause unverified"
+}
