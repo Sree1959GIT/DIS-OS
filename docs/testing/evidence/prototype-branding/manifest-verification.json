@@ -1,0 +1,38 @@
+{
+  "method": "Independent git show blob read compared with CRLF-normalized working-copy bytes. No vector/application content changes.",
+  "source_commit": "b5830c15f02d844d142d643ad022da345e5daf3c",
+  "results": [
+    {
+      "asset": "frontend/src/prototype/brand/favicon.svg",
+      "original_windows_capture_bytes": 813,
+      "original_windows_capture_sha256": "1fac995d36339bf45e219f6df23ea6568d9efd62f9a446fe0643ed1d3e870bb0",
+      "git_blob_bytes": 799,
+      "git_blob_sha256": "946f0c1b19b9493203b00c4e127acc8af0fec80af05f34652a0c2c85c83cd808",
+      "normalized_working_copy_matches_git": true
+    },
+    {
+      "asset": "frontend/src/prototype/brand/symbol-colour.svg",
+      "original_windows_capture_bytes": 591,
+      "original_windows_capture_sha256": "6e0455dd3b1a958c20de5ba5e738728d8069103cda7fe9cd98b0285c9df90b5b",
+      "git_blob_bytes": 585,
+      "git_blob_sha256": "0260830aed9c142d0bd6bd760e069d885fed7032d005ff5841b04353b3abf4a8",
+      "normalized_working_copy_matches_git": true
+    },
+    {
+      "asset": "frontend/src/prototype/brand/symbol-monochrome.svg",
+      "original_windows_capture_bytes": 591,
+      "original_windows_capture_sha256": "ecae822183fdbdd77be7d2e05da29ae5a9b9ba416c8da708d76da9aec39e5589",
+      "git_blob_bytes": 585,
+      "git_blob_sha256": "c6b6c2609dfe3144bcb89a400e4c105308c8cdf11bd357ae3ce57e1990e82b17",
+      "normalized_working_copy_matches_git": true
+    },
+    {
+      "asset": "frontend/src/prototype/brand/symbol-reversed.svg",
+      "original_windows_capture_bytes": 591,
+      "original_windows_capture_sha256": "86bf7a63b50923e77cb5d6520f9b8da251826c069df294f2d20975560133591e",
+      "git_blob_bytes": 585,
+      "git_blob_sha256": "6731408b59a69daadb745230d29b40face427905ba6ef8c74238b2621cce1a8b",
+      "normalized_working_copy_matches_git": true
+    }
+  ]
+}
