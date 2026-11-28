@@ -1,0 +1,252 @@
+PASS: PowerShell setup regression checks (five boundaries and native invocation).
+61 files already formatted
+All checks passed!
+Success: no issues found in 61 source files
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\DIS-OS\backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 363 items
+
+tests\test_authorization.py ................................             [  8%]
+tests\test_case_workflows.py ........................................... [ 20%]
+....                                                                     [ 21%]
+tests\test_contracts.py ......                                           [ 23%]
+tests\test_council.py ......................                             [ 29%]
+tests\test_council_acceptance_fixes.py ...........                       [ 32%]
+tests\test_engines.py .................................................. [ 46%]
+........                                                                 [ 48%]
+tests\test_policy.py .............................                       [ 56%]
+tests\test_quant_workflows.py ....................                       [ 61%]
+tests\test_stage4a.py ...........................                        [ 69%]
+tests\test_stage4a_acceptance_fixes.py ............                      [ 72%]
+tests\test_stage4a_boundaries.py .......                                 [ 74%]
+tests\test_stage4b.py .........................................          [ 85%]
+tests\test_stage4c.py ..........................................         [ 97%]
+tests\test_stage4c_fixes.py .........                                    [100%]
+
+======================= 363 passed in 128.83s (0:02:08) =======================
+PASS: live OpenAPI matches committed schema.
+
+> dis-os-shell@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> dis-os-shell@0.1.0 lint
+> eslint . --max-warnings 0
+
+
+> dis-os-shell@0.1.0 check:api
+> node scripts/generate-api.mjs --check
+
+PASS: generated API client matches OpenAPI.
+
+> dis-os-shell@0.1.0 test:contracts
+> node --test tests/contract-drift.test.mjs
+
+✔ the CLI rejects a temporary incompatible schema and leaves committed files unchanged (2514.9425ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2594.3489
+
+> dis-os-shell@0.1.0 typecheck
+> tsc -b
+
+
+> dis-os-shell@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 C:/DIS-OS/frontend
+
+
+ Test Files  9 passed (9)
+      Tests  74 passed (74)
+   Start at  23:06:48
+   Duration  6.70s (transform 2.40s, setup 5.43s, import 4.92s, tests 6.23s, environment 18.78s)
+
+
+> dis-os-shell@0.1.0 build
+> tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 58 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                       0.59 kB │ gzip:  0.35 kB
+dist/prototype.html                   0.73 kB │ gzip:  0.40 kB
+dist/assets/favicon-B1JUtGHM.svg      0.81 kB │ gzip:  0.47 kB
+dist/assets/prototype-BAhs_TbT.css   10.45 kB │ gzip:  2.86 kB
+dist/assets/app-BwzPKAnK.css         14.31 kB │ gzip:  3.61 kB
+dist/assets/prototype-BIAEZ8B-.js    30.52 kB │ gzip:  9.08 kB
+dist/assets/app-RRA4xTKb.js         187.42 kB │ gzip: 49.60 kB
+dist/assets/client-BaUToD7D.js      222.44 kB │ gzip: 69.27 kB
+✓ built in 1.17s
+
+> dis-os-shell@0.1.0 test:e2e
+> playwright test
+
+[WebServer] INFO:     Started server process [11920]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:2776) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 134 tests using 2 workers
+
+(node:11256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok   2 [desktop] › tests\acceptance-fixes.spec.ts:124:3 › ignores a late 201 response after an engine switch without clearing a newer submission (2.9s)
+  ok   1 [desktop] › tests\acceptance-fixes.spec.ts:39:1 › clears obsolete beta validation when changing engines and validates Monte Carlo (3.3s)
+  ok   3 [desktop] › tests\acceptance-fixes.spec.ts:124:3 › ignores a late 422 response after an engine switch without clearing a newer submission (2.7s)
+  ok   4 [desktop] › tests\acceptance-fixes.spec.ts:251:1 › shows corrected attainable support and preserves an earlier result after an input revision (4.2s)
+  ok   6 [desktop] › tests\branding.spec.ts:94:3 › vector assets retain the D counter at small sizes on light surfaces (926ms)
+  ok   5 [desktop] › tests\branding.spec.ts:9:3 › approved branding stays compact, accessible and linked Home in light (3.7s)
+  ok   8 [desktop] › tests\branding.spec.ts:94:3 › vector assets retain the D counter at small sizes on dark surfaces (876ms)
+  ok   7 [desktop] › tests\branding.spec.ts:9:3 › approved branding stays compact, accessible and linked Home in dark (3.3s)
+  ok   9 [desktop] › tests\calculations.spec.ts:31:3 › creates, runs and revisits weighted with explicit assumptions (4.0s)
+  ok  10 [desktop] › tests\calculations.spec.ts:31:3 › creates, runs and revisits decision_tree with explicit assumptions (3.9s)
+  ok  11 [desktop] › tests\calculations.spec.ts:31:3 › creates, runs and revisits monte_carlo with explicit assumptions (4.2s)
+  ok  12 [desktop] › tests\calculations.spec.ts:31:3 › creates, runs and revisits bayesian with explicit assumptions (3.9s)
+  ok  13 [desktop] › tests\calculations.spec.ts:152:1 › retains a prior calculation while revising inputs and inspecting exact evidence (3.1s)
+  ok  15 [desktop] › tests\cases.spec.ts:18:1 › switching cases cancels pending audit so old events cannot appear under the new case (1.8s)
+  ok  14 [desktop] › tests\calculations.spec.ts:302:1 › runs exact quantitative inputs using keyboard at native 200% zoom (5.1s)
+  ok  17 [desktop] › tests\cases.spec.ts:270:1 › case controls support keyboard access and API failure retry (3.4s)
+  ok  18 [desktop] › tests\cases.spec.ts:315:1 › unknown or inaccessible case shows a denied state without revealing content (707ms)
+  ok  16 [desktop] › tests\cases.spec.ts:70:1 › creates and revisits a case, links an assumption, reviews evidence and inspects scoped audit (6.9s)
+  ok  19 [desktop] › tests\council-acceptance-fixes.spec.ts:118:1 › selected quotations and Advisor reconcile on refresh/reopen and disappear on denial (2.8s)
+  ok  20 [desktop] › tests\council-acceptance-fixes.spec.ts:203:1 › successful retry clears a history outage and an old failed response cannot restore it (2.6s)
+  ok  21 [desktop] › tests\council-acceptance-fixes.spec.ts:263:1 › late allowed read cannot restore quotations or clear a newer denied session (2.6s)
+  ok  22 [desktop] › tests\council-acceptance-fixes.spec.ts:340:1 › timeout is not a verification pass; partial completion has an accurate execution pass (6.7s)
+  ok  23 [desktop] › tests\council.spec.ts:91:1 › team edits, verified completion, historical inspection, Viewer and accessible layouts (11.2s)
+  ok  24 [desktop] › tests\council.spec.ts:213:1 › verifier blocks injection; cancellation and explicit amended rerun (8.4s)
+  ok  25 [desktop] › tests\council.spec.ts:332:1 › selected evidence and calculation versions survive newer case and evidence revisions (5.1s)
+  ok  26 [desktop] › tests\evidence-history.spec.ts:192:1 › inspects exact history and preserves links with keyboard operation at native 200% zoom (13.7s)
+  ok  27 [desktop] › tests\evidence-history.spec.ts:271:1 › preserves historical links on wording edits and audits an explicit current-version selection (14.2s)
+  ok  29 [desktop] › tests\prototype.spec.ts:185:1 › deep links, refresh, Back Forward, case isolation, filters and unknown routes (1.5s)
+  ok  28 [desktop] › tests\prototype.spec.ts:27:1 › connected exact evidence, retained drafts, divergent choice, risk review and Viewer preview make no API requests (4.7s)
+  ok  30 [desktop] › tests\prototype.spec.ts:236:1 › System default listens to OS changes; only appearance persists, explicit themes override OS (1.4s)
+  ok  32 [desktop] › tests\prototype.spec.ts:292:5 › light: activity and settings have landmarks, contrast, 320px layout and screenshots (3.7s)
+  ok  31 [desktop] › tests\prototype.spec.ts:292:5 › light: global orientation have landmarks, contrast, 320px layout and screenshots (5.6s)
+  ok  33 [desktop] › tests\prototype.spec.ts:292:5 › light: case context and analysis have landmarks, contrast, 320px layout and screenshots (6.2s)
+  ok  34 [desktop] › tests\prototype.spec.ts:292:5 › light: case comparison and roadmap have landmarks, contrast, 320px layout and screenshots (6.4s)
+  ok  36 [desktop] › tests\prototype.spec.ts:292:5 › dark: activity and settings have landmarks, contrast, 320px layout and screenshots (3.8s)
+  ok  35 [desktop] › tests\prototype.spec.ts:292:5 › dark: global orientation have landmarks, contrast, 320px layout and screenshots (5.8s)
+  ok  37 [desktop] › tests\prototype.spec.ts:292:5 › dark: case context and analysis have landmarks, contrast, 320px layout and screenshots (6.1s)
+  ok  38 [desktop] › tests\prototype.spec.ts:292:5 › dark: case comparison and roadmap have landmarks, contrast, 320px layout and screenshots (6.1s)
+  ok  40 [desktop] › tests\smoke.spec.ts:4:1 › opens the seeded workspace and source details (865ms)
+  ok  41 [desktop] › tests\smoke.spec.ts:29:1 › passes automated accessibility and keyboard navigation smoke (2.6s)
+  ok  42 [desktop] › tests\smoke.spec.ts:76:1 › API failure is visible and retry restores the workspace (909ms)
+  ok  43 [desktop] › tests\smoke.spec.ts:89:1 › HTTP boundary rejects cross-tenant IDs and audit access (59ms)
+  ok  39 [desktop] › tests\prototype.spec.ts:343:1 › keyboard navigation, context collapse, mobile drawers, focus return, reduced motion and native 200 percent (7.9s)
+  ok  44 [desktop] › tests\stage4a-fixes.spec.ts:86:3 › all 20 options complete browser comparison and explicit selection with immutable editing (5.6s)
+  ok  45 [desktop] › tests\stage4a-fixes.spec.ts:86:3 › all 21 options complete browser comparison and explicit selection with immutable editing (5.5s)
+  ok  47 [desktop] › tests\stage4a-fixes.spec.ts:276:1 › intake and editing reject over-limit and normalized duplicates with usable correction (1.8s)
+  ok  46 [desktop] › tests\stage4a-fixes.spec.ts:86:3 › all 30 options complete browser comparison and explicit selection with immutable editing (6.1s)
+  ok  49 [desktop] › tests\stage4a-fixes.spec.ts:649:3 › forecast validation clears protected draft on denial and ignores obsolete responses (5.5s)
+  ok  48 [desktop] › tests\stage4a-fixes.spec.ts:513:1 › future baseline422 retains the entire mounted draft and exact metric; corrected submission succeeds (8.3s)
+  ok  50 [desktop] › tests\stage4a-fixes.spec.ts:649:3 › forecast validation clears protected draft on role and ignores obsolete responses (4.5s)
+  ok  51 [desktop] › tests\stage4a-fixes.spec.ts:649:3 › forecast validation clears protected draft on case and ignores obsolete responses (4.8s)
+  ok  53 [desktop] › tests\stage4a.spec.ts:368:1 › exact saved numeric risk and forecast keep historical evidence, input and case versions after revisions (6.4s)
+  ok  52 [desktop] › tests\stage4a.spec.ts:235:1 › Standard rounds, corrected routing, explicit contrary choice and not-estimable commitment through the browser (9.1s)
+  ok  54 [desktop] › tests\stage4a.spec.ts:554:1 › history recovery and native 200% keyboard inspection do not retain denied content (6.2s)
+  ok  55 [desktop] › tests\stage4b-fixes.spec.ts:17:1 › 4B corrections preserve chronology, paused choice and original approval history (6.2s)
+  ok  57 [desktop] › tests\stage4b.spec.ts:216:1 › frozen binary forecasts resolve through explicit corrections and Viewer history (6.5s)
+  ok  56 [desktop] › tests\stage4b.spec.ts:21:1 › selection to honest draft, retained422, confirmed SMART approval, milestone and not-due outcome (8.5s)
+  ok  58 [desktop] › tests\stage4b.spec.ts:325:1 › reconsideration pauses planning and a new browser choice clears old current approval (3.6s)
+  ok  59 [desktop] › tests\stage4b.spec.ts:397:1 › ordinary validation drafts clear on denial and obsolete allowed responses cannot restore them (3.6s)
+  ok  60 [desktop] › tests\stage4b.spec.ts:477:1 › forecast wording revision preserves exact historical calculation after newer input exists (2.8s)
+  ok  62 [desktop] › tests\stage4c.spec.ts:11:1 › 4C withheld release cursor recovers without disclosing its content (2.1s)
+  ok  61 [desktop] › tests\stage4b.spec.ts:574:1 › SMART history supports keyboard,320px,axe and native200% without claiming human acceptance (8.1s)
+  ok  63 [desktop] › tests\stage4c.spec.ts:210:1 › 4C setup through report preserves422 draft, exact histories and fixture blockers (5.8s)
+  ok  65 [desktop] › tests\stage4c.spec.ts:444:1 › 4C delayed history cannot restore content after a newer access denial (2.6s)
+  ok  64 [desktop] › tests\stage4c.spec.ts:313:1 › 4C blind assessment, separate adjudication and approved demo promotion/rollback (7.4s)
+  ok  67 [desktop] › tests\stage4c.spec.ts:629:1 › 4C Deep default refuses implicit budget growth and retains explicit-limit correction (2.3s)
+(node:21252) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  66 [desktop] › tests\stage4c.spec.ts:501:1 › 4C keyboard inspection,320px and actual native200% retain usable scoped reports (6.8s)
+(node:19984) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  68 [mobile] › tests\acceptance-fixes.spec.ts:39:1 › clears obsolete beta validation when changing engines and validates Monte Carlo (3.7s)
+  ok  69 [mobile] › tests\acceptance-fixes.spec.ts:124:3 › ignores a late 201 response after an engine switch without clearing a newer submission (2.9s)
+  ok  70 [mobile] › tests\acceptance-fixes.spec.ts:124:3 › ignores a late 422 response after an engine switch without clearing a newer submission (2.7s)
+  ok  71 [mobile] › tests\acceptance-fixes.spec.ts:251:1 › shows corrected attainable support and preserves an earlier result after an input revision (4.3s)
+  ok  73 [mobile] › tests\branding.spec.ts:94:3 › vector assets retain the D counter at small sizes on light surfaces (979ms)
+  ok  72 [mobile] › tests\branding.spec.ts:9:3 › approved branding stays compact, accessible and linked Home in light (4.0s)
+  ok  75 [mobile] › tests\branding.spec.ts:94:3 › vector assets retain the D counter at small sizes on dark surfaces (955ms)
+  ok  74 [mobile] › tests\branding.spec.ts:9:3 › approved branding stays compact, accessible and linked Home in dark (4.2s)
+  ok  76 [mobile] › tests\calculations.spec.ts:31:3 › creates, runs and revisits weighted with explicit assumptions (4.5s)
+  ok  77 [mobile] › tests\calculations.spec.ts:31:3 › creates, runs and revisits decision_tree with explicit assumptions (4.4s)
+  ok  78 [mobile] › tests\calculations.spec.ts:31:3 › creates, runs and revisits monte_carlo with explicit assumptions (4.5s)
+  ok  79 [mobile] › tests\calculations.spec.ts:31:3 › creates, runs and revisits bayesian with explicit assumptions (4.1s)
+  ok  80 [mobile] › tests\calculations.spec.ts:152:1 › retains a prior calculation while revising inputs and inspecting exact evidence (2.9s)
+  ok  82 [mobile] › tests\cases.spec.ts:18:1 › switching cases cancels pending audit so old events cannot appear under the new case (2.4s)
+  ok  81 [mobile] › tests\calculations.spec.ts:302:1 › runs exact quantitative inputs using keyboard at native 200% zoom (4.9s)
+  ok  84 [mobile] › tests\cases.spec.ts:270:1 › case controls support keyboard access and API failure retry (4.7s)
+  ok  85 [mobile] › tests\cases.spec.ts:315:1 › unknown or inaccessible case shows a denied state without revealing content (669ms)
+  ok  83 [mobile] › tests\cases.spec.ts:70:1 › creates and revisits a case, links an assumption, reviews evidence and inspects scoped audit (10.5s)
+  ok  86 [mobile] › tests\council-acceptance-fixes.spec.ts:118:1 › selected quotations and Advisor reconcile on refresh/reopen and disappear on denial (6.2s)
+  ok  87 [mobile] › tests\council-acceptance-fixes.spec.ts:203:1 › successful retry clears a history outage and an old failed response cannot restore it (3.7s)
+  ok  88 [mobile] › tests\council-acceptance-fixes.spec.ts:263:1 › late allowed read cannot restore quotations or clear a newer denied session (3.7s)
+  ok  89 [mobile] › tests\council-acceptance-fixes.spec.ts:340:1 › timeout is not a verification pass; partial completion has an accurate execution pass (6.7s)
+  ok  90 [mobile] › tests\council.spec.ts:91:1 › team edits, verified completion, historical inspection, Viewer and accessible layouts (13.7s)
+  ok  91 [mobile] › tests\council.spec.ts:213:1 › verifier blocks injection; cancellation and explicit amended rerun (13.9s)
+  ok  92 [mobile] › tests\council.spec.ts:332:1 › selected evidence and calculation versions survive newer case and evidence revisions (8.0s)
+  ok  93 [mobile] › tests\evidence-history.spec.ts:192:1 › inspects exact history and preserves links with keyboard operation at native 200% zoom (14.6s)
+  ok  94 [mobile] › tests\evidence-history.spec.ts:271:1 › preserves historical links on wording edits and audits an explicit current-version selection (15.1s)
+  ok  95 [mobile] › tests\prototype.spec.ts:27:1 › connected exact evidence, retained drafts, divergent choice, risk review and Viewer preview make no API requests (4.7s)
+  ok  97 [mobile] › tests\prototype.spec.ts:236:1 › System default listens to OS changes; only appearance persists, explicit themes override OS (1.4s)
+  ok  96 [mobile] › tests\prototype.spec.ts:185:1 › deep links, refresh, Back Forward, case isolation, filters and unknown routes (1.5s)
+  ok  99 [mobile] › tests\prototype.spec.ts:292:5 › light: activity and settings have landmarks, contrast, 320px layout and screenshots (5.2s)
+  ok  98 [mobile] › tests\prototype.spec.ts:292:5 › light: global orientation have landmarks, contrast, 320px layout and screenshots (7.8s)
+  ok 100 [mobile] › tests\prototype.spec.ts:292:5 › light: case context and analysis have landmarks, contrast, 320px layout and screenshots (9.4s)
+  ok 101 [mobile] › tests\prototype.spec.ts:292:5 › light: case comparison and roadmap have landmarks, contrast, 320px layout and screenshots (9.2s)
+  ok 103 [mobile] › tests\prototype.spec.ts:292:5 › dark: activity and settings have landmarks, contrast, 320px layout and screenshots (5.2s)
+  ok 102 [mobile] › tests\prototype.spec.ts:292:5 › dark: global orientation have landmarks, contrast, 320px layout and screenshots (7.7s)
+  ok 104 [mobile] › tests\prototype.spec.ts:292:5 › dark: case context and analysis have landmarks, contrast, 320px layout and screenshots (8.8s)
+  ok 105 [mobile] › tests\prototype.spec.ts:292:5 › dark: case comparison and roadmap have landmarks, contrast, 320px layout and screenshots (8.8s)
+  ok 107 [mobile] › tests\smoke.spec.ts:4:1 › opens the seeded workspace and source details (1.3s)
+  ok 108 [mobile] › tests\smoke.spec.ts:29:1 › passes automated accessibility and keyboard navigation smoke (2.7s)
+  ok 109 [mobile] › tests\smoke.spec.ts:76:1 › API failure is visible and retry restores the workspace (857ms)
+  ok 110 [mobile] › tests\smoke.spec.ts:89:1 › HTTP boundary rejects cross-tenant IDs and audit access (58ms)
+  ok 106 [mobile] › tests\prototype.spec.ts:343:1 › keyboard navigation, context collapse, mobile drawers, focus return, reduced motion and native 200 percent (7.7s)
+  ok 111 [mobile] › tests\stage4a-fixes.spec.ts:86:3 › all 20 options complete browser comparison and explicit selection with immutable editing (5.9s)
+  ok 112 [mobile] › tests\stage4a-fixes.spec.ts:86:3 › all 21 options complete browser comparison and explicit selection with immutable editing (5.9s)
+  ok 114 [mobile] › tests\stage4a-fixes.spec.ts:276:1 › intake and editing reject over-limit and normalized duplicates with usable correction (1.8s)
+  ok 113 [mobile] › tests\stage4a-fixes.spec.ts:86:3 › all 30 options complete browser comparison and explicit selection with immutable editing (6.9s)
+  ok 116 [mobile] › tests\stage4a-fixes.spec.ts:649:3 › forecast validation clears protected draft on denial and ignores obsolete responses (5.6s)
+  ok 115 [mobile] › tests\stage4a-fixes.spec.ts:513:1 › future baseline422 retains the entire mounted draft and exact metric; corrected submission succeeds (8.1s)
+  ok 117 [mobile] › tests\stage4a-fixes.spec.ts:649:3 › forecast validation clears protected draft on role and ignores obsolete responses (5.2s)
+  ok 118 [mobile] › tests\stage4a-fixes.spec.ts:649:3 › forecast validation clears protected draft on case and ignores obsolete responses (5.2s)
+  ok 120 [mobile] › tests\stage4a.spec.ts:368:1 › exact saved numeric risk and forecast keep historical evidence, input and case versions after revisions (7.6s)
+  ok 119 [mobile] › tests\stage4a.spec.ts:235:1 › Standard rounds, corrected routing, explicit contrary choice and not-estimable commitment through the browser (10.2s)
+  ok 121 [mobile] › tests\stage4a.spec.ts:554:1 › history recovery and native 200% keyboard inspection do not retain denied content (6.4s)
+  ok 122 [mobile] › tests\stage4b-fixes.spec.ts:17:1 › 4B corrections preserve chronology, paused choice and original approval history (6.6s)
+  ok 123 [mobile] › tests\stage4b.spec.ts:21:1 › selection to honest draft, retained422, confirmed SMART approval, milestone and not-due outcome (8.9s)
+  ok 124 [mobile] › tests\stage4b.spec.ts:216:1 › frozen binary forecasts resolve through explicit corrections and Viewer history (6.7s)
+  ok 125 [mobile] › tests\stage4b.spec.ts:325:1 › reconsideration pauses planning and a new browser choice clears old current approval (3.5s)
+  ok 126 [mobile] › tests\stage4b.spec.ts:397:1 › ordinary validation drafts clear on denial and obsolete allowed responses cannot restore them (3.6s)
+  ok 127 [mobile] › tests\stage4b.spec.ts:477:1 › forecast wording revision preserves exact historical calculation after newer input exists (3.0s)
+  ok 129 [mobile] › tests\stage4c.spec.ts:11:1 › 4C withheld release cursor recovers without disclosing its content (2.5s)
+  ok 128 [mobile] › tests\stage4b.spec.ts:574:1 › SMART history supports keyboard,320px,axe and native200% without claiming human acceptance (7.6s)
+  ok 130 [mobile] › tests\stage4c.spec.ts:210:1 › 4C setup through report preserves422 draft, exact histories and fixture blockers (5.6s)
+  ok 132 [mobile] › tests\stage4c.spec.ts:444:1 › 4C delayed history cannot restore content after a newer access denial (2.4s)
+  ok 131 [mobile] › tests\stage4c.spec.ts:313:1 › 4C blind assessment, separate adjudication and approved demo promotion/rollback (8.4s)
+  ok 134 [mobile] › tests\stage4c.spec.ts:629:1 › 4C Deep default refuses implicit budget growth and retains explicit-limit correction (3.1s)
+  ok 133 [mobile] › tests\stage4c.spec.ts:501:1 › 4C keyboard inspection,320px and actual native200% retain usable scoped reports (7.9s)
+
+  134 passed (6.0m)
+PASS: all required DIS-OS gates completed.

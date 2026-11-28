@@ -185,14 +185,6 @@ body {
   text-decoration: none;
   min-height: 44px;
 }
-.journey-brand > span {
-  font:
-    2rem Georgia,
-    serif;
-}
-.brand-dot {
-  color: var(--muted);
-}
 .desktop-global {
   flex: 1;
 }
@@ -630,5 +622,60 @@ body {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Connected Perspectives: approved symbol; wordmark stays live system text. */
+.journey-brand .brand-symbol {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+.journey .brand-wordmark {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.home-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.home-identity .brand-symbol {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+.home-identity .brand-wordmark {
+  font-size: 1.75rem;
+}
+.multiscreen:has(.home-identity) .screen-intro {
+  font-size: 1rem;
+}
+@media (max-width: 800px) {
+  .journey-brand {
+    gap: 8px;
+  }
+  .journey-brand .brand-symbol {
+    width: 32px;
+    height: 32px;
+  }
+  .journey-brand .brand-wordmark {
+    font-size: 1.25rem;
+  }
+  .journey-topbar .mobile-menu {
+    padding-inline: 12px;
+  }
+  .home-identity .brand-symbol {
+    width: 36px;
+    height: 36px;
+  }
+  .home-identity .brand-wordmark {
+    font-size: 1.4rem;
   }
 }

@@ -1,0 +1,42 @@
+
+[WebServer] INFO:     Started server process [33652]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+
+
+[WebServer] (node:22780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 16 tests using 2 workers
+
+
+(node:30968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/16] [desktop] › tests\prototype.spec.ts:292:5 › light: global orientation have landmarks, contrast, 320px layout and screenshots
+[2/16] [desktop] › tests\prototype.spec.ts:292:5 › light: activity and settings have landmarks, contrast, 320px layout and screenshots
+[3/16] [desktop] › tests\prototype.spec.ts:292:5 › light: case context and analysis have landmarks, contrast, 320px layout and screenshots
+[4/16] [desktop] › tests\prototype.spec.ts:292:5 › light: case comparison and roadmap have landmarks, contrast, 320px layout and screenshots
+[5/16] [desktop] › tests\prototype.spec.ts:292:5 › dark: global orientation have landmarks, contrast, 320px layout and screenshots
+[6/16] [desktop] › tests\prototype.spec.ts:292:5 › dark: activity and settings have landmarks, contrast, 320px layout and screenshots
+[7/16] [desktop] › tests\prototype.spec.ts:292:5 › dark: case context and analysis have landmarks, contrast, 320px layout and screenshots
+[8/16] [desktop] › tests\prototype.spec.ts:292:5 › dark: case comparison and roadmap have landmarks, contrast, 320px layout and screenshots
+
+(node:27164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+[9/16] [mobile] › tests\prototype.spec.ts:292:5 › light: global orientation have landmarks, contrast, 320px layout and screenshots
+[10/16] [mobile] › tests\prototype.spec.ts:292:5 › light: activity and settings have landmarks, contrast, 320px layout and screenshots
+[11/16] [mobile] › tests\prototype.spec.ts:292:5 › light: case context and analysis have landmarks, contrast, 320px layout and screenshots
+[12/16] [mobile] › tests\prototype.spec.ts:292:5 › light: case comparison and roadmap have landmarks, contrast, 320px layout and screenshots
+[13/16] [mobile] › tests\prototype.spec.ts:292:5 › dark: global orientation have landmarks, contrast, 320px layout and screenshots
+[14/16] [mobile] › tests\prototype.spec.ts:292:5 › dark: activity and settings have landmarks, contrast, 320px layout and screenshots
+[15/16] [mobile] › tests\prototype.spec.ts:292:5 › dark: case context and analysis have landmarks, contrast, 320px layout and screenshots
+[16/16] [mobile] › tests\prototype.spec.ts:292:5 › dark: case comparison and roadmap have landmarks, contrast, 320px layout and screenshots
+  16 passed (1.0m)

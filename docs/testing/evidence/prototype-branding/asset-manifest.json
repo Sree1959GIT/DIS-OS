@@ -1,0 +1,22 @@
+[
+  {
+    "asset": "frontend/src/prototype/brand/favicon.svg",
+    "bytes": 813,
+    "sha256": "1fac995d36339bf45e219f6df23ea6568d9efd62f9a446fe0643ed1d3e870bb0"
+  },
+  {
+    "asset": "frontend/src/prototype/brand/symbol-colour.svg",
+    "bytes": 591,
+    "sha256": "6e0455dd3b1a958c20de5ba5e738728d8069103cda7fe9cd98b0285c9df90b5b"
+  },
+  {
+    "asset": "frontend/src/prototype/brand/symbol-monochrome.svg",
+    "bytes": 591,
+    "sha256": "ecae822183fdbdd77be7d2e05da29ae5a9b9ba416c8da708d76da9aec39e5589"
+  },
+  {
+    "asset": "frontend/src/prototype/brand/symbol-reversed.svg",
+    "bytes": 591,
+    "sha256": "86bf7a63b50923e77cb5d6520f9b8da251826c069df294f2d20975560133591e"
+  }
+]

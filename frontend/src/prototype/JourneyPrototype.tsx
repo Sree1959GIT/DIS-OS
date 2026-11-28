@@ -1,3 +1,4 @@
+import { BrandSymbol } from './BrandSymbol';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   appearanceKey,
@@ -339,7 +340,8 @@ export function JourneyPrototype() {
       </div>
       <header className="journey-topbar">
         <a className="journey-brand" href="#/home" aria-label="DIS-OS Home">
-          DIS-OS <small>Home</small>
+          <BrandSymbol theme={theme} />
+          <span className="brand-wordmark">DIS-OS</span>
         </a>
         <div className="desktop-global">{navigation()}</div>
         <button
@@ -419,7 +421,13 @@ export function JourneyPrototype() {
         >
           <div className="task-heading">
             <div>
-              <p className="eyebrow">
+              {screen === 'home' && (
+                <div className="home-identity">
+                  <BrandSymbol theme={theme} />
+                  <span className="brand-wordmark">DIS-OS</span>
+                </div>
+              )}
+              <p className="eyebrow" hidden={screen === 'home'}>
                 {current && stage
                   ? `${current.name} / ${stages.find((s) => s[0] === stage)?.[1]}`
                   : 'Fictional business workspace'}
@@ -429,8 +437,16 @@ export function JourneyPrototype() {
                   ? current.question
                   : !route
                     ? 'Page not found'
-                    : screens.find((name) => name.toLowerCase() === screen)}
+                    : screen === 'home'
+                      ? 'See the options. Choose with clarity.'
+                      : screens.find((name) => name.toLowerCase() === screen)}
               </h1>
+              {screen === 'home' && (
+                <p className="screen-intro">
+                  Bring evidence, risks and next steps into one clear decision
+                  workspace.
+                </p>
+              )}
             </div>
             {current && stage && (
               <button
@@ -470,9 +486,6 @@ export function JourneyPrototype() {
           )}
           {screen === 'home' && (
             <>
-              <p className="screen-intro">
-                Pick up where the decision needs you.
-              </p>
               <section className="next-action">
                 <p className="eyebrow">Next action · Meridian</p>
                 <h2>Review the capacity evidence</h2>

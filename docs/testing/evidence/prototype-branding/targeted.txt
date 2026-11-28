@@ -1,0 +1,197 @@
+[WebServer] INFO:     Started server process [15864]
+
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+
+
+[WebServer] (node:33476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 2 workers
+
+(node:26408) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:18944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/10] [desktop] › tests\branding.spec.ts:9:3 › approved branding stays compact, accessible and linked Home in light
+[2/10] [desktop] › tests\branding.spec.ts:76:3 › vector assets retain the D counter at small sizes on light surfaces
+[3/10] [desktop] › tests\branding.spec.ts:9:3 › approved branding stays compact, accessible and linked Home in dark
+  1) [desktop] › tests\branding.spec.ts:9:3 › approved branding stays compact, accessible and linked Home in light 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('link', { name: 'DIS-OS Home', exact: true }).locator('img')
+    Expected pattern: /symbol-colour/
+    Received string:  "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20352%20352'%20width='352'%20height='352'%3e%3ctitle%3eDIS-OS%20Connected%20Perspectives%20symbol%3c/title%3e%3cpath%20fill='%239b762b'%20d='M46%2020C23%2028%208%2050%208%2077V267C8%20284%2010%20296%2017%20308C26%20277%2055%20252%2096%20242L105%20135C108%20110%20126%2096%20159%2085C118%2053%2075%2020%2046%2020Z'%20/%3e%3cpath%20fill='%23194f40'%20d='M56%2014C69%208%2083%208%20100%208H166C268%208%20334%2059%20334%20153C326%20179%20299%20190%20255%20200C258%20170%20239%20151%20222%20135C166%2083%20106%2037%2056%2014Z'%20/%3e%3cpath%20fill='%232b6651'%20d='M24%20309C27%20278%2058%20255%20100%20244L249%20210C302%20199%20329%20182%20335%20157C336%20273%20276%20329%20178%20329H65C42%20329%2029%20322%2024%20309Z'%20/%3e%3c/svg%3e"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('link', { name: 'DIS-OS Home', exact: true }).locator('img') with timeout 5000ms
+      - waiting for getByRole('link', { name: 'DIS-OS Home', exact: true }).locator('img')
+        14 × locator resolved to <img alt="" width="36" height="36" aria-hidden="true" class="brand-symbol" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20352%20352'%20width='352'%20height='352'%3e%3ctitle%3eDIS-OS%20Connected%20Perspectives%20symbol%3c/title%3e%3cpath%20fill='%239b762b'%20d='M46%2020C23%2028%208%2050%208%2077V267C8%20284%2010%20296%2017%20308C26%20277%2055%20252%2096%20242L105%20135C108%20110%20126%2096%20159%2085C118%2053%2075%2020%2046%2020Z'%20/%3e%3cpath%20fill='%23194f…/>
+           - unexpected value "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20352%20352'%20width='352'%20height='352'%3e%3ctitle%3eDIS-OS%20Connected%20Perspectives%20symbol%3c/title%3e%3cpath%20fill='%239b762b'%20d='M46%2020C23%2028%208%2050%208%2077V267C8%20284%2010%20296%2017%20308C26%20277%2055%20252%2096%20242L105%20135C108%20110%20126%2096%20159%2085C118%2053%2075%2020%2046%2020Z'%20/%3e%3cpath%20fill='%23194f40'%20d='M56%2014C69%208%2083%208%20100%208H166C268%208%20334%2059%20334%20153C326%20179%20299%20190%20255%20200C258%20170%20239%20151%20222%20135C166%2083%20106%2037%2056%2014Z'%20/%3e%3cpath%20fill='%232b6651'%20d='M24%20309C27%20278%2058%20255%20100%20244L249%20210C302%20199%20329%20182%20335%20157C336%20273%20276%20329%20178%20329H65C42%20329%2029%20322%2024%20309Z'%20/%3e%3c/svg%3e"
+
+
+      24 |       'true',
+      25 |     );
+    > 26 |     await expect(homeLink.locator('img')).toHaveAttribute(
+         |                                           ^
+      27 |       'src',
+      28 |       new RegExp(theme === 'dark' ? 'symbol-reversed' : 'symbol-colour'),
+      29 |     );
+        at C:\DIS-OS\frontend\tests\branding.spec.ts:26:43
+
+    Error Context: ..\.cache\branding-20261128\targeted\branding-approved-branding-52f5f-le-and-linked-Home-in-light-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\.cache\branding-20261128\targeted\branding-approved-branding-52f5f-le-and-linked-Home-in-light-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\.cache\branding-20261128\targeted\branding-approved-branding-52f5f-le-and-linked-Home-in-light-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:29872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[4/10] [desktop] › tests\branding.spec.ts:76:3 › vector assets retain the D counter at small sizes on dark surfaces
+  2) [desktop] › tests\branding.spec.ts:9:3 › approved branding stays compact, accessible and linked Home in dark 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('link', { name: 'DIS-OS Home', exact: true }).locator('img')
+    Expected pattern: /symbol-reversed/
+    Received string:  "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20352%20352'%20width='352'%20height='352'%3e%3ctitle%3eDIS-OS%20Connected%20Perspectives%20symbol%3c/title%3e%3cpath%20fill='%23f4f0e6'%20d='M46%2020C23%2028%208%2050%208%2077V267C8%20284%2010%20296%2017%20308C26%20277%2055%20252%2096%20242L105%20135C108%20110%20126%2096%20159%2085C118%2053%2075%2020%2046%2020Z'%20/%3e%3cpath%20fill='%23f4f0e6'%20d='M56%2014C69%208%2083%208%20100%208H166C268%208%20334%2059%20334%20153C326%20179%20299%20190%20255%20200C258%20170%20239%20151%20222%20135C166%2083%20106%2037%2056%2014Z'%20/%3e%3cpath%20fill='%23f4f0e6'%20d='M24%20309C27%20278%2058%20255%20100%20244L249%20210C302%20199%20329%20182%20335%20157C336%20273%20276%20329%20178%20329H65C42%20329%2029%20322%2024%20309Z'%20/%3e%3c/svg%3e"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('link', { name: 'DIS-OS Home', exact: true }).locator('img') with timeout 5000ms
+      - waiting for getByRole('link', { name: 'DIS-OS Home', exact: true }).locator('img')
+        14 × locator resolved to <img alt="" width="36" height="36" aria-hidden="true" class="brand-symbol" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20352%20352'%20width='352'%20height='352'%3e%3ctitle%3eDIS-OS%20Connected%20Perspectives%20symbol%3c/title%3e%3cpath%20fill='%23f4f0e6'%20d='M46%2020C23%2028%208%2050%208%2077V267C8%20284%2010%20296%2017%20308C26%20277%2055%20252%2096%20242L105%20135C108%20110%20126%2096%20159%2085C118%2053%2075%2020%2046%2020Z'%20/%3e%3cpath%20fill='%23f4f0…/>
+           - unexpected value "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20352%20352'%20width='352'%20height='352'%3e%3ctitle%3eDIS-OS%20Connected%20Perspectives%20symbol%3c/title%3e%3cpath%20fill='%23f4f0e6'%20d='M46%2020C23%2028%208%2050%208%2077V267C8%20284%2010%20296%2017%20308C26%20277%2055%20252%2096%20242L105%20135C108%20110%20126%2096%20159%2085C118%2053%2075%2020%2046%2020Z'%20/%3e%3cpath%20fill='%23f4f0e6'%20d='M56%2014C69%208%2083%208%20100%208H166C268%208%20334%2059%20334%20153C326%20179%20299%20190%20255%20200C258%20170%20239%20151%20222%20135C166%2083%20106%2037%2056%2014Z'%20/%3e%3cpath%20fill='%23f4f0e6'%20d='M24%20309C27%20278%2058%20255%20100%20244L249%20210C302%20199%20329%20182%20335%20157C336%20273%20276%20329%20178%20329H65C42%20329%2029%20322%2024%20309Z'%20/%3e%3c/svg%3e"
+
+
+      24 |       'true',
+      25 |     );
+    > 26 |     await expect(homeLink.locator('img')).toHaveAttribute(
+         |                                           ^
+      27 |       'src',
+      28 |       new RegExp(theme === 'dark' ? 'symbol-reversed' : 'symbol-colour'),
+      29 |     );
+        at C:\DIS-OS\frontend\tests\branding.spec.ts:26:43
+
+    Error Context: ..\.cache\branding-20261128\targeted\branding-approved-branding-91ab2-ble-and-linked-Home-in-dark-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\.cache\branding-20261128\targeted\branding-approved-branding-91ab2-ble-and-linked-Home-in-dark-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\.cache\branding-20261128\targeted\branding-approved-branding-91ab2-ble-and-linked-Home-in-dark-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:14880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[5/10] [desktop] › tests\prototype.spec.ts:340:1 › keyboard navigation, context collapse, mobile drawers, focus return, reduced motion and native 200 percent
+
+(node:19184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[6/10] [mobile] › tests\branding.spec.ts:9:3 › approved branding stays compact, accessible and linked Home in light
+  3) [mobile] › tests\branding.spec.ts:9:3 › approved branding stays compact, accessible and linked Home in light 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('link', { name: 'DIS-OS Home', exact: true }).locator('img')
+    Expected pattern: /symbol-colour/
+    Received string:  "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20352%20352'%20width='352'%20height='352'%3e%3ctitle%3eDIS-OS%20Connected%20Perspectives%20symbol%3c/title%3e%3cpath%20fill='%239b762b'%20d='M46%2020C23%2028%208%2050%208%2077V267C8%20284%2010%20296%2017%20308C26%20277%2055%20252%2096%20242L105%20135C108%20110%20126%2096%20159%2085C118%2053%2075%2020%2046%2020Z'%20/%3e%3cpath%20fill='%23194f40'%20d='M56%2014C69%208%2083%208%20100%208H166C268%208%20334%2059%20334%20153C326%20179%20299%20190%20255%20200C258%20170%20239%20151%20222%20135C166%2083%20106%2037%2056%2014Z'%20/%3e%3cpath%20fill='%232b6651'%20d='M24%20309C27%20278%2058%20255%20100%20244L249%20210C302%20199%20329%20182%20335%20157C336%20273%20276%20329%20178%20329H65C42%20329%2029%20322%2024%20309Z'%20/%3e%3c/svg%3e"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('link', { name: 'DIS-OS Home', exact: true }).locator('img') with timeout 5000ms
+      - waiting for getByRole('link', { name: 'DIS-OS Home', exact: true }).locator('img')
+        13 × locator resolved to <img alt="" width="36" height="36" aria-hidden="true" class="brand-symbol" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20352%20352'%20width='352'%20height='352'%3e%3ctitle%3eDIS-OS%20Connected%20Perspectives%20symbol%3c/title%3e%3cpath%20fill='%239b762b'%20d='M46%2020C23%2028%208%2050%208%2077V267C8%20284%2010%20296%2017%20308C26%20277%2055%20252%2096%20242L105%20135C108%20110%20126%2096%20159%2085C118%2053%2075%2020%2046%2020Z'%20/%3e%3cpath%20fill='%23194f…/>
+           - unexpected value "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20352%20352'%20width='352'%20height='352'%3e%3ctitle%3eDIS-OS%20Connected%20Perspectives%20symbol%3c/title%3e%3cpath%20fill='%239b762b'%20d='M46%2020C23%2028%208%2050%208%2077V267C8%20284%2010%20296%2017%20308C26%20277%2055%20252%2096%20242L105%20135C108%20110%20126%2096%20159%2085C118%2053%2075%2020%2046%2020Z'%20/%3e%3cpath%20fill='%23194f40'%20d='M56%2014C69%208%2083%208%20100%208H166C268%208%20334%2059%20334%20153C326%20179%20299%20190%20255%20200C258%20170%20239%20151%20222%20135C166%2083%20106%2037%2056%2014Z'%20/%3e%3cpath%20fill='%232b6651'%20d='M24%20309C27%20278%2058%20255%20100%20244L249%20210C302%20199%20329%20182%20335%20157C336%20273%20276%20329%20178%20329H65C42%20329%2029%20322%2024%20309Z'%20/%3e%3c/svg%3e"
+
+
+      24 |       'true',
+      25 |     );
+    > 26 |     await expect(homeLink.locator('img')).toHaveAttribute(
+         |                                           ^
+      27 |       'src',
+      28 |       new RegExp(theme === 'dark' ? 'symbol-reversed' : 'symbol-colour'),
+      29 |     );
+        at C:\DIS-OS\frontend\tests\branding.spec.ts:26:43
+
+    Error Context: ..\.cache\branding-20261128\targeted\branding-approved-branding-52f5f-le-and-linked-Home-in-light-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\.cache\branding-20261128\targeted\branding-approved-branding-52f5f-le-and-linked-Home-in-light-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\.cache\branding-20261128\targeted\branding-approved-branding-52f5f-le-and-linked-Home-in-light-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:18344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[7/10] [mobile] › tests\branding.spec.ts:76:3 › vector assets retain the D counter at small sizes on light surfaces
+[8/10] [mobile] › tests\branding.spec.ts:9:3 › approved branding stays compact, accessible and linked Home in dark
+
+(node:26052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[9/10] [mobile] › tests\branding.spec.ts:76:3 › vector assets retain the D counter at small sizes on dark surfaces
+  4) [mobile] › tests\branding.spec.ts:9:3 › approved branding stays compact, accessible and linked Home in dark 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('link', { name: 'DIS-OS Home', exact: true }).locator('img')
+    Expected pattern: /symbol-reversed/
+    Received string:  "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20352%20352'%20width='352'%20height='352'%3e%3ctitle%3eDIS-OS%20Connected%20Perspectives%20symbol%3c/title%3e%3cpath%20fill='%23f4f0e6'%20d='M46%2020C23%2028%208%2050%208%2077V267C8%20284%2010%20296%2017%20308C26%20277%2055%20252%2096%20242L105%20135C108%20110%20126%2096%20159%2085C118%2053%2075%2020%2046%2020Z'%20/%3e%3cpath%20fill='%23f4f0e6'%20d='M56%2014C69%208%2083%208%20100%208H166C268%208%20334%2059%20334%20153C326%20179%20299%20190%20255%20200C258%20170%20239%20151%20222%20135C166%2083%20106%2037%2056%2014Z'%20/%3e%3cpath%20fill='%23f4f0e6'%20d='M24%20309C27%20278%2058%20255%20100%20244L249%20210C302%20199%20329%20182%20335%20157C336%20273%20276%20329%20178%20329H65C42%20329%2029%20322%2024%20309Z'%20/%3e%3c/svg%3e"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('link', { name: 'DIS-OS Home', exact: true }).locator('img') with timeout 5000ms
+      - waiting for getByRole('link', { name: 'DIS-OS Home', exact: true }).locator('img')
+        13 × locator resolved to <img alt="" width="36" height="36" aria-hidden="true" class="brand-symbol" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20352%20352'%20width='352'%20height='352'%3e%3ctitle%3eDIS-OS%20Connected%20Perspectives%20symbol%3c/title%3e%3cpath%20fill='%23f4f0e6'%20d='M46%2020C23%2028%208%2050%208%2077V267C8%20284%2010%20296%2017%20308C26%20277%2055%20252%2096%20242L105%20135C108%20110%20126%2096%20159%2085C118%2053%2075%2020%2046%2020Z'%20/%3e%3cpath%20fill='%23f4f0…/>
+           - unexpected value "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20352%20352'%20width='352'%20height='352'%3e%3ctitle%3eDIS-OS%20Connected%20Perspectives%20symbol%3c/title%3e%3cpath%20fill='%23f4f0e6'%20d='M46%2020C23%2028%208%2050%208%2077V267C8%20284%2010%20296%2017%20308C26%20277%2055%20252%2096%20242L105%20135C108%20110%20126%2096%20159%2085C118%2053%2075%2020%2046%2020Z'%20/%3e%3cpath%20fill='%23f4f0e6'%20d='M56%2014C69%208%2083%208%20100%208H166C268%208%20334%2059%20334%20153C326%20179%20299%20190%20255%20200C258%20170%20239%20151%20222%20135C166%2083%20106%2037%2056%2014Z'%20/%3e%3cpath%20fill='%23f4f0e6'%20d='M24%20309C27%20278%2058%20255%20100%20244L249%20210C302%20199%20329%20182%20335%20157C336%20273%20276%20329%20178%20329H65C42%20329%2029%20322%2024%20309Z'%20/%3e%3c/svg%3e"
+
+
+      24 |       'true',
+      25 |     );
+    > 26 |     await expect(homeLink.locator('img')).toHaveAttribute(
+         |                                           ^
+      27 |       'src',
+      28 |       new RegExp(theme === 'dark' ? 'symbol-reversed' : 'symbol-colour'),
+      29 |     );
+        at C:\DIS-OS\frontend\tests\branding.spec.ts:26:43
+
+    Error Context: ..\.cache\branding-20261128\targeted\branding-approved-branding-91ab2-ble-and-linked-Home-in-dark-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\.cache\branding-20261128\targeted\branding-approved-branding-91ab2-ble-and-linked-Home-in-dark-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\.cache\branding-20261128\targeted\branding-approved-branding-91ab2-ble-and-linked-Home-in-dark-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:16720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[10/10] [mobile] › tests\prototype.spec.ts:340:1 › keyboard navigation, context collapse, mobile drawers, focus return, reduced motion and native 200 percent
+  4 failed
+    [desktop] › tests\branding.spec.ts:9:3 › approved branding stays compact, accessible and linked Home in light 
+    [desktop] › tests\branding.spec.ts:9:3 › approved branding stays compact, accessible and linked Home in dark 
+    [mobile] › tests\branding.spec.ts:9:3 › approved branding stays compact, accessible and linked Home in light 
+    [mobile] › tests\branding.spec.ts:9:3 › approved branding stays compact, accessible and linked Home in dark 
+  6 passed (1.2m)

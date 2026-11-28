@@ -279,12 +279,15 @@ test('System default listens to OS changes; only appearance persists, explicit t
   ).toBeVisible();
 });
 
-// Hosted mobile scans exceeded one 30s deadline when all eleven screens were batched.
-// Keep every scan/screenshot, the same deadline, workers and zero retries; bound each group.
+// Six-case groups exceeded the retained 30s deadline during branding verification.
+// Bound independent groups to at most three screens; keep every assertion, scan and screenshot.
+// Default deadline, workers and zero retries remain unchanged.
 for (const theme of ['light', 'dark']) {
   for (const [group, screenPaths] of [
-    ['global screens', paths.slice(0, 5)],
-    ['case stages', paths.slice(5)],
+    ['global orientation', paths.slice(0, 3)],
+    ['activity and settings', paths.slice(3, 5)],
+    ['case context and analysis', paths.slice(5, 8)],
+    ['case comparison and roadmap', paths.slice(8)],
   ] as const) {
     test(`${theme}: ${group} have landmarks, contrast, 320px layout and screenshots`, async ({
       page,
@@ -438,6 +441,19 @@ test('keyboard navigation, context collapse, mobile drawers, focus return, reduc
           zoom.page.getByRole('heading', { level: 1 }),
         ).toBeVisible();
         await noOverflow(zoom.page);
+        if (path === 'home') {
+          await expect(zoom.page.getByRole('heading', { level: 1 })).toHaveText(
+            'See the options. Choose with clarity.',
+          );
+          await expect(
+            zoom.page.locator('.home-identity .brand-symbol'),
+          ).toBeVisible();
+          await zoom.page
+            .getByRole('link', { name: 'DIS-OS Home', exact: true })
+            .focus();
+          await zoom.page.keyboard.press('Enter');
+          await expect(zoom.page).toHaveURL(/#\/home$/);
+        }
         const view = await zoom.context.newCDPSession(zoom.page);
         const capture = await view.send('Page.captureScreenshot', {
           format: 'png',

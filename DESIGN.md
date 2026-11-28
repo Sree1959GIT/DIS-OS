@@ -59,6 +59,14 @@ This foundation applies only to the separate React/Vite `prototype.html` entry. 
 
 Format reference: [Google Labs DESIGN.md](https://github.com/google-labs-code/design.md/blob/main/README.md), reviewed in the prior authorized research on 28 November 2026. YAML is manually mapped to CSS; no CLI/exporter or claimed schema certification. See [reference evaluation](docs/design/REFERENCE_EVALUATION.md) for the original component trade-offs. Native/custom components remain selected for this task.
 
+## Approved identity — Connected Perspectives
+
+The founder approved logo **B — Connected Perspectives**: a brass upright and two interlocking green shapes forming a D. This is the logo concept label within the already selected Direction A, not a change to the analytical UI alternative. [Final asset specification](docs/design/brand/README.md) separates flat vector masters from the supplied concept board retained for provenance. The board's earlier sample wording is superseded.
+
+Prototype header uses a compact symbol plus separate live **DIS-OS** Georgia/system-serif wordmark, an accessible Home link named **DIS-OS Home**. Decorative symbol images have empty alt/aria-hidden, avoiding redundant announcements. Home uses **“See the options. Choose with clarity.”** with **“Bring evidence, risks and next steps into one clear decision workspace.”** The actual case question remains every decision page's h1. No oversized hero/splash screen or font download.
+
+Full-colour, single-ink and reversed masters share three closed flat paths with transparent seams/counter. Use forest/brass on light surfaces and ivory reversed on dark, retaining Direction A semantic status colours. Header symbols are36px/32px narrow; Home48px/36px narrow. The optically simplified16–32px favicon follows browser/OS tab appearance and is linked only from prototype.html. App appearance remains Light/Dark/System. Functional app routes/assets/backend/fixtures/algorithms are unchanged. No new runtime dependencies.
+
 ## Colors
 
 Semantic variables in [prototype.css](frontend/src/prototype/prototype.css) map colors one-to-one to `--surface`, `--panel`, `--navigation`, `--ink`, `--muted`, `--accent`, `--on-accent`, `--accent-soft`, `--border`, `--warning`, `--warning-soft`, `--focus`, `--error`. Light values are above. Dark overrides live on `.journey[data-theme='dark']`:

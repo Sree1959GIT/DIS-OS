@@ -1,0 +1,14 @@
+[
+  {
+    "file": "light-home-desktop.png",
+    "source": "docs/testing/evidence/ui-multiscreen/screens/light-home-desktop.png",
+    "sha256": "802dd5db8822e3c9562fb8b6eb6aa0707d69d8d76d363b2b136c8e2021a06fb2",
+    "provenance": "Historical pre-brand screenshot from the prior multi-screen implementation; same runtime UI as expected baseline a8b69f2 (that closing commit changed tests/docs only). Not a new browser run."
+  },
+  {
+    "file": "dark-home-desktop.png",
+    "source": "docs/testing/evidence/ui-multiscreen/screens/dark-home-desktop.png",
+    "sha256": "05abfc3e8692b53a23dcdbfef2c769b72328abd70899cb5db81c19f288fb2336",
+    "provenance": "Historical pre-brand screenshot from the prior multi-screen implementation; same runtime UI as expected baseline a8b69f2 (that closing commit changed tests/docs only). Not a new browser run."
+  }
+]
