@@ -1,0 +1,34 @@
+
+[WebServer] INFO:     Started server process [21912]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+
+[WebServer] (node:17656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 2 workers
+
+
+(node:17068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/8] [desktop] › tests\prototype.spec.ts:289:5 › light: global screens have landmarks, contrast, 320px layout and screenshots
+[2/8] [desktop] › tests\prototype.spec.ts:289:5 › light: case stages have landmarks, contrast, 320px layout and screenshots
+[3/8] [desktop] › tests\prototype.spec.ts:289:5 › dark: global screens have landmarks, contrast, 320px layout and screenshots
+[4/8] [desktop] › tests\prototype.spec.ts:289:5 › dark: case stages have landmarks, contrast, 320px layout and screenshots
+(node:25632) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[5/8] [mobile] › tests\prototype.spec.ts:289:5 › light: global screens have landmarks, contrast, 320px layout and screenshots
+(node:32992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[6/8] [mobile] › tests\prototype.spec.ts:289:5 › light: case stages have landmarks, contrast, 320px layout and screenshots
+[7/8] [mobile] › tests\prototype.spec.ts:289:5 › dark: global screens have landmarks, contrast, 320px layout and screenshots
+[8/8] [mobile] › tests\prototype.spec.ts:289:5 › dark: case stages have landmarks, contrast, 320px layout and screenshots
+  8 passed (1.3m)

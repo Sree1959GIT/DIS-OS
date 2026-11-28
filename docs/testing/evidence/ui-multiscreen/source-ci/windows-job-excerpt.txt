@@ -1,0 +1,84 @@
+2026-11-28T06:36:52.4488377Z PASS: PowerShell setup regression checks (five boundaries and native invocation).
+2026-11-28T06:36:52.6853203Z All checks passed!
+2026-11-28T06:39:11.6587358Z ======================= 363 passed in 128.35s (0:02:08) =======================
+2026-11-28T06:39:13.1440970Z PASS: live OpenAPI matches committed schema.
+2026-11-28T06:39:32.5592080Z PASS: generated API client matches OpenAPI.
+2026-11-28T06:39:56.4826471Z [2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+2026-11-28T06:39:56.4827547Z [2m      Tests [22m [1m[32m71 passed[39m[22m[90m (71)[39m
+2026-11-28T06:41:19.2288014Z   ok  24 [desktop] › tests\prototype.spec.ts:27:1 › connected exact evidence, retained drafts, divergent choice, risk review and Viewer preview make no API requests (5.0s)
+2026-11-28T06:41:20.6706229Z   ok  25 [desktop] › tests\prototype.spec.ts:185:1 › deep links, refresh, Back Forward, case isolation, filters and unknown routes (1.4s)
+2026-11-28T06:41:22.5598191Z   ok  26 [desktop] › tests\prototype.spec.ts:236:1 › System default listens to OS changes; only appearance persists, explicit themes override OS (1.9s)
+2026-11-28T06:41:46.0232119Z   ok  27 [desktop] › tests\prototype.spec.ts:283:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots (23.4s)
+2026-11-28T06:41:53.3958181Z   ok  28 [desktop] › tests\prototype.spec.ts:283:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots (25.6s)
+2026-11-28T06:41:55.0356733Z   ok  29 [desktop] › tests\prototype.spec.ts:329:1 › keyboard navigation, context collapse, mobile drawers, focus return, reduced motion and native 200 percent (9.0s)
+2026-11-28T06:45:07.7808911Z   ok  81 [mobile] › tests\prototype.spec.ts:27:1 › connected exact evidence, retained drafts, divergent choice, risk review and Viewer preview make no API requests (6.5s)
+2026-11-28T06:45:10.5581446Z   ok  82 [mobile] › tests\prototype.spec.ts:185:1 › deep links, refresh, Back Forward, case isolation, filters and unknown routes (2.8s)
+2026-11-28T06:45:12.2028026Z   ok  83 [mobile] › tests\prototype.spec.ts:236:1 › System default listens to OS changes; only appearance persists, explicit themes override OS (1.7s)
+2026-11-28T06:45:51.3656018Z   x   84 [mobile] › tests\prototype.spec.ts:283:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots (35.4s)
+2026-11-28T06:45:51.5846715Z   x   85 [mobile] › tests\prototype.spec.ts:283:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots (35.8s)
+2026-11-28T06:46:02.2179846Z   ok  86 [mobile] › tests\prototype.spec.ts:329:1 › keyboard navigation, context collapse, mobile drawers, focus return, reduced motion and native 200 percent (9.6s)
+2026-11-28T06:47:16.2785215Z   1) [mobile] › tests\prototype.spec.ts:283:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+2026-11-28T06:47:16.2866645Z   2) [mobile] › tests\prototype.spec.ts:283:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+2026-11-28T06:47:16.2875880Z     [mobile] › tests\prototype.spec.ts:283:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+2026-11-28T06:47:16.2877740Z     [mobile] › tests\prototype.spec.ts:283:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+2026-11-28T06:47:16.2878638Z   112 passed (7.2m)
+2026-11-28T06:47:16.2785215Z   1) [mobile] › tests\prototype.spec.ts:283:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+2026-11-28T06:47:16.2799035Z 
+2026-11-28T06:47:16.2799659Z     Test timeout of 30000ms exceeded.
+2026-11-28T06:47:16.2800518Z 
+2026-11-28T06:47:16.2801307Z     Error Context: test-results\prototype-light-every-scre-bc088-20px-layout-and-screenshots-mobile\error-context.md
+2026-11-28T06:47:16.2802530Z 
+2026-11-28T06:47:16.2860713Z     attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-11-28T06:47:16.2862183Z     test-results\prototype-light-every-scre-bc088-20px-layout-and-screenshots-mobile\trace.zip
+2026-11-28T06:47:16.2863040Z     Usage:
+2026-11-28T06:47:16.2863246Z 
+2026-11-28T06:47:16.2863947Z         npx playwright show-trace test-results\prototype-light-every-scre-bc088-20px-layout-and-screenshots-mobile\trace.zip
+2026-11-28T06:47:16.2864685Z 
+2026-11-28T06:47:16.2865289Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-11-28T06:47:16.2865798Z 
+2026-11-28T06:47:16.2866645Z   2) [mobile] › tests\prototype.spec.ts:283:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+2026-11-28T06:47:16.2867307Z 
+2026-11-28T06:47:16.2867581Z     Test timeout of 30000ms exceeded.
+2026-11-28T06:47:16.2867973Z 
+2026-11-28T06:47:16.2868659Z     Error Context: test-results\prototype-dark-every-scree-4bfcf-20px-layout-and-screenshots-mobile\error-context.md
+2026-11-28T06:47:16.2869935Z 
+2026-11-28T06:47:16.2870526Z     attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-11-28T06:47:16.2871558Z     test-results\prototype-dark-every-scree-4bfcf-20px-layout-and-screenshots-mobile\trace.zip
+2026-11-28T06:47:16.2872278Z     Usage:
+2026-11-28T06:47:16.2872467Z 
+2026-11-28T06:47:16.2873101Z         npx playwright show-trace test-results\prototype-dark-every-scree-4bfcf-20px-layout-and-screenshots-mobile\trace.zip
+2026-11-28T06:47:16.2873911Z 
+2026-11-28T06:47:16.2874394Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-11-28T06:47:16.2874750Z 
+2026-11-28T06:47:16.2874917Z   2 failed
+2026-11-28T06:47:16.2875880Z     [mobile] › tests\prototype.spec.ts:283:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+2026-11-28T06:47:16.2877740Z     [mobile] › tests\prototype.spec.ts:283:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+2026-11-28T06:47:16.2878638Z   112 passed (7.2m)
+2026-11-28T06:47:17.4726794Z [31;1mException: [0mD:\a\DIS-OS\DIS-OS\scripts\common.ps1:12[0m
+2026-11-28T06:47:17.4727576Z [31;1m[0m[36;1mLine |[0m
+2026-11-28T06:47:17.4728357Z [31;1m[0m[36;1m[36;1m  12 | [0m         [36;1mthrow "$Tool failed with exit code $LASTEXITCODE"[0m
+2026-11-28T06:47:17.4729474Z [31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+2026-11-28T06:47:17.4730451Z [31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mnpm failed with exit code 1[0m
+2026-11-28T06:47:17.6957492Z ##[error]Process completed with exit code 1.
+2026-11-28T06:47:17.9231891Z ##[group]Run actions/upload-artifact@v4
+2026-11-28T06:47:17.9232523Z with:
+2026-11-28T06:47:17.9232867Z   name: browser-evidence-windows-latest
+2026-11-28T06:47:17.9233323Z   path: frontend/playwright-report
+frontend/test-results
+
+2026-11-28T06:47:17.9233742Z   retention-days: 7
+2026-11-28T06:47:17.9234051Z   if-no-files-found: warn
+2026-11-28T06:47:17.9234384Z   compression-level: 6
+2026-11-28T06:47:17.9234694Z   overwrite: false
+2026-11-28T06:47:17.9234967Z   include-hidden-files: false
+2026-11-28T06:47:17.9235255Z env:
+2026-11-28T06:47:17.9235591Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.14.10\x64
+2026-11-28T06:47:17.9236089Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.14.10\x64/lib/pkgconfig
+2026-11-28T06:47:17.9236594Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+2026-11-28T06:47:17.9237020Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+2026-11-28T06:47:17.9237561Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.14.10\x64
+2026-11-28T06:47:17.9238161Z   UV_TOOL_BIN_DIR: D:\a\_temp\uv-tool-bin-dir
+2026-11-28T06:47:17.9238569Z   UV_TOOL_DIR: D:\a\_temp\uv-tool-dir
+2026-11-28T06:47:17.9238886Z   UV_CACHE_DIR: D:\a\_temp\setup-uv-cache
+2026-11-28T06:47:17.9239173Z ##[endgroup]
+2026-11-28T06:47:18.8000300Z (node:7552) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.

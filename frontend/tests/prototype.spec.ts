@@ -279,51 +279,62 @@ test('System default listens to OS changes; only appearance persists, explicit t
   ).toBeVisible();
 });
 
+// Hosted mobile scans exceeded one 30s deadline when all eleven screens were batched.
+// Keep every scan/screenshot, the same deadline, workers and zero retries; bound each group.
 for (const theme of ['light', 'dark']) {
-  test(`${theme}: every screen and case stage has landmarks, contrast, 320px layout and screenshots`, async ({
-    page,
-  }) => {
-    await page.emulateMedia({
-      colorScheme: theme as 'light' | 'dark',
-      reducedMotion: 'reduce',
-    });
-    await page.goto('/prototype.html#/home');
-    for (const path of paths) {
-      await page.evaluate((value) => {
-        location.hash = `/${value}`;
-      }, path);
-      await expect(page).toHaveURL(new RegExp(`#/${path}$`));
-      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-      await expect(page.getByRole('main')).toHaveCount(1);
-      await page.setViewportSize({ width: 1440, height: 1000 });
-      await noOverflow(page);
-      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-      await page.screenshot({
-        path: test
-          .info()
-          .outputPath(`${theme}-${path.replaceAll('/', '-')}-desktop.png`),
-        fullPage: true,
+  for (const [group, screenPaths] of [
+    ['global screens', paths.slice(0, 5)],
+    ['case stages', paths.slice(5)],
+  ] as const) {
+    test(`${theme}: ${group} have landmarks, contrast, 320px layout and screenshots`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({
+        colorScheme: theme as 'light' | 'dark',
+        reducedMotion: 'reduce',
       });
-      await page.setViewportSize({ width: 320, height: 844 });
-      await noOverflow(page);
-      for (const number of await page.locator('.stage-number').all()) {
-        expect(
-          await number.evaluate(
-            (el) =>
-              el.getBoundingClientRect().height <=
-              parseFloat(getComputedStyle(el).lineHeight) + 1,
-          ),
-        ).toBe(true);
+      await page.goto('/prototype.html#/home');
+      for (const path of screenPaths) {
+        await page.evaluate((value) => {
+          location.hash = `/${value}`;
+        }, path);
+        await expect(page).toHaveURL(new RegExp(`#/${path}$`));
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+        await expect(page.getByRole('main')).toHaveCount(1);
+        await page.setViewportSize({ width: 1440, height: 1000 });
+        await noOverflow(page);
+        expect((await new AxeBuilder({ page }).analyze()).violations).toEqual(
+          [],
+        );
+        await page.screenshot({
+          path: test
+            .info()
+            .outputPath(`${theme}-${path.replaceAll('/', '-')}-desktop.png`),
+          fullPage: true,
+        });
+        await page.setViewportSize({ width: 320, height: 844 });
+        await noOverflow(page);
+        for (const number of await page.locator('.stage-number').all()) {
+          expect(
+            await number.evaluate(
+              (el) =>
+                el.getBoundingClientRect().height <=
+                parseFloat(getComputedStyle(el).lineHeight) + 1,
+            ),
+          ).toBe(true);
+        }
+        expect((await new AxeBuilder({ page }).analyze()).violations).toEqual(
+          [],
+        );
+        await page.screenshot({
+          path: test
+            .info()
+            .outputPath(`${theme}-${path.replaceAll('/', '-')}-320.png`),
+          fullPage: true,
+        });
       }
-      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-      await page.screenshot({
-        path: test
-          .info()
-          .outputPath(`${theme}-${path.replaceAll('/', '-')}-320.png`),
-        fullPage: true,
-      });
-    }
-  });
+    });
+  }
 }
 
 test('keyboard navigation, context collapse, mobile drawers, focus return, reduced motion and native 200 percent', async ({

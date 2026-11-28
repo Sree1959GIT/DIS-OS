@@ -1,0 +1,654 @@
+[
+  {
+    "os": "linux",
+    "test": "prototype-dark-every-scree-4bfcf-20px-layout-and-screenshots-mobile",
+    "raw_test_trace_sha256": "f27a8af80cfffb7a02926a46696217650c642b124b4536013c56ea489cd36cee",
+    "operations": 423,
+    "route_checks": 10,
+    "equality_checks": 19,
+    "equality_failures": 0,
+    "context_closures": [
+      {
+        "title": "Close context",
+        "start_ms": 312899.016,
+        "duration_ms": 20.2,
+        "error": null
+      }
+    ],
+    "last_operations": [
+      {
+        "title": "Evaluate",
+        "start_ms": 310490.447,
+        "duration_ms": 2.7,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 310493.529,
+        "duration_ms": 8.5,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 310502.442,
+        "duration_ms": 589.1,
+        "error": null
+      },
+      {
+        "title": "Create page",
+        "start_ms": 311095.442,
+        "duration_ms": 155.5,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 311253.255,
+        "duration_ms": 691.8,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 311945.61,
+        "duration_ms": 3.5,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 311949.539,
+        "duration_ms": 9.3,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 311963.093,
+        "duration_ms": 56.0,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 312019.509,
+        "duration_ms": 238.1,
+        "error": null
+      },
+      {
+        "title": "Close page",
+        "start_ms": 312260.521,
+        "duration_ms": 6.0,
+        "error": null
+      },
+      {
+        "title": "Expect \"toEqual\"",
+        "start_ms": 312267.007,
+        "duration_ms": 0.1,
+        "error": null
+      },
+      {
+        "title": "Screenshot",
+        "start_ms": 312267.409,
+        "duration_ms": 651.2,
+        "error": "Error: page.screenshot: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+      },
+      {
+        "title": "Close context",
+        "start_ms": 312899.016,
+        "duration_ms": 20.2,
+        "error": null
+      },
+      {
+        "title": "Attach \"error-context\"",
+        "start_ms": 312938.017,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"baseURL\"",
+        "start_ms": 312938.591,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"userAgent\"",
+        "start_ms": 312938.61,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"viewport\"",
+        "start_ms": 312938.811,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"screen\"",
+        "start_ms": 312938.985,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"isMobile\"",
+        "start_ms": 312945.429,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"hasTouch\"",
+        "start_ms": 312945.983,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"deviceScaleFactor\"",
+        "start_ms": 312946.314,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Worker Cleanup",
+        "start_ms": 312953.784,
+        "duration_ms": 81.6,
+        "error": null
+      },
+      {
+        "title": "Fixture \"browser\"",
+        "start_ms": 312957.077,
+        "duration_ms": 76.3,
+        "error": null
+      },
+      {
+        "title": "Fixture \"defaultBrowserType\"",
+        "start_ms": 313034.109,
+        "duration_ms": 0.0,
+        "error": null
+      }
+    ]
+  },
+  {
+    "os": "linux",
+    "test": "prototype-light-every-scre-bc088-20px-layout-and-screenshots-mobile",
+    "raw_test_trace_sha256": "50cee4aff736679b00fa2808e5c7ef1fb8bc262a55aef7752e40336e6377f9c5",
+    "operations": 423,
+    "route_checks": 10,
+    "equality_checks": 19,
+    "equality_failures": 0,
+    "context_closures": [
+      {
+        "title": "Close context",
+        "start_ms": 312309.392,
+        "duration_ms": 13.1,
+        "error": null
+      }
+    ],
+    "last_operations": [
+      {
+        "title": "Evaluate",
+        "start_ms": 308870.66,
+        "duration_ms": 2.6,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 308873.605,
+        "duration_ms": 6.0,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 308880.081,
+        "duration_ms": 494.5,
+        "error": null
+      },
+      {
+        "title": "Create page",
+        "start_ms": 309381.867,
+        "duration_ms": 133.5,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 309515.806,
+        "duration_ms": 663.4,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 310179.611,
+        "duration_ms": 5.7,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 310185.626,
+        "duration_ms": 3.7,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 310194.112,
+        "duration_ms": 47.1,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 310241.67,
+        "duration_ms": 270.2,
+        "error": null
+      },
+      {
+        "title": "Close page",
+        "start_ms": 310517.688,
+        "duration_ms": 10.3,
+        "error": null
+      },
+      {
+        "title": "Expect \"toEqual\"",
+        "start_ms": 310528.28,
+        "duration_ms": 0.1,
+        "error": null
+      },
+      {
+        "title": "Screenshot",
+        "start_ms": 310528.612,
+        "duration_ms": 1787.2,
+        "error": null
+      },
+      {
+        "title": "Close context",
+        "start_ms": 312309.392,
+        "duration_ms": 13.1,
+        "error": null
+      },
+      {
+        "title": "Attach \"error-context\"",
+        "start_ms": 312329.609,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"baseURL\"",
+        "start_ms": 312330.205,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"userAgent\"",
+        "start_ms": 312330.223,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"viewport\"",
+        "start_ms": 312330.372,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"screen\"",
+        "start_ms": 312334.142,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"isMobile\"",
+        "start_ms": 312335.069,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"hasTouch\"",
+        "start_ms": 312335.42,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"deviceScaleFactor\"",
+        "start_ms": 312335.657,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Worker Cleanup",
+        "start_ms": 312340.06,
+        "duration_ms": 64.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"browser\"",
+        "start_ms": 312343.182,
+        "duration_ms": 59.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"defaultBrowserType\"",
+        "start_ms": 312402.892,
+        "duration_ms": 0.0,
+        "error": null
+      }
+    ]
+  },
+  {
+    "os": "windows",
+    "test": "prototype-dark-every-scree-4bfcf-20px-layout-and-screenshots-mobile",
+    "raw_test_trace_sha256": "f66e9d5f3615abde48893bc309f30d9f2b4bcc469ecdbf9833f30746cb9c78d9",
+    "operations": 501,
+    "route_checks": 11,
+    "equality_checks": 22,
+    "equality_failures": 0,
+    "context_closures": [
+      {
+        "title": "Close context",
+        "start_ms": 342875.058,
+        "duration_ms": 11.9,
+        "error": null
+      }
+    ],
+    "last_operations": [
+      {
+        "title": "Evaluate",
+        "start_ms": 341643.069,
+        "duration_ms": 6.0,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 341649.43,
+        "duration_ms": 2.2,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 341651.99,
+        "duration_ms": 104.7,
+        "error": null
+      },
+      {
+        "title": "Create page",
+        "start_ms": 341759.651,
+        "duration_ms": 95.1,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 341855.668,
+        "duration_ms": 205.7,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 342061.757,
+        "duration_ms": 1.5,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 342063.604,
+        "duration_ms": 1.8,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 342066.606,
+        "duration_ms": 7.5,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 342074.402,
+        "duration_ms": 84.3,
+        "error": null
+      },
+      {
+        "title": "Close page",
+        "start_ms": 342160.313,
+        "duration_ms": 2.6,
+        "error": null
+      },
+      {
+        "title": "Expect \"toEqual\"",
+        "start_ms": 342163.572,
+        "duration_ms": 0.1,
+        "error": null
+      },
+      {
+        "title": "Screenshot",
+        "start_ms": 342166.496,
+        "duration_ms": 217.6,
+        "error": null
+      },
+      {
+        "title": "Close context",
+        "start_ms": 342875.058,
+        "duration_ms": 11.9,
+        "error": null
+      },
+      {
+        "title": "Attach \"error-context\"",
+        "start_ms": 342890.063,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"baseURL\"",
+        "start_ms": 342890.581,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"userAgent\"",
+        "start_ms": 342890.598,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"viewport\"",
+        "start_ms": 342890.731,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"screen\"",
+        "start_ms": 342890.864,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"isMobile\"",
+        "start_ms": 342891.722,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"hasTouch\"",
+        "start_ms": 342892.152,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"deviceScaleFactor\"",
+        "start_ms": 342892.417,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Worker Cleanup",
+        "start_ms": 342893.451,
+        "duration_ms": 255.2,
+        "error": null
+      },
+      {
+        "title": "Fixture \"browser\"",
+        "start_ms": 342894.274,
+        "duration_ms": 253.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"defaultBrowserType\"",
+        "start_ms": 343147.801,
+        "duration_ms": 0.0,
+        "error": null
+      }
+    ]
+  },
+  {
+    "os": "windows",
+    "test": "prototype-light-every-scre-bc088-20px-layout-and-screenshots-mobile",
+    "raw_test_trace_sha256": "5bb64a22be6f214229cc77f53b367938ea47551ef851e74f839383bdf5a3cdb0",
+    "operations": 501,
+    "route_checks": 11,
+    "equality_checks": 22,
+    "equality_failures": 0,
+    "context_closures": [
+      {
+        "title": "Close context",
+        "start_ms": 340921.195,
+        "duration_ms": 13.6,
+        "error": null
+      }
+    ],
+    "last_operations": [
+      {
+        "title": "Evaluate",
+        "start_ms": 338763.059,
+        "duration_ms": 1.1,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 338764.562,
+        "duration_ms": 3.9,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 338768.806,
+        "duration_ms": 123.9,
+        "error": null
+      },
+      {
+        "title": "Create page",
+        "start_ms": 338894.916,
+        "duration_ms": 116.6,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 339011.961,
+        "duration_ms": 246.7,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 339261.563,
+        "duration_ms": 26.4,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 339288.388,
+        "duration_ms": 31.8,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 339322.214,
+        "duration_ms": 260.0,
+        "error": null
+      },
+      {
+        "title": "Evaluate",
+        "start_ms": 339582.705,
+        "duration_ms": 117.1,
+        "error": null
+      },
+      {
+        "title": "Close page",
+        "start_ms": 339701.741,
+        "duration_ms": 13.3,
+        "error": null
+      },
+      {
+        "title": "Expect \"toEqual\"",
+        "start_ms": 339715.716,
+        "duration_ms": 0.1,
+        "error": null
+      },
+      {
+        "title": "Screenshot",
+        "start_ms": 339716.883,
+        "duration_ms": 218.8,
+        "error": null
+      },
+      {
+        "title": "Close context",
+        "start_ms": 340921.195,
+        "duration_ms": 13.6,
+        "error": null
+      },
+      {
+        "title": "Attach \"error-context\"",
+        "start_ms": 340937.644,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"baseURL\"",
+        "start_ms": 340938.148,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"userAgent\"",
+        "start_ms": 340938.166,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"viewport\"",
+        "start_ms": 340938.293,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"screen\"",
+        "start_ms": 340938.418,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"isMobile\"",
+        "start_ms": 340939.099,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"hasTouch\"",
+        "start_ms": 340939.44,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Fixture \"deviceScaleFactor\"",
+        "start_ms": 340939.678,
+        "duration_ms": 0.0,
+        "error": null
+      },
+      {
+        "title": "Worker Cleanup",
+        "start_ms": 340940.782,
+        "duration_ms": 2082.7,
+        "error": null
+      },
+      {
+        "title": "Fixture \"browser\"",
+        "start_ms": 340942.552,
+        "duration_ms": 2079.5,
+        "error": null
+      },
+      {
+        "title": "Fixture \"defaultBrowserType\"",
+        "start_ms": 343022.668,
+        "duration_ms": 0.0,
+        "error": null
+      }
+    ]
+  }
+]

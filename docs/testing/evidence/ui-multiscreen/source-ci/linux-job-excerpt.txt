@@ -1,0 +1,91 @@
+2026-11-28T06:36:39.6666269Z PASS: PowerShell setup regression checks (five boundaries and native invocation).
+2026-11-28T06:36:39.7953968Z All checks passed!
+2026-11-28T06:38:57.1232363Z ======================= 363 passed in 129.03s (0:02:09) ========================
+2026-11-28T06:38:58.8015414Z PASS: live OpenAPI matches committed schema.
+2026-11-28T06:39:12.5574068Z PASS: generated API client matches OpenAPI.
+2026-11-28T06:39:31.8907071Z [2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+2026-11-28T06:39:31.8908569Z [2m      Tests [22m [1m[32m71 passed[39m[22m[90m (71)[39m
+2026-11-28T06:40:57.8239220Z   ✓   24 [desktop] › tests/prototype.spec.ts:27:1 › connected exact evidence, retained drafts, divergent choice, risk review and Viewer preview make no API requests (6.3s)
+2026-11-28T06:40:58.1459272Z   ✓   25 [desktop] › tests/prototype.spec.ts:185:1 › deep links, refresh, Back Forward, case isolation, filters and unknown routes (2.0s)
+2026-11-28T06:40:59.6589484Z   ✓   26 [desktop] › tests/prototype.spec.ts:236:1 › System default listens to OS changes; only appearance persists, explicit themes override OS (1.8s)
+2026-11-28T06:41:23.6105589Z   ✓   27 [desktop] › tests/prototype.spec.ts:283:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots (25.5s)
+2026-11-28T06:41:25.0265451Z   ✓   28 [desktop] › tests/prototype.spec.ts:283:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots (25.4s)
+2026-11-28T06:41:32.5032245Z   ✓   29 [desktop] › tests/prototype.spec.ts:329:1 › keyboard navigation, context collapse, mobile drawers, focus return, reduced motion and native 200 percent (8.9s)
+2026-11-28T06:44:15.8389758Z   ✓   81 [mobile] › tests/prototype.spec.ts:27:1 › connected exact evidence, retained drafts, divergent choice, risk review and Viewer preview make no API requests (5.7s)
+2026-11-28T06:44:17.5952236Z   ✓   82 [mobile] › tests/prototype.spec.ts:185:1 › deep links, refresh, Back Forward, case isolation, filters and unknown routes (1.7s)
+2026-11-28T06:44:18.7241292Z   ✓   83 [mobile] › tests/prototype.spec.ts:236:1 › System default listens to OS changes; only appearance persists, explicit themes override OS (1.6s)
+2026-11-28T06:44:55.2485320Z   ✘   84 [mobile] › tests/prototype.spec.ts:283:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots (34.4s)
+2026-11-28T06:44:55.8719421Z   ✘   85 [mobile] › tests/prototype.spec.ts:283:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots (33.9s)
+2026-11-28T06:45:06.1696926Z   ✓   86 [mobile] › tests/prototype.spec.ts:329:1 › keyboard navigation, context collapse, mobile drawers, focus return, reduced motion and native 200 percent (9.8s)
+2026-11-28T06:46:23.5474927Z   1) [mobile] › tests/prototype.spec.ts:283:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+2026-11-28T06:46:23.5491239Z         at /home/runner/work/DIS-OS/DIS-OS/frontend/tests/prototype.spec.ts:307:18
+2026-11-28T06:46:23.5502289Z   2) [mobile] › tests/prototype.spec.ts:283:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+2026-11-28T06:46:23.5522422Z         at /home/runner/work/DIS-OS/DIS-OS/frontend/tests/prototype.spec.ts:301:18
+2026-11-28T06:46:23.5533853Z     [mobile] › tests/prototype.spec.ts:283:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+2026-11-28T06:46:23.5535672Z     [mobile] › tests/prototype.spec.ts:283:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+2026-11-28T06:46:23.5536786Z   112 passed (6.7m)
+2026-11-28T06:46:23.5474927Z   1) [mobile] › tests/prototype.spec.ts:283:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+2026-11-28T06:46:23.5480867Z 
+2026-11-28T06:46:23.5483846Z     Test timeout of 30000ms exceeded.
+2026-11-28T06:46:23.5484399Z 
+2026-11-28T06:46:23.5485051Z     Error: page.setViewportSize: Target page, context or browser has been closed
+2026-11-28T06:46:23.5485767Z 
+2026-11-28T06:46:23.5486207Z       305 |         fullPage: true,
+2026-11-28T06:46:23.5486779Z       306 |       });
+2026-11-28T06:46:23.5487487Z     > 307 |       await page.setViewportSize({ width: 320, height: 844 });
+2026-11-28T06:46:23.5488198Z           |                  ^
+2026-11-28T06:46:23.5488817Z       308 |       await noOverflow(page);
+2026-11-28T06:46:23.5489677Z       309 |       for (const number of await page.locator('.stage-number').all()) {
+2026-11-28T06:46:23.5490406Z       310 |         expect(
+2026-11-28T06:46:23.5491239Z         at /home/runner/work/DIS-OS/DIS-OS/frontend/tests/prototype.spec.ts:307:18
+2026-11-28T06:46:23.5491842Z 
+2026-11-28T06:46:23.5492653Z     Error Context: test-results/prototype-light-every-scre-bc088-20px-layout-and-screenshots-mobile/error-context.md
+2026-11-28T06:46:23.5493663Z 
+2026-11-28T06:46:23.5494578Z     attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-11-28T06:46:23.5495867Z     test-results/prototype-light-every-scre-bc088-20px-layout-and-screenshots-mobile/trace.zip
+2026-11-28T06:46:23.5496873Z     Usage:
+2026-11-28T06:46:23.5497121Z 
+2026-11-28T06:46:23.5497839Z         npx playwright show-trace test-results/prototype-light-every-scre-bc088-20px-layout-and-screenshots-mobile/trace.zip
+2026-11-28T06:46:23.5498718Z 
+2026-11-28T06:46:23.5499364Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-11-28T06:46:23.5501217Z 
+2026-11-28T06:46:23.5502289Z   2) [mobile] › tests/prototype.spec.ts:283:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+2026-11-28T06:46:23.5503470Z 
+2026-11-28T06:46:23.5503809Z     Test timeout of 30000ms exceeded.
+2026-11-28T06:46:23.5504285Z 
+2026-11-28T06:46:23.5504733Z     Error: page.screenshot: Test timeout of 30000ms exceeded.
+2026-11-28T06:46:23.5505441Z     Call log:
+2026-11-28T06:46:23.5506698Z       - taking page screenshot
+2026-11-28T06:46:23.5514998Z       - waiting for fonts to load...
+2026-11-28T06:46:23.5515871Z       - fonts loaded
+2026-11-28T06:46:23.5516236Z 
+2026-11-28T06:46:23.5516309Z 
+2026-11-28T06:46:23.5516663Z       299 |       await noOverflow(page);
+2026-11-28T06:46:23.5517574Z       300 |       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+2026-11-28T06:46:23.5518703Z     > 301 |       await page.screenshot({
+2026-11-28T06:46:23.5519313Z           |                  ^
+2026-11-28T06:46:23.5519979Z       302 |         path: test
+2026-11-28T06:46:23.5520518Z       303 |           .info()
+2026-11-28T06:46:23.5521328Z       304 |           .outputPath(`${theme}-${path.replaceAll('/', '-')}-desktop.png`),
+2026-11-28T06:46:23.5522422Z         at /home/runner/work/DIS-OS/DIS-OS/frontend/tests/prototype.spec.ts:301:18
+2026-11-28T06:46:23.5523122Z 
+2026-11-28T06:46:23.5524380Z     Error Context: test-results/prototype-dark-every-scree-4bfcf-20px-layout-and-screenshots-mobile/error-context.md
+2026-11-28T06:46:23.5525394Z 
+2026-11-28T06:46:23.5526287Z     attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-11-28T06:46:23.5527635Z     test-results/prototype-dark-every-scree-4bfcf-20px-layout-and-screenshots-mobile/trace.zip
+2026-11-28T06:46:23.5528662Z     Usage:
+2026-11-28T06:46:23.5529012Z 
+2026-11-28T06:46:23.5529815Z         npx playwright show-trace test-results/prototype-dark-every-scree-4bfcf-20px-layout-and-screenshots-mobile/trace.zip
+2026-11-28T06:46:23.5530774Z 
+2026-11-28T06:46:23.5531549Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-11-28T06:46:23.5532130Z 
+2026-11-28T06:46:23.5532440Z   2 failed
+2026-11-28T06:46:23.5533853Z     [mobile] › tests/prototype.spec.ts:283:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+2026-11-28T06:46:23.5535672Z     [mobile] › tests/prototype.spec.ts:283:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+2026-11-28T06:46:23.5536786Z   112 passed (6.7m)
+2026-11-28T06:46:24.0331301Z [31;1mException: [0m/home/runner/work/DIS-OS/DIS-OS/scripts/common.ps1:12[0m
+2026-11-28T06:46:24.0332432Z [31;1m[0m[36;1mLine |[0m
+2026-11-28T06:46:24.0335944Z [31;1m[0m[36;1m[36;1m  12 | [0m         [36;1mthrow "$Tool failed with exit code $LASTEXITCODE"[0m
+2026-11-28T06:46:24.0337127Z [31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+2026-11-28T06:46:24.0338617Z [31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mnpm failed with exit code 1[0m
+2026-11-28T06:46:24.0632761Z ##[error]Process completed with exit code 1.
