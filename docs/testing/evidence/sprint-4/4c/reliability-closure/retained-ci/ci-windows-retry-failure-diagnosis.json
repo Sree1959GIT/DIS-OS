@@ -1,0 +1,12 @@
+{
+  "commit": "bf4b905ab8f93f1c148691b65cbff29b1d8cecca",
+  "job": 140333815108,
+  "artifact": 15175124749,
+  "backend": 363,
+  "frontend": 69,
+  "browser_passed": 100,
+  "browser_failed": 2,
+  "observed": "Both failed mobile traces reached their final functional assertions successfully, then had pending persistent Chromium context closure. Council also exceeded context teardown budget.",
+  "interpretation": "Native-browser close stall; exact hosted cause remains unproven.",
+  "action": "Only Windows job rerun at unchanged commit. No assertion, worker, deadline or automatic retry changed."
+}

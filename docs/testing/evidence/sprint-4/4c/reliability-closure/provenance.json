@@ -1,0 +1,200 @@
+{
+  "note": "Raw capture hashes; existing Git attributes normalize text line endings. Original cache files unchanged.",
+  "files": [
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\browser-postcommit.json",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\browser-postcommit.json",
+      "raw_sha256": "491ea1c1d74f363e25b2c173841e4d482c7654265e4db910f02d207e2151467f",
+      "bytes": 6703
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\browser.cjs",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\browser.cjs",
+      "raw_sha256": "9a72856694a734cc53cc64073cc222d8986519a714c39370e7acf9d8c50c55a8",
+      "bytes": 4344
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\browser.json",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\browser.json",
+      "raw_sha256": "afb4d754f705228844beb37fedb07826d95ca9d830b971922757d9d2a303227f",
+      "bytes": 6565
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\browser_fault.cjs",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\browser_fault.cjs",
+      "raw_sha256": "8c2222b87519a773eac18a209f5b4fb1596acb6406023ab1d1d5ae14de413449",
+      "bytes": 4982
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\chronology.json",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\chronology.json",
+      "raw_sha256": "dc3f3c3e1bd53a666ff5083694adabb145e6f659811842f2fc6ca8f1b9653386",
+      "bytes": 16882
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\chronology_replay.py",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\chronology_replay.py",
+      "raw_sha256": "adb22806cef7316aa5ff6d0ad7368e250ae18f87fbeb534003deca4228d559ce",
+      "bytes": 9630
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\committed-outage.png",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\committed-outage.png",
+      "raw_sha256": "7468641ab7c223b14a2921998f15008d5f8bc8c9a9326804a2a3e380c53dd0a5",
+      "bytes": 52679
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\common.py",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\common.py",
+      "raw_sha256": "bf85ff83ba6d77ebcf4930a0167fc41e52612458c81b4101d6cf2d51fe66f575",
+      "bytes": 2668
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\correction-revocation.json",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\correction-revocation.json",
+      "raw_sha256": "68f2c84d09630dc5ebdb23f0555061469b414398ba4f29ef019c72faafc8df05",
+      "bytes": 150
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\cutoff-detail.png",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\cutoff-detail.png",
+      "raw_sha256": "e9f78c95e447e0b7e1c3c21aefd32fe1e24d5cf3d6c585e2bba72c105c74b01c",
+      "bytes": 43909
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\cutoff.json",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\cutoff.json",
+      "raw_sha256": "dc205795ee8054a46e4024bcf21e54a3376e429d9773e702d1d54fe65de44312",
+      "bytes": 2993
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\cutoff.png",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\cutoff.png",
+      "raw_sha256": "fe269a79710fe77efd95eff3d96b0ec661739fdf4f84971574e70f7946c5f261",
+      "bytes": 66546
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\exclusions-detail.png",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\exclusions-detail.png",
+      "raw_sha256": "c3ec053be47cdca9d7b01ab08c0ea17ae2b1f6ab03127a72ba573e0af69cfa82",
+      "bytes": 6457
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\exclusions.png",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\exclusions.png",
+      "raw_sha256": "29c709fb4dc1f0d5f00b3c2755908d52a5e68bb3db5fda775e89b17cd15d8fd0",
+      "bytes": 64253
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\fault-cutoff.png",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\fault-cutoff.png",
+      "raw_sha256": "97538b345dff5e722777a2cbc8ce75a4b5927787d8d677736b7eac79209dd1c3",
+      "bytes": 43879
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\fault-exclusions.png",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\fault-exclusions.png",
+      "raw_sha256": "c3ec053be47cdca9d7b01ab08c0ea17ae2b1f6ab03127a72ba573e0af69cfa82",
+      "bytes": 6457
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\fault-recovery.png",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\fault-recovery.png",
+      "raw_sha256": "02fc94502916835cc0ce441aabdfa458449155022ac6c08054073d15338e87d8",
+      "bytes": 32217
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\finding_server.py",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\finding_server.py",
+      "raw_sha256": "75015d260c72a81583a7f6f03b3633310d688dc98258f6f3612191ab5f6f0457",
+      "bytes": 2902
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\fresh-probes.json",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\fresh-probes.json",
+      "raw_sha256": "b75c76cbc709580b0ae0734862e95cab1ac0571e69cc529e1bf42c117f8e8894",
+      "bytes": 21561
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\historical-case-revocation.json",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\historical-case-revocation.json",
+      "raw_sha256": "d257df065f94a031ca2388e9993e293f053b245e43487e699f89f4118151b6e7",
+      "bytes": 157
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\new-independent-checks.json",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\new-independent-checks.json",
+      "raw_sha256": "03c16939bb132184d2ab25463db41df1b3ca03d2123739a9c1eee73bdced0abc",
+      "bytes": 582
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\post-cutoff-origin.json",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\post-cutoff-origin.json",
+      "raw_sha256": "99a946507a4b4dc97f503a18af7e562642da89081a1a7327f8945b83f4118ce8",
+      "bytes": 351
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\probe.py",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\probe.py",
+      "raw_sha256": "823babcf79148d67e896f8df52b278be60c7b687f7378189b7eab62f575c7e84",
+      "bytes": 5242
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\recovery-detail.png",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\recovery-detail.png",
+      "raw_sha256": "a4c659f13ad05f2ee5d1719a50f979c71a285cd236fbe81cc0ac3a2609dcf7c1",
+      "bytes": 32272
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\recovery.png",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\recovery.png",
+      "raw_sha256": "e6f24606da1afcf3c9e3072ebb712e1ab64a1b58dd519d9173f5e5e25f7ee637",
+      "bytes": 44467
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\REPORT.md",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\REPORT.md",
+      "raw_sha256": "bdba1e64b95197d7f8c4e3885ec841cdd14c6dcd091996aa46654f945bbe3d0f",
+      "bytes": 8150
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\screens-fixtures.json",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\screens-fixtures.json",
+      "raw_sha256": "7c567fa22ae70dcba0aa273063d657381a5b5d6e03dd943e2be6b058bb549cdb",
+      "bytes": 3870
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\trace-inspection.json",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\trace-inspection.json",
+      "raw_sha256": "dea517b4c6a7690fa3dd52eccb0e864ddb5d3e607dcd83fe25a3172602f0ba99",
+      "bytes": 18201
+    },
+    {
+      "source": ".cache\\independent-4c-recheck-bf4b905\\web.mjs",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\independent-recheck\\web.mjs",
+      "raw_sha256": "536109b776f9a28cdc15f104ca2fe0aecf568d2f89c482d1bfb954dbb7755e7a",
+      "bytes": 536
+    },
+    {
+      "source": ".cache\\4c-fixes\\ci-windows-failure\\trace.zip",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\retained-ci\\failure-1-events.zip",
+      "source_raw_sha256": "68fddff90cd05756d8b7a1207d4bcf2463fe4d9fdb21534a1e1682c95f4de357",
+      "source_bytes": 1941166,
+      "projection": "Trace/network/stack entries only; binary resources and source bundles omitted; original ZIP preserved in cache."
+    },
+    {
+      "source": ".cache\\4c-fixes\\ci-windows-retry-failure\\council-team-edits-verifie-4245f-ewer-and-accessible-layouts-mobile\\trace.zip",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\retained-ci\\failure-2-events.zip",
+      "source_raw_sha256": "52fd4ed184851ba278a0e8354d79fbf2e143ec8ef815ecf4ea6ca5407cb0b8a9",
+      "source_bytes": 3254016,
+      "projection": "Trace/network/stack entries only; binary resources and source bundles omitted; original ZIP preserved in cache."
+    },
+    {
+      "source": ".cache\\4c-fixes\\ci-windows-retry-failure\\evidence-history-inspects--31a81-peration-at-native-200-zoom-mobile\\trace.zip",
+      "destination": "docs\\testing\\evidence\\sprint-4\\4c\\reliability-closure\\retained-ci\\failure-3-events.zip",
+      "source_raw_sha256": "c7603a16e431ae2771f4b13e1b33b7ed1d4bd64e8a8f2e006ba3a03af36a5a1c",
+      "source_bytes": 8072009,
+      "projection": "Trace/network/stack entries only; binary resources and source bundles omitted; original ZIP preserved in cache."
+    }
+  ]
+}

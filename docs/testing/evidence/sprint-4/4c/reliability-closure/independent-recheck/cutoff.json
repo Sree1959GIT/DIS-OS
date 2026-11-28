@@ -1,0 +1,74 @@
+{
+  "cutoff": "2026-12-23T12:00:00Z",
+  "later_case_updated_at": "2027-03-26T12:00:00Z",
+  "dataset": "21236bb1-d430-4c23-8443-6a1f7931ad60",
+  "pair": {
+    "id": "02528ade-aade-496e-b329-35c64491ee5e",
+    "report_id": "b68ace2f-dd14-45b1-b152-39526395758d",
+    "rubric": {
+      "kind": "rubric",
+      "title": "Fictional protocol",
+      "adequacy_statement": "No human data; descriptive only",
+      "uncertainty_method": "descriptive_only_no_sampling_inference",
+      "timing_margin": null,
+      "comprehension_margin": null,
+      "minimum_fixture_cases": 10,
+      "version_name": "manual-fixture-rubric-1.0",
+      "real_sample_adequacy": "unverified"
+    },
+    "responses": [
+      {
+        "id": "eb777814-efe9-4c4e-aa96-5c56eb7c0a63",
+        "label": "Response 1",
+        "text": "Fictional harness response. Objective: How should we test the two coatings? Explicit assumption: supplied inputs are illustrative. Missing professional/live evidence requires user review."
+      },
+      {
+        "id": "c7da8eb7-3076-4d64-8a4a-e87bc4b06727",
+        "label": "Response 2",
+        "text": "Fictional harness response. Objective: How should we test the two coatings? Explicit assumption: supplied inputs are illustrative. Missing professional/live evidence requires user review."
+      }
+    ],
+    "scored_response_ids": [],
+    "notice": "Nonrepresentative fixture responses. Arm mapping/seed/metadata withheld before authorized adjudication. No human time/comprehension study.",
+    "information_cutoff": "2026-12-23T12:00:00Z",
+    "snapshot_hash": "208a1ecc05c60330e447e0511c700c958496dd27254de283e954a83558009b2f",
+    "case_version": 1
+  },
+  "stored_cutoff": "2026-12-23 12:00:00+00:00",
+  "input_snapshot": {
+    "case": {
+      "title": "Fictional cedar fibre trials",
+      "question": "How should we test the two coatings?",
+      "options": [
+        "Mica",
+        "Clay"
+      ],
+      "constraints": [
+        "Fictional review only"
+      ],
+      "access_class": "internal",
+      "id": "173fa800-37ef-46ab-97c3-c8245011b427",
+      "tenant_id": "00000000-0000-0000-0000-000000000001",
+      "workspace_id": "00000000-0000-0000-0000-00000000000a",
+      "owner_id": "00000000-0000-0000-0000-000000000065",
+      "allowed_roles": [
+        "viewer",
+        "analyst",
+        "steward",
+        "auditor"
+      ],
+      "created_at": "2026-11-13T12:00:00Z",
+      "updated_at": "2026-11-13T12:00:00Z",
+      "version": 1,
+      "audit_event_ids": [
+        "03911ae8-204d-4d54-b140-e578b8eb8f4b"
+      ]
+    },
+    "snapshot_hash": "208a1ecc05c60330e447e0511c700c958496dd27254de283e954a83558009b2f",
+    "cutoff": "2026-12-23T12:00:00Z",
+    "configuration_hash": "87e4d437429a63036e9744b1fcc4511a913bf507f0908e7fd8898cfc1cd903df",
+    "token_budget": 512
+  },
+  "nested_later_ids_absent": true,
+  "observed": "Both arms retain authorized case v1 at cutoff; later wording excluded"
+}

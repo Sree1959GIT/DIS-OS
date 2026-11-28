@@ -1,0 +1,637 @@
+{
+  "thresholds": [
+    {
+      "delta": -1,
+      "counts": [
+        [
+          1701,
+          3100,
+          19,
+          100
+        ],
+        [
+          2000,
+          3100,
+          10,
+          100
+        ]
+      ],
+      "mapping": [
+        "decision_memory_fixture",
+        "retrieval_first_fixture"
+      ],
+      "reduction": "299/2000",
+      "gain": "9/100",
+      "data": {
+        "kind": "unblind",
+        "pair": {
+          "record_id": "2da7979d-ca2a-42e2-ac9f-e39d656486ae",
+          "version": 1
+        },
+        "ratings": [
+          {
+            "record_id": "478c8ec4-703a-4d08-9e3f-4f938731bc6f",
+            "version": 1
+          },
+          {
+            "record_id": "d20f4769-83ce-48e4-ad5b-369d4f6ced2b",
+            "version": 1
+          }
+        ],
+        "seed": 4567,
+        "assignment_nonce": "a7bba97518785998f663aa081d10417f6c1fa1c1b0277ee8088e92d8ea8d7919",
+        "mapping": [
+          "decision_memory_fixture",
+          "retrieval_first_fixture"
+        ],
+        "response_ids": [
+          "2850c716-1227-4020-9812-e5cba7e3edcb",
+          "4c6a05f3-d8bf-433b-bd15-f8a6ee0d1f7f"
+        ],
+        "gates": [
+          {
+            "name": "unsupported_claim_reduction_fixture",
+            "state": "failed",
+            "reason": "15% relative threshold; zero/undefined baseline blocks; manual fixture counts only"
+          },
+          {
+            "name": "citation_precision_fixture",
+            "state": "failed",
+            "reason": "10 percentage points; ceiling/undefined baseline blocks; manual fixture counts only"
+          },
+          {
+            "name": "real_default_path",
+            "state": "blocked",
+            "reason": "Nonrepresentative comparator, no qualified human timing/comprehension, no adequate real/provider/outcome evidence; fixture thresholds cannot release real default"
+          }
+        ],
+        "comparator_version": "nonrepresentative-fixture-pair-1.1",
+        "metrics": [
+          {
+            "name": "decision_memory_fixture / unsupported_claim_rate",
+            "value": "0.5487096774193548387096774193548387096774",
+            "numerator": 1701,
+            "denominator": 3100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "decision_memory_fixture / citation_precision",
+            "value": "0.19",
+            "numerator": 19,
+            "denominator": 100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "decision_memory_fixture / citation_completeness",
+            "value": "1",
+            "numerator": 3100,
+            "denominator": 3100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "decision_memory_fixture / freshness_compliance",
+            "value": "0.19",
+            "numerator": 19,
+            "denominator": 100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "decision_memory_fixture / context_relevance",
+            "value": "0.6",
+            "numerator": 3,
+            "denominator": 5,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "decision_memory_fixture / abstention",
+            "value": "0",
+            "numerator": 0,
+            "denominator": 1,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "retrieval_first_fixture / unsupported_claim_rate",
+            "value": "0.6451612903225806451612903225806451612903",
+            "numerator": 2000,
+            "denominator": 3100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "retrieval_first_fixture / citation_precision",
+            "value": "0.1",
+            "numerator": 10,
+            "denominator": 100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "retrieval_first_fixture / citation_completeness",
+            "value": "1",
+            "numerator": 3100,
+            "denominator": 3100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "retrieval_first_fixture / freshness_compliance",
+            "value": "0.1",
+            "numerator": 10,
+            "denominator": 100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "retrieval_first_fixture / context_relevance",
+            "value": "0.6",
+            "numerator": 3,
+            "denominator": 5,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "retrieval_first_fixture / abstention",
+            "value": "0",
+            "numerator": 0,
+            "denominator": 1,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          }
+        ]
+      }
+    },
+    {
+      "delta": 0,
+      "counts": [
+        [
+          1700,
+          3100,
+          20,
+          100
+        ],
+        [
+          2000,
+          3100,
+          10,
+          100
+        ]
+      ],
+      "mapping": [
+        "decision_memory_fixture",
+        "retrieval_first_fixture"
+      ],
+      "reduction": "3/20",
+      "gain": "1/10",
+      "data": {
+        "kind": "unblind",
+        "pair": {
+          "record_id": "6d89dd68-e465-49b6-94e7-ee2dd96a6ab9",
+          "version": 1
+        },
+        "ratings": [
+          {
+            "record_id": "dc887767-1c3c-48b0-bf3c-b1b95df55eb7",
+            "version": 1
+          },
+          {
+            "record_id": "cf38c4c5-415b-416b-b3d0-f9103c4938ba",
+            "version": 1
+          }
+        ],
+        "seed": 4567,
+        "assignment_nonce": "666c4e16d4bc2ccee893f33d7185d1109b4ed813982e333b7cc3b177a29168c8",
+        "mapping": [
+          "decision_memory_fixture",
+          "retrieval_first_fixture"
+        ],
+        "response_ids": [
+          "855991d0-b144-4b4f-8edf-c9e7bde88d2f",
+          "cf745230-4213-424a-bd68-35cc095f8119"
+        ],
+        "gates": [
+          {
+            "name": "unsupported_claim_reduction_fixture",
+            "state": "passed",
+            "reason": "15% relative threshold; zero/undefined baseline blocks; manual fixture counts only"
+          },
+          {
+            "name": "citation_precision_fixture",
+            "state": "passed",
+            "reason": "10 percentage points; ceiling/undefined baseline blocks; manual fixture counts only"
+          },
+          {
+            "name": "real_default_path",
+            "state": "blocked",
+            "reason": "Nonrepresentative comparator, no qualified human timing/comprehension, no adequate real/provider/outcome evidence; fixture thresholds cannot release real default"
+          }
+        ],
+        "comparator_version": "nonrepresentative-fixture-pair-1.1",
+        "metrics": [
+          {
+            "name": "decision_memory_fixture / unsupported_claim_rate",
+            "value": "0.5483870967741935483870967741935483870968",
+            "numerator": 1700,
+            "denominator": 3100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "decision_memory_fixture / citation_precision",
+            "value": "0.2",
+            "numerator": 20,
+            "denominator": 100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "decision_memory_fixture / citation_completeness",
+            "value": "1",
+            "numerator": 3100,
+            "denominator": 3100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "decision_memory_fixture / freshness_compliance",
+            "value": "0.2",
+            "numerator": 20,
+            "denominator": 100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "decision_memory_fixture / context_relevance",
+            "value": "0.6",
+            "numerator": 3,
+            "denominator": 5,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "decision_memory_fixture / abstention",
+            "value": "0",
+            "numerator": 0,
+            "denominator": 1,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "retrieval_first_fixture / unsupported_claim_rate",
+            "value": "0.6451612903225806451612903225806451612903",
+            "numerator": 2000,
+            "denominator": 3100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "retrieval_first_fixture / citation_precision",
+            "value": "0.1",
+            "numerator": 10,
+            "denominator": 100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "retrieval_first_fixture / citation_completeness",
+            "value": "1",
+            "numerator": 3100,
+            "denominator": 3100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "retrieval_first_fixture / freshness_compliance",
+            "value": "0.1",
+            "numerator": 10,
+            "denominator": 100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "retrieval_first_fixture / context_relevance",
+            "value": "0.6",
+            "numerator": 3,
+            "denominator": 5,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "retrieval_first_fixture / abstention",
+            "value": "0",
+            "numerator": 0,
+            "denominator": 1,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          }
+        ]
+      }
+    },
+    {
+      "delta": 1,
+      "counts": [
+        [
+          1699,
+          3100,
+          21,
+          100
+        ],
+        [
+          2000,
+          3100,
+          10,
+          100
+        ]
+      ],
+      "mapping": [
+        "decision_memory_fixture",
+        "retrieval_first_fixture"
+      ],
+      "reduction": "301/2000",
+      "gain": "11/100",
+      "data": {
+        "kind": "unblind",
+        "pair": {
+          "record_id": "1c5cbbfd-be09-4234-ba18-464394b01541",
+          "version": 1
+        },
+        "ratings": [
+          {
+            "record_id": "2896f71d-6ee7-4981-b7ca-b52d210c945f",
+            "version": 1
+          },
+          {
+            "record_id": "d91d17eb-a9cb-452f-96a8-19555b3d9a03",
+            "version": 1
+          }
+        ],
+        "seed": 4567,
+        "assignment_nonce": "de56e59af8d5b0deed3c9b56ed154dd41f631854c65dbc77e36c563f93e102df",
+        "mapping": [
+          "decision_memory_fixture",
+          "retrieval_first_fixture"
+        ],
+        "response_ids": [
+          "40b9c933-cb2c-4e14-b5a2-6fb66787f1c0",
+          "db8258af-9213-4d13-8e7a-72428a1f22c8"
+        ],
+        "gates": [
+          {
+            "name": "unsupported_claim_reduction_fixture",
+            "state": "passed",
+            "reason": "15% relative threshold; zero/undefined baseline blocks; manual fixture counts only"
+          },
+          {
+            "name": "citation_precision_fixture",
+            "state": "passed",
+            "reason": "10 percentage points; ceiling/undefined baseline blocks; manual fixture counts only"
+          },
+          {
+            "name": "real_default_path",
+            "state": "blocked",
+            "reason": "Nonrepresentative comparator, no qualified human timing/comprehension, no adequate real/provider/outcome evidence; fixture thresholds cannot release real default"
+          }
+        ],
+        "comparator_version": "nonrepresentative-fixture-pair-1.1",
+        "metrics": [
+          {
+            "name": "decision_memory_fixture / unsupported_claim_rate",
+            "value": "0.5480645161290322580645161290322580645161",
+            "numerator": 1699,
+            "denominator": 3100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "decision_memory_fixture / citation_precision",
+            "value": "0.21",
+            "numerator": 21,
+            "denominator": 100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "decision_memory_fixture / citation_completeness",
+            "value": "1",
+            "numerator": 3100,
+            "denominator": 3100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "decision_memory_fixture / freshness_compliance",
+            "value": "0.21",
+            "numerator": 21,
+            "denominator": 100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "decision_memory_fixture / context_relevance",
+            "value": "0.6",
+            "numerator": 3,
+            "denominator": 5,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "decision_memory_fixture / abstention",
+            "value": "0",
+            "numerator": 0,
+            "denominator": 1,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "retrieval_first_fixture / unsupported_claim_rate",
+            "value": "0.6451612903225806451612903225806451612903",
+            "numerator": 2000,
+            "denominator": 3100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "retrieval_first_fixture / citation_precision",
+            "value": "0.1",
+            "numerator": 10,
+            "denominator": 100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "retrieval_first_fixture / citation_completeness",
+            "value": "1",
+            "numerator": 3100,
+            "denominator": 3100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "retrieval_first_fixture / freshness_compliance",
+            "value": "0.1",
+            "numerator": 10,
+            "denominator": 100,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "retrieval_first_fixture / context_relevance",
+            "value": "0.6",
+            "numerator": 3,
+            "denominator": 5,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          },
+          {
+            "name": "retrieval_first_fixture / abstention",
+            "value": "0",
+            "numerator": 0,
+            "denominator": 1,
+            "method": "Manual fixture annotation ratio; zero denominator abstains",
+            "evidence_class": "fixture_simulator"
+          }
+        ]
+      }
+    }
+  ],
+  "recovery": {
+    "workspace": {
+      "records": [
+        {
+          "id": "e32cf1ac-77d5-4805-b26e-38c3024d17e7",
+          "version": 1,
+          "kind": "rubric",
+          "title": "Fictional protocol",
+          "created_at": "2026-11-13T12:00:00Z"
+        },
+        {
+          "id": "1ecf83da-1426-4d83-90a1-ae3b1567da4b",
+          "version": 1,
+          "kind": "configuration",
+          "title": "Cedar quick",
+          "created_at": "2026-11-13T12:00:00Z"
+        },
+        {
+          "id": "b492b618-eb34-4d13-8100-1412abee8ab5",
+          "version": 1,
+          "kind": "dataset",
+          "title": "Cedar cohort",
+          "created_at": "2026-11-13T12:00:00Z"
+        },
+        {
+          "id": "09f5de5b-4b7a-4139-8bf5-454b096ee962",
+          "version": 1,
+          "kind": "rubric",
+          "title": "Fictional protocol",
+          "created_at": "2026-11-13T12:00:00Z"
+        },
+        {
+          "id": "cea3926d-3f77-4b01-926c-abd14e4b92a5",
+          "version": 1,
+          "kind": "split",
+          "title": "Chronological split",
+          "created_at": "2026-11-13T12:00:00Z"
+        },
+        {
+          "id": "0a45c8dc-873c-413a-a338-9aa439efb5a3",
+          "version": 1,
+          "kind": "configuration",
+          "title": "Cedar quick",
+          "created_at": "2026-11-13T12:00:00Z"
+        },
+        {
+          "id": "cf5d34d7-f010-4820-8fb7-2afb1d4cc8bc",
+          "version": 1,
+          "kind": "report",
+          "title": "Immutable fixture evaluation report",
+          "created_at": "2026-11-13T12:00:00Z"
+        }
+      ],
+      "forecasts": [],
+      "active": null,
+      "activation_cursor": {
+        "record_id": "4a191245-30aa-4483-9128-0f655d5da435",
+        "version": 1
+      },
+      "notice": "Fixture engineering only. Real comparator, human study, live providers, longitudinal outcomes and real default-path release remain unverified/blocked. Restart resets every evaluation and activation.",
+      "checked_at": "2026-11-13T12:00:00Z"
+    },
+    "negatives": [
+      [
+        {
+          "expected_active": null
+        },
+        "demo-steward",
+        409
+      ],
+      [
+        {
+          "expected_active": "0c1fbc2a-b4b9-48ff-9a73-70c2e226ff8c"
+        },
+        "demo-steward",
+        409
+      ],
+      [
+        {
+          "approved": false
+        },
+        "demo-steward",
+        422
+      ],
+      [
+        {
+          "expected_case_version": 2
+        },
+        "demo-steward",
+        409
+      ],
+      [
+        {},
+        "demo-analyst",
+        403
+      ],
+      [
+        {},
+        "foreign-steward",
+        404
+      ],
+      [
+        {
+          "target": "real_default"
+        },
+        "demo-steward",
+        422
+      ]
+    ],
+    "race": [
+      201,
+      409
+    ],
+    "winner": "8bd90d5c-b92c-4a08-9972-368a289c4120"
+  },
+  "audit": {
+    "faults": [
+      [
+        "evaluation_read",
+        500,
+        "unchanged"
+      ],
+      [
+        "evaluation_written",
+        500,
+        "unchanged"
+      ]
+    ],
+    "postcommit": {
+      "detail": "This request already committed. Required inspection audit is unavailable. Retry the same idempotency key after recovery; no duplicate was created."
+    },
+    "retry": 201,
+    "record_delta": 1,
+    "key_delta": 1
+  }
+}

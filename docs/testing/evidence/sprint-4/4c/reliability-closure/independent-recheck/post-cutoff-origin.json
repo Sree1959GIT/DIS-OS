@@ -1,0 +1,12 @@
+{
+  "report": "7e88f3ac-9875-4feb-9bf7-bbae152814fe",
+  "split_as_of": "2026-12-25T12:00:00+00:00",
+  "later_forecast_issued": "2027-02-16T12:00:00Z",
+  "later_correction_entered": "2027-01-24T12:00:00Z",
+  "correction": {
+    "record_id": "596400d1-f291-4257-a6d1-814cf11be101",
+    "version": 1
+  },
+  "future_origin": [],
+  "scored": 0
+}

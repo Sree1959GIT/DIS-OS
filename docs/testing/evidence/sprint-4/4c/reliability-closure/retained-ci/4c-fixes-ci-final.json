@@ -1,0 +1,31 @@
+{
+  "commit": "bf4b905ab8f93f1c148691b65cbff29b1d8cecca",
+  "run": 45939673176,
+  "conclusion": "success",
+  "windows_job": 140338592193,
+  "linux_original_job": 140310842281,
+  "backend": 363,
+  "frontend": 69,
+  "drift_negative": 1,
+  "browser": 102,
+  "windows_attempts": [
+    {
+      "job": 140310841929,
+      "conclusion": "failure",
+      "reason": "One retained Stage4B desktop total-timeout; trace reached native zoom assertions."
+    },
+    {
+      "job": 140333815108,
+      "conclusion": "failure",
+      "reason": "Two retained mobile tests reached final product assertions then stalled on persistent-browser closure."
+    },
+    {
+      "job": 140338592193,
+      "conclusion": "success"
+    }
+  ],
+  "rerun_policy": "Only failed Windows rerun twice at unchanged commit; no deadlines, workers, assertions or automatic retries changed.",
+  "remote_main_matches": true,
+  "working_tree": "clean",
+  "note": "Exact hosted cause of timeout/teardown stalls unproven."
+}

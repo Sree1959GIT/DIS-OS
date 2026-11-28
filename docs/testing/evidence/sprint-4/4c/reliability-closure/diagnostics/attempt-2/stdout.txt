@@ -1,0 +1,17 @@
+
+
+
+
+Running 6 tests using 2 workers
+
+
+
+[1/6] [desktop] › tests\evidence-history.spec.ts:192:1 › inspects exact history and preserves links with keyboard operation at native 200% zoom
+[2/6] [desktop] › tests\council.spec.ts:91:1 › team edits, verified completion, historical inspection, Viewer and accessible layouts
+[3/6] [desktop] › tests\stage4b.spec.ts:574:1 › SMART history supports keyboard,320px,axe and native200% without claiming human acceptance
+
+[4/6] [mobile] › tests\council.spec.ts:91:1 › team edits, verified completion, historical inspection, Viewer and accessible layouts
+
+[5/6] [mobile] › tests\evidence-history.spec.ts:192:1 › inspects exact history and preserves links with keyboard operation at native 200% zoom
+[6/6] [mobile] › tests\stage4b.spec.ts:574:1 › SMART history supports keyboard,320px,axe and native200% without claiming human acceptance
+  6 passed (48.9s)

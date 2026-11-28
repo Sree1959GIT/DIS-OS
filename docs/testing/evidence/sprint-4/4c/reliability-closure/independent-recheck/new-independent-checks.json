@@ -1,0 +1,19 @@
+{
+  "counts_reconcile": true,
+  "candidate_ids": [
+    "4331c6e5-e121-4f4b-bcd8-34afbf14466f",
+    "64413aff-c69b-4710-ac07-77622df82dfb",
+    "9804170c-ef99-415c-b2a7-83d76984a872",
+    "9e32d745-fa4b-4142-918d-14d928011b08"
+  ],
+  "baseline_ids": [
+    "4331c6e5-e121-4f4b-bcd8-34afbf14466f",
+    "64413aff-c69b-4710-ac07-77622df82dfb",
+    "9804170c-ef99-415c-b2a7-83d76984a872",
+    "9e32d745-fa4b-4142-918d-14d928011b08"
+  ],
+  "missing_history_status": 422,
+  "missing_history_detail": {
+    "detail": "No authorized case snapshot exists at the cutoff"
+  }
+}

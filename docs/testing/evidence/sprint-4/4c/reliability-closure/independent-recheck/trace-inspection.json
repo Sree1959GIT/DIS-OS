@@ -1,0 +1,635 @@
+[
+  {
+    "trace": ".cache\\4c-fixes\\ci-windows-failure\\trace.zip",
+    "tail": [
+      {
+        "api": "evaluateExpression",
+        "title": null,
+        "class": "Frame",
+        "method": "evaluateExpression",
+        "start": 207552.357,
+        "end": 207559.805,
+        "error": null
+      },
+      {
+        "api": "expect",
+        "title": "Expect \"toBeLessThanOrEqual\"",
+        "class": "Test",
+        "method": "expect",
+        "start": 207566.335,
+        "end": 207566.495,
+        "error": null
+      },
+      {
+        "api": "newCDPSession",
+        "title": null,
+        "class": "BrowserContext",
+        "method": "newCDPSession",
+        "start": 207567.035,
+        "end": 207571.576,
+        "error": null
+      },
+      {
+        "api": "pw:api",
+        "title": "Send CDP command",
+        "class": "Test",
+        "method": "pw:api",
+        "start": 207572.071,
+        "end": 207725.039,
+        "error": null
+      },
+      {
+        "api": "pw:api",
+        "title": "Close context",
+        "class": "Test",
+        "method": "pw:api",
+        "start": 207821.989,
+        "end": null,
+        "error": null
+      },
+      {
+        "api": "hook",
+        "title": "After Hooks",
+        "class": "Test",
+        "method": "hook",
+        "start": 217307.591,
+        "end": 218709.615,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"page\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 217308.078,
+        "end": 217555.559,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"context\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 217556.996,
+        "end": 218701.631,
+        "error": null
+      },
+      {
+        "api": "pw:api",
+        "title": "Close context",
+        "class": "Test",
+        "method": "pw:api",
+        "start": 218685.23,
+        "end": 218701.593,
+        "error": null
+      },
+      {
+        "api": "test.attach",
+        "title": "Attach \"error-context\"",
+        "class": "Test",
+        "method": "test.attach",
+        "start": 218705.03,
+        "end": 218705.048,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"baseURL\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 218705.63,
+        "end": 218705.645,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"userAgent\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 218705.652,
+        "end": 218705.663,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"viewport\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 218705.934,
+        "end": 218705.946,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"screen\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 218706.157,
+        "end": 218706.167,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"isMobile\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 218707.289,
+        "end": 218707.3,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"hasTouch\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 218707.892,
+        "end": 218707.903,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"deviceScaleFactor\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 218708.295,
+        "end": 218708.307,
+        "error": null
+      },
+      {
+        "api": "hook",
+        "title": "Worker Cleanup",
+        "class": "Test",
+        "method": "hook",
+        "start": 218709.843,
+        "end": 220767.171,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"browser\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 218711.015,
+        "end": 220764.747,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"defaultBrowserType\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 220765.76,
+        "end": 220765.775,
+        "error": null
+      }
+    ],
+    "errors": [
+      {
+        "api": "expect",
+        "title": "Expect \"toBe\"",
+        "class": "Test",
+        "method": "expect",
+        "start": 188798.819,
+        "end": 188799.041,
+        "error": {
+          "name": "",
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"completed\"\u001b[39m\nReceived: \u001b[31m\"running\"\u001b[39m",
+          "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"completed\"\u001b[39m\nReceived: \u001b[31m\"running\"\u001b[39m\n    at seed (D:\\a\\DIS-OS\\DIS-OS\\frontend\\tests\\stage4b-fixtures.ts:107:3)\n    at D:\\a\\DIS-OS\\DIS-OS\\frontend\\tests\\stage4b.spec.ts:577:19"
+        }
+      },
+      {
+        "api": "expect",
+        "title": "Expect \"toBe\"",
+        "class": "Test",
+        "method": "expect",
+        "start": 189085.269,
+        "end": 189085.492,
+        "error": {
+          "name": "",
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"completed\"\u001b[39m\nReceived: \u001b[31m\"running\"\u001b[39m",
+          "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"completed\"\u001b[39m\nReceived: \u001b[31m\"running\"\u001b[39m\n    at seed (D:\\a\\DIS-OS\\DIS-OS\\frontend\\tests\\stage4b-fixtures.ts:107:3)\n    at D:\\a\\DIS-OS\\DIS-OS\\frontend\\tests\\stage4b.spec.ts:577:19"
+        }
+      },
+      {
+        "api": "expect",
+        "title": "Expect \"toBe\"",
+        "class": "Test",
+        "method": "expect",
+        "start": 189588.773,
+        "end": 189655.66,
+        "error": {
+          "name": "",
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"completed\"\u001b[39m\nReceived: \u001b[31m\"running\"\u001b[39m",
+          "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"completed\"\u001b[39m\nReceived: \u001b[31m\"running\"\u001b[39m\n    at seed (D:\\a\\DIS-OS\\DIS-OS\\frontend\\tests\\stage4b-fixtures.ts:107:3)\n    at D:\\a\\DIS-OS\\DIS-OS\\frontend\\tests\\stage4b.spec.ts:577:19"
+        }
+      }
+    ]
+  },
+  {
+    "trace": ".cache\\4c-fixes\\ci-windows-retry-failure\\council-team-edits-verifie-4245f-ewer-and-accessible-layouts-mobile\\trace.zip",
+    "tail": [
+      {
+        "api": "expect",
+        "title": "Expect \"toBe\"",
+        "class": "Test",
+        "method": "expect",
+        "start": 262339.903,
+        "end": 262339.974,
+        "error": null
+      },
+      {
+        "api": "expect",
+        "title": "Expect \"poll toBe\"",
+        "class": "Test",
+        "method": "expect",
+        "start": 262341.001,
+        "end": 263306.504,
+        "error": null
+      },
+      {
+        "api": "evaluateExpression",
+        "title": null,
+        "class": "Frame",
+        "method": "evaluateExpression",
+        "start": 262342.254,
+        "end": 263270.593,
+        "error": null
+      },
+      {
+        "api": "expect",
+        "title": "Expect \"toBe\"",
+        "class": "Test",
+        "method": "expect",
+        "start": 263306.214,
+        "end": 263306.35,
+        "error": null
+      },
+      {
+        "api": "click",
+        "title": null,
+        "class": "Frame",
+        "method": "click",
+        "start": 263307.813,
+        "end": 264332.384,
+        "error": null
+      },
+      {
+        "api": "evaluateExpression",
+        "title": null,
+        "class": "Frame",
+        "method": "evaluateExpression",
+        "start": 264430.44,
+        "end": 264441.732,
+        "error": null
+      },
+      {
+        "api": "expect",
+        "title": "Expect \"toBe\"",
+        "class": "Test",
+        "method": "expect",
+        "start": 264448.482,
+        "end": 264448.806,
+        "error": null
+      },
+      {
+        "api": "focus",
+        "title": null,
+        "class": "Frame",
+        "method": "focus",
+        "start": 264454.668,
+        "end": 264505.589,
+        "error": null
+      },
+      {
+        "api": "keyboardPress",
+        "title": null,
+        "class": "Page",
+        "method": "keyboardPress",
+        "start": 264518.844,
+        "end": 264574.614,
+        "error": null
+      },
+      {
+        "api": "expect",
+        "title": "Expect \"toBeVisible\"",
+        "class": "Frame",
+        "method": "expect",
+        "start": 264584.379,
+        "end": 264604.198,
+        "error": null
+      },
+      {
+        "api": "screenshot",
+        "title": null,
+        "class": "Page",
+        "method": "screenshot",
+        "start": 264610.919,
+        "end": 266303.957,
+        "error": null
+      },
+      {
+        "api": "evaluateExpression",
+        "title": null,
+        "class": "Frame",
+        "method": "evaluateExpression",
+        "start": 266316.576,
+        "end": 266373.996,
+        "error": null
+      },
+      {
+        "api": "pw:api",
+        "title": "Close context",
+        "class": "Test",
+        "method": "pw:api",
+        "start": 266563.309,
+        "end": null,
+        "error": null
+      },
+      {
+        "api": "hook",
+        "title": "After Hooks",
+        "class": "Test",
+        "method": "hook",
+        "start": 273460.037,
+        "end": 306036.669,
+        "error": {
+          "name": "",
+          "message": "\u001b[31mTearing down \"context\" exceeded the test timeout of 30000ms.\u001b[39m",
+          "stack": "\u001b[31mTearing down \"context\" exceeded the test timeout of 30000ms.\u001b[39m"
+        }
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"page\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 273460.55,
+        "end": 273460.702,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"context\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 273461.058,
+        "end": 305760.404,
+        "error": {
+          "name": "",
+          "message": "\u001b[31mTearing down \"context\" exceeded the test timeout of 30000ms.\u001b[39m",
+          "stack": "\u001b[31mTearing down \"context\" exceeded the test timeout of 30000ms.\u001b[39m"
+        }
+      },
+      {
+        "api": "test.attach",
+        "title": "Attach \"error-context\"",
+        "class": "Test",
+        "method": "test.attach",
+        "start": 306035.994,
+        "end": 306036.007,
+        "error": null
+      },
+      {
+        "api": "hook",
+        "title": "Worker Cleanup",
+        "class": "Test",
+        "method": "hook",
+        "start": 306037.094,
+        "end": 308273.42,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"browser\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 306038.465,
+        "end": 308270.095,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"defaultBrowserType\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 308270.966,
+        "end": 308270.984,
+        "error": null
+      }
+    ],
+    "errors": [
+      {
+        "api": "hook",
+        "title": "After Hooks",
+        "class": "Test",
+        "method": "hook",
+        "start": 273460.037,
+        "end": 306036.669,
+        "error": {
+          "name": "",
+          "message": "\u001b[31mTearing down \"context\" exceeded the test timeout of 30000ms.\u001b[39m",
+          "stack": "\u001b[31mTearing down \"context\" exceeded the test timeout of 30000ms.\u001b[39m"
+        }
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"context\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 273461.058,
+        "end": 305760.404,
+        "error": {
+          "name": "",
+          "message": "\u001b[31mTearing down \"context\" exceeded the test timeout of 30000ms.\u001b[39m",
+          "stack": "\u001b[31mTearing down \"context\" exceeded the test timeout of 30000ms.\u001b[39m"
+        }
+      }
+    ]
+  },
+  {
+    "trace": ".cache\\4c-fixes\\ci-windows-retry-failure\\evidence-history-inspects--31a81-peration-at-native-200-zoom-mobile\\trace.zip",
+    "tail": [
+      {
+        "api": "expect",
+        "title": "Expect \"toBe\"",
+        "class": "Test",
+        "method": "expect",
+        "start": 303669.761,
+        "end": 303669.796,
+        "error": null
+      },
+      {
+        "api": "waitForSelector",
+        "title": "Evaluate",
+        "class": "Frame",
+        "method": "waitForSelector",
+        "start": 303670.63,
+        "end": 303685.816,
+        "error": null
+      },
+      {
+        "api": "keyboardPress",
+        "title": null,
+        "class": "Page",
+        "method": "keyboardPress",
+        "start": 303694.688,
+        "end": 303742.185,
+        "error": null
+      },
+      {
+        "api": "expect",
+        "title": "Expect \"toBeVisible\"",
+        "class": "Frame",
+        "method": "expect",
+        "start": 303749.513,
+        "end": 303760.557,
+        "error": null
+      },
+      {
+        "api": "reload",
+        "title": null,
+        "class": "Page",
+        "method": "reload",
+        "start": 303767.522,
+        "end": 304705.563,
+        "error": null
+      },
+      {
+        "api": "expect",
+        "title": "Expect \"toBeVisible\"",
+        "class": "Frame",
+        "method": "expect",
+        "start": 304797.704,
+        "end": 305211.645,
+        "error": null
+      },
+      {
+        "api": "pw:api",
+        "title": "Close context",
+        "class": "Test",
+        "method": "pw:api",
+        "start": 307658.739,
+        "end": null,
+        "error": null
+      },
+      {
+        "api": "hook",
+        "title": "After Hooks",
+        "class": "Test",
+        "method": "hook",
+        "start": 310368.684,
+        "end": 311228.497,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"request\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 310369.139,
+        "end": 311196.954,
+        "error": null
+      },
+      {
+        "api": "test.attach",
+        "title": "Attach \"error-context\"",
+        "class": "Test",
+        "method": "test.attach",
+        "start": 311219.577,
+        "end": 311219.596,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"baseURL\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 311220.514,
+        "end": 311220.531,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"userAgent\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 311220.538,
+        "end": 311220.548,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"viewport\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 311220.751,
+        "end": 311220.762,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"screen\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 311221.019,
+        "end": 311221.031,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"isMobile\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 311223.5,
+        "end": 311223.514,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"hasTouch\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 311226.65,
+        "end": 311226.662,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"deviceScaleFactor\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 311227.117,
+        "end": 311227.128,
+        "error": null
+      },
+      {
+        "api": "hook",
+        "title": "Worker Cleanup",
+        "class": "Test",
+        "method": "hook",
+        "start": 311229.104,
+        "end": 317579.258,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"browser\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 311233.033,
+        "end": 317577.239,
+        "error": null
+      },
+      {
+        "api": "fixture",
+        "title": "Fixture \"defaultBrowserType\"",
+        "class": "Test",
+        "method": "fixture",
+        "start": 317577.995,
+        "end": 317578.008,
+        "error": null
+      }
+    ],
+    "errors": []
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "status": 404,
+  "body": {
+    "detail": "Evaluation record unavailable"
+  },
+  "authorized_read": 200,
+  "stored_report_unchanged": true
+}

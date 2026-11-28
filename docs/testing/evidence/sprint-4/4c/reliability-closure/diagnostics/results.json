@@ -1,0 +1,36 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "tests_passed": 6,
+      "exit_code": null,
+      "elapsed_seconds": 68.1036859,
+      "close_min_ms": 5.02,
+      "close_max_ms": 637.55,
+      "sample_count": 22,
+      "host_process_count_range": [
+        52,
+        77
+      ]
+    },
+    {
+      "attempt": 2,
+      "tests_passed": 6,
+      "exit_code": 0,
+      "elapsed_seconds": 51.990330099999994,
+      "close_min_ms": 5.51,
+      "close_max_ms": 477.08,
+      "sample_count": 17,
+      "host_process_count_range": [
+        50,
+        74
+      ]
+    }
+  ],
+  "owned_ports_closed": {
+    "18000": true,
+    "15173": true
+  },
+  "reliability": "UNVERIFIED: non-reproduction only",
+  "third_attempt_used": false
+}

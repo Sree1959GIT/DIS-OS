@@ -1,0 +1,108 @@
+{
+  "path": "/api/cases/77ba9092-9f8f-4100-9414-3c751f80003d",
+  "pair": "3ae1af09-65f4-4ece-b93f-29893fb083c0",
+  "unblind": "661ae2da-9070-43c3-89f5-1daaacb7f549",
+  "cutoff": "2026-11-13T12:00:00Z",
+  "last_edit": "2026-11-22T12:00:00Z",
+  "path2": "/api/cases/699e0606-b659-4f84-9853-7488a70c0aab",
+  "replacement": "2a7c4320-21c6-4dbb-a9f8-fdab3f6efa8c",
+  "release_report": "2b5118a1-3f81-4d99-8807-5cc819d755c0",
+  "path3": "/api/cases/7ec21081-2e66-4ef3-8675-68a6fca3fb02",
+  "missing_report": "afa71e9c-bc3c-424b-ab9c-03930366ae31",
+  "missing_data": {
+    "method_version": "outcome-scores-1.0",
+    "precision": 40,
+    "rounding": "ROUND_HALF_EVEN; six decimal places",
+    "rows": [
+      {
+        "forecast": {
+          "record_id": "d2ea15d3-d339-4586-8a0f-7af6817b8829",
+          "version": 1
+        },
+        "selection": null,
+        "metric": null,
+        "population": null,
+        "context": null,
+        "target_start": null,
+        "target_end": null,
+        "issued_at": null,
+        "point": null,
+        "observation": null,
+        "outcome": null,
+        "event_time": null,
+        "available_at": null,
+        "entered_at": null,
+        "external_changes": null,
+        "implementation_deviations": null,
+        "state": "baseline_unavailable",
+        "exclusion": "No compatible eligible development history for this baseline",
+        "scored": false
+      },
+      {
+        "forecast": {
+          "record_id": "b3e4096f-4b73-4b65-8633-0852c495ab65",
+          "version": 1
+        },
+        "selection": null,
+        "metric": null,
+        "population": null,
+        "context": null,
+        "target_start": null,
+        "target_end": null,
+        "issued_at": null,
+        "point": null,
+        "observation": null,
+        "outcome": null,
+        "event_time": null,
+        "available_at": null,
+        "entered_at": null,
+        "external_changes": null,
+        "implementation_deviations": null,
+        "state": "baseline_unavailable",
+        "exclusion": "No compatible eligible development history for this baseline",
+        "scored": false
+      }
+    ],
+    "groups": [],
+    "total_visible_forecasts": 2,
+    "scored": 0,
+    "excluded": 2,
+    "abstained": true,
+    "limitations": [
+      "Fictional within-session matching/arithmetic only; not real-world calibration or decision accuracy.",
+      "Denominators count matched forecast/outcome pairs, not independent people/events; tiny or selected samples cannot establish adequacy.",
+      "Original and revised forecasts are separate cohorts; each forecast uses only its latest authorized observation/correction.",
+      "No imputation, probability clipping, FX/horizon conversion, causal attribution or unchosen counterfactual outcomes.",
+      "Interval/quantile metrics abstain: no interval/quantile forecast contract is supported. Real sample adequacy/reliability/backtests are not established."
+    ],
+    "checked_at": "2027-01-02T12:00:00Z"
+  },
+  "origins": [
+    {
+      "forecast": {
+        "record_id": "d2ea15d3-d339-4586-8a0f-7af6817b8829",
+        "version": 1
+      },
+      "cohort": "final",
+      "cutoff": "2026-11-22T12:00:00Z",
+      "training_observations": [],
+      "training_forecasts": [],
+      "purged": [],
+      "point": null,
+      "exclusion": "No compatible eligible development history for this baseline"
+    },
+    {
+      "forecast": {
+        "record_id": "b3e4096f-4b73-4b65-8633-0852c495ab65",
+        "version": 1
+      },
+      "cohort": "final",
+      "cutoff": "2026-11-22T12:00:00Z",
+      "training_observations": [],
+      "training_forecasts": [],
+      "purged": [],
+      "point": null,
+      "exclusion": "No compatible eligible development history for this baseline"
+    }
+  ]
+}

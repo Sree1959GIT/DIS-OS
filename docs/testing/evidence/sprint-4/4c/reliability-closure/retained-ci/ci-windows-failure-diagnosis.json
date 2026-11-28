@@ -1,0 +1,12 @@
+{
+  "commit": "bf4b905ab8f93f1c148691b65cbff29b1d8cecca",
+  "run": 45939673176,
+  "first_windows_job": 140310841929,
+  "failure": "Retained Stage4B desktop SMART native-zoom scenario exceeded total30000ms deadline.",
+  "observed": "Trace reached native2x roadmap/milestone content, visible owner and geometry evaluation, then created CDP session for screenshot. No functional assertion failed. Several navigation/setup operations were slow.",
+  "interpretation": "Timing-related total-budget failure. Exact host cause unproven.",
+  "recovery": "Only failed Windows job rerun at unchanged commit. No test, deadline, worker, Playwright retry or source change. Linux first attempt already passed.",
+  "selected_artifact": 15172572239,
+  "transferred_bytes": 2521306,
+  "archive_validation": "Selected entry CRC verified; full artifact SHA not recomputed."
+}

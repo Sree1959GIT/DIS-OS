@@ -1,0 +1,116 @@
+{
+  "pair": "Blinded nonrepresentative fixture pair\n\nSynthetic demo evaluation. All records, active configuration and audit reset on API restart.\n\nRecord c7a8bef3-95a4-47b1-9fa2-0c354ccb295c v1; checked 2027-01-02T12:00:00Z.\n\nNonrepresentative fixture responses. Arm mapping/seed/metadata withheld before authorized adjudication. No human time/comprehension study.\n\nUse the preregistered rubric. Counts are your fictional annotations. Task timing and human comprehension remain unverified.\n\nRubric Fictional protocol. No human data; descriptive only. Uncertainty method descriptive_only_no_sampling_inference.\n\nInformation cutoff 2026-11-13T12:00:00Z. Frozen case version 1. Common input digest 9c622fc7222473d3c8a01a457bc585bbc690dcdb73d1bf11fda0a5a6a0ecef0e.\n\nResponse 1\n\nFictional harness response. Objective: How should we test the two coatings? Explicit assumption: supplied inputs are illustrative. Missing professional/live evidence requires user review.\n\nImmutable assessment recorded.\n\nResponse 2\n\nFictional harness response. Objective: How should we test the two coatings? Explicit assumption: supplied inputs are illustrative. Missing professional/live evidence requires user review.\n\nImmutable assessment recorded.",
+  "withheld": "Evaluation and demo release · Stage 4C\nEvaluate snapshots and inspect demo releases\nRetry / refresh evaluations\n\nFixture engineering only. Real comparator, human study, live providers, longitudinal outcomes and real default-path release remain unverified/blocked. Restart resets every evaluation and activation.\n\nActive demo activation content withheld. The current case scopes every record and release.\n\nCurrent activation content is withheld. Explicitly approve an accessible replacement to recover. The server retains a scoped concurrency cursor.\n\nEvaluation history\nrubric · Fictional protocol · 5ebabe58-340a-4735-9f73-38bd96030627\nconfiguration · Cedar quick · 1c92c6af-693e-4fc4-a409-bee15fac09a5\ndataset · Cedar cohort · 9e9e77ca-8735-40ef-9c30-40d19bd850b8\nrubric · Fictional protocol · cf69f56b-52c7-4981-bfd4-1cfc44062c70\nsplit · Chronological split · 48259cf4-cf5e-487f-bc80-49f3d6e5e3af\nconfiguration · Cedar quick · dd43355f-0f10-4484-a054-956aa92754fc\nreport · Immutable fixture evaluation report · 45047f8b-5ace-49bd-9d78-9a2472d3c8da\nFreeze a dataset\nPreregister a rubric\nDeclare a chronological split\nRegister a demo configuration\nRun a frozen evaluation\nPrepare a blinded fixture pair\nApprove demo activation or rollback",
+  "recovery": {
+    "request": {
+      "configuration": {
+        "record_id": "dd43355f-0f10-4484-a054-956aa92754fc",
+        "version": 1
+      },
+      "report": {
+        "record_id": "45047f8b-5ace-49bd-9d78-9a2472d3c8da",
+        "version": 1
+      },
+      "expected_active": "59cc9bbc-1899-4dde-972f-2b7021f7930f",
+      "approved": true,
+      "target": "demo",
+      "rollback_to": null,
+      "reason": "Independent explicit recovery after actual parent revocation",
+      "expected_case_version": 1,
+      "idempotency_key": "360b0a0a-19da-4a19-9bc9-99f47c37176d"
+    },
+    "response": {
+      "summary": {
+        "id": "630edfcc-aefd-4cba-8aef-8b33c7a7dc99",
+        "version": 1,
+        "kind": "activation",
+        "title": "Explicit demo configuration activation",
+        "created_at": "2027-01-02T12:00:00Z"
+      },
+      "record": {
+        "schema_version": "1.0",
+        "id": "630edfcc-aefd-4cba-8aef-8b33c7a7dc99",
+        "tenant_id": "00000000-0000-0000-0000-000000000001",
+        "workspace_id": "00000000-0000-0000-0000-00000000000a",
+        "domain": "decision_outcome_history",
+        "title": "Explicit demo configuration activation",
+        "source": {
+          "reference": "synthetic:evaluation-fixture",
+          "kind": "synthetic",
+          "title": "Explicit demo configuration activation"
+        },
+        "access_class": "internal",
+        "allowed_roles": [
+          "viewer",
+          "analyst",
+          "steward",
+          "auditor"
+        ],
+        "lifecycle": "draft",
+        "authority": "unverified",
+        "owner_id": "00000000-0000-0000-0000-000000000066",
+        "owner_name": "Demo steward",
+        "freshness": {
+          "created_at": "2027-01-02T12:00:00Z",
+          "effective_at": "2027-01-02T12:00:00Z",
+          "review_at": "2027-01-09T12:00:00Z",
+          "expires_at": "2036-12-30T12:00:00Z"
+        },
+        "evidence_strength": "illustrative",
+        "related_record_ids": [],
+        "version": 1,
+        "audit_event_ids": [
+          "443ade3f-20f2-4258-a096-f60ff2c43c7b"
+        ],
+        "consent": {
+          "purpose": "Fictional evaluation and demo release",
+          "basis": "synthetic_demo",
+          "external_processing_allowed": false,
+          "reference": "Explicit local fixture evaluation",
+          "recorded_at": "2027-01-02T12:00:00Z",
+          "actor_id": "00000000-0000-0000-0000-000000000066"
+        },
+        "retention_basis": "Process lifetime only; reset on API restart",
+        "approval": null,
+        "projection_version": "4c-1.0",
+        "case_id": "6d1662e8-8bb2-4763-ae0e-c6e1b4aee29d",
+        "case_version": 1,
+        "factual_support_eligible": false,
+        "reason": "Independent explicit recovery after actual parent revocation",
+        "digest": "ee41a77593ed7059f4392b41002f173c929f529b07bbddd1d50a78fc7260fa79",
+        "references": [
+          {
+            "record_id": "45047f8b-5ace-49bd-9d78-9a2472d3c8da",
+            "version": 1
+          },
+          {
+            "record_id": "dd43355f-0f10-4484-a054-956aa92754fc",
+            "version": 1
+          }
+        ],
+        "data": {
+          "kind": "activation",
+          "report": {
+            "record_id": "45047f8b-5ace-49bd-9d78-9a2472d3c8da",
+            "version": 1
+          },
+          "configuration": {
+            "record_id": "dd43355f-0f10-4484-a054-956aa92754fc",
+            "version": 1
+          },
+          "previous_activation": {
+            "record_id": "59cc9bbc-1899-4dde-972f-2b7021f7930f",
+            "version": 1
+          },
+          "rollback_to": null,
+          "mode": "local_demo"
+        }
+      },
+      "pair": null,
+      "state": "available",
+      "notice": "Synthetic demo evaluation. All records, active configuration and audit reset on API restart.",
+      "checked_at": "2027-01-02T12:00:00Z"
+    }
+  },
+  "baseline": "All held-out baseline pairs\n\n2 candidates; 0 scored pairs; 2 exclusions; scoring abstains.\n\nExact pairs and exclusions"
+}

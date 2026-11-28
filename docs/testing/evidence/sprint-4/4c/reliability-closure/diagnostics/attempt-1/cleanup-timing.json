@@ -1,0 +1,88 @@
+[
+  {
+    "test": "council-team-edits-verifie-4245f-ewer-and-accessible-layouts-desktop",
+    "close_calls": [
+      {
+        "title": "Close context",
+        "duration_ms": 383.88,
+        "error": null
+      },
+      {
+        "title": "Close context",
+        "duration_ms": 11.88,
+        "error": null
+      }
+    ],
+    "original_sha256": "6543e57cdf925dda49265d3a89b58fef639314eacc2d376b2c9a70c9b8e58db8"
+  },
+  {
+    "test": "council-team-edits-verifie-4245f-ewer-and-accessible-layouts-mobile",
+    "close_calls": [
+      {
+        "title": "Close context",
+        "duration_ms": 346.85,
+        "error": null
+      },
+      {
+        "title": "Close context",
+        "duration_ms": 5.02,
+        "error": null
+      }
+    ],
+    "original_sha256": "4575e74a745f80a243ea7aea392fa64f62f176d76117c34cf724aee274c96d5b"
+  },
+  {
+    "test": "evidence-history-inspects--31a81-peration-at-native-200-zoom-desktop",
+    "close_calls": [
+      {
+        "title": "Close context",
+        "duration_ms": 339.52,
+        "error": null
+      }
+    ],
+    "original_sha256": "ae14a9964b241845e976ce459ecf0ad87c544b3a05112c4f1682765dfa3b2805"
+  },
+  {
+    "test": "evidence-history-inspects--31a81-peration-at-native-200-zoom-mobile",
+    "close_calls": [
+      {
+        "title": "Close context",
+        "duration_ms": 370.15,
+        "error": null
+      }
+    ],
+    "original_sha256": "8a9957bfbd89e1219709bf97b51b536283cd942aae26cd511b64a38626cac450"
+  },
+  {
+    "test": "stage4b-SMART-history-supp-3106e-t-claiming-human-acceptance-desktop",
+    "close_calls": [
+      {
+        "title": "Close context",
+        "duration_ms": 637.55,
+        "error": null
+      },
+      {
+        "title": "Close context",
+        "duration_ms": 8.63,
+        "error": null
+      }
+    ],
+    "original_sha256": "307ef1c8a03f1eeea3f31db5512e0f3f7a870776d3d1e2e78244b98568c9abd4"
+  },
+  {
+    "test": "stage4b-SMART-history-supp-3106e-t-claiming-human-acceptance-mobile",
+    "close_calls": [
+      {
+        "title": "Close context",
+        "duration_ms": 250.63,
+        "error": null
+      },
+      {
+        "title": "Close context",
+        "duration_ms": 5.05,
+        "error": null
+      }
+    ],
+    "original_sha256": "ccd07a876816c63d4a037e4b32a5039378404556ccbbc34f2fe2df4670b13ba5"
+  }
+]
