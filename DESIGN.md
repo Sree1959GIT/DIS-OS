@@ -1,7 +1,7 @@
 ---
 version: alpha
-name: DIS-OS Decision Workspace Prototype
-description: Provisional founder-review foundation, scoped to prototype.html only
+name: DIS-OS Direction A Prototype
+description: Founder-selected editorial foundation, isolated to prototype.html
 colors:
   surface: "#faf9f6"
   panel: "#ffffff"
@@ -9,6 +9,7 @@ colors:
   ink: "#233b36"
   muted: "#53675f"
   accent: "#244f42"
+  on-accent: "#ffffff"
   accent-soft: "#e7eee7"
   border: "#cbd4cc"
   warning: "#6c4b16"
@@ -24,10 +25,10 @@ typography:
     fontFeature: tabular-nums
   heading:
     fontFamily: Georgia, Times New Roman, serif
-    fontSize: 2.65rem
+    fontSize: 2rem
     fontWeight: 500
-    lineHeight: 1.2
-    letterSpacing: -0.025em
+    lineHeight: 1.25
+    letterSpacing: -0.02em
 rounded:
   panel: 8px
 spacing:
@@ -35,14 +36,14 @@ spacing:
   sm: 8px
   md: 16px
   lg: 24px
-  xl: 40px
+  xl: 32px
 motion:
   none:
     duration: 0ms
 components:
   button-primary:
     backgroundColor: "{colors.accent}"
-    textColor: "{colors.panel}"
+    textColor: "{colors.on-accent}"
     rounded: "{rounded.panel}"
     height: 44px
   callout:
@@ -52,61 +53,76 @@ components:
 
 ## Overview
 
-Help a business user understand the current decision, the missing information and the next deliberate action. Direction A is a calm editorial workspace; direction B is a denser analytical alternative. Both await founder selection. A is provisional for the journey because evidence caveats and divergent choices need readable space. Neither is a full application redesign or an approved default.
+The founder selected Direction A in the 28 November 2026 multi-screen request. Keep its calm green-neutral editorial character. Use the actual question as the case heading, compact introductory areas and ordinary tabular numerals; no oversized numeric dashboards. Earlier A/B evidence remains historical, not an unresolved selection.
 
-The current React19/TypeScript/Vite application and its custom CSS remain. This foundation applies only to the separate prototype entry. Follow the existing governance and server authorization contracts when considering any later integration. The prototype itself has no API client, backend writes or persistence.
+This foundation applies only to the separate React/Vite `prototype.html` entry. The existing app, API contracts, server authorization and defaults remain intact. No new dependency, kit, skill, font download, SDK or installer. The isolated prototype uses connected fictional fixtures, no API requests and no backend writes. Full migration is unapproved.
 
-Format reference: [Google Labs DESIGN.md](https://github.com/google-labs-code/design.md/blob/main/README.md), reviewed28 November2026. Its format combines YAML tokens with rationale and ordered sections. This document is manually mapped to CSS; no Google CLI, exporter or validation package was installed or executed. Tool/schema conformance beyond the documented structure is unverified.
+Format reference: [Google Labs DESIGN.md](https://github.com/google-labs-code/design.md/blob/main/README.md), reviewed in the prior authorized research on 28 November 2026. YAML is manually mapped to CSS; no CLI/exporter or claimed schema certification. See [reference evaluation](docs/design/REFERENCE_EVALUATION.md) for the original component trade-offs. Native/custom components remain selected for this task.
 
 ## Colors
 
-Use ink for text, accent for an explicit action/current stage, muted for secondary text, border for separation, and warning for unknowns/consequential caveats. White is the on-accent text color. A green-tinted surface never means factual truth, canonical authority or approval. Always pair color with explicit wording. Avoid score heatmaps without a justified quantitative model.
+Semantic variables in [prototype.css](frontend/src/prototype/prototype.css) map colors one-to-one to `--surface`, `--panel`, `--navigation`, `--ink`, `--muted`, `--accent`, `--on-accent`, `--accent-soft`, `--border`, `--warning`, `--warning-soft`, `--focus`, `--error`. Light values are above. Dark overrides live on `.journey[data-theme='dark']`:
 
-The prototype implements the token map in [prototype.css](frontend/src/prototype/prototype.css). `colors.surface/panel/navigation/ink/muted/accent/accent-soft/border/warning/warning-soft/focus/error` map one-to-one to `--surface/--panel/--navigation/--ink/--muted/--accent/--accent-soft/--border/--warning/--warning-soft/--focus/--error` on `.journey`. Values above are normative for A. No Tailwind or token generator is involved.
+| Token        | Dark      |
+| ------------ | --------- |
+| surface      | `#17201d` |
+| panel        | `#202c27` |
+| navigation   | `#1b2621` |
+| ink          | `#e7eee8` |
+| muted        | `#b2c3b7` |
+| accent       | `#a8d4b8` |
+| on-accent    | `#173122` |
+| accent-soft  | `#2b4033` |
+| border       | `#52695b` |
+| warning      | `#f3d79f` |
+| warning-soft | `#3d3424` |
+| focus        | `#f5ca80` |
+| error        | `#ffb4a7` |
 
-Direction B overrides only `.journey-analytical`: surface `#f5f7fa`, navigation `#eaf0f5`, ink `#203246`, muted `#4d6074`, accent `#24496e`, accent-soft `#e1ebf5`, border `#bdcbd8`. Remaining semantic colors retain their meanings. Both alternatives are light; dark mode is not an acceptance criterion or a quality claim. Axe contrast checks cover the rendered states recorded in evidence; a complete future component/state contrast matrix remains necessary before rollout.
+System is the default unless a valid Light/Dark/System preference exists. An OS media listener updates System immediately; explicit themes override it. Native controls/dialogs use the effective color scheme. Persist only the appearance enum; no work/drafts/identity in storage. Storage denial leaves a functional tab-only preference and an explanation. Invalid stored values safely fall back to System.
+
+Accent means action/location, never approval, factual truth or eligibility. Pair all status colors with words. Warnings/errors and focus are distinct in both themes. No chart, score heatmap or fabricated numerical confidence is introduced; comparison tables/definition lists retain readable ink/muted/borders in both themes. Automated axe checks cover recorded screens/states, not every future integration component.
 
 ## Typography
 
-Body text and numerals use the installed system sans stack, with tabular numerals throughout `.journey`. No remote fonts/downloads. A uses Georgia for headings only; numbers, controls and metadata remain sans. B uses Segoe UI/system sans for headings and14px body. A body is15px, line-height1.55. No essential content is tiny decorative type; metadata is generally12px, compact overline labels are supplementary, not the only statement of a warning/action.
-
-`typography.body.fontSize` maps to `--body-size`; `typography.heading.fontFamily` to `--heading-font`; the responsive heading maps to `--heading-size` (`clamp(1.9rem,2.5vw,2.65rem)` for A). B uses `clamp(1.65rem,2.2vw,2.15rem)`. These are explicit responsive adaptations of the maximum token, not a claimed automatic export. B changes `--body-size` to14px and `--heading-font` to the system sans stack. Never style simulation percentiles as measured confidence.
+System sans body and tabular numerals, Georgia headings only. `--body-size` is 15px and `--heading-size` is `clamp(1.5rem,2vw,2rem)`. The maximum is smaller than the original exploratory hero. Main case heading is the actual question on every stage; current stage is the adjacent overline/navigation. h2 is 1.4rem; compact metadata remains 0.85–0.9rem. No remote fonts or tiny essential warnings.
 
 ## Layout
 
-`spacing.xs/sm/md/lg/xl` map directly to `--space-xs/sm/md/lg/xl`. B changes `--space-xl` to28px; same stage structure, less vertical spacing. Desktop grid:228px case/stage navigation, flexible task,286px contextual inspector. At1150px the context becomes a two-column section after the task. At760px all major regions stack; stage controls wrap into two columns. No essential context depends on hover or drag. Avoid fixed-height task panels or clipped caveats. All grid children allow shrinking and text wraps.
+Global navigation is Home, Decisions, References, Activity, Settings. It is distinct from Overview, Evidence, Analysis & council, Compare, Your choice, Roadmap & outcomes within a case. Named landmarks, current-location semantics and a clear return to Decisions preserve orientation. [Route/screen contract](docs/design/NAVIGATION_AND_SCREENS.md) defines stable fictional IDs and exact-version paths; no sensitive wording enters URLs. Hash routes support static hosting, refresh and Back/Forward without a router dependency.
 
-One prominent next action per overview. Separate everyday case/evidence/choice work from evaluation/release administration. In the prototype administration is a clearly explained boundary with an explicit link back to the existing app, never an invented settings screen. The prototype's stage state is tab-local; reload and switching visual direction reset it. Stage navigation preserves unsaved local choice wording; role preview change clears unsaved inputs. No localStorage/sessionStorage or unload persistence is added.
+Desktop case grid: 210px stages, flexible main, 260px context; collapsed context releases its column. At 1100px and below, context becomes a native modal disclosure. At 800px and below, global navigation uses a native drawer and visible case stages form two columns. Main content retains all critical synthetic/unknown/approval warnings when context is closed. No horizontal page overflow at 320px; long words wrap, stage numerals stay single-line. Global pages use a readable maximum width. Appearance, warnings and controls share the same variables everywhere.
+
+`spacing.xs/sm/md/lg/xl` map to `--space-xs/sm/md/lg/xl`, radius to `--radius`. Navigation/filter/context state is tab-local. Shared per-case React records preserve drafts and exact links across global/stage navigation; role-preview changes clear unsaved inputs/disclosures. Reload resets all work except appearance.
 
 ## Elevation & Depth
 
-Use one-pixel borders and tinted section backgrounds. No layered card stacks, gradients or decorative shadows. The native modal backdrop separates exact-version inspection from the task; it is a disclosure, not evidence promotion. Keep content and controls visible at320 CSS pixels and actual native200% zoom; do not substitute CSS scaling for browser zoom.
+One-pixel borders and calm tinted surfaces, no heavy effects. Native modal backdrop separates exact-version inspection/context/navigation from main. Modals scroll within the viewport; no hand-written trap. Use actual native 200% browser zoom rather than CSS scale. No fixed-height clipped task panels.
 
 ## Shapes
 
-`rounded.panel` maps to `--radius` (8px A,4px B). Rectangular controls and restrained rounded panels provide consistency. Do not encode lifecycle solely through shape. Primary controls have minimum44px height; compact metadata/context controls remain at least36px. All remain above WCAG minimum target size in this preview; future touch testing remains required.
+8px panels; 44px minimum controls/navigation/radio-row heights. Restrained rectangular shapes, explicit status wording. Touch readability is exercised at 320px, while real-device usability remains unverified.
 
 ## Motion & Micro-interaction
 
-No decorative animation or loading simulation. Native dialog open/close, focus return and immediate local status messages are the meaningful feedback. Reduced motion disables animations/transitions and smooth scrolling explicitly. No autoplay, animated confidence, forced motion or fabricated processing progress.
+No decorative animation, autoplay or fabricated processing. Route changes focus main, skip-link focuses main without changing the route. Dialog Escape/Close returns focus; following a route closes the drawer and focuses main. Reduced motion disables transitions/animations/smooth scrolling. Context collapse preserves the warning in main.
 
 ## Voice & Content Strategy
 
-Use specific actions: Review evidence, Link selected version, Record prototype choice, Mark risks reviewed in prototype. Avoid implementation-stage labels in the everyday task. State unknown costs, dates and probabilities as unknown. Explain a refusal and its correction next to the form; preserve the mounted draft on local validation failure.
+Use explicit actions: Link selected version, Record prototype choice, Mark risks reviewed in prototype. Errors retain the mounted draft and focus its correction. Recommendation/dissent are fixed simulated examples, separate from the user's reasoned choice. No computed winner, probabilities, real confidence, forecasts or outcomes are invented. Analysis & council explicitly omits live execution/verification and explains repeated simulated conclusions.
 
-Status vocabulary is semantic: **Unsaved local draft** means entered fields are not recorded; **Local fixture only** means no backend record; **Historical** means the exact saved version differs from current; **Synthetic/unassessed** means factual support is ineligible; **Risk review noted** is not confirmation or approval. **Simulated recommendation** is a fixed example, not independent judgment. Never label this fixture verified, approved, production-authenticated or accurate. Authority eligibility stays separate from a readable metadata record.
+Vocabulary: **Historical** is an exact saved older version; **Current** is not automatic eligibility; **Synthetic/unassessed** is factually ineligible; **Local choice/review** is not backend approval; **Viewer preview** is a UI demonstration, not authentication. Activity fixture acknowledgements and pending approval remain illustrative. No working account/membership/provider/admin configuration is invented. Evaluation/release stays outside the everyday journey.
 
 ## Components
 
-The preview owns small stage/navigation, option-assessment, exact-version dialog, choice form/history and risk-review surfaces. Use native buttons, links, labelled selects/radios/textarea, details and dialog. Role preview is illustrative; it cannot confer backend permissions. The main skip link and stage-change heading focus support keyboard navigation. Dialog Escape closes and returns focus. Do not implement hand-rolled keyboard traps.
-
-See [component evaluation](docs/design/REFERENCE_EVALUATION.md) for the official repository review and migration trade-offs. Retain custom CSS/native elements for this prototype. Do not install Astryx or copy its generated templates/AGENTS instructions. If founder later chooses a library pilot, evaluate one complex control in isolation with pinned dependencies, measured bundles and authorization-preserving integration before any broader rollout.
+Native labelled inputs/selects/radios/textarea, buttons, links, details and dialog, with custom semantic CSS. Shared fixtures connect Home, case work, References and Activity. Exact source versions remain inspectable after linking older excerpts; navigation never silently advances a link. No real authority, persistence or production permission is claimed.
 
 ## Do's and Don'ts
 
-- Keep the current case, role preview, saved/draft state, missing information and next action explicit.
-- Keep recommendation, user choice, dissent, assumption and factual evidence distinct.
-- Preserve exact version references and historical content; never silently advance a link.
-- Use no invented probabilities, scores, approval events, real-world confidence or quantitative illustration in this prototype.
-- Preserve the existing application routes/defaults and backend security; scope all new styling to the separate entry.
-- Treat automated keyboard/axe/zoom results as engineering evidence; human screen-reader/comprehension and founder design selection remain outstanding.
+- Preserve case/role/current stage, draft versus recorded state and the obvious next action.
+- Keep evidence, assumptions, simulated judgment, unknowns, dissent and choice distinct.
+- Retain keyboard/focus/contrast and meaningful landmarks in both themes.
+- Persist appearance alone and explain restart/reset boundaries.
+- Keep private research ignored and existing application behavior isolated.
+- Treat browser/axe/zoom evidence separately from human screen-reader/comprehension and founder review.
+- Stop at multi-screen review; no full UI migration, infrastructure or Sprint5.

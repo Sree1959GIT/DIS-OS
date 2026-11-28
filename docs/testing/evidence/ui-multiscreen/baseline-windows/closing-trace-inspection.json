@@ -1,0 +1,194 @@
+[
+  {
+    "test": "council-acceptance-fixes-t-e7ea6--an-accurate-execution-pass-mobile",
+    "last": [
+      {
+        "title": "Expect \"toBe\"",
+        "class": "Test",
+        "method": "expect",
+        "duration_ms": 0.05,
+        "error": null
+      },
+      {
+        "title": "Expect \"poll toBe\"",
+        "class": "Test",
+        "method": "expect",
+        "duration_ms": 61.84,
+        "error": null
+      },
+      {
+        "title": null,
+        "class": "Frame",
+        "method": "evaluateExpression",
+        "duration_ms": 56.69,
+        "error": null
+      },
+      {
+        "title": "Expect \"toBe\"",
+        "class": "Test",
+        "method": "expect",
+        "duration_ms": 0.04,
+        "error": null
+      },
+      {
+        "title": null,
+        "class": "Frame",
+        "method": "focus",
+        "duration_ms": 666.64,
+        "error": null
+      },
+      {
+        "title": null,
+        "class": "Page",
+        "method": "keyboardPress",
+        "duration_ms": 43.61,
+        "error": null
+      },
+      {
+        "title": "Expect \"toBeVisible\"",
+        "class": "Frame",
+        "method": "expect",
+        "duration_ms": 499.14,
+        "error": null
+      },
+      {
+        "title": null,
+        "class": "Frame",
+        "method": "evaluateExpression",
+        "duration_ms": 6.43,
+        "error": null
+      },
+      {
+        "title": "Expect \"toBe\"",
+        "class": "Test",
+        "method": "expect",
+        "duration_ms": 0.04,
+        "error": null
+      },
+      {
+        "title": null,
+        "class": "Page",
+        "method": "screenshot",
+        "duration_ms": 1685.73,
+        "error": null
+      },
+      {
+        "title": "Close context",
+        "class": "Test",
+        "method": "pw:api",
+        "duration_ms": null,
+        "error": null
+      },
+      {
+        "title": "Close context",
+        "class": "Test",
+        "method": "pw:api",
+        "duration_ms": 41.07,
+        "error": null
+      }
+    ],
+    "errors": [
+      {
+        "title": "Expect \"not toMatch\"",
+        "class": "Test",
+        "method": "expect",
+        "duration_ms": 0.21,
+        "error": {
+          "name": "",
+          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/^(queued|running)$/\u001b[39m\nReceived string:      \u001b[31m\"\u001b[7mrunning\u001b[27m\"\u001b[39m",
+          "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/^(queued|running)$/\u001b[39m\nReceived string:      \u001b[31m\"\u001b[7mrunning\u001b[27m\"\u001b[39m\n    at setup (D:\\a\\DIS-OS\\DIS-OS\\frontend\\tests\\council-acceptance-fixes.spec.ts:63:3)\n    at D:\\a\\DIS-OS\\DIS-OS\\frontend\\tests\\council-acceptance-fixes.spec.ts:343:17"
+        }
+      }
+    ]
+  },
+  {
+    "test": "council-team-edits-verifie-4245f-ewer-and-accessible-layouts-mobile",
+    "last": [
+      {
+        "title": "Expect \"toBeVisible\"",
+        "class": "Test",
+        "method": "expect",
+        "duration_ms": 19.58,
+        "error": null
+      },
+      {
+        "title": "Launch persistent context",
+        "class": "Test",
+        "method": "pw:api",
+        "duration_ms": 2629.06,
+        "error": null
+      },
+      {
+        "title": null,
+        "class": "Frame",
+        "method": "goto",
+        "duration_ms": 1334.95,
+        "error": null
+      },
+      {
+        "title": null,
+        "class": "Worker",
+        "method": "evaluateExpression",
+        "duration_ms": 314.1,
+        "error": null
+      },
+      {
+        "title": "Expect \"toBe\"",
+        "class": "Test",
+        "method": "expect",
+        "duration_ms": 0.12,
+        "error": null
+      },
+      {
+        "title": "Expect \"poll toBe\"",
+        "class": "Test",
+        "method": "expect",
+        "duration_ms": 374.98,
+        "error": null
+      },
+      {
+        "title": null,
+        "class": "Frame",
+        "method": "evaluateExpression",
+        "duration_ms": 231.13,
+        "error": null
+      },
+      {
+        "title": "Close context",
+        "class": "Test",
+        "method": "pw:api",
+        "duration_ms": 98.8,
+        "error": null
+      },
+      {
+        "title": "Expect \"toBe\"",
+        "class": "Test",
+        "method": "expect",
+        "duration_ms": 0.13,
+        "error": null
+      },
+      {
+        "title": "Expect \"toBe\"",
+        "class": "Test",
+        "method": "expect",
+        "duration_ms": 0.04,
+        "error": null
+      },
+      {
+        "title": "Expect \"toBeVisible\"",
+        "class": "Test",
+        "method": "expect",
+        "duration_ms": 12.81,
+        "error": null
+      },
+      {
+        "title": null,
+        "class": "Frame",
+        "method": "click",
+        "duration_ms": null,
+        "error": null
+      }
+    ],
+    "errors": []
+  }
+]

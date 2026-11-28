@@ -1,0 +1,53 @@
+[
+  {
+    "test": "council-acceptance-fixes-t-e7ea6--an-accurate-execution-pass-mobile",
+    "trace_entry": "test.trace",
+    "unfinished": [
+      {
+        "title": "Close context",
+        "class": "Test",
+        "method": "pw:api",
+        "url": null,
+        "selector": null,
+        "logs": []
+      }
+    ]
+  },
+  {
+    "test": "council-team-edits-verifie-4245f-ewer-and-accessible-layouts-mobile",
+    "trace_entry": "test.trace",
+    "unfinished": [
+      {
+        "title": "Evaluate",
+        "class": "Test",
+        "method": "pw:api",
+        "url": null,
+        "selector": null,
+        "logs": []
+      }
+    ]
+  },
+  {
+    "test": "council-team-edits-verifie-4245f-ewer-and-accessible-layouts-mobile",
+    "trace_entry": "3-trace.trace",
+    "unfinished": [
+      {
+        "title": null,
+        "class": "Frame",
+        "method": "click",
+        "url": null,
+        "selector": "internal:role=region[name=\"Specialist council\"s] >> internal:role=button[name=/Inspect completed run/]",
+        "logs": [
+          "waiting for getByRole('region', { name: 'Specialist council', exact: true }).getByRole('button', { name: /Inspect completed run/ })",
+          "  locator resolved to <button>Inspect completed run \u00b7 a70f1c7c-0d3d-47a3-8b96-5\u2026</button>",
+          "attempting click action",
+          "  waiting for element to be visible, enabled and stable",
+          "  element is visible, enabled and stable",
+          "  scrolling into view if needed",
+          "  done scrolling",
+          "  performing click action"
+        ]
+      }
+    ]
+  }
+]

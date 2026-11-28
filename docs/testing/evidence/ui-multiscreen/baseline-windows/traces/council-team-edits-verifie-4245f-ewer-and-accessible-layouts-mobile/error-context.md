@@ -1,0 +1,356 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: council.spec.ts >> team edits, verified completion, historical inspection, Viewer and accessible layouts
+- Location: tests\council.spec.ts:91:1
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f1e3]:
+  - link "Skip to workspace" [ref=f1e4] [cursor=pointer]:
+    - /url: "#main"
+  - complementary "Workspace navigation" [ref=f1e5]:
+    - link "DIS-OS home" [ref=f1e6] [cursor=pointer]:
+      - /url: "#main"
+      - generic [aria-hidden] [ref=f1e7]: D
+      - text: DIS-OS
+    - navigation "Main" [ref=f1e8]:
+      - link "Overview" [ref=f1e9] [cursor=pointer]:
+        - /url: /
+      - link "Decision cases" [ref=f1e10] [cursor=pointer]:
+        - /url: /?view=cases
+      - link "Decision memory" [ref=f1e11] [cursor=pointer]:
+        - /url: "#memory"
+      - link "Our principles" [ref=f1e12] [cursor=pointer]:
+        - /url: "#principles"
+  - generic [ref=f1e13]:
+    - banner [ref=f1e14]:
+      - generic [ref=f1e15]:
+        - text: Workspace /
+        - strong [ref=f1e16]: Decision cases
+      - generic [ref=f1e17]: ● Local demo
+    - main [ref=f1e18]:
+      - generic [ref=f1e19]:
+        - generic [ref=f1e20]:
+          - paragraph [ref=f1e21]: BUSINESS DECISIONS · SPRINT 4A
+          - heading "Decision cases" [level=1] [ref=f1e22]
+        - generic [ref=f1e23]:
+          - text: Local demo session
+          - combobox "Local demo session" [ref=f1e24]:
+            - option "Analyst · prepare"
+            - option "Steward · review"
+            - option "Viewer · read" [selected]
+            - option "Auditor · inspect"
+      - paragraph [ref=f1e25]: Local demo identities, not production authentication. All entered data is demo-only and resets when the API restarts. Do not enter confidential data.
+      - generic [ref=f1e26]:
+        - region "Case list" [ref=f1e27]:
+          - heading "Your cases" [level=2] [ref=f1e28]
+          - list [ref=f1e29]:
+            - listitem [ref=f1e30]:
+              - button "Acceptance fixes clears obsolete beta validation when changing engines and validates Monte Carlo desktop" [ref=f1e31] [cursor=pointer]
+            - listitem [ref=f1e32]:
+              - button "Acceptance fixes ignores a late 201 response after an engine switch without clearing a newer submission desktop" [ref=f1e33] [cursor=pointer]
+            - listitem [ref=f1e34]:
+              - button "Acceptance fixes ignores a late 422 response after an engine switch without clearing a newer submission desktop" [ref=f1e35] [cursor=pointer]
+            - listitem [ref=f1e36]:
+              - button "Acceptance fixes shows corrected attainable support and preserves an earlier result after an input revision desktop" [ref=f1e37] [cursor=pointer]
+            - listitem [ref=f1e38]:
+              - button "weighted desktop" [ref=f1e39] [cursor=pointer]
+            - listitem [ref=f1e40]:
+              - button "decision_tree desktop" [ref=f1e41] [cursor=pointer]
+            - listitem [ref=f1e42]:
+              - button "monte_carlo desktop" [ref=f1e43] [cursor=pointer]
+            - listitem [ref=f1e44]:
+              - button "bayesian desktop" [ref=f1e45] [cursor=pointer]
+            - listitem [ref=f1e46]:
+              - button "Quantitative zoom desktop" [ref=f1e47] [cursor=pointer]
+            - listitem [ref=f1e48]:
+              - button "Retained calculation desktop" [ref=f1e49] [cursor=pointer]
+            - listitem [ref=f1e50]:
+              - button "Audit first desktop" [ref=f1e51] [cursor=pointer]
+            - listitem [ref=f1e52]:
+              - button "Audit second desktop" [ref=f1e53] [cursor=pointer]
+            - listitem [ref=f1e54]:
+              - button "Workshop desktop 1795843449734" [ref=f1e55] [cursor=pointer]
+            - listitem [ref=f1e56]:
+              - button "Keyboard desktop" [ref=f1e57] [cursor=pointer]
+            - listitem [ref=f1e58]:
+              - button "Acceptance fixes desktop" [ref=f1e59] [cursor=pointer]
+            - listitem [ref=f1e60]:
+              - button "Acceptance fixes desktop" [ref=f1e61] [cursor=pointer]
+            - listitem [ref=f1e62]:
+              - button "Acceptance fixes desktop" [ref=f1e63] [cursor=pointer]
+            - listitem [ref=f1e64]:
+              - button "Acceptance fixes desktop" [ref=f1e65] [cursor=pointer]
+            - listitem [ref=f1e66]:
+              - button "Council fictional desktop" [ref=f1e67] [cursor=pointer]
+            - listitem [ref=f1e68]:
+              - button "Acceptance fixes desktop" [ref=f1e69] [cursor=pointer]
+            - listitem [ref=f1e70]:
+              - button "Council fictional desktop" [ref=f1e71] [cursor=pointer]
+            - listitem [ref=f1e72]:
+              - button "Council fictional desktop" [ref=f1e73] [cursor=pointer]
+            - listitem [ref=f1e74]:
+              - button "Zoom desktop" [ref=f1e75] [cursor=pointer]
+            - listitem [ref=f1e76]:
+              - button "Historical acceptance desktop" [ref=f1e77] [cursor=pointer]
+            - listitem [ref=f1e78]:
+              - button "Fictional 20-option case 1795843517310" [ref=f1e79] [cursor=pointer]
+            - listitem [ref=f1e80]:
+              - button "Fictional 21-option case 1795843518043" [ref=f1e81] [cursor=pointer]
+            - listitem [ref=f1e82]:
+              - button "Fictional 30-option case 1795843525739" [ref=f1e83] [cursor=pointer]
+            - listitem [ref=f1e84]:
+              - button "Fictional option validation" [ref=f1e85] [cursor=pointer]
+            - listitem [ref=f1e86]:
+              - button "Fictional draft scope 1795843530472" [ref=f1e87] [cursor=pointer]
+            - listitem [ref=f1e88]:
+              - button "Fictional draft scope 1795843534666" [ref=f1e89] [cursor=pointer]
+            - listitem [ref=f1e90]:
+              - button "Fictional draft scope 1795843540977" [ref=f1e91] [cursor=pointer]
+            - listitem [ref=f1e92]:
+              - button "Fictional draft scope 1795843541776" [ref=f1e93] [cursor=pointer]
+            - listitem [ref=f1e94]:
+              - button "Other fictional scope 1795843543057" [ref=f1e95] [cursor=pointer]
+            - listitem [ref=f1e96]:
+              - button "Stage 4A fictional desktop" [ref=f1e97] [cursor=pointer]
+            - listitem [ref=f1e98]:
+              - button "Stage 4A fictional desktop" [ref=f1e99] [cursor=pointer]
+            - listitem [ref=f1e100]:
+              - button "Stage 4A fictional desktop" [ref=f1e101] [cursor=pointer]
+            - listitem [ref=f1e102]:
+              - button "Fictional4B 1795843559584" [ref=f1e103] [cursor=pointer]
+            - listitem [ref=f1e104]:
+              - button "Fictional4B 1795843566415" [ref=f1e105] [cursor=pointer]
+            - listitem [ref=f1e106]:
+              - button "Fictional4B 1795843567449" [ref=f1e107] [cursor=pointer]
+            - listitem [ref=f1e108]:
+              - button "Fictional4B 1795843577119" [ref=f1e109] [cursor=pointer]
+            - listitem [ref=f1e110]:
+              - button "Fictional4B 1795843578402" [ref=f1e111] [cursor=pointer]
+            - listitem [ref=f1e112]:
+              - button "Fictional4B 1795843581788" [ref=f1e113] [cursor=pointer]
+            - listitem [ref=f1e114]:
+              - button "Fictional4B 1795843582773" [ref=f1e115] [cursor=pointer]
+            - listitem [ref=f1e116]:
+              - button "Fictional4C 1795843585005" [ref=f1e117] [cursor=pointer]
+            - listitem [ref=f1e118]:
+              - button "Fictional4C 1795843589878" [ref=f1e119] [cursor=pointer]
+            - listitem [ref=f1e120]:
+              - button "Fictional4C 1795843593040" [ref=f1e121] [cursor=pointer]
+            - listitem [ref=f1e122]:
+              - button "Fictional4C 1795843595419" [ref=f1e123] [cursor=pointer]
+            - listitem [ref=f1e124]:
+              - button "Fictional4C 1795843599515" [ref=f1e125] [cursor=pointer]
+            - listitem [ref=f1e126]:
+              - button "Fictional4C 1795843604257" [ref=f1e127] [cursor=pointer]
+            - listitem [ref=f1e128]:
+              - button "Acceptance fixes clears obsolete beta validation when changing engines and validates Monte Carlo mobile" [ref=f1e129] [cursor=pointer]
+            - listitem [ref=f1e130]:
+              - button "Acceptance fixes ignores a late 201 response after an engine switch without clearing a newer submission mobile" [ref=f1e131] [cursor=pointer]
+            - listitem [ref=f1e132]:
+              - button "Acceptance fixes ignores a late 422 response after an engine switch without clearing a newer submission mobile" [ref=f1e133] [cursor=pointer]
+            - listitem [ref=f1e134]:
+              - button "Acceptance fixes shows corrected attainable support and preserves an earlier result after an input revision mobile" [ref=f1e135] [cursor=pointer]
+            - listitem [ref=f1e136]:
+              - button "weighted mobile" [ref=f1e137] [cursor=pointer]
+            - listitem [ref=f1e138]:
+              - button "decision_tree mobile" [ref=f1e139] [cursor=pointer]
+            - listitem [ref=f1e140]:
+              - button "monte_carlo mobile" [ref=f1e141] [cursor=pointer]
+            - listitem [ref=f1e142]:
+              - button "bayesian mobile" [ref=f1e143] [cursor=pointer]
+            - listitem [ref=f1e144]:
+              - button "Retained calculation mobile" [ref=f1e145] [cursor=pointer]
+            - listitem [ref=f1e146]:
+              - button "Quantitative zoom mobile" [ref=f1e147] [cursor=pointer]
+            - listitem [ref=f1e148]:
+              - button "Audit first mobile" [ref=f1e149] [cursor=pointer]
+            - listitem [ref=f1e150]:
+              - button "Audit second mobile" [ref=f1e151] [cursor=pointer]
+            - listitem [ref=f1e152]:
+              - button "Workshop mobile 1795843646739" [ref=f1e153] [cursor=pointer]
+            - listitem [ref=f1e154]:
+              - button "Keyboard mobile" [ref=f1e155] [cursor=pointer]
+            - listitem [ref=f1e156]:
+              - button "Acceptance fixes mobile" [ref=f1e157] [cursor=pointer]
+            - listitem [ref=f1e158]:
+              - button "Acceptance fixes mobile" [ref=f1e159] [cursor=pointer]
+            - listitem [ref=f1e160]:
+              - button "Acceptance fixes mobile" [ref=f1e161] [cursor=pointer]
+            - listitem [ref=f1e162]:
+              - button "Acceptance fixes mobile" [ref=f1e163] [cursor=pointer]
+            - listitem [ref=f1e164]:
+              - button "Council fictional mobile" [ref=f1e165] [cursor=pointer]
+        - region "Current case" [ref=f1e166]:
+          - paragraph [ref=f1e167]: CURRENT CASE · VERSION 1
+          - heading "Council fictional mobile" [level=2] [ref=f1e168]
+          - paragraph [ref=f1e169]: Which fictional workshop option should be reviewed?
+          - button "Reload case" [ref=f1e170] [cursor=pointer]
+          - generic [ref=f1e171]:
+            - generic [ref=f1e172]:
+              - heading "Options" [level=3] [ref=f1e173]
+              - list [ref=f1e174]:
+                - listitem [ref=f1e175]: Stay
+                - listitem [ref=f1e176]: Expand
+            - generic [ref=f1e177]:
+              - heading "Constraints" [level=3] [ref=f1e178]
+              - list [ref=f1e179]:
+                - listitem [ref=f1e180]: Fictional assumptions only
+          - complementary "Missing information" [ref=f1e181]:
+            - heading "What to add next" [level=3] [ref=f1e182]
+            - list [ref=f1e183]:
+              - listitem [ref=f1e184]: Capture an excerpt with its source and locator
+              - listitem [ref=f1e185]: Record a claim or explicitly labelled assumption
+          - paragraph [ref=f1e186]: Read access. Editing requires an analyst or steward; review actions require a steward.
+          - region "Quantitative analysis" [ref=f1e187]:
+            - heading "Quantitative analysis" [level=2] [ref=f1e188]
+            - paragraph [ref=f1e189]: Compare stated preferences, evaluate payoffs, simulate explicit assumptions or update a documented probability model.
+            - group [ref=f1e190]:
+              - generic "Calculations and quantitative inputs" [ref=f1e191] [cursor=pointer]
+          - region "Specialist council" [ref=f1e192]:
+            - heading "Specialist council" [level=2] [ref=f1e193]
+            - paragraph [ref=f1e194]: Deterministic simulated specialists · no live model. Fictional data only. Runs and audit reset when the API restarts.
+            - paragraph [ref=f1e195]: Approve exact inputs and roles before work starts. Risk forms initial dissent before peers; shared inputs and simulator do not establish independence or authority. Standard and Deep demonstrate bounded orchestration and may repeat simulated conclusions; extra rounds do not add independent judgment.
+            - button "Retry / refresh council history" [ref=f1e196] [cursor=pointer]
+            - heading "Saved teams" [level=3] [ref=f1e197]
+            - list [ref=f1e198]:
+              - listitem [ref=f1e199]:
+                - button "Inspect team v2 · 2bd32150-931a-49a2-ae60-bf9f3206336b" [ref=f1e200] [cursor=pointer]
+            - heading "Run history" [level=3] [ref=f1e201]
+            - list [ref=f1e202]:
+              - listitem [ref=f1e203]:
+                - button "Inspect completed run · a70f1c7c-0d3d-47a3-8b96-5297ddd5da43" [ref=f1e204] [cursor=pointer]
+            - article "Council run" [ref=f1e205]:
+              - heading "Simulated run · completed" [level=3] [ref=f1e206]
+              - status [ref=f1e207]: "Run status: completed"
+              - paragraph [ref=f1e208]: Simulated local council. No live provider or statistical independence.
+              - paragraph [ref=f1e209]: Run a70f1c7c-0d3d-47a3-8b96-5297ddd5da43 · version 34 · previous run none
+              - group [ref=f1e210]:
+                - generic "Exact captured inputs · case v1" [ref=f1e211] [cursor=pointer]
+              - region "Executed run work schedule" [ref=f1e212]:
+                - heading "standard · 2 actual rounds" [level=4] [ref=f1e213]
+                - paragraph [ref=f1e214]: "One round: initial Risk without peers, scheduled preparation batches, Verifier/server checks, then Advisor. No automatic extra round. Standard and Deep demonstrate bounded orchestration and may repeat simulated conclusions; extra rounds do not add independent judgment."
+                - paragraph [ref=f1e215]: "Suggested depth from explicit characteristics: standard. Your selected depth remains standard; only you may amend and approve it."
+                - paragraph [ref=f1e216]: "Provider duration estimate: unknown · provider cost estimate: unknown."
+                - paragraph [ref=f1e217]: Maximum attempts 12; maximum audit-bound run events 34 / 128; reserved simulated units 17920 / 32768; simulated micro USD 17920 / 40000; scheduled timeout allowance 10000 ms / whole-run 10000 ms. Global attempt concurrency remains two.
+                - list [ref=f1e218]:
+                  - listitem [ref=f1e219]: User selected standard with 2 actual rounds; ceiling 2.
+                  - listitem [ref=f1e220]: "Subject: Unknown business subject. Impact: unknown (Impact has not been assessed); reversibility: unknown; uncertainty: unknown."
+                  - listitem [ref=f1e221]: "Available selected context: 0 excerpts and 0 calculations. Gaps are not filled automatically."
+                  - listitem [ref=f1e222]: "Preferences: No preference supplied; emphasis: balanced. Constraints: Provider duration and cost are unknown."
+                  - listitem [ref=f1e223]: High impact, hard-to-reverse choices or high uncertainty merit considering deeper review; this is a routing suggestion, never an automatic configuration change.
+                  - listitem [ref=f1e224]: Standard unknowns and Deep retain preparation coverage. Quick or explicitly low-impact/reversible/low-uncertainty Standard starts with business trade-offs; selected evidence, calculations and review emphasis add relevant roles. Overrides are explicit in saved membership.
+                  - listitem [ref=f1e225]: "Optional applicability: domain SME unknown; adversarial unknown; geopolitical unknown. Software roles are not qualified professionals."
+                  - listitem [ref=f1e226]: Provider time and cost estimates are unknown. Scheduled timeout allowances and simulated reservations are limits, not predictions. Queue delays may cause a truthful timeout.
+                - list [ref=f1e227]:
+                  - listitem [ref=f1e228]: "Round 1 · initial risk: risk_advocate"
+                  - listitem [ref=f1e229]: "Round 1 · preparation: evidence_librarian, quantitative_analyst"
+                  - listitem [ref=f1e230]: "Round 1 · preparation: decision_planner"
+                  - listitem [ref=f1e231]: "Round 1 · verifier: verifier"
+                  - listitem [ref=f1e232]: "Round 1 · advisor: advisor"
+                  - listitem [ref=f1e233]: "Round 2 · initial risk: risk_advocate"
+                  - listitem [ref=f1e234]: "Round 2 · preparation: evidence_librarian, quantitative_analyst"
+                  - listitem [ref=f1e235]: "Round 2 · preparation: decision_planner"
+                  - listitem [ref=f1e236]: "Round 2 · verifier: verifier"
+                  - listitem [ref=f1e237]: "Round 2 · advisor: advisor"
+                - heading "Omissions and limits" [level=4] [ref=f1e238]
+                - list [ref=f1e239]:
+                  - listitem [ref=f1e240]: "Business Analyst: omitted from this exact approved team; applicability/coverage must be reviewed by the user."
+                  - listitem [ref=f1e241]: "Domain SME (simulated software): omitted from this exact approved team; applicability/coverage must be reviewed by the user."
+                  - listitem [ref=f1e242]: "Adversarial Reviewer: omitted from this exact approved team; applicability/coverage must be reviewed by the user."
+                  - listitem [ref=f1e243]: "Geopolitical Researcher/Analyst (supplied sources only): omitted from this exact approved team; applicability/coverage must be reviewed by the user."
+                - paragraph [ref=f1e244]: "Documentation Steward: deterministic assembly on explicit comparison save, not another provider call. All assessments remain illustrative; no professional judgment or semantic truth is established."
+              - paragraph [ref=f1e245]: "Reserved simulated units: 17920 · simulated cost: 17920 micro USD · external spend: zero"
+              - list "Role progress" [ref=f1e246]:
+                - listitem [ref=f1e247]: "Evidence Librarian: round 1 · completed · attempt 1 · Structured output passed server verification"
+                - listitem [ref=f1e248]: "Quantitative Analyst: round 1 · completed · attempt 1 · Structured output passed server verification"
+                - listitem [ref=f1e249]: "Risk / Devil's Advocate: round 1 · completed · attempt 1 · Structured output passed server verification"
+                - listitem [ref=f1e250]: "Decision Planner: round 1 · completed · attempt 1 · Structured output passed server verification"
+                - listitem [ref=f1e251]: "Verifier: round 1 · completed · attempt 1 · Structured output passed server verification"
+                - listitem [ref=f1e252]: "Concise Advisor: round 1 · completed · attempt 1 · Structured output passed server verification"
+                - listitem [ref=f1e253]: "Evidence Librarian: round 2 · completed · attempt 1 · Structured output passed server verification"
+                - listitem [ref=f1e254]: "Quantitative Analyst: round 2 · completed · attempt 1 · Structured output passed server verification"
+                - listitem [ref=f1e255]: "Risk / Devil's Advocate: round 2 · completed · attempt 1 · Structured output passed server verification"
+                - listitem [ref=f1e256]: "Decision Planner: round 2 · completed · attempt 1 · Structured output passed server verification"
+                - listitem [ref=f1e257]: "Verifier: round 2 · completed · attempt 1 · Structured output passed server verification"
+                - listitem [ref=f1e258]: "Concise Advisor: round 2 · completed · attempt 1 · Structured output passed server verification"
+              - generic [ref=f1e259]:
+                - 'heading "Execution verification: passed at execution time" [level=4] [ref=f1e260]'
+                - paragraph [ref=f1e261]: Execution check recorded 2026-11-28T05:28:02.901797Z. Original history is retained.
+                - 'heading "Current release eligibility: eligible" [level=4] [ref=f1e262]'
+                - paragraph [ref=f1e263]: "Current check: 2026-11-28T05:28:26.123196Z"
+                - paragraph [ref=f1e264]: Checks cover supported quotations, evidence eligibility and saved metrics. They do not establish semantic truth or independent expert consensus. Refresh to check access and eligibility again.
+              - group [ref=f1e265]:
+                - generic "Scoped run events" [ref=f1e266] [cursor=pointer]
+              - group [ref=f1e267]:
+                - generic "Verified Risk / Devil's Advocate" [ref=f1e268] [cursor=pointer]
+              - group [ref=f1e269]:
+                - generic "Verified Evidence Librarian" [ref=f1e270] [cursor=pointer]
+              - group [ref=f1e271]:
+                - generic "Verified Quantitative Analyst" [ref=f1e272] [cursor=pointer]
+              - group [ref=f1e273]:
+                - generic "Verified Decision Planner" [ref=f1e274] [cursor=pointer]
+              - group [ref=f1e275]:
+                - generic "Verified Verifier" [ref=f1e276] [cursor=pointer]
+              - heading "Concise Advisor" [level=3] [ref=f1e277]
+              - generic [ref=f1e278]:
+                - heading "Supported claims & cited evidence" [level=4] [ref=f1e279]
+                - paragraph [ref=f1e280]: No supported factual claims. Synthetic material cannot establish facts.
+                - heading "Explicit assumptions" [level=4] [ref=f1e281]
+                - paragraph [ref=f1e282]: Option feasibility remains an explicit assumption, not an established fact.
+                - paragraph [ref=f1e283]: Option feasibility remains an explicit assumption, not an established fact.
+                - heading "Calculation references" [level=4] [ref=f1e284]
+                - paragraph [ref=f1e285]: No selected calculation metrics.
+                - generic [ref=f1e286]:
+                  - heading "Uncertainties" [level=4] [ref=f1e287]
+                  - paragraph [ref=f1e288]: Selected material is context only. Check provenance and factual eligibility.
+                  - paragraph [ref=f1e289]: Selected material is context only. Check provenance and factual eligibility.
+                - generic [ref=f1e290]:
+                  - heading "Counterarguments" [level=4] [ref=f1e291]
+                  - paragraph [ref=f1e292]: Roles share a simulator and inputs. Initial dissent is not statistical independence.
+                  - paragraph [ref=f1e293]: The supplied model and inputs may not apply to this decision.
+                - generic [ref=f1e294]:
+                  - heading "Proposed next actions" [level=4] [ref=f1e295]
+                  - paragraph [ref=f1e296]: Test assumptions and look for contradicting evidence.
+                  - paragraph [ref=f1e297]: Review source, owner, dates, permissions and exact version.
+              - group [ref=f1e298]:
+                - generic "Round 1 · original verification passed" [ref=f1e299] [cursor=pointer]
+              - group [ref=f1e300]:
+                - generic "Round 2 · original verification passed" [ref=f1e301] [cursor=pointer]
+          - region "Decision commitments" [ref=f1e302]:
+            - heading "Decision commitments · Stage 4A" [level=2] [ref=f1e303]
+            - group [ref=f1e304]:
+              - generic "Compare options and freeze commitments" [ref=f1e305] [cursor=pointer]
+          - region "Confirmed roadmaps and outcome review" [ref=f1e306]:
+            - heading "Roadmaps and outcome review · Stage 4B" [level=2] [ref=f1e307]
+            - group [ref=f1e308]:
+              - generic "Plan the chosen option and review outcomes" [ref=f1e309] [cursor=pointer]
+          - region "Evaluation and demo release" [ref=f1e310]:
+            - heading "Evaluation and demo release · Stage 4C" [level=2] [ref=f1e311]
+            - group [ref=f1e312]:
+              - generic "Evaluate snapshots and inspect demo releases" [ref=f1e313] [cursor=pointer]
+          - region "Sources and evidence" [ref=f1e314]:
+            - heading "Sources & evidence" [level=2] [ref=f1e315]
+            - paragraph [ref=f1e316]: Manual entries only. References are recorded as text; no URLs are fetched. Review actions never run automatically.
+            - paragraph [ref=f1e317]: No sources yet. Add a reference and its review dates.
+          - region "Claims and assumptions" [ref=f1e318]:
+            - heading "Claims & assumptions" [level=2] [ref=f1e319]
+            - paragraph [ref=f1e320]: This demo cannot establish real factual claims. Save uncertain statements as explicit assumptions, even after a demo review.
+            - paragraph [ref=f1e321]: No statements recorded. Label assumptions before relying on them.
+          - region "Case audit history" [ref=f1e322]:
+            - heading "Case audit history" [level=2] [ref=f1e323]
+            - paragraph [ref=f1e324]: Audit access requires a steward or auditor demo session.
+```

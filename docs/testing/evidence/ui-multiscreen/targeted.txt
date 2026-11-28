@@ -1,0 +1,472 @@
+
+[WebServer] INFO:     Started server process [12592]
+
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+
+
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+
+[WebServer] (node:20284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 12 tests using 2 workers
+
+
+(node:26200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32580) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/12] [desktop] › tests\prototype.spec.ts:27:1 › connected exact evidence, retained drafts, divergent choice, risk review and Viewer preview make no API requests
+[2/12] [desktop] › tests\prototype.spec.ts:187:1 › deep links, refresh, Back Forward, case isolation, filters and unknown routes
+[3/12] [desktop] › tests\prototype.spec.ts:238:1 › System default listens to OS changes; only appearance persists, explicit themes override OS
+[4/12] [desktop] › tests\prototype.spec.ts:268:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots
+  1) [desktop] › tests\prototype.spec.ts:27:1 › connected exact evidence, retained drafts, divergent choice, risk review and Viewer preview make no API requests 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 40
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+    +     "help": "Elements must have their visible text as part of their accessible name",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+    +     "id": "label-content-name-mismatch",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<a class=\"journey-brand\" href=\"#/home\" aria-label=\"DIS-OS Home\"><span aria-hidden=\"true\">D<span class=\"brand-dot\">·</span></span>DIS-OS</a>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".journey-brand",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.semantics",
+    +       "wcag21a",
+    +       "wcag253",
+    +       "EN-301-549",
+    +       "EN-9.2.5.3",
+    +       "RGAAv4",
+    +       "RGAA-6.1.5",
+    +     ],
+    +   },
+    + ]
+
+      121 |     page.getByText('Approval unavailable here.', { exact: true }),
+      122 |   ).toBeVisible();
+    > 123 |   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+          |                                                                 ^
+      124 |   await page.screenshot({
+      125 |     path: test.info().outputPath('journey-roadmap.png'),
+      126 |     fullPage: true,
+        at C:\DIS-OS\frontend\tests\prototype.spec.ts:123:65
+
+    Error Context: ..\.cache\ui-multiscreen-20261128\targeted\prototype-connected-exact--3265d-review-make-no-API-requests-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\.cache\ui-multiscreen-20261128\targeted\prototype-connected-exact--3265d-review-make-no-API-requests-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\.cache\ui-multiscreen-20261128\targeted\prototype-connected-exact--3265d-review-make-no-API-requests-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  2) [desktop] › tests\prototype.spec.ts:268:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 40
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+    +     "help": "Elements must have their visible text as part of their accessible name",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+    +     "id": "label-content-name-mismatch",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<a class=\"journey-brand\" href=\"#/home\" aria-label=\"DIS-OS Home\"><span aria-hidden=\"true\">D<span class=\"brand-dot\">·</span></span>DIS-OS</a>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".journey-brand",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.semantics",
+    +       "wcag21a",
+    +       "wcag253",
+    +       "EN-301-549",
+    +       "EN-9.2.5.3",
+    +       "RGAAv4",
+    +       "RGAA-6.1.5",
+    +     ],
+    +   },
+    + ]
+
+      283 |       await page.setViewportSize({ width: 1440, height: 1000 });
+      284 |       await noOverflow(page);
+    > 285 |       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+          |                                                                     ^
+      286 |       await page.screenshot({
+      287 |         path: test
+      288 |           .info()
+        at C:\DIS-OS\frontend\tests\prototype.spec.ts:285:69
+
+    Error Context: ..\.cache\ui-multiscreen-20261128\targeted\prototype-light-every-scre-bc088-20px-layout-and-screenshots-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\.cache\ui-multiscreen-20261128\targeted\prototype-light-every-scre-bc088-20px-layout-and-screenshots-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\.cache\ui-multiscreen-20261128\targeted\prototype-light-every-scre-bc088-20px-layout-and-screenshots-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:19760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[5/12] [desktop] › tests\prototype.spec.ts:268:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots
+
+(node:24760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[6/12] [desktop] › tests\prototype.spec.ts:314:1 › keyboard navigation, context collapse, mobile drawers, focus return, reduced motion and native 200 percent
+  3) [desktop] › tests\prototype.spec.ts:268:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 40
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+    +     "help": "Elements must have their visible text as part of their accessible name",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+    +     "id": "label-content-name-mismatch",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<a class=\"journey-brand\" href=\"#/home\" aria-label=\"DIS-OS Home\"><span aria-hidden=\"true\">D<span class=\"brand-dot\">·</span></span>DIS-OS</a>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".journey-brand",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.semantics",
+    +       "wcag21a",
+    +       "wcag253",
+    +       "EN-301-549",
+    +       "EN-9.2.5.3",
+    +       "RGAAv4",
+    +       "RGAA-6.1.5",
+    +     ],
+    +   },
+    + ]
+
+      283 |       await page.setViewportSize({ width: 1440, height: 1000 });
+      284 |       await noOverflow(page);
+    > 285 |       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+          |                                                                     ^
+      286 |       await page.screenshot({
+      287 |         path: test
+      288 |           .info()
+        at C:\DIS-OS\frontend\tests\prototype.spec.ts:285:69
+
+    Error Context: ..\.cache\ui-multiscreen-20261128\targeted\prototype-dark-every-scree-4bfcf-20px-layout-and-screenshots-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\.cache\ui-multiscreen-20261128\targeted\prototype-dark-every-scree-4bfcf-20px-layout-and-screenshots-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\.cache\ui-multiscreen-20261128\targeted\prototype-dark-every-scree-4bfcf-20px-layout-and-screenshots-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:8948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[7/12] [mobile] › tests\prototype.spec.ts:27:1 › connected exact evidence, retained drafts, divergent choice, risk review and Viewer preview make no API requests
+
+(node:25104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[8/12] [mobile] › tests\prototype.spec.ts:187:1 › deep links, refresh, Back Forward, case isolation, filters and unknown routes
+[9/12] [mobile] › tests\prototype.spec.ts:238:1 › System default listens to OS changes; only appearance persists, explicit themes override OS
+[10/12] [mobile] › tests\prototype.spec.ts:268:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots
+  4) [mobile] › tests\prototype.spec.ts:27:1 › connected exact evidence, retained drafts, divergent choice, risk review and Viewer preview make no API requests 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 40
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+    +     "help": "Elements must have their visible text as part of their accessible name",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+    +     "id": "label-content-name-mismatch",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<a class=\"journey-brand\" href=\"#/home\" aria-label=\"DIS-OS Home\"><span aria-hidden=\"true\">D<span class=\"brand-dot\">·</span></span>DIS-OS</a>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".journey-brand",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.semantics",
+    +       "wcag21a",
+    +       "wcag253",
+    +       "EN-301-549",
+    +       "EN-9.2.5.3",
+    +       "RGAAv4",
+    +       "RGAA-6.1.5",
+    +     ],
+    +   },
+    + ]
+
+      121 |     page.getByText('Approval unavailable here.', { exact: true }),
+      122 |   ).toBeVisible();
+    > 123 |   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+          |                                                                 ^
+      124 |   await page.screenshot({
+      125 |     path: test.info().outputPath('journey-roadmap.png'),
+      126 |     fullPage: true,
+        at C:\DIS-OS\frontend\tests\prototype.spec.ts:123:65
+
+    Error Context: ..\.cache\ui-multiscreen-20261128\targeted\prototype-connected-exact--3265d-review-make-no-API-requests-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\.cache\ui-multiscreen-20261128\targeted\prototype-connected-exact--3265d-review-make-no-API-requests-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\.cache\ui-multiscreen-20261128\targeted\prototype-connected-exact--3265d-review-make-no-API-requests-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:16248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[11/12] [mobile] › tests\prototype.spec.ts:268:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots
+  5) [mobile] › tests\prototype.spec.ts:268:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 40
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+    +     "help": "Elements must have their visible text as part of their accessible name",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+    +     "id": "label-content-name-mismatch",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<a class=\"journey-brand\" href=\"#/home\" aria-label=\"DIS-OS Home\"><span aria-hidden=\"true\">D<span class=\"brand-dot\">·</span></span>DIS-OS</a>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".journey-brand",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.semantics",
+    +       "wcag21a",
+    +       "wcag253",
+    +       "EN-301-549",
+    +       "EN-9.2.5.3",
+    +       "RGAAv4",
+    +       "RGAA-6.1.5",
+    +     ],
+    +   },
+    + ]
+
+      283 |       await page.setViewportSize({ width: 1440, height: 1000 });
+      284 |       await noOverflow(page);
+    > 285 |       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+          |                                                                     ^
+      286 |       await page.screenshot({
+      287 |         path: test
+      288 |           .info()
+        at C:\DIS-OS\frontend\tests\prototype.spec.ts:285:69
+
+    Error Context: ..\.cache\ui-multiscreen-20261128\targeted\prototype-light-every-scre-bc088-20px-layout-and-screenshots-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\.cache\ui-multiscreen-20261128\targeted\prototype-light-every-scre-bc088-20px-layout-and-screenshots-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\.cache\ui-multiscreen-20261128\targeted\prototype-light-every-scre-bc088-20px-layout-and-screenshots-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:29244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+[12/12] [mobile] › tests\prototype.spec.ts:314:1 › keyboard navigation, context collapse, mobile drawers, focus return, reduced motion and native 200 percent
+  6) [mobile] › tests\prototype.spec.ts:268:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 40
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+    +     "help": "Elements must have their visible text as part of their accessible name",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+    +     "id": "label-content-name-mismatch",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<a class=\"journey-brand\" href=\"#/home\" aria-label=\"DIS-OS Home\"><span aria-hidden=\"true\">D<span class=\"brand-dot\">·</span></span>DIS-OS</a>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".journey-brand",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.semantics",
+    +       "wcag21a",
+    +       "wcag253",
+    +       "EN-301-549",
+    +       "EN-9.2.5.3",
+    +       "RGAAv4",
+    +       "RGAA-6.1.5",
+    +     ],
+    +   },
+    + ]
+
+      283 |       await page.setViewportSize({ width: 1440, height: 1000 });
+      284 |       await noOverflow(page);
+    > 285 |       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+          |                                                                     ^
+      286 |       await page.screenshot({
+      287 |         path: test
+      288 |           .info()
+        at C:\DIS-OS\frontend\tests\prototype.spec.ts:285:69
+
+    Error Context: ..\.cache\ui-multiscreen-20261128\targeted\prototype-dark-every-scree-4bfcf-20px-layout-and-screenshots-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\.cache\ui-multiscreen-20261128\targeted\prototype-dark-every-scree-4bfcf-20px-layout-and-screenshots-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\.cache\ui-multiscreen-20261128\targeted\prototype-dark-every-scree-4bfcf-20px-layout-and-screenshots-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  6 failed
+    [desktop] › tests\prototype.spec.ts:27:1 › connected exact evidence, retained drafts, divergent choice, risk review and Viewer preview make no API requests 
+    [desktop] › tests\prototype.spec.ts:268:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+    [desktop] › tests\prototype.spec.ts:268:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+    [mobile] › tests\prototype.spec.ts:27:1 › connected exact evidence, retained drafts, divergent choice, risk review and Viewer preview make no API requests 
+    [mobile] › tests\prototype.spec.ts:268:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+    [mobile] › tests\prototype.spec.ts:268:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots 
+  6 passed (35.4s)

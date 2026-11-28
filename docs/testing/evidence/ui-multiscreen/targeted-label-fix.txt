@@ -1,0 +1,39 @@
+
+[WebServer] INFO:     Started server process [32760]
+
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+
+
+[WebServer] (node:30908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 12 tests using 2 workers
+
+
+(node:25156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/12] [desktop] › tests\prototype.spec.ts:187:1 › deep links, refresh, Back Forward, case isolation, filters and unknown routes
+[2/12] [desktop] › tests\prototype.spec.ts:27:1 › connected exact evidence, retained drafts, divergent choice, risk review and Viewer preview make no API requests
+[3/12] [desktop] › tests\prototype.spec.ts:238:1 › System default listens to OS changes; only appearance persists, explicit themes override OS
+[4/12] [desktop] › tests\prototype.spec.ts:268:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots
+[5/12] [desktop] › tests\prototype.spec.ts:268:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots
+[6/12] [desktop] › tests\prototype.spec.ts:314:1 › keyboard navigation, context collapse, mobile drawers, focus return, reduced motion and native 200 percent
+
+(node:28544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[7/12] [mobile] › tests\prototype.spec.ts:27:1 › connected exact evidence, retained drafts, divergent choice, risk review and Viewer preview make no API requests
+
+(node:19212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[8/12] [mobile] › tests\prototype.spec.ts:187:1 › deep links, refresh, Back Forward, case isolation, filters and unknown routes
+[9/12] [mobile] › tests\prototype.spec.ts:238:1 › System default listens to OS changes; only appearance persists, explicit themes override OS
+[10/12] [mobile] › tests\prototype.spec.ts:268:3 › light: every screen and case stage has landmarks, contrast, 320px layout and screenshots
+[11/12] [mobile] › tests\prototype.spec.ts:268:3 › dark: every screen and case stage has landmarks, contrast, 320px layout and screenshots
+[12/12] [mobile] › tests\prototype.spec.ts:314:1 › keyboard navigation, context collapse, mobile drawers, focus return, reduced motion and native 200 percent
+  12 passed (1.1m)
