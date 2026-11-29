@@ -50,6 +50,10 @@ test-results/
 *.sqlite3
 *.sqlite-*
 *.sqlite3-*
+*.owner.lock
+*.db.archived-*
+*.sqlite.archived-*
+*.sqlite3.archived-*
 *.duckdb
 *.duckdb.wal
 /runtime/

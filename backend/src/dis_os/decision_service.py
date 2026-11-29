@@ -155,7 +155,7 @@ class DecisionService:
                 checked_at=self.cases.clock(),
                 notice=(
                     "Historical fictional user assessments/forecasts, not verified "
-                    "facts. Full lineage is retained; restart resets all data."
+                    "facts. Full lineage follows the configured local storage mode."
                 )
                 + (
                     " Review date reached; do not use this old assessment for a new selection."
@@ -251,7 +251,7 @@ class DecisionService:
                 recorded_at=now,
                 actor_id=actor.subject_id,
             ),
-            retention_basis="Process lifetime only; all commitments and audit reset on API restart",
+            retention_basis="Local fictional demonstration; storage-mode retention",
             lineage=lineage,
             reason=reason,
         )

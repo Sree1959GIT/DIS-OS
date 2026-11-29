@@ -1,0 +1,8 @@
+{
+  "launcher_pid": 27824,
+  "server_pid": 31668,
+  "distinct_processes": true,
+  "API_survived_launcher_only_kill": false,
+  "API_closed_after_owned_server_tree_kill": true,
+  "scope": "fresh temporary fictional SQLite API only"
+}

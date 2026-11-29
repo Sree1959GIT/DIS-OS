@@ -1,0 +1,51 @@
+[WebServer] INFO:     Started server process [15928]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:8628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:22424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [desktop] › tests\storage.spec.ts:32:1 › SQLite case and audit survive an API process restart with truthful storage disclosure (9.1s)
+
+
+  1) [desktop] › tests\storage.spec.ts:32:1 › SQLite case and audit survive an API process restart with truthful storage disclosure
+
+    Error: apiRequestContext.fetch: read ECONNRESET
+    Call log:
+      - → GET http://127.0.0.1:54980/api/cases/c5b416f5-a7a9-4dd9-bed8-dd651d0f2edb/council/registry?adaptive=true
+        - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - accept-language: en-US
+        - authorization: Bearer demo-analyst
+        - referer: http://127.0.0.1:15173/?view=cases&case=c5b416f5-a7a9-4dd9-bed8-dd651d0f2edb
+        - sec-ch-ua: "Chromium";v="158", "Not.A/Brand";v="24", "HeadlessChrome";v="158"
+        - sec-ch-ua-mobile: ?0
+        - sec-ch-ua-platform: "Windows"
+
+
+      91 |       const headers = { ...original.headers() };
+      92 |       delete headers.host;
+    > 93 |       const response = await request.fetch(
+         |                                      ^
+      94 |         upstream + url.pathname + url.search,
+      95 |         {
+      96 |           method: original.method(),
+        at C:\DIS-OS\frontend\tests\storage.spec.ts:93:38
+
+    Error Context: test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop] › tests\storage.spec.ts:32:1 › SQLite case and audit survive an API process restart with truthful storage disclosure

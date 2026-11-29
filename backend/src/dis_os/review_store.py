@@ -1,6 +1,6 @@
 """Scoped, append-only Stage4B adapter; shared lock order and atomic audit binding."""
 
-from collections.abc import Iterator
+from collections.abc import Iterator, MutableMapping
 from contextlib import AbstractContextManager, contextmanager
 from threading import RLock
 from typing import Literal, Protocol
@@ -62,9 +62,9 @@ class InMemoryReviews:
     def __init__(self, decisions: DecisionStore, audit: AuditStore) -> None:
         self.decisions, self.audit = decisions, audit
         self._lock = RLock()
-        self._records: dict[UUID, ReviewRecord] = {}
-        self._revisions: dict[tuple[UUID, UUID, UUID], UUID] = {}
-        self._keys: dict[tuple[UUID, UUID, UUID, UUID, UUID], tuple[str, UUID]] = {}
+        self._records: MutableMapping[UUID, ReviewRecord] = {}
+        self._revisions: MutableMapping[tuple[UUID, UUID, UUID], UUID] = {}
+        self._keys: MutableMapping[tuple[UUID, UUID, UUID, UUID, UUID], tuple[str, UUID]] = {}
 
     @contextmanager
     def transaction(self) -> Iterator[None]:

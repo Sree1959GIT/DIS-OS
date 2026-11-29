@@ -1,6 +1,6 @@
 # Governed Decision Memory — current schema contracts
 
-Current implementation includes the concrete Stage4A contracts in the final section and synchronized OpenAPI/client. Earlier-sprint contracts and the broader planned Sprint4 specification below preserve history/design;4B/4C contracts remain unimplemented.
+Current implementation includes Stage4A/4B/4C contracts and synchronized OpenAPI/client. The [local SQLite contract](LOCAL_STORAGE.md) adds storage schema1 for individual immutable revisions, scoped keys, current pointers and audit; exact wire identities/history remain unchanged. Earlier process-lifetime descriptions below are historical for memory mode. New retention wording follows storage mode; existing payloads are never rewritten. Health/workspace expose storage_mode/storage_schema; audit admits the explicit local-storage-1 recovery policy.
 
 ## Sprint 2 quantitative contracts
 
@@ -180,8 +180,6 @@ See `evaluation_contracts.py` and [ADR0014](../../adr/0014-immutable-fixture-eva
 
 Private pair snapshots contain order/seed/server nonce/comparator/budget/cutoff/hash. Public `PairView` never returns raw pair payload, arm metadata or seed. Separate Analyst annotations have exact response IDs/counts; authorized complete-pair adjudication reveals assignments and records exact annotations. Analyst/Viewer cannot read adjudication records. Activation binds compatible report/config, explicit Steward approval/reason, expected-active CAS and optional actual-ancestor rollback. Prior records stay unchanged. New team/run records pin producing config identity/hash/versions; explicit user depth overrides the configured default. Missing/revoked/stale/inapplicable report prevents future use. Limits40 forecasts,300 correction versions,2MB/artifact,500/case,5000/process. All reset on restart.
 
-
 Configuration4c-1.1 adds immutable existing RunLimits to ConfigurationCreate/Data and producing pins: duration100–15000ms, total simulated units256–32768, simulated micro-USD0–50000, concurrency1–2. Defaults remain10000/32768/40000/2. The scheduler rejects infeasible caps before config/report/release writes; future proposals copy these exact values. Legacy4c-1.0 uses the prior10000ms default; current infeasible release is denied without rewriting history. No implicit per-round budget multiplication.
-
 
 Stage4C acceptance corrections use evaluation-1.1 with exact cutoff case-only comparator snapshots, no future-origin lineage, complete baseline exclusion rows, rational threshold comparisons, a Steward-only scoped activation recovery cursor, and response preparation/audit before commit. ADR0014 specifies the contracts and failure semantics. Legacy immutable records remain unchanged. Real default-path release and real provider/human/outcome evidence remain blocked/unverified.

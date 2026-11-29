@@ -1,6 +1,6 @@
 """Case-scoped append-only evaluation adapter with atomic demo activation."""
 
-from collections.abc import Iterator
+from collections.abc import Iterator, MutableMapping
 from contextlib import AbstractContextManager, contextmanager
 from threading import RLock
 from typing import Protocol
@@ -34,9 +34,9 @@ class InMemoryEvaluations:
     def __init__(self, reviews: ReviewStore, audit: AuditStore) -> None:
         self.reviews, self.audit = reviews, audit
         self._lock = RLock()
-        self._records: dict[UUID, EvaluationRecord] = {}
-        self._keys: dict[tuple[UUID, UUID, UUID, UUID, UUID], tuple[str, UUID]] = {}
-        self._active: dict[tuple[UUID, UUID, UUID], UUID] = {}
+        self._records: MutableMapping[UUID, EvaluationRecord] = {}
+        self._keys: MutableMapping[tuple[UUID, UUID, UUID, UUID, UUID], tuple[str, UUID]] = {}
+        self._active: MutableMapping[tuple[UUID, UUID, UUID], UUID] = {}
 
     @contextmanager
     def transaction(self) -> Iterator[None]:

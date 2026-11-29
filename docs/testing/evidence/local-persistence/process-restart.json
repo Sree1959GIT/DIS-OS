@@ -1,0 +1,21 @@
+{
+  "processes": 3,
+  "case": "92a03a65-be7f-431f-a546-f287fd3e5270",
+  "checked_paths": [
+    "/api/cases/92a03a65-be7f-431f-a546-f287fd3e5270",
+    "/api/cases/92a03a65-be7f-431f-a546-f287fd3e5270/calculations/190b7ad2-3b36-4be4-927f-d061a9c954f8",
+    "/api/cases/92a03a65-be7f-431f-a546-f287fd3e5270/council/runs/37ede833-2bcc-4252-b5a9-5c480cff66dc",
+    "/api/cases/92a03a65-be7f-431f-a546-f287fd3e5270/claims/043a0049-76fa-4265-a5b9-df6767f3313e/evidence/33ce59f1-292a-431f-909b-3740452b3a4c?version=1",
+    "/api/cases/92a03a65-be7f-431f-a546-f287fd3e5270/review/records/e619ec6e-b16d-4e51-b61c-4b2524e8f8b1",
+    "/api/cases/92a03a65-be7f-431f-a546-f287fd3e5270/review/records/c216ebea-f55e-4fd8-ac95-febf66b1aa5c",
+    "/api/cases/92a03a65-be7f-431f-a546-f287fd3e5270/review/records/61ed0a23-5257-4b3f-abb2-64c0f3d7cca4",
+    "/api/cases/92a03a65-be7f-431f-a546-f287fd3e5270/evaluations/records/891d2418-38c7-483f-babb-27f65b819627"
+  ],
+  "original_audit_events": 722,
+  "calculation_expected": {
+    "A": "68.000000",
+    "B": "72.000000"
+  },
+  "old_correction_reference_withheld_after_restart": true,
+  "unfinished_run_interrupted_without_reexecution": true
+}

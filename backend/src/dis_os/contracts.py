@@ -225,6 +225,7 @@ class AuditEvent(Contract):
         "business-1.4",
         "business-1.5",
         "business-1.6",
+        "local-storage-1",
     ] = "business-1.0"
     case_id: UUID | None = None
     reason: NonEmpty | None = None
@@ -269,11 +270,15 @@ class WorkspaceResponse(Contract):
     name: str
     role: Role
     demo: Literal[True] = True
+    storage_mode: Literal["memory", "sqlite"] = "memory"
+    storage_schema: int | None = None
 
 
 class HealthResponse(Contract):
     status: Literal["ok"] = "ok"
     mode: Literal["local_demo"] = "local_demo"
+    storage_mode: Literal["memory", "sqlite"] = "memory"
+    storage_schema: int | None = None
 
 
 class VersionResponse(Contract):

@@ -270,7 +270,7 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
       <h2>Specialist council</h2>
       <p>
         Deterministic simulated specialists · no live model. Fictional data
-        only. Runs and audit reset when the API restarts.
+        only. Runs and audit follow the storage mode shown above.
       </p>
       <p className="hint">
         Approve exact inputs and roles before work starts. Risk forms initial

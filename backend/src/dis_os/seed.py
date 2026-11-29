@@ -132,7 +132,7 @@ def seed_adapters(at: datetime) -> tuple[DemoIdentity, InMemoryRegistry, InMemor
                 version=1,
                 audit_event_ids=(event.id,),
                 consent=Consent(purpose="Local synthetic demonstration", basis="synthetic_demo"),
-                retention_basis="Process lifetime; reset on API restart",
+                retention_basis="Local fictional demonstration; storage-mode retention",
                 approval=Approval(
                     approved_by=OWNER,
                     approved_at=at - timedelta(days=20),

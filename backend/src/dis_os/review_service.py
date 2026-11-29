@@ -362,8 +362,8 @@ class ReviewService:
                 checked_at=self.cases.clock(),
                 notice=(
                     "Fictional manual roadmap/outcome records only; no external assignments "
-                    "or execution. Specialists remain simulated. All records and audit reset "
-                    "on API restart; arithmetic is not factual authority, causality "
+                    "or execution. Specialists remain simulated. Records and audit follow "
+                    "the configured storage mode; arithmetic is not factual authority, causality "
                     "or real calibration."
                 ),
             )

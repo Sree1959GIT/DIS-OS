@@ -4,9 +4,9 @@ Current milestone: immutable case-scoped evaluation datasets/rubrics/splits/conf
 
 Specialists and both comparator arms remain clearly labelled simulations/fixtures. Reports preserve exact versions, denominators, exclusions and descriptive limits. Real comparator/provider/qualified-human/outcome evidence and adequacy/noninferiority margins are unverified; real default-path release stays blocked. Fixture-approved configuration affects compatible future demo proposals, never evidence authority or a live provider. Ordinary browser routing controls are explicit overrides and every actual team still needs separate approval.
 
-All data, configuration pointers and audit remain fictional, process-local and reset on API restart. Do not enter real or confidential data. Viewer reads permitted history; Analyst/Steward prepare evaluations; a separate Analyst annotates opaque responses; Steward/Auditor adjudicates complete pairs; only Steward explicitly activates/rolls back a compatible local demo configuration. These public demo roles are not production authentication.
+All data remains fictional. The Windows API launcher now defaults to local SQLite: accepted work, exact history, configuration pointers, scoped idempotency and audit survive API restarts. Unfinished council work is interrupted and never silently resumed. Explicit memory mode remains available for isolated tests/reset-on-restart demonstrations. See [local storage, backup, restore and migration instructions](docs/architecture/LOCAL_STORAGE.md). Do not enter real or confidential data. Viewer reads permitted history; Analyst/Steward prepare evaluations; a separate Analyst annotates opaque responses; Steward/Auditor adjudicates complete pairs; only Steward explicitly activates/rolls back a compatible local demo configuration. These public demo roles are not production authentication.
 
-The following earlier-sprint notes preserve historical behavior and are superseded by the current schema/registry where stated.
+The following earlier-sprint notes preserve historical behavior and are superseded by the current schema/registry and storage-mode contract. Reset-on-restart statements describe memory mode only.
 
 Each decision case now includes **Quantitative analysis**: save explicit versioned assumptions, select the exact revision, run a bounded engine and revisit immutable calculation lineage. Available engines are weighted preference scores, risk-neutral EMV/decision trees, seeded independent-sum Monte Carlo and documented binary/beta-binomial updates. Empty fields stay empty; fictional worked examples load only after an explicit action. Model cards and worked examples: [quantitative contracts](docs/models/QUANTITATIVE_ENGINES.md).
 
@@ -45,6 +45,8 @@ Open two PowerShell terminals:
 ```
 
 Open <http://127.0.0.1:5173>. Stop each server with Ctrl+C when finished. Run every gate with test ports 18000/15173 free:
+
+The API launcher creates `data/dis-os.sqlite3` only when absent and seeds it once. Never replace a database after a startup failure. To use an independent disposable memory workspace, run `scripts/run.ps1 api -Storage memory`. No existing running in-memory session is imported. Stop/restart only your own API; SQLite preserves accepted fictional records but remains unencrypted local demo storage. Backup/reset/restore are explicit procedures in the storage contract, not automatic startup behavior.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\check.ps1

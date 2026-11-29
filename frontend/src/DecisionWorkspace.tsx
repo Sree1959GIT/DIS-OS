@@ -171,9 +171,10 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
   return (
     <div className="commitments">
       <p>
-        Fictional, in-memory commitments and append-only audit reset when the
-        API restarts. Documentation Steward assembles exact structured user
-        entries; it invents no facts or professional judgment.
+        Fictional commitments and append-only audit follow the storage mode; the
+        API never establishes production identity. Documentation Steward
+        assembles exact structured user entries; it invents no facts or
+        professional judgment.
       </p>
       {busy && (
         <p role="status">

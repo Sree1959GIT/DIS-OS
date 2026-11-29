@@ -1,5 +1,7 @@
 # DIS-OS Architecture Amendment: Governed Decision Memory
 
+Current local-development storage amendment (29 November 2026): [ADR0017](../adr/0017-local-sqlite-persistence.md) and [storage contract](architecture/LOCAL_STORAGE.md) supersede process-local-only statements for explicitly selected SQLite mode. In-memory adapters remain for isolation. The Windows launcher selects SQLite; demo identity, simulated providers and real-release blockers remain unchanged.
+
 ## Decision
 
 Adopt a governed, tenant-scoped Decision Memory layer. This enhances the original planner -> specialist agents -> verifier -> advisor design; it does not replace deterministic analysis, verification, or human decision-making.
@@ -130,8 +132,6 @@ The explicitly authorized Stage4C adds `evaluation_*` contracts, service, typed 
 
 The fixed goldens and fixture adapter establish engineering mechanics only. Real default-path thresholds above are preserved and remain blocked pending representative comparator, qualified labels, human timing/comprehension, real outcomes/providers and agreed adequacy/noninferiority/uncertainty. See [evaluation model card](models/EVALUATION_HARNESS.md) and actual evidence under testing/evidence/sprint-4/4c. Sprint5 remains unauthorized.
 
-
 Configuration4c-1.1 freezes existing run work limits with the versioned simulator configuration. The existing scheduler validates feasibility before save, reporting and release; future proposals inherit exact caps. Deep three rounds require an explicit15000ms duration allowance. No budget increases automatically and no historical configuration/run is rewritten. See the configuration-bounds evidence linked from the Stage4C index.
-
 
 Stage4C evaluation-1.1 corrects historical cutoff snapshots, report exclusion accounting, exact threshold decisions, scoped release recovery and precommit response/audit preparation. See ADR0014. Real default-path release remains blocked.

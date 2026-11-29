@@ -1107,8 +1107,8 @@ export function CaseWorkspace() {
       </div>
       <p className="demo-notice">
         Local demo identities, not production authentication. All entered data
-        is demo-only and resets when the API restarts. Do not enter confidential
-        data.
+        is demo-only; restart behavior follows the storage mode above. Do not
+        enter confidential data.
       </p>
       <CaseSession key={role} role={role} />
     </>

@@ -411,9 +411,10 @@ class CouncilRun(Contract):
     factual_support_eligible: Literal[False] = False
     context_domain: Literal["risk_dissent"] = "risk_dissent"
     consent_basis: Literal["synthetic_demo"] = "synthetic_demo"
-    retention_basis: Literal["Process-local fictional demonstration; reset on restart"] = (
-        "Process-local fictional demonstration; reset on restart"
-    )
+    retention_basis: Literal[
+        "Process-local fictional demonstration; reset on restart",
+        "Local fictional demonstration; storage-mode retention",
+    ] = "Local fictional demonstration; storage-mode retention"
     version: int = 1
     control_version: int = 1
     status: RunStatus = "queued"

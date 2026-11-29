@@ -1,6 +1,6 @@
 """Scoped process-local quantitative ports/adapters; immutable revision tuples."""
 
-from collections.abc import Iterator
+from collections.abc import Iterator, MutableMapping
 from contextlib import AbstractContextManager, contextmanager
 from threading import RLock
 from typing import Protocol
@@ -35,8 +35,8 @@ class InMemoryQuantitative:
     def __init__(self, cases: CaseRepository, audit: AuditStore) -> None:
         self.cases, self.audit = cases, audit
         self._lock = RLock()
-        self._inputs: dict[UUID, tuple[QuantitativeInput, ...]] = {}
-        self._results: dict[UUID, CalculationResult] = {}
+        self._inputs: MutableMapping[UUID, tuple[QuantitativeInput, ...]] = {}
+        self._results: MutableMapping[UUID, CalculationResult] = {}
 
     @contextmanager
     def transaction(self) -> Iterator[None]:

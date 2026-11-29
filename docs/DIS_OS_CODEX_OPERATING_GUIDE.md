@@ -1,5 +1,7 @@
 # DIS-OS Codex Operating Guide
 
+Local persistence amendment (29 November 2026): ADR0017 authorizes standard-library SQLite for fictional local development. Follow [storage operations](architecture/LOCAL_STORAGE.md), use temporary databases/isolated services, and preserve founder processes. Earlier process-local-only instructions describe the retained memory adapter. The normal launcher selects SQLite; raw composition defaults to memory. Do not migrate or erase a running in-memory session. Persistence does not authorize real data, deployment, production identity or live providers.
+
 Use this guide before the first DIS-OS prompt and before each later sprint. It is deliberately conservative: connect only what the current sprint needs, keep permanent project rules in AGENTS.md, and add a custom skill only after the workflow is proven.
 
 ## 1. Before Sprint 0

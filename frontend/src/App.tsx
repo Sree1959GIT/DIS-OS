@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CaseWorkspace } from './CaseWorkspace';
+import { StorageNotice } from './StorageNotice';
 import {
   loadWorkspace,
   type ContextRecord,
@@ -143,7 +144,7 @@ export function App() {
         Skip to workspace
       </a>
       <aside className="sidebar" aria-label="Workspace navigation">
-        <a className="brand" href="#main" aria-label="DIS-OS home">
+        <a className="brand" href="#main">
           <span className="brand-mark" aria-hidden="true">
             D
           </span>{' '}
@@ -195,6 +196,7 @@ export function App() {
           </span>
         </header>
         <main id="main" tabIndex={-1}>
+          <StorageNotice />
           {caseView ? (
             <CaseWorkspace />
           ) : (
@@ -211,7 +213,7 @@ export function App() {
                 <span aria-hidden="true">↳</span>
                 <p>
                   <strong>A safe place to explore.</strong> All records are
-                  synthetic. Data resets when the local API restarts.
+                  synthetic. Storage behavior is shown above.
                 </p>
                 <span className="outline-badge">SPRINT 0</span>
               </div>

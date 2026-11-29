@@ -142,7 +142,7 @@ class QuantitativeService:
                     recorded_at=now,
                     actor_id=actor.subject_id,
                 ),
-                retention_basis="Process lifetime only; all inputs/results reset on API restart",
+                retention_basis="Local fictional demonstration; storage-mode retention",
                 data=data,
                 case_snapshot=case,
                 revised_at=now,

@@ -237,7 +237,7 @@ class CaseService:
                     recorded_at=now,
                     actor_id=actor.subject_id,
                 ),
-                retention_basis="Local demonstration; reset on API restart",
+                retention_basis="Local fictional demonstration; storage-mode retention",
             )
             self.store.save_memory(actor, record, event)
             return self.view(actor, record)

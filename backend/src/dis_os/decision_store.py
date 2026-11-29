@@ -1,6 +1,6 @@
-"""Scoped append-only commitment adapter. Restart resets records and audit together."""
+"""Scoped append-only commitment adapter. Storage follows the configured adapter."""
 
-from collections.abc import Iterator
+from collections.abc import Iterator, MutableMapping
 from contextlib import AbstractContextManager, contextmanager
 from threading import RLock
 from typing import Protocol
@@ -37,8 +37,8 @@ class InMemoryDecisions:
         self.council = council
         self.audit = audit
         self._lock = RLock()
-        self._records: dict[UUID, DecisionRecord] = {}
-        self._keys: dict[tuple[UUID, UUID, UUID, UUID, UUID], tuple[str, UUID]] = {}
+        self._records: MutableMapping[UUID, DecisionRecord] = {}
+        self._keys: MutableMapping[tuple[UUID, UUID, UUID, UUID, UUID], tuple[str, UUID]] = {}
 
     @contextmanager
     def transaction(self) -> Iterator[None]:

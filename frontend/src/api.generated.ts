@@ -1119,7 +1119,8 @@ export interface components {
         | 'business-1.3'
         | 'business-1.4'
         | 'business-1.5'
-        | 'business-1.6';
+        | 'business-1.6'
+        | 'local-storage-1';
       /** Previous Version */
       previous_version?: number | null;
       /** Reason */
@@ -2348,10 +2349,12 @@ export interface components {
       reason: string;
       /**
        * Retention Basis
-       * @default Process-local fictional demonstration; reset on restart
-       * @constant
+       * @default Local fictional demonstration; storage-mode retention
+       * @enum {string}
        */
-      retention_basis: 'Process-local fictional demonstration; reset on restart';
+      retention_basis:
+        | 'Process-local fictional demonstration; reset on restart'
+        | 'Local fictional demonstration; storage-mode retention';
       /**
        * Round Results
        * @default []
@@ -3183,6 +3186,14 @@ export interface components {
        * @constant
        */
       status: 'ok';
+      /**
+       * Storage Mode
+       * @default memory
+       * @enum {string}
+       */
+      storage_mode: 'memory' | 'sqlite';
+      /** Storage Schema */
+      storage_schema?: number | null;
     };
     /** HTTPValidationError */
     HTTPValidationError: {
@@ -5848,6 +5859,14 @@ export interface components {
       /** Name */
       name: string;
       role: components['schemas']['Role'];
+      /**
+       * Storage Mode
+       * @default memory
+       * @enum {string}
+       */
+      storage_mode: 'memory' | 'sqlite';
+      /** Storage Schema */
+      storage_schema?: number | null;
       /**
        * Tenant Id
        * Format: uuid

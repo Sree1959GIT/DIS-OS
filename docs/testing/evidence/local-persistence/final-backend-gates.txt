@@ -1,0 +1,28 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\DIS-OS\backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 380 items
+
+tests\test_authorization.py ................................             [  8%]
+tests\test_case_workflows.py ........................................... [ 19%]
+....                                                                     [ 20%]
+tests\test_contracts.py ......                                           [ 22%]
+tests\test_council.py ......................                             [ 28%]
+tests\test_council_acceptance_fixes.py ...........                       [ 31%]
+tests\test_engines.py .................................................. [ 44%]
+........                                                                 [ 46%]
+tests\test_policy.py .............................                       [ 53%]
+tests\test_quant_workflows.py ....................                       [ 59%]
+tests\test_sqlite_process.py .                                           [ 59%]
+tests\test_sqlite_storage.py ................                            [ 63%]
+tests\test_stage4a.py ...........................                        [ 70%]
+tests\test_stage4a_acceptance_fixes.py ............                      [ 73%]
+tests\test_stage4a_boundaries.py .......                                 [ 75%]
+tests\test_stage4b.py .........................................          [ 86%]
+tests\test_stage4c.py ..........................................         [ 97%]
+tests\test_stage4c_fixes.py .........                                    [100%]
+
+======================= 380 passed in 357.01s (0:05:57) =======================

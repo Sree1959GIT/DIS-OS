@@ -1,6 +1,6 @@
 """Tenant/workspace/case-scoped adapter with immutable revision histories."""
 
-from collections.abc import Iterator
+from collections.abc import Iterator, MutableMapping
 from contextlib import AbstractContextManager, contextmanager
 from datetime import datetime
 from threading import RLock
@@ -43,9 +43,9 @@ class InMemoryCases:
     def __init__(self, audit: AuditStore) -> None:
         self._audit = audit
         self._lock = RLock()
-        self._cases: dict[UUID, tuple[DecisionCase, ...]] = {}
-        self._memory: dict[UUID, tuple[CaseMemory, ...]] = {}
-        self._claims: dict[UUID, tuple[CaseClaim, ...]] = {}
+        self._cases: MutableMapping[UUID, tuple[DecisionCase, ...]] = {}
+        self._memory: MutableMapping[UUID, tuple[CaseMemory, ...]] = {}
+        self._claims: MutableMapping[UUID, tuple[CaseClaim, ...]] = {}
 
     @contextmanager
     def transaction(self) -> Iterator[None]:

@@ -1,0 +1,175 @@
+........................................................................ [ 19%]
+........................................................................ [ 38%]
+........................................................................ [ 58%]
+.........F.............................................................. [ 77%]
+........................................................................ [ 96%]
+............                                                             [100%]
+================================== FAILURES ===================================
+________________ test_actual_process_restart_complete_journey _________________
+
+self = <dis_os.sqlite_storage.OwnerLock object at 0x0000013342C87A10>
+path = WindowsPath('C:/Users/Sreedhar/AppData/Local/Temp/pytest-of-Sreedhar/pytest-8/test_actual_process_restart_co0/journey.sqlite3')
+
+    def __init__(self, path: Path) -> None:
+        self.file = path.with_name(path.name + ".owner.lock").open("a+b")
+        self.file.seek(0)
+        if os.fstat(self.file.fileno()).st_size == 0:
+            self.file.write(b"0")
+            self.file.flush()
+        self.file.seek(0)
+        try:
+            if sys.platform == "win32":
+                import msvcrt
+
+>               msvcrt.locking(self.file.fileno(), msvcrt.LK_NBLCK, 1)
+E               PermissionError: [Errno 13] Permission denied
+
+src\dis_os\sqlite_storage.py:51: PermissionError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('C:/Users/Sreedhar/AppData/Local/Temp/pytest-of-Sreedhar/pytest-8/test_actual_process_restart_co0')
+
+
+    def test_actual_process_restart_complete_journey(tmp_path: Path) -> None:
+        clock = tmp_path / "clock.txt"
+        clock.write_text(NOW.isoformat())
+        with server(tmp_path, 1) as c:
+            case = new_case(c)
+            source = canonical(c, case, new_source(c, case))
+            excerpt = new_excerpt(c, case, source)
+            base = f"/api/cases/{case.id}"
+            evidence = [{"record_id": str(excerpt.record.id), "version": 1}]
+            assumption = c.post(
+                base + "/claims",
+                headers=headers(),
+                json={
+                    "kind": "assumption",
+                    "text": "Explicit fictional capacity assumption",
+                    "evidence": evidence,
+                },
+            ).json()["claim"]
+            payload = input_payload()
+            payload["evidence"] = evidence
+            quantitative = create_input(c, str(case.id), payload)
+            calculation = calculate_input(c, str(case.id), quantitative)
+            assert {m.name: m.value for m in calculation.output.metrics} == {
+                "A": "68.000000",
+                "B": "72.000000",
+            }
+            team = propose(
+                c,
+                case.id,
+                adaptive=adaptive(
+                    "quick", preparation_units=4096, risk_units=4096, verification_units=4096
+                ),
+                evidence=evidence,
+                calculations=[{"record_id": str(calculation.id), "version": 1}],
+            )
+            run_key = str(uuid4())
+            run = finished(c, case.id, start(c, case.id, team, idempotency_key=run_key)["run"]["id"])
+            canonical(c, case, excerpt)
+            comparison, comparison_body = freeze(c, case, run)
+            selection = choose(c, case, comparison)["record"]
+            approval = approved(c, base, selection)
+            plan = approval["plan"]
+            f = forecast(c, base, selection)
+            check = {
+                "milestone": "pilot",
+                "status": "completed",
+                "decision": "proceed",
+                "measurement": "1",
+                "measurement_unit": "reports",
+                "event_time": (NOW + timedelta(hours=2)).isoformat(),
+                "available_at": (NOW + timedelta(hours=2)).isoformat(),
+                "note": "Explicit fictional completion",
+                "warnings": "None asserted",
+                "deviations": "None asserted",
+            }
+            clock.write_text((NOW + timedelta(hours=2)).isoformat())
+            checkin = c.post(
+                base + f"/roadmaps/{plan['id']}/check-ins",
+                headers=headers(),
+                json=mutation(c, base, data=check),
+            )
+            assert checkin.status_code == 201, checkin.text
+            clock.write_text(NOW.isoformat())
+            ep = base + "/evaluations"
+            *_, config, report = artifacts(c, ep, "quick")
+            activation = release(c, ep, config, report)
+            clock.write_text((NOW + timedelta(days=40)).isoformat())
+            first = observe(c, base, observation(f, "85"))
+            second = observe(
+                c,
+                base,
+                observation(f, "90", supersedes={"record_id": first["record"]["id"], "version": 1}),
+            )
+            paths = [
+                base,
+                base + f"/calculations/{calculation.id}",
+                base + f"/council/runs/{run['run']['id']}",
+                base + f"/claims/{assumption['id']}/evidence/{excerpt.record.id}?version=1",
+                base + f"/review/records/{approval['record']['id']}",
+                base + f"/review/records/{checkin.json()['record']['id']}",
+                base + f"/review/records/{second['record']['id']}",
+                ep + f"/records/{activation['summary']['id']}",
+            ]
+            retained = {p: c.get(p, headers=headers("demo-steward")).json() for p in paths}
+            audits = c.get(base + "/audit", headers=headers("demo-steward")).json()
+            interrupted_case = new_case(c)
+            interrupted_team = propose(c, interrupted_case.id)
+            interrupted_team = edit(c, interrupted_case.id, interrupted_team, "risk_advocate", "timeout")
+            interrupted_key = str(uuid4())
+            pending = start(c, interrupted_case.id, interrupted_team, idempotency_key=interrupted_key)
+            pending_path = f"/api/cases/{interrupted_case.id}/council/runs/{pending['run']['id']}"
+            deadline = time.monotonic() + 2
+            while True:
+                pending = c.get(pending_path, headers=headers()).json()
+                if pending["run"]["token_units"] > 0:
+                    break
+                assert time.monotonic() < deadline
+                time.sleep(0.01)
+        # The child process has actually terminated; no Python store object is reused.
+>       with server(tmp_path, 2) as c:
+                 ^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_sqlite_process.py:186:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\dis_os\sqlite_adapters.py:188: in __init__
+    self.db = Database(path)
+              ^^^^^^^^^^^^^^
+src\dis_os\sqlite_storage.py:72: in __init__
+    self.owner = OwnerLock(self.path)
+                 ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <dis_os.sqlite_storage.OwnerLock object at 0x0000013342C87A10>
+path = WindowsPath('C:/Users/Sreedhar/AppData/Local/Temp/pytest-of-Sreedhar/pytest-8/test_actual_process_restart_co0/journey.sqlite3')
+
+    def __init__(self, path: Path) -> None:
+        self.file = path.with_name(path.name + ".owner.lock").open("a+b")
+        self.file.seek(0)
+        if os.fstat(self.file.fileno()).st_size == 0:
+            self.file.write(b"0")
+            self.file.flush()
+        self.file.seek(0)
+        try:
+            if sys.platform == "win32":
+                import msvcrt
+
+                msvcrt.locking(self.file.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(self.file.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as error:
+            self.file.close()
+>           raise StorageError(
+                "Database is owned by another process; stop its API first"
+            ) from error
+E           dis_os.sqlite_storage.StorageError: Database is owned by another process; stop its API first
+
+src\dis_os\sqlite_storage.py:58: StorageError
+=========================== short test summary info ===========================
+FAILED tests/test_sqlite_process.py::test_actual_process_restart_complete_journey
+1 failed, 371 passed in 212.54s (0:03:32)

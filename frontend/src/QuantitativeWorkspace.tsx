@@ -166,7 +166,7 @@ function Panel({ workspace, role }: { workspace: Workspace; role: Role }) {
     <div className="quant-panel">
       <p className="case-notice">
         Local illustrative scenarios only. No model supplies missing values. All
-        inputs, history and results reset when the API restarts. A successful
+        inputs, history and results follow the storage mode above. A successful
         calculation never makes evidence authoritative.
       </p>
       {loading && <p role="status">Loading quantitative inputs and history…</p>}

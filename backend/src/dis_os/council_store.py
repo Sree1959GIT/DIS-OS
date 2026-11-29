@@ -1,7 +1,7 @@
 """Scoped in-memory council port; immutable plans/snapshots and append-only events."""
 
 import asyncio
-from collections.abc import Iterator
+from collections.abc import Iterator, MutableMapping, MutableSet
 from contextlib import AbstractContextManager, contextmanager
 from dataclasses import dataclass, field
 from threading import RLock
@@ -29,7 +29,7 @@ TERMINAL = frozenset(
 class RunState:
     record: CouncilRun
     cancellation: asyncio.Event = field(default_factory=asyncio.Event)
-    candidates: dict[Specialist, SpecialistOutput] = field(default_factory=dict)
+    candidates: MutableMapping[Specialist, SpecialistOutput] = field(default_factory=dict)
     reserved_tokens: int = 0
     reserved_cost: int = 0
     issues: tuple[VerificationIssue, ...] = ()
@@ -59,10 +59,10 @@ class InMemoryCouncil:
     ) -> None:
         self.cases, self.quantitative, self.audit = cases, quantitative, audit
         self._lock = RLock()
-        self._plans: dict[UUID, tuple[TeamPlan, ...]] = {}
-        self._runs: dict[UUID, RunState] = {}
-        self._keys: dict[tuple[UUID, UUID, UUID, UUID, UUID], tuple[str, UUID]] = {}
-        self._approved: set[tuple[UUID, int]] = set()
+        self._plans: MutableMapping[UUID, tuple[TeamPlan, ...]] = {}
+        self._runs: MutableMapping[UUID, RunState] = {}
+        self._keys: MutableMapping[tuple[UUID, UUID, UUID, UUID, UUID], tuple[str, UUID]] = {}
+        self._approved: MutableSet[tuple[UUID, int]] = set()
 
     @contextmanager
     def transaction(self) -> Iterator[None]:

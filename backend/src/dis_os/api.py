@@ -6,7 +6,8 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from datetime import datetime
 from ipaddress import ip_address
-from typing import Annotated
+from pathlib import Path
+from typing import Annotated, Literal
 from urllib.parse import urlparse
 from uuid import UUID, uuid4
 
@@ -50,6 +51,8 @@ from dis_os.review_routes import register_review_routes
 from dis_os.review_service import ReviewService
 from dis_os.review_store import InMemoryReviews, ReviewStore
 from dis_os.seed import seed_adapters
+from dis_os.sqlite_adapters import SQLiteBundle
+from dis_os.sqlite_storage import StorageError
 
 
 @dataclass(frozen=True)
@@ -65,15 +68,12 @@ class Services:
     decisions: DecisionStore | None = None
     reviews: ReviewStore | None = None
     evaluations: EvaluationStore | None = None
+    storage_mode: Literal["memory", "sqlite"] = "memory"
 
 
 def create_app(services: Services | None = None) -> FastAPI:
     if os.environ.get("DIS_OS_MODE", "local_demo") != "local_demo":
         raise RuntimeError("DIS-OS supports local_demo mode only")
-    if services is None:
-        identity_adapter, registry_adapter, audit_adapter = seed_adapters(utc_now())
-        services = Services(identity_adapter, registry_adapter, audit_adapter)
-    dependencies = services
     allowed_origins = {"http://localhost:5173", "http://127.0.0.1:5173"}
     extra_origin = os.environ.get("DIS_OS_WEB_ORIGIN")
     if extra_origin:
@@ -93,10 +93,42 @@ def create_app(services: Services | None = None) -> FastAPI:
             )
         allowed_origins.add(extra_origin)
 
+    storage: SQLiteBundle | None = None
+    if services is None and os.environ.get("DIS_OS_STORAGE", "memory") == "sqlite":
+        path = Path(
+            os.environ.get(
+                "DIS_OS_DATA_PATH",
+                str(Path(__file__).resolve().parents[3] / "data" / "dis-os.sqlite3"),
+            )
+        )
+        storage = SQLiteBundle(path)
+        services = Services(
+            storage.identity,
+            storage.registry,
+            storage.audit,
+            cases=storage.cases,
+            quantitative=storage.quantitative,
+            council=storage.council,
+            decisions=storage.decisions,
+            reviews=storage.reviews,
+            evaluations=storage.evaluations,
+            storage_mode="sqlite",
+        )
+    elif services is None and os.environ.get("DIS_OS_STORAGE", "memory") != "memory":
+        raise RuntimeError("DIS_OS_STORAGE must be memory or sqlite")
+    if services is None:
+        identity_adapter, registry_adapter, audit_adapter = seed_adapters(utc_now())
+        services = Services(identity_adapter, registry_adapter, audit_adapter)
+    dependencies = services
+
     @asynccontextmanager
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:
-        yield
-        await runtime.close()
+        try:
+            yield
+        finally:
+            await runtime.close()
+            if storage:
+                storage.close()
 
     app = FastAPI(
         lifespan=lifespan,
@@ -106,6 +138,10 @@ def create_app(services: Services | None = None) -> FastAPI:
         redoc_url=None,
     )
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "[::1]"])
+
+    @app.exception_handler(StorageError)
+    async def storage_failure(request: Request, error: StorageError) -> JSONResponse:
+        return JSONResponse(status_code=503, content={"detail": str(error)})
 
     @app.middleware("http")
     async def local_only(
@@ -163,7 +199,10 @@ def create_app(services: Services | None = None) -> FastAPI:
 
     @app.get("/api/health", response_model=HealthResponse)
     def health() -> HealthResponse:
-        return HealthResponse()
+        return HealthResponse(
+            storage_mode=dependencies.storage_mode,
+            storage_schema=1 if dependencies.storage_mode == "sqlite" else None,
+        )
 
     @app.get("/api/version", response_model=VersionResponse)
     def version() -> VersionResponse:
@@ -176,6 +215,8 @@ def create_app(services: Services | None = None) -> FastAPI:
             workspace_id=actor.workspace_id,
             name="Synthetic business workspace",
             role=actor.role,
+            storage_mode=dependencies.storage_mode,
+            storage_schema=1 if dependencies.storage_mode == "sqlite" else None,
         )
 
     @app.get("/api/context-registry", response_model=RegistryResponse)

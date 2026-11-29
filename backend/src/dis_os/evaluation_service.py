@@ -245,8 +245,8 @@ class EvaluationService:
                 pair=pair,
                 state="available",
                 notice=(
-                    "Synthetic demo evaluation. All records, active configuration and "
-                    "audit reset on API restart."
+                    "Synthetic demo evaluation. Records and audit follow the "
+                    "configured local storage mode."
                 ),
                 checked_at=self.cases.clock(),
             )
@@ -291,8 +291,8 @@ class EvaluationService:
                 notice=(
                     "Fixture engineering only. Real comparator, human study, live "
                     "providers, longitudinal outcomes and real default-path release "
-                    "remain unverified/blocked. Restart resets every evaluation and "
-                    "activation."
+                    "remain unverified/blocked. Evaluations and activations follow "
+                    "the configured local storage mode."
                 ),
                 checked_at=self.cases.clock(),
             )
@@ -388,7 +388,7 @@ class EvaluationService:
                 recorded_at=now,
                 actor_id=actor.subject_id,
             ),
-            retention_basis="Process lifetime only; reset on API restart",
+            retention_basis="Local fictional demonstration; storage-mode retention",
             reason=req.reason,
             digest=digest(data.model_dump(mode="json")),
             references=references,
