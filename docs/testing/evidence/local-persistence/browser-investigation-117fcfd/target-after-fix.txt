@@ -1,0 +1,54 @@
+
+> dis-os-shell@0.1.0 test:e2e
+> playwright test tests/storage.spec.ts tests/evidence-history.spec.ts tests/council.spec.ts
+
+[WebServer] INFO:     Started server process [14376]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:29580) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 14 tests using 2 workers
+
+(node:10752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  2 [desktop] › tests\council.spec.ts:213:1 › verifier blocks injection; cancellation and explicit amended rerun (15.7s)
+  ok  1 [desktop] › tests\council.spec.ts:91:1 › team edits, verified completion, historical inspection, Viewer and accessible layouts (22.2s)
+  ok  3 [desktop] › tests\council.spec.ts:332:1 › selected evidence and calculation versions survive newer case and evidence revisions (10.6s)
+  ok  4 [desktop] › tests\evidence-history.spec.ts:197:1 › inspects exact history and preserves links with keyboard operation at native 200% zoom (16.8s)
+  ok  5 [desktop] › tests\evidence-history.spec.ts:276:1 › preserves historical links on wording edits and audits an explicit current-version selection (25.4s)
+  ok  7 [desktop] › tests\storage.spec.ts:294:1 › late old storage headers cannot restore a stale promise after a newer data reload (2.3s)
+(node:17628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   6 [desktop] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure (32.5s)
+(node:19656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  8 [mobile] › tests\council.spec.ts:91:1 › team edits, verified completion, historical inspection, Viewer and accessible layouts (26.7s)
+  ok 10 [mobile] › tests\council.spec.ts:332:1 › selected evidence and calculation versions survive newer case and evidence revisions (14.8s)
+  ok  9 [mobile] › tests\council.spec.ts:213:1 › verifier blocks injection; cancellation and explicit amended rerun (26.9s)
+  ok 11 [mobile] › tests\evidence-history.spec.ts:197:1 › inspects exact history and preserves links with keyboard operation at native 200% zoom (13.0s)
+  ok 12 [mobile] › tests\evidence-history.spec.ts:276:1 › preserves historical links on wording edits and audits an explicit current-version selection (24.7s)
+  ok 14 [mobile] › tests\storage.spec.ts:294:1 › late old storage headers cannot restore a stale promise after a newer data reload (1.9s)
+  ok 13 [mobile] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure (29.0s)
+
+
+  1) [desktop] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure
+  13 passed (2.6m)

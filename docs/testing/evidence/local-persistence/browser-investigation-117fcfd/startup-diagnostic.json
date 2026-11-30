@@ -1,0 +1,27 @@
+{
+  "pid": 9968,
+  "samples": [
+    {
+      "elapsed": 2.035309700004291,
+      "exit": null,
+      "bound": false
+    },
+    {
+      "elapsed": 4.1688496000133455,
+      "exit": null,
+      "bound": false
+    },
+    {
+      "elapsed": 6.283783999970183,
+      "exit": null,
+      "bound": false
+    },
+    {
+      "elapsed": 6.385795200010762,
+      "exit": null,
+      "bound": true
+    }
+  ],
+  "exit_before_owned_cleanup": null,
+  "exit_after_cleanup": 1
+}

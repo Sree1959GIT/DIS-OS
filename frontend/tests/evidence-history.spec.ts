@@ -12,7 +12,12 @@ import AxeBuilder from '@axe-core/playwright';
 async function tabTo(page: Page, target: Locator) {
   await page.bringToFront();
   // Start within the selected case, after the independently growing case list.
-  await page.getByRole('button', { name: 'Reload case', exact: true }).focus();
+  // Anchor only when nothing in the document owns focus. Later calls continue
+  // from the exact control/panel reached by the preceding keyboard action.
+  if (await page.evaluate(() => document.activeElement === document.body))
+    await page
+      .getByRole('button', { name: 'Reload case', exact: true })
+      .focus();
   await test.info().attach('keyboard-page-state', {
     body: JSON.stringify(
       await page.evaluate(() => ({

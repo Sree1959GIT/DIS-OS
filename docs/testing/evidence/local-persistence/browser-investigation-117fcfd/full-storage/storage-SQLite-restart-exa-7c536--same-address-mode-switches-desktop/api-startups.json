@@ -1,0 +1,24 @@
+[
+  {
+    "mode": "sqlite",
+    "pid": 24560,
+    "cwd": "C:\\DIS-OS\\backend",
+    "upstream": "http://127.0.0.1:58500",
+    "elapsedMs": 4547.539899999974,
+    "exit": null,
+    "alive": true,
+    "stdout": "INFO:     127.0.0.1:60297 - \"GET /api/health HTTP/1.1\" 200 OK\r\n",
+    "stderr": "INFO:     Started server process [27416]\r\nINFO:     Waiting for application startup.\r\nINFO:     Application startup complete.\r\nINFO:     Uvicorn running on http://127.0.0.1:58500 (Press CTRL+C to quit)\r\n"
+  },
+  {
+    "mode": "sqlite",
+    "pid": 27600,
+    "cwd": "C:\\DIS-OS\\backend",
+    "upstream": "http://127.0.0.1:58500",
+    "elapsedMs": 4823.299600000028,
+    "exit": null,
+    "alive": true,
+    "stdout": "INFO:     127.0.0.1:60335 - \"GET /api/health HTTP/1.1\" 200 OK\r\n",
+    "stderr": "INFO:     Started server process [14924]\r\nINFO:     Waiting for application startup.\r\nINFO:     Application startup complete.\r\nINFO:     Uvicorn running on http://127.0.0.1:58500 (Press CTRL+C to quit)\r\n"
+  }
+]

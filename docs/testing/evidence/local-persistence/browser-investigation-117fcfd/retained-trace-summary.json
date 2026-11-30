@@ -1,0 +1,1584 @@
+{
+  "council-team-edits-verifie-4245f-ewer-and-accessible-layouts-mobile": [
+    {
+      "type": "after",
+      "callId": "rieu@2136",
+      "endTime": 517464.268
+    },
+    {
+      "type": "before",
+      "callId": "rieu@2138",
+      "method": "evaluateExpression",
+      "startTime": 517473.126,
+      "params": {
+        "expression": "({\n  options\n}) => {\n  return window.axe.finishRun(JSON.parse(window.partialResults), options);\n}",
+        "isFunction": true,
+        "arg": {
+          "value": {
+            "o": [
+              {
+                "k": "options",
+                "v": {
+                  "o": [],
+                  "id": 2
+                }
+              }
+            ],
+            "id": 1
+          },
+          "handles": []
+        }
+      }
+    },
+    {
+      "type": "after",
+      "callId": "rieu@2138",
+      "endTime": 517905.139
+    },
+    {
+      "type": "before",
+      "callId": "rieu@2140",
+      "method": "close",
+      "startTime": 518096.623,
+      "params": {}
+    },
+    {
+      "type": "after",
+      "callId": "rieu@2140",
+      "endTime": 518105.477
+    },
+    {
+      "type": "before",
+      "callId": "rieu@2143",
+      "method": "reload",
+      "startTime": 518117.992,
+      "params": {
+        "waitUntil": "load"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "rieu@2143",
+      "endTime": 518676.692
+    },
+    {
+      "type": "before",
+      "callId": "rieu@2145",
+      "method": "focus",
+      "startTime": 518750.543,
+      "params": {
+        "selector": "internal:role=region[name=\"Specialist council\"s] >> internal:role=button[name=/Inspect completed run/]",
+        "strict": true
+      }
+    },
+    {
+      "type": "after",
+      "callId": "rieu@2145",
+      "endTime": 519249.865
+    },
+    {
+      "type": "before",
+      "callId": "rieu@2147",
+      "method": "expect",
+      "startTime": 519325.57,
+      "params": {
+        "selector": "internal:role=region[name=\"Specialist council\"s] >> internal:role=button[name=/Inspect completed run/]",
+        "expression": "to.be.focused",
+        "expectedValue": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        },
+        "isNot": false,
+        "timeout": 5000
+      }
+    },
+    {
+      "type": "after",
+      "callId": "rieu@2147",
+      "endTime": 519354.398
+    },
+    {
+      "type": "before",
+      "callId": "rieu@2149",
+      "method": "keyboardPress",
+      "startTime": 519369.537,
+      "params": {
+        "key": "Enter"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "rieu@2149",
+      "endTime": 519417.408
+    },
+    {
+      "type": "before",
+      "callId": "rieu@2151",
+      "method": "expect",
+      "startTime": 519464.115,
+      "params": {
+        "selector": "internal:role=region[name=\"Specialist council\"s] >> internal:text=\"Run status: completed\"s",
+        "expression": "to.be.visible",
+        "expectedValue": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        },
+        "isNot": false,
+        "timeout": 5000
+      }
+    },
+    {
+      "type": "after",
+      "callId": "rieu@2151",
+      "endTime": 519625.053
+    },
+    {
+      "type": "before",
+      "callId": "rieu@2153",
+      "method": "selectOption",
+      "startTime": 519706.125,
+      "params": {
+        "selector": "internal:label=\"Demo session\"i",
+        "strict": true,
+        "options": [
+          {
+            "valueOrLabel": "viewer"
+          }
+        ]
+      }
+    },
+    {
+      "type": "after",
+      "callId": "rieu@2153",
+      "endTime": 519801.026
+    },
+    {
+      "type": "before",
+      "callId": "rieu@2155",
+      "method": "click",
+      "startTime": 519825.481,
+      "params": {
+        "selector": "internal:role=region[name=\"Specialist council\"s] >> internal:role=button[name=/Inspect completed run/]",
+        "strict": true
+      }
+    },
+    {
+      "type": "after",
+      "callId": "rieu@2155",
+      "endTime": 520343.165
+    },
+    {
+      "type": "before",
+      "callId": "rieu@2157",
+      "method": "expect",
+      "startTime": 520356.339,
+      "params": {
+        "selector": "internal:role=region[name=\"Specialist council\"s] >> internal:role=button[name=\"Propose team\"s]",
+        "expression": "to.have.count",
+        "expectedNumber": 0,
+        "expectedValue": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        },
+        "isNot": false,
+        "timeout": 5000
+      }
+    },
+    {
+      "type": "after",
+      "callId": "rieu@2157",
+      "endTime": 520413.831
+    },
+    {
+      "type": "before",
+      "callId": "rieu@2159",
+      "method": "expect",
+      "startTime": 520521.327,
+      "params": {
+        "selector": "internal:role=region[name=\"Specialist council\"s] >> internal:role=button[name=\"Save team changes\"s]",
+        "expression": "to.have.count",
+        "expectedNumber": 0,
+        "expectedValue": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        },
+        "isNot": false,
+        "timeout": 5000
+      }
+    },
+    {
+      "type": "after",
+      "callId": "rieu@2159",
+      "endTime": 520552.158
+    },
+    {
+      "type": "before",
+      "callId": "rieu@2161",
+      "method": "expect",
+      "startTime": 520582.102,
+      "params": {
+        "selector": "internal:role=region[name=\"Specialist council\"s] >> internal:text=\"Run status: completed\"s",
+        "expression": "to.be.visible",
+        "expectedValue": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        },
+        "isNot": false,
+        "timeout": 5000
+      }
+    },
+    {
+      "type": "after",
+      "callId": "rieu@2161",
+      "endTime": 520612.288
+    }
+  ],
+  "council-verifier-blocks-in-34127--and-explicit-amended-rerun-desktop": [
+    {
+      "type": "after",
+      "callId": "alnv@2173",
+      "endTime": 101134.865
+    },
+    {
+      "type": "before",
+      "callId": "alnv@2175",
+      "method": "focus",
+      "startTime": 101154.393,
+      "params": {
+        "selector": "internal:role=region[name=\"Specialist council\"s] >> internal:label=\"I approve this saved team, bounds and exact snapshot\"i",
+        "strict": true
+      }
+    },
+    {
+      "type": "after",
+      "callId": "alnv@2175",
+      "endTime": 101208.433
+    },
+    {
+      "type": "before",
+      "callId": "alnv@2177",
+      "method": "keyboardPress",
+      "startTime": 101234.177,
+      "params": {
+        "key": "Space"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "alnv@2177",
+      "endTime": 101360.175
+    },
+    {
+      "type": "before",
+      "callId": "alnv@2179",
+      "method": "expect",
+      "startTime": 101383.47,
+      "params": {
+        "selector": "internal:role=region[name=\"Specialist council\"s] >> internal:label=\"I approve this saved team, bounds and exact snapshot\"i",
+        "expression": "to.be.checked",
+        "expectedValue": {
+          "value": {
+            "o": [
+              {
+                "k": "checked",
+                "v": {
+                  "v": "undefined"
+                }
+              },
+              {
+                "k": "indeterminate",
+                "v": {
+                  "v": "undefined"
+                }
+              }
+            ],
+            "id": 1
+          },
+          "handles": []
+        },
+        "isNot": false,
+        "timeout": 5000
+      }
+    },
+    {
+      "type": "after",
+      "callId": "alnv@2179",
+      "endTime": 101443.772
+    },
+    {
+      "type": "before",
+      "callId": "alnv@2181",
+      "method": "fill",
+      "startTime": 101473.332,
+      "params": {
+        "selector": "internal:role=region[name=\"Specialist council\"s] >> internal:label=\"Execution reason\"s",
+        "strict": true,
+        "value": "Approve this exact fictional snapshot"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "alnv@2181",
+      "endTime": 101542.966
+    },
+    {
+      "type": "before",
+      "callId": "alnv@2183",
+      "method": "press",
+      "startTime": 101574.911,
+      "params": {
+        "selector": "internal:role=region[name=\"Specialist council\"s] >> internal:label=\"Execution reason\"s",
+        "strict": true,
+        "key": "Tab"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "alnv@2183",
+      "endTime": 101632.373
+    },
+    {
+      "type": "before",
+      "callId": "alnv@2185",
+      "method": "expect",
+      "startTime": 101650.039,
+      "params": {
+        "selector": "internal:role=region[name=\"Specialist council\"s] >> internal:role=button[name=\"Approve and run simulated council\"s]",
+        "expression": "to.be.focused",
+        "expectedValue": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        },
+        "isNot": false,
+        "timeout": 5000
+      }
+    },
+    {
+      "type": "after",
+      "callId": "alnv@2185",
+      "endTime": 101677.5
+    },
+    {
+      "type": "before",
+      "callId": "alnv@2187",
+      "method": "keyboardPress",
+      "startTime": 101697.296,
+      "params": {
+        "key": "Enter"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "alnv@2187",
+      "endTime": 101807.583
+    },
+    {
+      "type": "before",
+      "callId": "alnv@2189",
+      "method": "fill",
+      "startTime": 101835.734,
+      "params": {
+        "selector": "internal:role=region[name=\"Specialist council\"s] >> internal:role=article[name=\"Council run\"i] >> internal:label=\"Cancellation reason\"i",
+        "strict": true,
+        "value": "Cancel this fictional run before further work"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "alnv@2189",
+      "endTime": 101988.824
+    },
+    {
+      "type": "before",
+      "callId": "alnv@2191",
+      "method": "waitForSelector",
+      "startTime": 102015.282,
+      "params": {
+        "selector": "internal:role=region[name=\"Specialist council\"s] >> internal:role=article[name=\"Council run\"i] >> internal:role=button[name=\"Cancel further work\"i]",
+        "strict": true,
+        "state": "attached"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "alnv@2191",
+      "endTime": 102054.182
+    },
+    {
+      "type": "before",
+      "callId": "alnv@2196",
+      "method": "setNetworkInterceptionPatterns",
+      "startTime": 102132.757,
+      "params": {
+        "patterns": [
+          {
+            "regexSource": "\\/api\\/cases\\/[^/]+\\/council\\/runs\\/[^/]+$",
+            "regexFlags": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "after",
+      "callId": "alnv@2196",
+      "endTime": 102136.086
+    },
+    {
+      "type": "before",
+      "callId": "alnv@2200",
+      "method": "waitForSelector",
+      "startTime": 102303.311,
+      "params": {
+        "selector": "internal:role=region[name=\"Specialist council\"s] >> internal:role=article[name=\"Council run\"i] >> internal:role=button[name=\"Cancel further work\"i]",
+        "strict": true,
+        "state": "attached"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "alnv@2200",
+      "endTime": 102343.968
+    },
+    {
+      "type": "before",
+      "callId": "alnv@2198",
+      "method": "fetch",
+      "startTime": 102274.15,
+      "params": {
+        "url": "http://127.0.0.1:15173/api/cases/37bfabaa-bbca-42f6-a2cd-dbe679362026/council/runs/87f147d5-f4a9-4b14-a6fb-b48d5cc0712c",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "accept",
+            "value": "*/*"
+          },
+          {
+            "name": "accept-language",
+            "value": "en-US"
+          },
+          {
+            "name": "authorization",
+            "value": "Bearer demo-analyst"
+          },
+          {
+            "name": "referer",
+            "value": "http://127.0.0.1:15173/?view=cases&case=37bfabaa-bbca-42f6-a2cd-dbe679362026"
+          },
+          {
+            "name": "user-agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36"
+          },
+          {
+            "name": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"HeadlessChrome\";v=\"158\""
+          },
+          {
+            "name": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "name": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          }
+        ]
+      }
+    },
+    {
+      "type": "after",
+      "callId": "alnv@2198",
+      "endTime": 102296.985
+    }
+  ],
+  "evidence-history-inspects--31a81-peration-at-native-200-zoom-desktop": [
+    {
+      "type": "after",
+      "callId": "okep@3885",
+      "endTime": 137457.705
+    },
+    {
+      "type": "before",
+      "callId": "okep@3888",
+      "method": "evaluateExpression",
+      "startTime": 137463.241,
+      "params": {
+        "expression": "() => document.hasFocus()",
+        "isFunction": true,
+        "arg": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        }
+      }
+    },
+    {
+      "type": "after",
+      "callId": "okep@3888",
+      "endTime": 137477.533
+    },
+    {
+      "type": "before",
+      "callId": "okep@3891",
+      "method": "waitForSelector",
+      "startTime": 137495.428,
+      "params": {
+        "selector": "internal:role=form[name=\"Revise claim\"s] >> internal:role=button[name=\"Save claim revision\"i]",
+        "strict": true,
+        "state": "attached"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "okep@3891",
+      "endTime": 137524.933
+    },
+    {
+      "type": "before",
+      "callId": "okep@3895",
+      "method": "keyboardPress",
+      "startTime": 137544.005,
+      "params": {
+        "key": "Tab"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "okep@3895",
+      "endTime": 137572.193
+    },
+    {
+      "type": "before",
+      "callId": "okep@3897",
+      "method": "bringToFront",
+      "startTime": 137585.815,
+      "params": {}
+    },
+    {
+      "type": "after",
+      "callId": "okep@3897",
+      "endTime": 137592.107
+    },
+    {
+      "type": "before",
+      "callId": "okep@3900",
+      "method": "evaluateExpression",
+      "startTime": 137597.867,
+      "params": {
+        "expression": "() => document.hasFocus()",
+        "isFunction": true,
+        "arg": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        }
+      }
+    },
+    {
+      "type": "after",
+      "callId": "okep@3900",
+      "endTime": 137613.255
+    },
+    {
+      "type": "before",
+      "callId": "okep@3903",
+      "method": "waitForSelector",
+      "startTime": 137632.126,
+      "params": {
+        "selector": "internal:role=form[name=\"Revise claim\"s] >> internal:role=button[name=\"Save claim revision\"i]",
+        "strict": true,
+        "state": "attached"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "okep@3903",
+      "endTime": 137658.995
+    },
+    {
+      "type": "before",
+      "callId": "okep@3907",
+      "method": "keyboardPress",
+      "startTime": 137679.345,
+      "params": {
+        "key": "Tab"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "okep@3907",
+      "endTime": 137714.54
+    },
+    {
+      "type": "before",
+      "callId": "okep@3909",
+      "method": "bringToFront",
+      "startTime": 137733.813,
+      "params": {}
+    },
+    {
+      "type": "after",
+      "callId": "okep@3909",
+      "endTime": 137735.412
+    },
+    {
+      "type": "before",
+      "callId": "okep@3912",
+      "method": "evaluateExpression",
+      "startTime": 137743.449,
+      "params": {
+        "expression": "() => document.hasFocus()",
+        "isFunction": true,
+        "arg": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        }
+      }
+    },
+    {
+      "type": "after",
+      "callId": "okep@3912",
+      "endTime": 137755.875
+    },
+    {
+      "type": "before",
+      "callId": "okep@3915",
+      "method": "waitForSelector",
+      "startTime": 137769.655,
+      "params": {
+        "selector": "internal:role=form[name=\"Revise claim\"s] >> internal:role=button[name=\"Save claim revision\"i]",
+        "strict": true,
+        "state": "attached"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "okep@3915",
+      "endTime": 137797.619
+    },
+    {
+      "type": "before",
+      "callId": "okep@3919",
+      "method": "keyboardPress",
+      "startTime": 137815.573,
+      "params": {
+        "key": "Tab"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "okep@3919",
+      "endTime": 137838.317
+    },
+    {
+      "type": "before",
+      "callId": "okep@3921",
+      "method": "bringToFront",
+      "startTime": 137867.217,
+      "params": {}
+    },
+    {
+      "type": "after",
+      "callId": "okep@3921",
+      "endTime": 137869.892
+    }
+  ],
+  "evidence-history-preserves-e6cce-t-current-version-selection-desktop": [
+    {
+      "type": "before",
+      "callId": "bytr@1411",
+      "method": "setNetworkInterceptionPatterns",
+      "startTime": 148606.439,
+      "params": {
+        "patterns": []
+      }
+    },
+    {
+      "type": "after",
+      "callId": "bytr@1411",
+      "endTime": 148609.287
+    },
+    {
+      "type": "before",
+      "callId": "bytr@1413",
+      "method": "click",
+      "startTime": 148612.734,
+      "params": {
+        "selector": "internal:role=region[name=\"Retained studio passage linked v1 inspection\"s] >> internal:role=button[name=\"Retry evidence inspection\"i]",
+        "strict": true
+      }
+    },
+    {
+      "type": "after",
+      "callId": "bytr@1413",
+      "endTime": 148691.132
+    },
+    {
+      "type": "before",
+      "callId": "bytr@1415",
+      "method": "expect",
+      "startTime": 148700.072,
+      "params": {
+        "selector": "internal:role=region[name=\"Retained studio passage linked v1 inspection\"s]",
+        "expression": "to.have.text",
+        "expectedText": [
+          {
+            "string": "Original fictional excerpt captured at v1.",
+            "matchSubstring": true,
+            "normalizeWhiteSpace": true
+          }
+        ],
+        "expectedValue": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        },
+        "isNot": false,
+        "timeout": 5000
+      }
+    },
+    {
+      "type": "after",
+      "callId": "bytr@1415",
+      "endTime": 148736.229
+    },
+    {
+      "type": "before",
+      "callId": "bytr@1417",
+      "method": "click",
+      "startTime": 148756.534,
+      "params": {
+        "selector": "internal:role=region[name=\"Retained studio passage linked v1 inspection\"s] >> internal:role=button[name=\"Close evidence inspection\"i]",
+        "strict": true
+      }
+    },
+    {
+      "type": "after",
+      "callId": "bytr@1417",
+      "endTime": 148840.748
+    },
+    {
+      "type": "before",
+      "callId": "bytr@1419",
+      "method": "click",
+      "startTime": 148851.964,
+      "params": {
+        "selector": "internal:role=article >> internal:has=\"internal:role=heading[name=\\\"Assumption \u2014 not an established fact\\\"s]\" >> internal:text=\"Revise claim or assumption\"s",
+        "strict": true
+      }
+    },
+    {
+      "type": "after",
+      "callId": "bytr@1419",
+      "endTime": 148960.136
+    },
+    {
+      "type": "before",
+      "callId": "bytr@1421",
+      "method": "expect",
+      "startTime": 148977.586,
+      "params": {
+        "selector": "internal:role=article >> internal:has=\"internal:role=heading[name=\\\"Assumption \u2014 not an established fact\\\"s]\" >> internal:role=form[name=\"Revise claim\"s] >> internal:label=\"Evidence excerpts (optional for an assumption)\"i >> option:checked",
+        "expression": "to.have.text",
+        "expectedText": [
+          {
+            "string": "Retained studio passage \u00b7 v1 \u00b7 historical saved link",
+            "normalizeWhiteSpace": true
+          }
+        ],
+        "expectedValue": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        },
+        "isNot": false,
+        "timeout": 5000
+      }
+    },
+    {
+      "type": "after",
+      "callId": "bytr@1421",
+      "endTime": 149002.82
+    },
+    {
+      "type": "before",
+      "callId": "bytr@1423",
+      "method": "selectOption",
+      "startTime": 149016.393,
+      "params": {
+        "selector": "internal:role=article >> internal:has=\"internal:role=heading[name=\\\"Assumption \u2014 not an established fact\\\"s]\" >> internal:role=form[name=\"Revise claim\"s] >> internal:label=\"Evidence excerpts (optional for an assumption)\"i",
+        "strict": true,
+        "options": [
+          {
+            "label": "Retained studio passage \u00b7 v4 \u00b7 current version"
+          }
+        ]
+      }
+    },
+    {
+      "type": "after",
+      "callId": "bytr@1423",
+      "endTime": 149065.22
+    },
+    {
+      "type": "before",
+      "callId": "bytr@1425",
+      "method": "fill",
+      "startTime": 149082.74,
+      "params": {
+        "selector": "internal:role=article >> internal:has=\"internal:role=heading[name=\\\"Assumption \u2014 not an established fact\\\"s]\" >> internal:role=form[name=\"Revise claim\"s] >> internal:label=\"Change reason\"i",
+        "strict": true,
+        "value": "Explicitly replace v1 with v4"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "bytr@1425",
+      "endTime": 149132.246
+    },
+    {
+      "type": "before",
+      "callId": "bytr@1427",
+      "method": "click",
+      "startTime": 149149.677,
+      "params": {
+        "selector": "internal:role=article >> internal:has=\"internal:role=heading[name=\\\"Assumption \u2014 not an established fact\\\"s]\" >> internal:role=form[name=\"Revise claim\"s] >> internal:role=button[name=\"Save claim revision\"i]",
+        "strict": true
+      }
+    },
+    {
+      "type": "after",
+      "callId": "bytr@1427",
+      "endTime": 149237.3
+    },
+    {
+      "type": "before",
+      "callId": "bytr@1429",
+      "method": "expect",
+      "startTime": 149253.565,
+      "params": {
+        "selector": "internal:role=article >> internal:has=\"internal:role=heading[name=\\\"Assumption \u2014 not an established fact\\\"s]\" >> internal:text=\"Retained studio passage \u00b7 linked version 4\"s",
+        "expression": "to.be.visible",
+        "expectedValue": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        },
+        "isNot": false,
+        "timeout": 5000
+      }
+    },
+    {
+      "type": "after",
+      "callId": "bytr@1429",
+      "endTime": 149507.683
+    },
+    {
+      "type": "before",
+      "callId": "bytr@1431",
+      "method": "reload",
+      "startTime": 149523.875,
+      "params": {
+        "waitUntil": "load"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "bytr@1431",
+      "endTime": 149941.662
+    },
+    {
+      "type": "before",
+      "callId": "bytr@1433",
+      "method": "selectOption",
+      "startTime": 149964.867,
+      "params": {
+        "selector": "internal:label=\"Local demo session\"i",
+        "strict": true,
+        "options": [
+          {
+            "valueOrLabel": "steward"
+          }
+        ]
+      }
+    },
+    {
+      "type": "after",
+      "callId": "bytr@1433",
+      "endTime": 150252.397
+    },
+    {
+      "type": "before",
+      "callId": "bytr@1440",
+      "method": "expect",
+      "startTime": 150272.008,
+      "params": {
+        "selector": "internal:role=article >> internal:has=\"internal:role=heading[name=\\\"Assumption \u2014 not an established fact\\\"s]\" >> internal:text=\"Retained studio passage \u00b7 linked version 4\"s",
+        "expression": "to.be.visible",
+        "expectedValue": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        },
+        "isNot": false,
+        "timeout": 5000
+      }
+    }
+  ],
+  "evidence-history-preserves-e6cce-t-current-version-selection-mobile": [
+    {
+      "type": "after",
+      "callId": "cdly@1337",
+      "endTime": 580383.151
+    },
+    {
+      "type": "before",
+      "callId": "cdly@1340",
+      "method": "evaluateExpression",
+      "startTime": 580392.965,
+      "params": {
+        "expression": "() => document.hasFocus()",
+        "isFunction": true,
+        "arg": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        }
+      }
+    },
+    {
+      "type": "after",
+      "callId": "cdly@1340",
+      "endTime": 580410.107
+    },
+    {
+      "type": "before",
+      "callId": "cdly@1343",
+      "method": "waitForSelector",
+      "startTime": 580426.494,
+      "params": {
+        "selector": "internal:role=region[name=\"Retained studio passage linked v1 inspection\"s] >> internal:role=button[name=\"Close evidence inspection\"i]",
+        "strict": true,
+        "state": "attached"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "cdly@1343",
+      "endTime": 580461.881
+    },
+    {
+      "type": "before",
+      "callId": "cdly@1347",
+      "method": "keyboardPress",
+      "startTime": 580480.139,
+      "params": {
+        "key": "Tab"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "cdly@1347",
+      "endTime": 580512.88
+    },
+    {
+      "type": "before",
+      "callId": "cdly@1349",
+      "method": "bringToFront",
+      "startTime": 580535.617,
+      "params": {}
+    },
+    {
+      "type": "after",
+      "callId": "cdly@1349",
+      "endTime": 580539.255
+    },
+    {
+      "type": "before",
+      "callId": "cdly@1352",
+      "method": "evaluateExpression",
+      "startTime": 580544.405,
+      "params": {
+        "expression": "() => document.hasFocus()",
+        "isFunction": true,
+        "arg": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        }
+      }
+    },
+    {
+      "type": "after",
+      "callId": "cdly@1352",
+      "endTime": 580570.003
+    },
+    {
+      "type": "before",
+      "callId": "cdly@1355",
+      "method": "waitForSelector",
+      "startTime": 580590.548,
+      "params": {
+        "selector": "internal:role=region[name=\"Retained studio passage linked v1 inspection\"s] >> internal:role=button[name=\"Close evidence inspection\"i]",
+        "strict": true,
+        "state": "attached"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "cdly@1355",
+      "endTime": 580642.139
+    },
+    {
+      "type": "before",
+      "callId": "cdly@1359",
+      "method": "keyboardPress",
+      "startTime": 580659.363,
+      "params": {
+        "key": "Tab"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "cdly@1359",
+      "endTime": 580682.627
+    },
+    {
+      "type": "before",
+      "callId": "cdly@1361",
+      "method": "bringToFront",
+      "startTime": 580696.994,
+      "params": {}
+    },
+    {
+      "type": "after",
+      "callId": "cdly@1361",
+      "endTime": 580698.159
+    },
+    {
+      "type": "before",
+      "callId": "cdly@1364",
+      "method": "evaluateExpression",
+      "startTime": 580705.851,
+      "params": {
+        "expression": "() => document.hasFocus()",
+        "isFunction": true,
+        "arg": {
+          "value": {
+            "v": "undefined"
+          },
+          "handles": []
+        }
+      }
+    },
+    {
+      "type": "after",
+      "callId": "cdly@1364",
+      "endTime": 580721.506
+    },
+    {
+      "type": "before",
+      "callId": "cdly@1367",
+      "method": "waitForSelector",
+      "startTime": 580742.473,
+      "params": {
+        "selector": "internal:role=region[name=\"Retained studio passage linked v1 inspection\"s] >> internal:role=button[name=\"Close evidence inspection\"i]",
+        "strict": true,
+        "state": "attached"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "cdly@1367",
+      "endTime": 580778.283
+    },
+    {
+      "type": "before",
+      "callId": "cdly@1371",
+      "method": "keyboardPress",
+      "startTime": 580795.607,
+      "params": {
+        "key": "Tab"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "cdly@1371",
+      "endTime": 580817.064
+    },
+    {
+      "type": "before",
+      "callId": "cdly@1373",
+      "method": "bringToFront",
+      "startTime": 580831.296,
+      "params": {}
+    },
+    {
+      "type": "after",
+      "callId": "cdly@1373",
+      "endTime": 580833.211
+    }
+  ],
+  "storage-SQLite-case-and-au-35796-truthful-storage-disclosure-desktop": [
+    {
+      "type": "before",
+      "callId": "trds@5251",
+      "method": "fixture",
+      "startTime": 391125.711,
+      "params": {}
+    },
+    {
+      "type": "after",
+      "callId": "trds@5251",
+      "endTime": 391125.775
+    },
+    {
+      "type": "after",
+      "callId": "trds@5241",
+      "endTime": 391130.004
+    },
+    {
+      "type": "before",
+      "callId": "trds@5156",
+      "method": "newPage",
+      "startTime": 385279.19,
+      "params": {}
+    },
+    {
+      "type": "after",
+      "callId": "trds@5156",
+      "endTime": 385526.9
+    },
+    {
+      "type": "before",
+      "callId": "trds@5186",
+      "method": "goto",
+      "startTime": 389676.691,
+      "params": {
+        "url": "about:blank",
+        "waitUntil": "load"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "trds@5186",
+      "endTime": 389719.26
+    },
+    {
+      "type": "before",
+      "callId": "trds@5188",
+      "method": "setNetworkInterceptionPatterns",
+      "startTime": 389741.507,
+      "params": {
+        "patterns": []
+      }
+    },
+    {
+      "type": "after",
+      "callId": "trds@5188",
+      "endTime": 389742.976
+    },
+    {
+      "type": "before",
+      "callId": "trds@5190",
+      "method": "setNetworkInterceptionPatterns",
+      "startTime": 390641.37,
+      "params": {
+        "patterns": []
+      }
+    },
+    {
+      "type": "after",
+      "callId": "trds@5190",
+      "endTime": 390641.573
+    },
+    {
+      "type": "before",
+      "callId": "trds@5165",
+      "method": "fetch",
+      "startTime": 385657.398,
+      "params": {
+        "url": "http://127.0.0.1:53623/api/health",
+        "method": "GET"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "trds@5165",
+      "endTime": 385671.355,
+      "error": {
+        "message": "connect ECONNREFUSED 127.0.0.1:53623",
+        "stack": "Error: connect ECONNREFUSED 127.0.0.1:53623\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)",
+        "name": "Error",
+        "code": "ECONNREFUSED"
+      }
+    },
+    {
+      "type": "before",
+      "callId": "trds@5168",
+      "method": "fetch",
+      "startTime": 385778.542,
+      "params": {
+        "url": "http://127.0.0.1:53623/api/health",
+        "method": "GET"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "trds@5168",
+      "endTime": 385784.055,
+      "error": {
+        "message": "connect ECONNREFUSED 127.0.0.1:53623",
+        "stack": "Error: connect ECONNREFUSED 127.0.0.1:53623\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)",
+        "name": "Error",
+        "code": "ECONNREFUSED"
+      }
+    },
+    {
+      "type": "before",
+      "callId": "trds@5171",
+      "method": "fetch",
+      "startTime": 386044.45,
+      "params": {
+        "url": "http://127.0.0.1:53623/api/health",
+        "method": "GET"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "trds@5171",
+      "endTime": 386049.043,
+      "error": {
+        "message": "connect ECONNREFUSED 127.0.0.1:53623",
+        "stack": "Error: connect ECONNREFUSED 127.0.0.1:53623\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)",
+        "name": "Error",
+        "code": "ECONNREFUSED"
+      }
+    },
+    {
+      "type": "before",
+      "callId": "trds@5174",
+      "method": "fetch",
+      "startTime": 386607.806,
+      "params": {
+        "url": "http://127.0.0.1:53623/api/health",
+        "method": "GET"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "trds@5174",
+      "endTime": 386613.496,
+      "error": {
+        "message": "connect ECONNREFUSED 127.0.0.1:53623",
+        "stack": "Error: connect ECONNREFUSED 127.0.0.1:53623\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)",
+        "name": "Error",
+        "code": "ECONNREFUSED"
+      }
+    },
+    {
+      "type": "before",
+      "callId": "trds@5177",
+      "method": "fetch",
+      "startTime": 387624.076,
+      "params": {
+        "url": "http://127.0.0.1:53623/api/health",
+        "method": "GET"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "trds@5177",
+      "endTime": 387626.535,
+      "error": {
+        "message": "connect ECONNREFUSED 127.0.0.1:53623",
+        "stack": "Error: connect ECONNREFUSED 127.0.0.1:53623\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)",
+        "name": "Error",
+        "code": "ECONNREFUSED"
+      }
+    },
+    {
+      "type": "before",
+      "callId": "trds@5180",
+      "method": "fetch",
+      "startTime": 388647.606,
+      "params": {
+        "url": "http://127.0.0.1:53623/api/health",
+        "method": "GET"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "trds@5180",
+      "endTime": 388652.753,
+      "error": {
+        "message": "connect ECONNREFUSED 127.0.0.1:53623",
+        "stack": "Error: connect ECONNREFUSED 127.0.0.1:53623\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)",
+        "name": "Error",
+        "code": "ECONNREFUSED"
+      }
+    },
+    {
+      "type": "before",
+      "callId": "trds@5183",
+      "method": "fetch",
+      "startTime": 389665.755,
+      "params": {
+        "url": "http://127.0.0.1:53623/api/health",
+        "method": "GET"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "trds@5183",
+      "endTime": 389669.996,
+      "error": {
+        "message": "connect ECONNREFUSED 127.0.0.1:53623",
+        "stack": "Error: connect ECONNREFUSED 127.0.0.1:53623\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)",
+        "name": "Error",
+        "code": "ECONNREFUSED"
+      }
+    }
+  ],
+  "storage-SQLite-case-and-au-35796-truthful-storage-disclosure-mobile": [
+    {
+      "type": "before",
+      "callId": "yuwc@5358",
+      "method": "fixture",
+      "startTime": 857262.627,
+      "params": {}
+    },
+    {
+      "type": "after",
+      "callId": "yuwc@5358",
+      "endTime": 857262.652
+    },
+    {
+      "type": "after",
+      "callId": "yuwc@5348",
+      "endTime": 857266.425
+    },
+    {
+      "type": "before",
+      "callId": "yuwc@5263",
+      "method": "newPage",
+      "startTime": 851866.145,
+      "params": {}
+    },
+    {
+      "type": "after",
+      "callId": "yuwc@5263",
+      "endTime": 852046.788
+    },
+    {
+      "type": "before",
+      "callId": "yuwc@5293",
+      "method": "goto",
+      "startTime": 856128.304,
+      "params": {
+        "url": "about:blank",
+        "waitUntil": "load"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "yuwc@5293",
+      "endTime": 856160.223
+    },
+    {
+      "type": "before",
+      "callId": "yuwc@5295",
+      "method": "setNetworkInterceptionPatterns",
+      "startTime": 856168.538,
+      "params": {
+        "patterns": []
+      }
+    },
+    {
+      "type": "after",
+      "callId": "yuwc@5295",
+      "endTime": 856168.781
+    },
+    {
+      "type": "before",
+      "callId": "yuwc@5297",
+      "method": "setNetworkInterceptionPatterns",
+      "startTime": 856786.076,
+      "params": {
+        "patterns": []
+      }
+    },
+    {
+      "type": "after",
+      "callId": "yuwc@5297",
+      "endTime": 856786.275
+    },
+    {
+      "type": "before",
+      "callId": "yuwc@5272",
+      "method": "fetch",
+      "startTime": 852123.796,
+      "params": {
+        "url": "http://127.0.0.1:51192/api/health",
+        "method": "GET"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "yuwc@5272",
+      "endTime": 852130.573,
+      "error": {
+        "message": "connect ECONNREFUSED 127.0.0.1:51192",
+        "stack": "Error: connect ECONNREFUSED 127.0.0.1:51192\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)",
+        "name": "Error",
+        "code": "ECONNREFUSED"
+      }
+    },
+    {
+      "type": "before",
+      "callId": "yuwc@5275",
+      "method": "fetch",
+      "startTime": 852250.919,
+      "params": {
+        "url": "http://127.0.0.1:51192/api/health",
+        "method": "GET"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "yuwc@5275",
+      "endTime": 852253.86,
+      "error": {
+        "message": "connect ECONNREFUSED 127.0.0.1:51192",
+        "stack": "Error: connect ECONNREFUSED 127.0.0.1:51192\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)",
+        "name": "Error",
+        "code": "ECONNREFUSED"
+      }
+    },
+    {
+      "type": "before",
+      "callId": "yuwc@5278",
+      "method": "fetch",
+      "startTime": 852519.393,
+      "params": {
+        "url": "http://127.0.0.1:51192/api/health",
+        "method": "GET"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "yuwc@5278",
+      "endTime": 852524.125,
+      "error": {
+        "message": "connect ECONNREFUSED 127.0.0.1:51192",
+        "stack": "Error: connect ECONNREFUSED 127.0.0.1:51192\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)",
+        "name": "Error",
+        "code": "ECONNREFUSED"
+      }
+    },
+    {
+      "type": "before",
+      "callId": "yuwc@5281",
+      "method": "fetch",
+      "startTime": 853035.795,
+      "params": {
+        "url": "http://127.0.0.1:51192/api/health",
+        "method": "GET"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "yuwc@5281",
+      "endTime": 853040.54,
+      "error": {
+        "message": "connect ECONNREFUSED 127.0.0.1:51192",
+        "stack": "Error: connect ECONNREFUSED 127.0.0.1:51192\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)",
+        "name": "Error",
+        "code": "ECONNREFUSED"
+      }
+    },
+    {
+      "type": "before",
+      "callId": "yuwc@5284",
+      "method": "fetch",
+      "startTime": 854051.863,
+      "params": {
+        "url": "http://127.0.0.1:51192/api/health",
+        "method": "GET"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "yuwc@5284",
+      "endTime": 854055.755,
+      "error": {
+        "message": "connect ECONNREFUSED 127.0.0.1:51192",
+        "stack": "Error: connect ECONNREFUSED 127.0.0.1:51192\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)",
+        "name": "Error",
+        "code": "ECONNREFUSED"
+      }
+    },
+    {
+      "type": "before",
+      "callId": "yuwc@5287",
+      "method": "fetch",
+      "startTime": 855086.93,
+      "params": {
+        "url": "http://127.0.0.1:51192/api/health",
+        "method": "GET"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "yuwc@5287",
+      "endTime": 855097.36,
+      "error": {
+        "message": "connect ECONNREFUSED 127.0.0.1:51192",
+        "stack": "Error: connect ECONNREFUSED 127.0.0.1:51192\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)",
+        "name": "Error",
+        "code": "ECONNREFUSED"
+      }
+    },
+    {
+      "type": "before",
+      "callId": "yuwc@5290",
+      "method": "fetch",
+      "startTime": 856116.131,
+      "params": {
+        "url": "http://127.0.0.1:51192/api/health",
+        "method": "GET"
+      }
+    },
+    {
+      "type": "after",
+      "callId": "yuwc@5290",
+      "endTime": 856119.919,
+      "error": {
+        "message": "connect ECONNREFUSED 127.0.0.1:51192",
+        "stack": "Error: connect ECONNREFUSED 127.0.0.1:51192\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2083:16)",
+        "name": "Error",
+        "code": "ECONNREFUSED"
+      }
+    }
+  ]
+}

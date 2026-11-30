@@ -1,0 +1,46 @@
+[
+  {
+    "mode": "sqlite",
+    "pid": 32324,
+    "cwd": "C:\\DIS-OS\\backend",
+    "upstream": "http://127.0.0.1:50074",
+    "elapsedMs": 4680.990400000002,
+    "exit": null,
+    "alive": true,
+    "stdout": "INFO:     127.0.0.1:50151 - \"GET /api/health HTTP/1.1\" 200 OK\r\n",
+    "stderr": "INFO:     Started server process [20960]\r\nINFO:     Waiting for application startup.\r\nINFO:     Application startup complete.\r\nINFO:     Uvicorn running on http://127.0.0.1:50074 (Press CTRL+C to quit)\r\n"
+  },
+  {
+    "mode": "sqlite",
+    "pid": 33732,
+    "cwd": "C:\\DIS-OS\\backend",
+    "upstream": "http://127.0.0.1:50074",
+    "elapsedMs": 3872.2108000000007,
+    "exit": null,
+    "alive": true,
+    "stdout": "INFO:     127.0.0.1:49683 - \"GET /api/health HTTP/1.1\" 200 OK\r\n",
+    "stderr": "INFO:     Started server process [11928]\r\nINFO:     Waiting for application startup.\r\nINFO:     Application startup complete.\r\nINFO:     Uvicorn running on http://127.0.0.1:50074 (Press CTRL+C to quit)\r\n"
+  },
+  {
+    "mode": "memory",
+    "pid": 25268,
+    "cwd": "C:\\DIS-OS\\backend",
+    "upstream": "http://127.0.0.1:50074",
+    "elapsedMs": 4349.899099999995,
+    "exit": null,
+    "alive": true,
+    "stdout": "INFO:     127.0.0.1:49816 - \"GET /api/health HTTP/1.1\" 200 OK\r\n",
+    "stderr": "INFO:     Started server process [18668]\r\nINFO:     Waiting for application startup.\r\nINFO:     Application startup complete.\r\nINFO:     Uvicorn running on http://127.0.0.1:50074 (Press CTRL+C to quit)\r\n"
+  },
+  {
+    "mode": "sqlite",
+    "pid": 10740,
+    "cwd": "C:\\DIS-OS\\backend",
+    "upstream": "http://127.0.0.1:50074",
+    "elapsedMs": 3300.3494000000064,
+    "exit": null,
+    "alive": true,
+    "stdout": "INFO:     127.0.0.1:49850 - \"GET /api/health HTTP/1.1\" 200 OK\r\n",
+    "stderr": "INFO:     Started server process [24312]\r\nINFO:     Waiting for application startup.\r\nINFO:     Application startup complete.\r\nINFO:     Uvicorn running on http://127.0.0.1:50074 (Press CTRL+C to quit)\r\n"
+  }
+]

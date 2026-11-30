@@ -937,3 +937,33 @@ Final bounded browser disposition: the initial sizing fix was overridden by exis
 Final frontend after scoped layout correction: format/lint/type checks and all77 unit tests passed; production build result is recorded in the final verification log. API contracts and generated schemas remain unchanged and passed earlier. No local all-gates pass or hosted verification is claimed.
 
 Delivery closure: final frontend format/lint/type,77 unit tests and production build passed. All required gate categories were executed; the complete browser result remains130 passed/8 failed, with final focused cancellation/race4 passed and process-startup2 failed. No full-suite/hosted success is claimed. CI pending until 1 Dec if hosted execution is unavailable.
+
+
+## New browser investigation from117fcfd —30 November2026
+
+New task, not repetition of storage fix completion. Initial tree clean at117fcfd1e5fedd993247daf26b02ed5b69b4e4a3. Bounded plan: one instrumented baseline target and one15second import-profiled owned-process diagnostic, then verification after justified harness changes. Founder services/data untouched. Evidence: docs/testing/evidence/local-persistence/browser-investigation-117fcfd/.
+
+Startup failure is now bounded by fresh capture: child alive, no natural exit/output at failed sampled readiness; profiled process later bound its assigned address at6.39seconds with normal output and no bind/database failure. Python imports/model initialization precede binding; no single application defect or resource-contention cause proven. Default expect.poll samples ended near4.1seconds. Harness now continuously observes Uvicorn's bind event within the same5second bound and asserts HTTP health200. Every attempt retains PID/address/cwd/elapsed/exit/signal/stdout/stderr, including failures. No timeout increase or automatic retry.
+
+Evidence-history's tab helper reset to Reload case for every target, including a panel's close control; it now anchors only when body owns focus and continues actual Tab traversal from prior control/panel. Document focus and120-key assertions remain. A two-context focus probe did not prove competition; workers remain2. Council team/history has no confirmed business defect: baseline and post-fix targets passed, old failures were whole-test deadlines near later history/Viewer checks. No council application changes made.
+
+Baseline diagnostic8 pass/6 fail; initial fixes13 pass/1 fail: storage finished its starts but exceeded30seconds combining4 API starts plus all browser/axe/native work. Harness separates restart/history/accessibility and same-address mode-switch/outage journeys, retaining all assertions and30second test/5second bind bounds. Final storage target6/6 in1.1minutes; actual SQLite→memory→SQLite desktop19.2s/mobile20.0s, restart/accessibility desktop26.5s/mobile23.2s. Every task run and complete gate result is recorded separately; no unchanged full retry merely for green. Final complete gate closure follows below.
+
+Founder recheck uses only an owned disposable API: keep functional cases document open; restart it at same address in memory then SQLite, reloading through existing role/accessible-cases recovery. Unknown on failed/denied request, memory after successful accessible list, SQLite after reconnect; no document reload required. Do not restart founder services. Human/environment/future migrations/Linux held-reader reset remain unverified; no identity/live-provider/Sprint5 or decision-accuracy work.
+
+
+## Single full-gate result — remaining blockers
+
+One scripts/check.ps1 invocation at final test code exited1. Backend format/lint/mypy,382 backend tests in496.34seconds, live OpenAPI, frontend format/lint/generated contract/drift-negative/type,77 unit tests and build passed. Full browser:137 passed/3 failed in14.3minutes;2 workers,0 retries, unchanged deadlines and assertions. No rerun of the complete suite.
+
+Final actual process journeys PASS in that full run: desktop SQLite→memory→SQLite22.6s and restart/history27.7s; mobile mode-switch18.8s and restart/history22.3s. Both late-response tests passed. Per-start PID/port, stdout/stderr/alive/exit are in full-storage/. No wrong port, natural exit, bind failure or corrupt SQLite error observed in successful final starts. The event-based readiness correction does not guarantee every future cold import finishes inside5seconds.
+
+Three remaining UNVERIFIED reliability blockers prevent full acceptance:
+
+- Mobile council team/history test at council.spec.ts:91 exceeded30seconds after its late Viewer/history assertions; trace then ends before native-zoom work completed. Desktop passed25.6s, focused mobile passed26.7s; those passes do not resolve the full-run deadline.
+- Mobile council injection/cancellation/amended-rerun test at council.spec.ts:213 exceeded30seconds while awaiting the final amended run's completed display. Earlier cancellation-position and cancellation assertions succeeded. Its focused26.9s pass does not establish whole-suite reliability.
+- Mobile evidence edit/audit test at evidence-history.spec.ts:276 exceeded30seconds at the final Viewer linked-v4 inspection click, after replacement audit assertions. The previous repeated-focus traversal defect is corrected (native history passed both projects; this test passed desktop26.1s and focused mobile24.7s), but its end-to-end deadline still blocks this run.
+
+No confirmed new application failure or resource-contention cause is established for these remaining deadlines. No safe further application fix was justified by the bounded diagnostics; no timeouts/retries/skips/assertions were changed to obtain green. Concrete follow-up: isolate the late council/native-history and post-audit Viewer phases into independently seeded bounded workflow tests while retaining cross-phase lineage checks, with per-phase timings, or profile the remaining slow actions before changing application code. That work and a fresh full closure would be needed for an overall pass. This delivery is partial engineering progress with explicit blockers, not complete reliability acceptance.
+
+Actual Python3.14.7/SQLite3.50.4/Node24.22.3/Playwright1.65.0 on Windows; existing tools only. A default-shell log-read launcher failed once (CreateProcessWithLogonW error2); explicit PowerShell7 reads succeeded and the test process continued unaffected. No environment-causation claim follows. Human screen-reader/fresh-machine/path-with-spaces, future numbered migrations and Linux held-reader reset remain unverified. Real release stays blocked. Hosted CI is checked once after normal push, with no wait/retry; CI pending until 1 Dec if unavailable.

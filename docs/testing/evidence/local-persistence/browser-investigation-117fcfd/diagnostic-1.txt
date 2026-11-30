@@ -1,0 +1,173 @@
+
+> dis-os-shell@0.1.0 test:e2e
+> playwright test tests/storage.spec.ts tests/evidence-history.spec.ts tests/council.spec.ts
+
+[WebServer] INFO:     Started server process [9848]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:15644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 14 tests using 2 workers
+
+(node:30484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23464) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [desktop] › tests\council.spec.ts:213:1 › verifier blocks injection; cancellation and explicit amended rerun (17.6s)
+  ok  2 [desktop] › tests\council.spec.ts:91:1 › team edits, verified completion, historical inspection, Viewer and accessible layouts (27.1s)
+  ok  3 [desktop] › tests\council.spec.ts:332:1 › selected evidence and calculation versions survive newer case and evidence revisions (11.1s)
+  x   4 [desktop] › tests\evidence-history.spec.ts:192:1 › inspects exact history and preserves links with keyboard operation at native 200% zoom (30.5s)
+(node:1308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   5 [desktop] › tests\evidence-history.spec.ts:271:1 › preserves historical links on wording edits and audits an explicit current-version selection (31.7s)
+(node:31872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  7 [desktop] › tests\storage.spec.ts:279:1 › late old storage headers cannot restore a stale promise after a newer data reload (2.3s)
+  x   6 [desktop] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure (5.7s)
+(node:33316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 [mobile] › tests\council.spec.ts:213:1 › verifier blocks injection; cancellation and explicit amended rerun (28.1s)
+  ok  8 [mobile] › tests\council.spec.ts:91:1 › team edits, verified completion, historical inspection, Viewer and accessible layouts (30.0s)
+  ok 10 [mobile] › tests\council.spec.ts:332:1 › selected evidence and calculation versions survive newer case and evidence revisions (15.9s)
+  x  11 [mobile] › tests\evidence-history.spec.ts:192:1 › inspects exact history and preserves links with keyboard operation at native 200% zoom (30.3s)
+(node:7056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  13 [mobile] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure (6.0s)
+(node:3632) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 14 [mobile] › tests\storage.spec.ts:279:1 › late old storage headers cannot restore a stale promise after a newer data reload (2.2s)
+  x  12 [mobile] › tests\evidence-history.spec.ts:271:1 › preserves historical links on wording edits and audits an explicit current-version selection (32.6s)
+
+
+  1) [desktop] › tests\evidence-history.spec.ts:192:1 › inspects exact history and preserves links with keyboard operation at native 200% zoom
+
+    Test timeout of 30000ms exceeded.
+
+    Error: End of central directory record signature not found. Either not a zip file, or file is truncated.
+
+    Error Context: test-results\evidence-history-inspects--31a81-peration-at-native-200-zoom-desktop\error-context.md
+
+  2) [desktop] › tests\evidence-history.spec.ts:271:1 › preserves historical links on wording edits and audits an explicit current-version selection
+
+    Error: Test timeout of 30000ms exceeded
+
+      32 |     await expect
+      33 |       .poll(() => page.evaluate(() => document.hasFocus()))
+    > 34 |       .toBe(true);
+         |        ^
+      35 |     if (await target.evaluate((el) => el === document.activeElement)) return;
+      36 |     await page.keyboard.press('Tab');
+      37 |   }
+        at tabTo (C:\DIS-OS\frontend\tests\evidence-history.spec.ts:34:8)
+        at C:\DIS-OS\frontend\tests\evidence-history.spec.ts:493:3
+
+    Error Context: test-results\evidence-history-preserves-e6cce-t-current-version-selection-desktop\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\evidence-history-preserves-e6cce-t-current-version-selection-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\evidence-history-preserves-e6cce-t-current-version-selection-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [desktop] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      108 |           }
+      109 |         })
+    > 110 |         .toBe(200);
+          |          ^
+      111 |     } finally {
+      112 |       startups.push({
+      113 |         mode,
+        at launch (C:\DIS-OS\frontend\tests\storage.spec.ts:110:10)
+        at C:\DIS-OS\frontend\tests\storage.spec.ts:153:11
+
+    Error Context: test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [mobile] › tests\evidence-history.spec.ts:192:1 › inspects exact history and preserves links with keyboard operation at native 200% zoom
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: test-results\evidence-history-inspects--31a81-peration-at-native-200-zoom-mobile\error-context.md
+
+    attachment #7: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\evidence-history-inspects--31a81-peration-at-native-200-zoom-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\evidence-history-inspects--31a81-peration-at-native-200-zoom-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [mobile] › tests\evidence-history.spec.ts:271:1 › preserves historical links on wording edits and audits an explicit current-version selection
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: test-results\evidence-history-preserves-e6cce-t-current-version-selection-mobile\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\evidence-history-preserves-e6cce-t-current-version-selection-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\evidence-history-preserves-e6cce-t-current-version-selection-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [mobile] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      108 |           }
+      109 |         })
+    > 110 |         .toBe(200);
+          |          ^
+      111 |     } finally {
+      112 |       startups.push({
+      113 |         mode,
+        at launch (C:\DIS-OS\frontend\tests\storage.spec.ts:110:10)
+        at C:\DIS-OS\frontend\tests\storage.spec.ts:153:11
+
+    Error Context: test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6 failed
+    [desktop] › tests\evidence-history.spec.ts:192:1 › inspects exact history and preserves links with keyboard operation at native 200% zoom
+    [desktop] › tests\evidence-history.spec.ts:271:1 › preserves historical links on wording edits and audits an explicit current-version selection
+    [desktop] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure
+    [mobile] › tests\evidence-history.spec.ts:192:1 › inspects exact history and preserves links with keyboard operation at native 200% zoom
+    [mobile] › tests\evidence-history.spec.ts:271:1 › preserves historical links on wording edits and audits an explicit current-version selection
+    [mobile] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure
+  8 passed (2.7m)

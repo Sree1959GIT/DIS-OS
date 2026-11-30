@@ -1,0 +1,13 @@
+[
+  {
+    "mode": "sqlite",
+    "pid": 25224,
+    "cwd": "C:\\DIS-OS\\backend",
+    "upstream": "http://127.0.0.1:62226",
+    "elapsedMs": 4135.1121,
+    "exit": null,
+    "alive": true,
+    "stdout": "",
+    "stderr": ""
+  }
+]

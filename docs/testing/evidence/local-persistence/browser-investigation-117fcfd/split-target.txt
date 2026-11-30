@@ -1,0 +1,29 @@
+
+> dis-os-shell@0.1.0 test:e2e
+> playwright test tests/storage.spec.ts
+
+[WebServer] INFO:     Started server process [30640]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:31316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 2 workers
+
+(node:15960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [desktop] › tests\storage.spec.ts:42:3 › SQLite mode-switch: exact restart history or same-address mode switches (19.2s)
+  ok 3 [desktop] › tests\storage.spec.ts:311:1 › late old storage headers cannot restore a stale promise after a newer data reload (2.7s)
+(node:18548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [desktop] › tests\storage.spec.ts:42:3 › SQLite restart: exact restart history or same-address mode switches (26.5s)
+(node:31628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 5 [mobile] › tests\storage.spec.ts:42:3 › SQLite mode-switch: exact restart history or same-address mode switches (20.0s)
+  ok 4 [mobile] › tests\storage.spec.ts:42:3 › SQLite restart: exact restart history or same-address mode switches (23.2s)
+  ok 6 [mobile] › tests\storage.spec.ts:311:1 › late old storage headers cannot restore a stale promise after a newer data reload (2.0s)
+
+  6 passed (1.1m)

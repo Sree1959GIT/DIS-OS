@@ -1,0 +1,46 @@
+[
+  {
+    "mode": "sqlite",
+    "pid": 26528,
+    "cwd": "C:\\DIS-OS\\backend",
+    "upstream": "http://127.0.0.1:55392",
+    "elapsedMs": 4133.989000000001,
+    "exit": null,
+    "alive": true,
+    "stdout": "INFO:     127.0.0.1:55411 - \"GET /api/health HTTP/1.1\" 200 OK\r\n",
+    "stderr": "INFO:     Started server process [6712]\r\nINFO:     Waiting for application startup.\r\nINFO:     Application startup complete.\r\nINFO:     Uvicorn running on http://127.0.0.1:55392 (Press CTRL+C to quit)\r\n"
+  },
+  {
+    "mode": "sqlite",
+    "pid": 24852,
+    "cwd": "C:\\DIS-OS\\backend",
+    "upstream": "http://127.0.0.1:55392",
+    "elapsedMs": 5120.474700000006,
+    "exit": null,
+    "alive": true,
+    "stdout": "INFO:     127.0.0.1:55517 - \"GET /api/health HTTP/1.1\" 200 OK\r\n",
+    "stderr": "INFO:     Started server process [10740]\r\nINFO:     Waiting for application startup.\r\nINFO:     Application startup complete.\r\nINFO:     Uvicorn running on http://127.0.0.1:55392 (Press CTRL+C to quit)\r\n"
+  },
+  {
+    "mode": "memory",
+    "pid": 22328,
+    "cwd": "C:\\DIS-OS\\backend",
+    "upstream": "http://127.0.0.1:55392",
+    "elapsedMs": 4243.551700000004,
+    "exit": null,
+    "alive": true,
+    "stdout": "INFO:     127.0.0.1:55575 - \"GET /api/health HTTP/1.1\" 200 OK\r\n",
+    "stderr": "INFO:     Started server process [11840]\r\nINFO:     Waiting for application startup.\r\nINFO:     Application startup complete.\r\nINFO:     Uvicorn running on http://127.0.0.1:55392 (Press CTRL+C to quit)\r\n"
+  },
+  {
+    "mode": "sqlite",
+    "pid": 27460,
+    "cwd": "C:\\DIS-OS\\backend",
+    "upstream": "http://127.0.0.1:55392",
+    "elapsedMs": 4027.2251999999935,
+    "exit": null,
+    "alive": true,
+    "stdout": "INFO:     127.0.0.1:55596 - \"GET /api/health HTTP/1.1\" 200 OK\r\n",
+    "stderr": "INFO:     Started server process [21060]\r\nINFO:     Waiting for application startup.\r\nINFO:     Application startup complete.\r\nINFO:     Uvicorn running on http://127.0.0.1:55392 (Press CTRL+C to quit)\r\n"
+  }
+]
