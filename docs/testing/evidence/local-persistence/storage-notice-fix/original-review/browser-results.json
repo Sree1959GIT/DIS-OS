@@ -1,0 +1,48 @@
+{
+  "fresh_browser_case_restart_audit": {
+    "status": "PASS",
+    "detail": {
+      "url": "http://127.0.0.1:55224/?view=cases&case=5ac805b3-99dc-4964-bf06-c79defc418a8",
+      "storage": "Local SQLite storage: accepted fictional work and exact history survive API restarts. Interrupted council work is not resumed. Public demo identity only. Do not enter real or confidential data."
+    }
+  },
+  "narrow_viewer_axe": {
+    "status": "PASS",
+    "detail": {
+      "violations": [],
+      "geometry": {
+        "innerWidth": 320,
+        "scrollWidth": 320
+      }
+    }
+  },
+  "keyboard_main_target": {
+    "status": "PASS"
+  },
+  "mode_switch_notice_current": {
+    "status": "FAIL",
+    "detail": {
+      "health": {
+        "status": "ok",
+        "mode": "local_demo",
+        "storage_mode": "memory",
+        "storage_schema": null
+      },
+      "notice": "Local SQLite storage: accepted fictional work and exact history survive API restarts. Interrupted council work is not resumed. Public demo identity only. Do not enter real or confidential data.",
+      "action": "Actual API restart at same port from sqlite to memory; successful role/case reload, no document reload"
+    }
+  },
+  "full_refresh_corrects_mode": {
+    "status": "PASS"
+  },
+  "native_zoom_200": {
+    "status": "PASS",
+    "detail": {
+      "factor": 2,
+      "geometry": {
+        "innerWidth": 640,
+        "scrollWidth": 640
+      }
+    }
+  }
+}

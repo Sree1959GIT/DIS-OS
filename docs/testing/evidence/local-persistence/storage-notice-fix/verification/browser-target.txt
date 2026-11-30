@@ -1,0 +1,101 @@
+
+> dis-os-shell@0.1.0 test:e2e
+> playwright test tests/storage.spec.ts
+
+[WebServer] INFO:     Started server process [22932]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:26900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 2 workers
+
+(node:24240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [desktop] › tests\storage.spec.ts:245:1 › late old storage headers cannot restore a stale promise after a newer data reload (13.2s)
+(node:17480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [desktop] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure (19.3s)
+(node:33520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 [mobile] › tests\storage.spec.ts:245:1 › late old storage headers cannot restore a stale promise after a newer data reload (1.2s)
+  x  3 [mobile] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure (9.0s)
+
+
+  1) [desktop] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure
+
+    Error: apiRequestContext.fetch: connect ECONNREFUSED 127.0.0.1:60523
+    Call log:
+      - → GET http://127.0.0.1:60523/api/cases
+        - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - accept-language: en-US
+        - authorization: Bearer demo-analyst
+        - referer: http://127.0.0.1:15173/?view=cases&case=add5abaa-bc3d-4681-b2dc-6f15c37aad94
+        - sec-ch-ua: "Chromium";v="158", "Not.A/Brand";v="24", "HeadlessChrome";v="158"
+        - sec-ch-ua-mobile: ?0
+        - sec-ch-ua-platform: "Windows"
+
+
+      106 |       const headers = { ...original.headers() };
+      107 |       delete headers.host;
+    > 108 |       const response = await request.fetch(
+          |                                      ^
+      109 |         upstream + url.pathname + url.search,
+      110 |         {
+      111 |           method: original.method(),
+        at C:\DIS-OS\frontend\tests\storage.spec.ts:108:38
+
+    Error Context: test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [mobile] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure
+
+    Error: apiRequestContext.fetch: connect ECONNREFUSED 127.0.0.1:60559
+    Call log:
+      - → GET http://127.0.0.1:60559/api/cases
+        - user-agent: Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - accept-language: en-US
+        - authorization: Bearer demo-analyst
+        - referer: http://127.0.0.1:15173/?view=cases&case=1dd051c1-6f95-404f-8108-65ed3fbeb241
+        - sec-ch-ua: "Chromium";v="158", "Not.A/Brand";v="24", "HeadlessChrome";v="158"
+        - sec-ch-ua-mobile: ?1
+        - sec-ch-ua-platform: "iOS"
+
+
+      106 |       const headers = { ...original.headers() };
+      107 |       delete headers.host;
+    > 108 |       const response = await request.fetch(
+          |                                      ^
+      109 |         upstream + url.pathname + url.search,
+      110 |         {
+      111 |           method: original.method(),
+        at C:\DIS-OS\frontend\tests\storage.spec.ts:108:38
+
+    Error Context: test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure
+    [mobile] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure
+  2 passed (32.9s)

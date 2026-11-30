@@ -1,0 +1,227 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: evidence-history.spec.ts >> preserves historical links on wording edits and audits an explicit current-version selection
+- Location: tests\evidence-history.spec.ts:271:1
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f2e3]:
+  - link "Skip to workspace" [ref=f2e4] [cursor=pointer]:
+    - /url: "#main"
+  - complementary "Workspace navigation" [ref=f2e5]:
+    - link "DIS-OS" [ref=f2e6] [cursor=pointer]:
+      - /url: "#main"
+      - generic [aria-hidden] [ref=f2e7]: D
+      - text: DIS-OS
+    - navigation "Main" [ref=f2e8]:
+      - link "Overview" [ref=f2e9] [cursor=pointer]:
+        - /url: /
+      - link "Decision cases" [ref=f2e10] [cursor=pointer]:
+        - /url: /?view=cases
+      - link "Decision memory" [ref=f2e11] [cursor=pointer]:
+        - /url: "#memory"
+      - link "Our principles" [ref=f2e12] [cursor=pointer]:
+        - /url: "#principles"
+  - generic [ref=f2e13]:
+    - banner [ref=f2e14]:
+      - generic [ref=f2e15]:
+        - text: Workspace /
+        - strong [ref=f2e16]: Decision cases
+      - generic [ref=f2e17]: ● Local demo
+    - main [ref=f2e18]:
+      - paragraph [ref=f2e19]: "In-memory storage: work and audit reset when the API restarts. Public demo identity only. Do not enter real or confidential data."
+      - generic [ref=f2e20]:
+        - generic [ref=f2e21]:
+          - paragraph [ref=f2e22]: BUSINESS DECISIONS · SPRINT 4A
+          - heading "Decision cases" [level=1] [ref=f2e23]
+        - generic [ref=f2e24]:
+          - text: Local demo session
+          - combobox "Local demo session" [ref=f2e25]:
+            - option "Analyst · prepare"
+            - option "Steward · review"
+            - option "Viewer · read" [selected]
+            - option "Auditor · inspect"
+      - paragraph [ref=f2e26]: Local demo identities, not production authentication. All entered data is demo-only; restart behavior follows the storage mode above. Do not enter confidential data.
+      - generic [ref=f2e27]:
+        - region "Case list" [ref=f2e28]:
+          - heading "Your cases" [level=2] [ref=f2e29]
+          - list [ref=f2e30]:
+            - listitem [ref=f2e31]:
+              - button "Acceptance fixes clears obsolete beta validation when changing engines and validates Monte Carlo desktop" [ref=f2e32] [cursor=pointer]
+            - listitem [ref=f2e33]:
+              - button "Acceptance fixes ignores a late 201 response after an engine switch without clearing a newer submission desktop" [ref=f2e34] [cursor=pointer]
+            - listitem [ref=f2e35]:
+              - button "Acceptance fixes ignores a late 422 response after an engine switch without clearing a newer submission desktop" [ref=f2e36] [cursor=pointer]
+            - listitem [ref=f2e37]:
+              - button "Acceptance fixes shows corrected attainable support and preserves an earlier result after an input revision desktop" [ref=f2e38] [cursor=pointer]
+            - listitem [ref=f2e39]:
+              - button "weighted desktop" [ref=f2e40] [cursor=pointer]
+            - listitem [ref=f2e41]:
+              - button "decision_tree desktop" [ref=f2e42] [cursor=pointer]
+            - listitem [ref=f2e43]:
+              - button "monte_carlo desktop" [ref=f2e44] [cursor=pointer]
+            - listitem [ref=f2e45]:
+              - button "bayesian desktop" [ref=f2e46] [cursor=pointer]
+            - listitem [ref=f2e47]:
+              - button "Retained calculation desktop" [ref=f2e48] [cursor=pointer]
+            - listitem [ref=f2e49]:
+              - button "Quantitative zoom desktop" [ref=f2e50] [cursor=pointer]
+            - listitem [ref=f2e51]:
+              - button "Audit first desktop" [ref=f2e52] [cursor=pointer]
+            - listitem [ref=f2e53]:
+              - button "Audit second desktop" [ref=f2e54] [cursor=pointer]
+            - listitem [ref=f2e55]:
+              - button "Workshop desktop 1796029924335" [ref=f2e56] [cursor=pointer]
+            - listitem [ref=f2e57]:
+              - button "Keyboard desktop" [ref=f2e58] [cursor=pointer]
+            - listitem [ref=f2e59]:
+              - button "Acceptance fixes desktop" [ref=f2e60] [cursor=pointer]
+            - listitem [ref=f2e61]:
+              - button "Acceptance fixes desktop" [ref=f2e62] [cursor=pointer]
+            - listitem [ref=f2e63]:
+              - button "Acceptance fixes desktop" [ref=f2e64] [cursor=pointer]
+            - listitem [ref=f2e65]:
+              - button "Acceptance fixes desktop" [ref=f2e66] [cursor=pointer]
+            - listitem [ref=f2e67]:
+              - button "Council fictional desktop" [ref=f2e68] [cursor=pointer]
+            - listitem [ref=f2e69]:
+              - button "Acceptance fixes desktop" [ref=f2e70] [cursor=pointer]
+            - listitem [ref=f2e71]:
+              - button "Council fictional desktop" [ref=f2e72] [cursor=pointer]
+            - listitem [ref=f2e73]:
+              - button "Zoom desktop" [ref=f2e74] [cursor=pointer]
+            - listitem [ref=f2e75]:
+              - button "Council fictional desktop" [ref=f2e76] [cursor=pointer]
+            - listitem [ref=f2e77]:
+              - button "Historical acceptance desktop" [ref=f2e78] [cursor=pointer]
+        - region "Current case" [ref=f2e79]:
+          - paragraph [ref=f2e80]: CURRENT CASE · VERSION 1
+          - heading "Historical acceptance desktop" [level=2] [ref=f2e81]
+          - paragraph [ref=f2e82]: Which fictional studio option should we compare?
+          - button "Reload case" [ref=f2e83] [cursor=pointer]
+          - generic [ref=f2e84]:
+            - generic [ref=f2e85]:
+              - heading "Options" [level=3] [ref=f2e86]
+              - list [ref=f2e87]:
+                - listitem [ref=f2e88]: Keep the studio
+                - listitem [ref=f2e89]: Use a second studio
+            - generic [ref=f2e90]:
+              - heading "Constraints" [level=3] [ref=f2e91]
+              - list [ref=f2e92]:
+                - listitem [ref=f2e93]: Fictional data only
+          - paragraph [ref=f2e94]: Read access. Editing requires an analyst or steward; review actions require a steward.
+          - region "Quantitative analysis" [ref=f2e95]:
+            - heading "Quantitative analysis" [level=2] [ref=f2e96]
+            - paragraph [ref=f2e97]: Compare stated preferences, evaluate payoffs, simulate explicit assumptions or update a documented probability model.
+            - group [ref=f2e98]:
+              - generic "Calculations and quantitative inputs" [ref=f2e99] [cursor=pointer]
+          - region "Specialist council" [ref=f2e100]:
+            - heading "Specialist council" [level=2] [ref=f2e101]
+            - paragraph [ref=f2e102]: Deterministic simulated specialists · no live model. Fictional data only. Runs and audit follow the storage mode shown above.
+            - paragraph [ref=f2e103]: Approve exact inputs and roles before work starts. Risk forms initial dissent before peers; shared inputs and simulator do not establish independence or authority. Standard and Deep demonstrate bounded orchestration and may repeat simulated conclusions; extra rounds do not add independent judgment.
+            - button "Retry / refresh council history" [ref=f2e104] [cursor=pointer]
+            - heading "Saved teams" [level=3] [ref=f2e105]
+            - paragraph [ref=f2e106]: No approved or proposed teams yet. Choose context and propose a team.
+            - list
+            - heading "Run history" [level=3] [ref=f2e107]
+            - paragraph [ref=f2e108]: No runs yet. Nothing executes without explicit approval.
+            - list
+          - region "Decision commitments" [ref=f2e109]:
+            - heading "Decision commitments · Stage 4A" [level=2] [ref=f2e110]
+            - group [ref=f2e111]:
+              - generic "Compare options and freeze commitments" [ref=f2e112] [cursor=pointer]
+          - region "Confirmed roadmaps and outcome review" [ref=f2e113]:
+            - heading "Roadmaps and outcome review · Stage 4B" [level=2] [ref=f2e114]
+            - group [ref=f2e115]:
+              - generic "Plan the chosen option and review outcomes" [ref=f2e116] [cursor=pointer]
+          - region "Evaluation and demo release" [ref=f2e117]:
+            - heading "Evaluation and demo release · Stage 4C" [level=2] [ref=f2e118]
+            - group [ref=f2e119]:
+              - generic "Evaluate snapshots and inspect demo releases" [ref=f2e120] [cursor=pointer]
+          - region "Sources and evidence" [ref=f2e121]:
+            - heading "Sources & evidence" [level=2] [ref=f2e122]
+            - paragraph [ref=f2e123]: Manual entries only. References are recorded as text; no URLs are fetched. Review actions never run automatically.
+            - article [ref=f2e124]:
+              - generic [ref=f2e125]:
+                - heading "Synthetic retained source" [level=3] [ref=f2e126]
+                - generic [ref=f2e127]: source · retired · v5
+              - paragraph [ref=f2e128]:
+                - strong [ref=f2e129]: Not eligible for factual support
+                - text: · current
+              - paragraph [ref=f2e130]: "Expiry: not yet due."
+              - paragraph [ref=f2e131]: Record is retired; corrections require a new source or excerpt
+              - group [ref=f2e132]:
+                - generic "Source and review details" [ref=f2e133] [cursor=pointer]
+            - article [ref=f2e134]:
+              - generic [ref=f2e135]:
+                - heading "Retained studio passage" [level=3] [ref=f2e136]
+                - generic [ref=f2e137]: excerpt · validated · v4
+              - blockquote [ref=f2e138]:
+                - text: Revised fictional excerpt visible only in later versions.
+                - generic [ref=f2e139]: "Location: Fictional section 1"
+              - paragraph [ref=f2e140]:
+                - strong [ref=f2e141]: Not eligible for factual support
+                - text: · current
+              - paragraph [ref=f2e142]: "Expiry: not yet due."
+              - paragraph [ref=f2e143]: Read access; lifecycle changes require an authorized analyst or steward
+              - group [ref=f2e144]:
+                - generic "Source and review details" [ref=f2e145] [cursor=pointer]
+          - region "Claims and assumptions" [ref=f2e146]:
+            - heading "Claims & assumptions" [level=2] [ref=f2e147]
+            - paragraph [ref=f2e148]: This demo cannot establish real factual claims. Save uncertain statements as explicit assumptions, even after a demo review.
+            - article [ref=f2e149]:
+              - heading "Assumption — not an established fact" [level=3] [ref=f2e150]
+              - paragraph [ref=f2e151]: Reworded explicitly fictional assumption.
+              - paragraph [ref=f2e152]: Version 3 · 1 versioned evidence link(s)
+              - list [ref=f2e153]:
+                - listitem [ref=f2e154]:
+                  - generic [ref=f2e155]: Retained studio passage · linked version 4
+                  - button "Inspect Retained studio passage · linked v4" [expanded] [ref=f2e156] [cursor=pointer]
+                  - region "Retained studio passage linked v4 inspection" [active] [ref=f2e157]:
+                    - heading "Current excerpt · linked v4" [level=4] [ref=f2e158]
+                    - paragraph [ref=f2e159]: "Current excerpt version: 4. Viewing this saved version does not change the saved link or grant factual support."
+                    - blockquote [ref=f2e160]: Revised fictional excerpt visible only in later versions.
+                    - generic [ref=f2e161]:
+                      - generic [ref=f2e162]:
+                        - term [ref=f2e163]: Excerpt locator
+                        - definition [ref=f2e164]: Fictional section 1
+                      - generic [ref=f2e165]:
+                        - term [ref=f2e166]: Saved lifecycle / authority
+                        - definition [ref=f2e167]: validated / reviewed
+                      - generic [ref=f2e168]:
+                        - term [ref=f2e169]: Captured source ID / version
+                        - definition [ref=f2e170]: e939367b-a2eb-42fd-abd5-0493bf658a2f · v4
+                      - generic [ref=f2e171]:
+                        - term [ref=f2e172]: Captured source title
+                        - definition [ref=f2e173]: Synthetic retained source
+                      - generic [ref=f2e174]:
+                        - term [ref=f2e175]: Captured source reference
+                        - definition [ref=f2e176]: synthetic:acceptance/retained-source
+                      - generic [ref=f2e177]:
+                        - term [ref=f2e178]: Source snapshot
+                        - definition [ref=f2e179]: Historical; current source version 5
+                      - generic [ref=f2e180]:
+                        - term [ref=f2e181]: Source owner
+                        - definition [ref=f2e182]: Demo analyst
+                      - generic [ref=f2e183]:
+                        - term [ref=f2e184]: Provenance / consent
+                        - definition [ref=f2e185]: synthetic / synthetic_demo
+                    - paragraph [ref=f2e186]: Read-only snapshots are kept only until the API restarts. References are text; no source URL is fetched.
+                    - button "Close evidence inspection" [ref=f2e187] [cursor=pointer]
+          - region "Case audit history" [ref=f2e188]:
+            - heading "Case audit history" [level=2] [ref=f2e189]
+            - paragraph [ref=f2e190]: Audit access requires a steward or auditor demo session.
+```

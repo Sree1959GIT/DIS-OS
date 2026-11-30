@@ -1,4 +1,5 @@
 import type { components } from './api.generated';
+import { connectedFetch } from './storage-status';
 import {
   ApiError,
   type Role,
@@ -24,15 +25,18 @@ async function request<T>(
 ): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`/api/cases/${encodeURIComponent(caseId)}${path}`, {
-      method,
-      signal,
-      headers: {
-        Authorization: `Bearer demo-${role}`,
-        ...(data ? { 'Content-Type': 'application/json' } : {}),
+    response = await connectedFetch(
+      `/api/cases/${encodeURIComponent(caseId)}${path}`,
+      {
+        method,
+        signal,
+        headers: {
+          Authorization: `Bearer demo-${role}`,
+          ...(data ? { 'Content-Type': 'application/json' } : {}),
+        },
+        body: data ? JSON.stringify(data) : undefined,
       },
-      body: data ? JSON.stringify(data) : undefined,
-    });
+    );
   } catch (cause) {
     if (signal?.aborted) throw cause;
     throw new ApiError(

@@ -1,0 +1,46 @@
+PASS: PowerShell setup regression checks (five boundaries and native invocation).
+67 files already formatted
+All checks passed!
+Success: no issues found in 67 source files
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\DIS-OS\backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 382 items
+
+tests\test_authorization.py ................................             [  8%]
+tests\test_case_workflows.py ........................................... [ 19%]
+....                                                                     [ 20%]
+tests\test_contracts.py ........                                         [ 22%]
+tests\test_council.py ......................                             [ 28%]
+tests\test_council_acceptance_fixes.py ...........                       [ 31%]
+tests\test_engines.py .................................................. [ 44%]
+........                                                                 [ 46%]
+tests\test_policy.py .............................                       [ 54%]
+tests\test_quant_workflows.py ....................                       [ 59%]
+tests\test_sqlite_process.py .                                           [ 59%]
+tests\test_sqlite_storage.py ................                            [ 63%]
+tests\test_stage4a.py ...........................                        [ 70%]
+tests\test_stage4a_acceptance_fixes.py ............                      [ 74%]
+tests\test_stage4a_boundaries.py .......                                 [ 75%]
+tests\test_stage4b.py .........................................          [ 86%]
+tests\test_stage4c.py ..........................................         [ 97%]
+tests\test_stage4c_fixes.py .........                                    [100%]
+
+======================= 382 passed in 249.81s (0:04:09) =======================
+PASS: live OpenAPI matches committed schema.
+
+> dis-os-shell@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+[warn] tests/storage.spec.ts
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+npm failed with exit code 1
+At C:\DIS-OS\scripts\common.ps1:12 char:9
++         throw "$Tool failed with exit code $LASTEXITCODE"
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (npm failed with exit code 1:String) [], RuntimeException
+    + FullyQualifiedErrorId : npm failed with exit code 1

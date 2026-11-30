@@ -1,0 +1,87 @@
+
+> dis-os-shell@0.1.0 test:e2e
+> playwright test tests/storage.spec.ts
+
+[WebServer] INFO:     Started server process [31552]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:25816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 2 workers
+
+(node:24180) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17420) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [desktop] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure (17.7s)
+(node:17436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [desktop] › tests\storage.spec.ts:252:1 › late old storage headers cannot restore a stale promise after a newer data reload (30.2s)
+(node:29992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [mobile] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure (13.4s)
+  x  4 [mobile] › tests\storage.spec.ts:252:1 › late old storage headers cannot restore a stale promise after a newer data reload (30.1s)
+
+
+  1) [desktop] › tests\storage.spec.ts:252:1 › late old storage headers cannot restore a stale promise after a newer data reload
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Show accessible cases' })
+
+
+      280 |     await arrived;
+      281 |     await page.getByLabel('Local demo session').selectOption('viewer');
+    > 282 |     await page.getByRole('button', { name: 'Show accessible cases' }).click();
+          |                                                                       ^
+      283 |     await expect(page.getByLabel('Storage mode')).toContainText(
+      284 |       'In-memory storage',
+      285 |     );
+        at C:\DIS-OS\frontend\tests\storage.spec.ts:282:71
+
+    Error Context: test-results\storage-late-old-storage-h-098f1-e-after-a-newer-data-reload-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\storage-late-old-storage-h-098f1-e-after-a-newer-data-reload-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\storage-late-old-storage-h-098f1-e-after-a-newer-data-reload-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [mobile] › tests\storage.spec.ts:252:1 › late old storage headers cannot restore a stale promise after a newer data reload
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Show accessible cases' })
+
+
+      280 |     await arrived;
+      281 |     await page.getByLabel('Local demo session').selectOption('viewer');
+    > 282 |     await page.getByRole('button', { name: 'Show accessible cases' }).click();
+          |                                                                       ^
+      283 |     await expect(page.getByLabel('Storage mode')).toContainText(
+      284 |       'In-memory storage',
+      285 |     );
+        at C:\DIS-OS\frontend\tests\storage.spec.ts:282:71
+
+    Error Context: test-results\storage-late-old-storage-h-098f1-e-after-a-newer-data-reload-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\storage-late-old-storage-h-098f1-e-after-a-newer-data-reload-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\storage-late-old-storage-h-098f1-e-after-a-newer-data-reload-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop] › tests\storage.spec.ts:252:1 › late old storage headers cannot restore a stale promise after a newer data reload
+    [mobile] › tests\storage.spec.ts:252:1 › late old storage headers cannot restore a stale promise after a newer data reload
+  2 passed (1.1m)

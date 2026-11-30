@@ -1,4 +1,5 @@
 import type { components, paths } from './api.generated';
+import { connectedFetch } from './storage-status';
 
 export type Role = components['schemas']['Role'];
 export type Domain = components['schemas']['ContextDomain'];
@@ -14,7 +15,7 @@ async function get<P extends WorkspacePath>(
   path: P,
   signal: AbortSignal,
 ): Promise<ResponseFor<P>> {
-  const response = await fetch(path, {
+  const response = await connectedFetch(path, {
     signal,
     headers: { Authorization: 'Bearer demo-viewer' },
   });

@@ -159,6 +159,10 @@ def create_app(services: Services | None = None) -> FastAPI:
         response.headers["Cache-Control"] = "no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["X-DIS-OS-Storage-Mode"] = dependencies.storage_mode
+        response.headers["X-DIS-OS-Storage-Schema"] = (
+            "1" if dependencies.storage_mode == "sqlite" else "none"
+        )
         return response
 
     bearer = HTTPBearer(auto_error=False)

@@ -1,0 +1,97 @@
+
+> dis-os-shell@0.1.0 test:e2e
+> playwright test tests/storage.spec.ts tests/council.spec.ts --grep storage|SQLite|verifier blocks
+
+[WebServer] INFO:     Started server process [32044]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:28464) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 2 workers
+
+(node:7804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [desktop] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure (6.4s)
+(node:30268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [desktop] › tests\storage.spec.ts:252:1 › late old storage headers cannot restore a stale promise after a newer data reload (2.9s)
+(node:24120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [desktop] › tests\council.spec.ts:213:1 › verifier blocks injection; cancellation and explicit amended rerun (16.5s)
+(node:30144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  5 [mobile] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure (6.9s)
+(node:27852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 6 [mobile] › tests\storage.spec.ts:252:1 › late old storage headers cannot restore a stale promise after a newer data reload (3.0s)
+  ok 4 [mobile] › tests\council.spec.ts:213:1 › verifier blocks injection; cancellation and explicit amended rerun (24.1s)
+
+
+  1) [desktop] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       98 |         }
+       99 |       })
+    > 100 |       .toBe(200);
+          |        ^
+      101 |   }
+      102 |   async function forward(browser: BrowserContext) {
+      103 |     await browser.route('**/api/**', async (route) => {
+        at launch (C:\DIS-OS\frontend\tests\storage.spec.ts:100:8)
+        at C:\DIS-OS\frontend\tests\storage.spec.ts:126:11
+
+    Error Context: test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [mobile] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+       98 |         }
+       99 |       })
+    > 100 |       .toBe(200);
+          |        ^
+      101 |   }
+      102 |   async function forward(browser: BrowserContext) {
+      103 |     await browser.route('**/api/**', async (route) => {
+        at launch (C:\DIS-OS\frontend\tests\storage.spec.ts:100:8)
+        at C:\DIS-OS\frontend\tests\storage.spec.ts:126:11
+
+    Error Context: test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\storage-SQLite-case-and-au-35796-truthful-storage-disclosure-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure
+    [mobile] › tests\storage.spec.ts:41:1 › SQLite case and audit survive an API process restart with truthful storage disclosure
+  4 passed (53.5s)

@@ -58,7 +58,7 @@ test('SQLite case and audit survive an API process restart with truthful storage
     process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python',
   );
   let child: ChildProcess | undefined;
-  async function launch() {
+  async function launch(mode = 'sqlite') {
     child = spawn(
       python,
       [
@@ -75,7 +75,7 @@ test('SQLite case and audit survive an API process restart with truthful storage
         cwd: path.resolve('../backend'),
         env: {
           ...process.env,
-          DIS_OS_STORAGE: 'sqlite',
+          DIS_OS_STORAGE: mode,
           DIS_OS_DATA_PATH: path.join(directory, 'demo.sqlite3'),
           DIS_OS_WEB_ORIGIN: String(info.project.use.baseURL),
         },
@@ -105,15 +105,21 @@ test('SQLite case and audit survive an API process restart with truthful storage
       const url = new URL(original.url());
       const headers = { ...original.headers() };
       delete headers.host;
-      const response = await request.fetch(
-        upstream + url.pathname + url.search,
-        {
-          method: original.method(),
-          headers,
-          data: original.postDataBuffer() ?? undefined,
-        },
-      );
-      await route.fulfill({ response });
+      try {
+        const response = await request.fetch(
+          upstream + url.pathname + url.search,
+          {
+            method: original.method(),
+            headers,
+            data: original.postDataBuffer() ?? undefined,
+          },
+        );
+        await route.fulfill({ response });
+      } catch {
+        // An intentional owned-API outage is delivered to the browser as a
+        // network failure, rather than an uncaught route-handler exception.
+        await route.abort('connectionrefused');
+      }
     });
   }
   try {
@@ -153,6 +159,36 @@ test('SQLite case and audit survive an API process restart with truthful storage
     await expect(page.locator('.audit-list')).toContainText(
       'Created decision case',
     );
+    // Keep the document alive while replacing only our owned API at the same address.
+    await page.waitForLoadState('networkidle');
+    if (!child) throw new Error('Missing owned API');
+    await stop(child);
+    await page.getByLabel('Local demo session').selectOption('analyst');
+    await expect(page.getByLabel('Storage mode')).toContainText(
+      'Storage mode unavailable',
+    );
+    await launch('memory');
+    await page.getByLabel('Local demo session').selectOption('viewer');
+    await page.getByRole('button', { name: 'Show accessible cases' }).click();
+    await expect(page.getByLabel('Storage mode')).toContainText(
+      'In-memory storage',
+    );
+    await page.screenshot({
+      path: info.outputPath('mode-memory.png'),
+      fullPage: true,
+    });
+    await page.waitForLoadState('networkidle');
+    if (!child) throw new Error('Missing owned API');
+    await stop(child);
+    await launch('sqlite');
+    await page.getByLabel('Local demo session').selectOption('steward');
+    await expect(page.getByLabel('Storage mode')).toContainText(
+      'Local SQLite storage',
+    );
+    await page.screenshot({
+      path: info.outputPath('mode-sqlite-recovered.png'),
+      fullPage: true,
+    });
     await page.setViewportSize({ width: 320, height: 800 });
     expect(
       await page.evaluate(
@@ -210,5 +246,48 @@ test('SQLite case and audit survive an API process restart with truthful storage
     await context.unroute('**/api/**');
     // Only the directory returned by mkdtemp for this test is removed.
     await rm(directory, { recursive: true });
+  }
+});
+
+test('late old storage headers cannot restore a stale promise after a newer data reload', async ({
+  page,
+}) => {
+  let release!: () => void;
+  let seen!: () => void;
+  const arrived = new Promise<void>((resolve) => {
+    seen = resolve;
+  });
+  const delayed = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let count = 0;
+  await page.route('**/api/cases', async (route) => {
+    const index = ++count;
+    if (index === 1) {
+      seen();
+      await delayed;
+    }
+    await route.fulfill({
+      json: [],
+      headers: {
+        'X-DIS-OS-Storage-Mode': index === 1 ? 'sqlite' : 'memory',
+        'X-DIS-OS-Storage-Schema': index === 1 ? '1' : 'none',
+      },
+    });
+  });
+  try {
+    await page.goto('/?view=cases');
+    await arrived;
+    await page.getByLabel('Local demo session').selectOption('viewer');
+    await expect(page.getByLabel('Storage mode')).toContainText(
+      'In-memory storage',
+    );
+    release();
+    await page.waitForLoadState('networkidle');
+    await expect(page.getByLabel('Storage mode')).toContainText(
+      'In-memory storage',
+    );
+  } finally {
+    release();
   }
 });

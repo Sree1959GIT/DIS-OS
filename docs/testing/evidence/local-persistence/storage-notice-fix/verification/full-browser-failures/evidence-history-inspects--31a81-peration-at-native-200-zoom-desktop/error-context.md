@@ -1,0 +1,354 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: evidence-history.spec.ts >> inspects exact history and preserves links with keyboard operation at native 200% zoom
+- Location: tests\evidence-history.spec.ts:192:1
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - link "Skip to workspace" [ref=e4] [cursor=pointer]:
+    - /url: "#main"
+  - complementary "Workspace navigation" [ref=e5]:
+    - link "DIS-OS" [ref=e6] [cursor=pointer]:
+      - /url: "#main"
+      - generic [aria-hidden] [ref=e7]: D
+      - text: DIS-OS
+    - navigation "Main" [ref=e8]:
+      - link "Overview" [ref=e9] [cursor=pointer]:
+        - /url: /
+      - link "Decision cases" [ref=e10] [cursor=pointer]:
+        - /url: /?view=cases
+      - link "Decision memory" [ref=e11] [cursor=pointer]:
+        - /url: "#memory"
+      - link "Our principles" [ref=e12] [cursor=pointer]:
+        - /url: "#principles"
+  - generic [ref=e13]:
+    - banner [ref=e14]:
+      - generic [ref=e15]:
+        - text: Workspace /
+        - strong [ref=e16]: Decision cases
+      - generic [ref=e17]: ● Local demo
+    - main [ref=e18]:
+      - paragraph [ref=e19]: "In-memory storage: work and audit reset when the API restarts. Public demo identity only. Do not enter real or confidential data."
+      - generic [ref=e20]:
+        - generic [ref=e21]:
+          - paragraph [ref=e22]: BUSINESS DECISIONS · SPRINT 4A
+          - heading "Decision cases" [level=1] [ref=e23]
+        - generic [ref=e24]:
+          - text: Local demo session
+          - combobox "Local demo session" [ref=e25]:
+            - option "Analyst · prepare"
+            - option "Steward · review" [selected]
+            - option "Viewer · read"
+            - option "Auditor · inspect"
+      - paragraph [ref=e26]: Local demo identities, not production authentication. All entered data is demo-only; restart behavior follows the storage mode above. Do not enter confidential data.
+      - generic [ref=e27]:
+        - region "Case list" [ref=e28]:
+          - heading "Your cases" [level=2] [ref=e29]
+          - list [ref=e30]:
+            - listitem [ref=e31]:
+              - button "Acceptance fixes clears obsolete beta validation when changing engines and validates Monte Carlo desktop" [ref=e32] [cursor=pointer]
+            - listitem [ref=e33]:
+              - button "Acceptance fixes ignores a late 201 response after an engine switch without clearing a newer submission desktop" [ref=e34] [cursor=pointer]
+            - listitem [ref=e35]:
+              - button "Acceptance fixes ignores a late 422 response after an engine switch without clearing a newer submission desktop" [ref=e36] [cursor=pointer]
+            - listitem [ref=e37]:
+              - button "Acceptance fixes shows corrected attainable support and preserves an earlier result after an input revision desktop" [ref=e38] [cursor=pointer]
+            - listitem [ref=e39]:
+              - button "weighted desktop" [ref=e40] [cursor=pointer]
+            - listitem [ref=e41]:
+              - button "decision_tree desktop" [ref=e42] [cursor=pointer]
+            - listitem [ref=e43]:
+              - button "monte_carlo desktop" [ref=e44] [cursor=pointer]
+            - listitem [ref=e45]:
+              - button "bayesian desktop" [ref=e46] [cursor=pointer]
+            - listitem [ref=e47]:
+              - button "Retained calculation desktop" [ref=e48] [cursor=pointer]
+            - listitem [ref=e49]:
+              - button "Quantitative zoom desktop" [ref=e50] [cursor=pointer]
+            - listitem [ref=e51]:
+              - button "Audit first desktop" [ref=e52] [cursor=pointer]
+            - listitem [ref=e53]:
+              - button "Audit second desktop" [ref=e54] [cursor=pointer]
+            - listitem [ref=e55]:
+              - button "Workshop desktop 1796029924335" [ref=e56] [cursor=pointer]
+            - listitem [ref=e57]:
+              - button "Keyboard desktop" [ref=e58] [cursor=pointer]
+            - listitem [ref=e59]:
+              - button "Acceptance fixes desktop" [ref=e60] [cursor=pointer]
+            - listitem [ref=e61]:
+              - button "Acceptance fixes desktop" [ref=e62] [cursor=pointer]
+            - listitem [ref=e63]:
+              - button "Acceptance fixes desktop" [ref=e64] [cursor=pointer]
+            - listitem [ref=e65]:
+              - button "Acceptance fixes desktop" [ref=e66] [cursor=pointer]
+            - listitem [ref=e67]:
+              - button "Council fictional desktop" [ref=e68] [cursor=pointer]
+            - listitem [ref=e69]:
+              - button "Acceptance fixes desktop" [ref=e70] [cursor=pointer]
+            - listitem [ref=e71]:
+              - button "Council fictional desktop" [ref=e72] [cursor=pointer]
+            - listitem [ref=e73]:
+              - button "Zoom desktop" [ref=e74] [cursor=pointer]
+            - listitem [ref=e75]:
+              - button "Council fictional desktop" [ref=e76] [cursor=pointer]
+          - group [ref=e77]:
+            - generic "Create a decision case" [ref=e78] [cursor=pointer]
+            - option "All permitted demo roles" [selected]
+            - option "Analyst, steward and auditor only"
+        - region "Current case" [ref=e79]:
+          - paragraph [ref=e80]: CURRENT CASE · VERSION 1
+          - heading "Zoom desktop" [level=2] [ref=e81]
+          - paragraph [ref=e82]: Which fictional option?
+          - button "Reload case" [ref=e83] [cursor=pointer]
+          - generic [ref=e84]:
+            - generic [ref=e85]:
+              - heading "Options" [level=3] [ref=e86]
+              - paragraph [ref=e87]: No options recorded.
+            - generic [ref=e88]:
+              - heading "Constraints" [level=3] [ref=e89]
+              - paragraph [ref=e90]: No constraints recorded.
+          - complementary "Missing information" [ref=e91]:
+            - heading "What to add next" [level=3] [ref=e92]
+            - list [ref=e93]:
+              - listitem [ref=e94]: Define at least two options to compare
+              - listitem [ref=e95]: Record the limits or constraints on this decision
+          - group [ref=e96]:
+            - generic "Edit question, options and constraints" [ref=e97] [cursor=pointer]
+          - region "Quantitative analysis" [ref=e98]:
+            - heading "Quantitative analysis" [level=2] [ref=e99]
+            - paragraph [ref=e100]: Compare stated preferences, evaluate payoffs, simulate explicit assumptions or update a documented probability model.
+            - group [ref=e101]:
+              - generic "Calculations and quantitative inputs" [ref=e102] [cursor=pointer]
+          - region "Specialist council" [ref=e103]:
+            - heading "Specialist council" [level=2] [ref=e104]
+            - paragraph [ref=e105]: Deterministic simulated specialists · no live model. Fictional data only. Runs and audit follow the storage mode shown above.
+            - paragraph [ref=e106]: Approve exact inputs and roles before work starts. Risk forms initial dissent before peers; shared inputs and simulator do not establish independence or authority. Standard and Deep demonstrate bounded orchestration and may repeat simulated conclusions; extra rounds do not add independent judgment.
+            - button "Retry / refresh council history" [ref=e107] [cursor=pointer]
+            - generic [ref=e108]:
+              - heading "Propose a specialist team" [level=3] [ref=e109]
+              - group "Review depth and routing assumptions" [ref=e110]:
+                - paragraph [ref=e112]: "Correct unknowns before approval. These are user assessments, not inferred facts. Provider time and cost estimates: unknown. Usage allowances below are simulated limits."
+                - generic [ref=e113]:
+                  - text: Review depth
+                  - combobox "Review depth" [ref=e114]:
+                    - option "Quick assessment"
+                    - option "Standard review" [selected]
+                    - option "Deep review"
+                - generic [ref=e115]:
+                  - text: Actual review rounds
+                  - spinbutton "Actual review rounds" [ref=e116]: "2"
+                - generic [ref=e117]:
+                  - text: Business subject
+                  - textbox "Business subject" [ref=e118]: Unknown business subject
+                - generic [ref=e119]:
+                  - text: Decision impact
+                  - combobox "Decision impact" [ref=e120]:
+                    - option "unknown" [selected]
+                    - option "low"
+                    - option "medium"
+                    - option "high"
+                - generic [ref=e121]:
+                  - text: Impact rationale
+                  - textbox "Impact rationale" [ref=e122]: Impact has not been assessed
+                - generic [ref=e123]:
+                  - text: Reversibility
+                  - combobox "Reversibility" [ref=e124]:
+                    - option "unknown" [selected]
+                    - option "reversible"
+                    - option "partly reversible"
+                    - option "hard to reverse"
+                - generic [ref=e125]:
+                  - text: Uncertainty level
+                  - combobox "Uncertainty level" [ref=e126]:
+                    - option "unknown" [selected]
+                    - option "low"
+                    - option "medium"
+                    - option "high"
+                - generic [ref=e127]:
+                  - text: Review emphasis
+                  - combobox "Review emphasis" [ref=e128]:
+                    - option "balanced" [selected]
+                    - option "evidence"
+                    - option "quantitative"
+                    - option "risk"
+                - generic [ref=e129]:
+                  - text: Review preferences
+                  - textbox "Review preferences" [ref=e130]: No preference supplied
+                - generic [ref=e131]:
+                  - text: Time and cost constraints
+                  - textbox "Time and cost constraints" [ref=e132]: Provider duration and cost are unknown
+                - generic [ref=e133]:
+                  - text: Domain SME applicability
+                  - combobox "Domain SME applicability" [ref=e134]:
+                    - option "Unknown — no automatic role inclusion" [selected]
+                    - option "Not needed"
+                    - option "Requested for this business decision"
+                - generic [ref=e135]:
+                  - text: Adversarial review applicability
+                  - combobox "Adversarial review applicability" [ref=e136]:
+                    - option "Unknown — no automatic role inclusion" [selected]
+                    - option "Not needed"
+                    - option "Requested for this business decision"
+                - generic [ref=e137]:
+                  - text: Geopolitical review applicability
+                  - combobox "Geopolitical review applicability" [ref=e138]:
+                    - option "Unknown — no automatic role inclusion" [selected]
+                    - option "Not needed"
+                    - option "Requested for this business decision"
+                - paragraph [ref=e139]: Optional specialists are simulated software, not qualified professionals. Geopolitical review uses neutral supplied-source business conditions only; interpretations are not source facts or legal applicability. No research, persuasion or external action.
+                - generic [ref=e140]:
+                  - text: Per-attempt timeout allowance (ms)
+                  - spinbutton "Per-attempt timeout allowance (ms)" [ref=e141]: "1000"
+                - generic [ref=e142]:
+                  - text: Preparation allowance per attempt
+                  - spinbutton "Preparation allowance per attempt" [ref=e143]: "768"
+                - generic [ref=e144]:
+                  - text: Risk allowance per attempt
+                  - spinbutton "Risk allowance per attempt" [ref=e145]: "1536"
+                - generic [ref=e146]:
+                  - text: Verifier and Advisor allowance per attempt
+                  - spinbutton "Verifier and Advisor allowance per attempt" [ref=e147]: "2560"
+                - generic [ref=e148]:
+                  - text: Whole-run deadline (ms)
+                  - spinbutton "Whole-run deadline (ms)" [ref=e149]: "10000"
+                - generic [ref=e150]:
+                  - text: Whole-run simulated unit cap
+                  - spinbutton "Whole-run simulated unit cap" [active] [ref=e151]: "32768"
+                - generic [ref=e152]:
+                  - text: Whole-run simulated micro USD cap
+                  - spinbutton "Whole-run simulated micro USD cap" [ref=e153]: "40000"
+                - paragraph [ref=e154]: New adaptive proposals reserve zero automatic retries by default. Limits are not multiplied by depth. Infeasible schedules are rejected; changing roles, rounds or limits must be explicit.
+              - paragraph [ref=e155]: These explicit routing settings override the active demo configuration's default depth. The returned team records its producing configuration and actual schedule for separate approval.
+              - generic [ref=e156]:
+                - text: Evidence excerpts (optional for an assumption)
+                - listbox "Evidence excerpts (optional for an assumption) Links retain the version you select. Use Ctrl or Command for multiple excerpts." [ref=e157]:
+                  - option "Retained studio passage · v4" [ref=e158]
+                - generic [ref=e159]: Links retain the version you select. Use Ctrl or Command for multiple excerpts.
+              - generic [ref=e160]:
+                - text: Saved calculations (optional)
+                - listbox "Saved calculations (optional)" [ref=e161]
+              - generic [ref=e162]:
+                - text: Proposal / amendment reason
+                - textbox "Proposal / amendment reason" [ref=e163]
+              - button "Propose team" [ref=e164] [cursor=pointer]
+            - heading "Saved teams" [level=3] [ref=e165]
+            - paragraph [ref=e166]: No approved or proposed teams yet. Choose context and propose a team.
+            - list
+            - heading "Run history" [level=3] [ref=e167]
+            - paragraph [ref=e168]: No runs yet. Nothing executes without explicit approval.
+            - list
+          - region "Decision commitments" [ref=e169]:
+            - heading "Decision commitments · Stage 4A" [level=2] [ref=e170]
+            - group [ref=e171]:
+              - generic "Compare options and freeze commitments" [ref=e172] [cursor=pointer]
+          - region "Confirmed roadmaps and outcome review" [ref=e173]:
+            - heading "Roadmaps and outcome review · Stage 4B" [level=2] [ref=e174]
+            - group [ref=e175]:
+              - generic "Plan the chosen option and review outcomes" [ref=e176] [cursor=pointer]
+          - region "Evaluation and demo release" [ref=e177]:
+            - heading "Evaluation and demo release · Stage 4C" [level=2] [ref=e178]
+            - group [ref=e179]:
+              - generic "Evaluate snapshots and inspect demo releases" [ref=e180] [cursor=pointer]
+          - region "Sources and evidence" [ref=e181]:
+            - heading "Sources & evidence" [level=2] [ref=e182]
+            - paragraph [ref=e183]: Manual entries only. References are recorded as text; no URLs are fetched. Review actions never run automatically.
+            - group [ref=e184]:
+              - generic "Add a manual source" [ref=e185] [cursor=pointer]
+              - option "Manually supplied reference" [selected]
+              - option "Synthetic example"
+              - option "All permitted case roles" [selected]
+              - option "Analyst, steward and auditor only"
+            - group [ref=e186]:
+              - generic "Capture an evidence excerpt" [ref=e187] [cursor=pointer]
+              - option "Synthetic retained source · v5" [selected]
+            - article [ref=e188]:
+              - generic [ref=e189]:
+                - heading "Synthetic retained source" [level=3] [ref=e190]
+                - generic [ref=e191]: source · retired · v5
+              - paragraph [ref=e192]:
+                - strong [ref=e193]: Not eligible for factual support
+                - text: · current
+              - paragraph [ref=e194]: "Expiry: not yet due."
+              - paragraph [ref=e195]: Record is retired; corrections require a new source or excerpt
+              - group [ref=e196]:
+                - generic "Source and review details" [ref=e197] [cursor=pointer]
+            - article [ref=e198]:
+              - generic [ref=e199]:
+                - heading "Retained studio passage" [level=3] [ref=e200]
+                - generic [ref=e201]: excerpt · validated · v4
+              - blockquote [ref=e202]:
+                - text: Revised fictional excerpt visible only in later versions.
+                - generic [ref=e203]: "Location: Fictional section 2"
+              - paragraph [ref=e204]:
+                - strong [ref=e205]: Not eligible for factual support
+                - text: · current
+              - paragraph [ref=e206]: "Expiry: not yet due."
+              - paragraph [ref=e207]: "To mark canonical: The referenced source version changed; register a new excerpt. Retirement is available; enter a review reason to retire this record"
+              - group [ref=e208]:
+                - generic "Source and review details" [ref=e209] [cursor=pointer]
+              - form "Review Retained studio passage" [ref=e210]:
+                - group "Review Retained studio passage" [ref=e211]:
+                  - generic [ref=e213]:
+                    - text: Lifecycle action
+                    - combobox "Lifecycle action" [ref=e214]:
+                      - option "Mark retired" [selected]
+                  - generic [ref=e215]:
+                    - text: Review reason
+                    - textbox "Review reason" [ref=e216]
+                  - button "Apply lifecycle action" [ref=e217] [cursor=pointer]
+          - region "Claims and assumptions" [ref=e218]:
+            - heading "Claims & assumptions" [level=2] [ref=e219]
+            - paragraph [ref=e220]: This demo cannot establish real factual claims. Save uncertain statements as explicit assumptions, even after a demo review.
+            - group [ref=e221]:
+              - generic "Add a claim or assumption" [ref=e222] [cursor=pointer]
+              - option "Explicit assumption" [selected]
+              - option "Factual claim — requires eligible evidence"
+              - option "Retained studio passage · v4"
+            - article [ref=e223]:
+              - heading "Assumption — not an established fact" [level=3] [ref=e224]
+              - paragraph [ref=e225]: Fictional zoom assumption
+              - paragraph [ref=e226]: Version 1 · 1 versioned evidence link(s)
+              - list [ref=e227]:
+                - listitem [ref=e228]:
+                  - generic [ref=e229]: Retained studio passage · linked version 1
+                  - button "Inspect Retained studio passage · linked v1" [ref=e230] [cursor=pointer]
+              - group [ref=e231]:
+                - generic "Revise claim or assumption" [ref=e232] [cursor=pointer]
+                - form "Revise claim" [ref=e233]:
+                  - group "Revise claim" [ref=e234]:
+                    - generic [ref=e236]:
+                      - text: Claim or assumption text
+                      - textbox "Claim or assumption text" [ref=e237]: Wording revised at native 200 percent zoom.
+                    - generic [ref=e238]:
+                      - text: Classification
+                      - combobox "Classification" [ref=e239]:
+                        - option "Explicit assumption" [selected]
+                        - option "Factual claim — requires eligible evidence"
+                    - generic [ref=e240]:
+                      - text: Evidence excerpts (optional for an assumption)
+                      - listbox "Evidence excerpts (optional for an assumption) Saved IDs and versions are kept unless you explicitly change this selection. Selecting a current version replaces a historical link only when you save. Use Ctrl or Command for multiple excerpts." [ref=e241]:
+                        - option "Retained studio passage · v1 · historical saved link" [selected] [ref=e242]
+                        - option "Retained studio passage · v4 · current version" [ref=e243]
+                      - generic [ref=e244]: Saved IDs and versions are kept unless you explicitly change this selection. Selecting a current version replaces a historical link only when you save. Use Ctrl or Command for multiple excerpts.
+                    - generic [ref=e245]:
+                      - text: Change reason
+                      - textbox "Change reason" [ref=e246]: Wording only at native zoom; preserve v1
+                    - button "Save claim revision" [ref=e247] [cursor=pointer]
+          - region "Case audit history" [ref=e248]:
+            - heading "Case audit history" [level=2] [ref=e249]
+            - button "Load case audit" [ref=e250] [cursor=pointer]
+```

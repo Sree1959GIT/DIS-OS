@@ -1,0 +1,17 @@
+.demo-notice.storage-notice {
+  display: grid;
+}
+
+/* Reserve the longest message's wrapping at the current width. Status changes
+   must not move cancellation controls during a pointer/keyboard operation. */
+.storage-notice::before {
+  content: attr(data-sizing);
+  visibility: hidden;
+  pointer-events: none;
+  grid-area: 1 / 1;
+}
+
+.demo-notice.storage-notice > span:first-child {
+  font-size: inherit;
+  grid-area: 1 / 1;
+}

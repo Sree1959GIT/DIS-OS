@@ -1,0 +1,35 @@
+# Storage notice correction — 30 November 2026
+
+Original independent review is preserved under original-review/. It describes checkpoint a7b1fe46c4a8f811fcf4c0e28c78263a42ee4b95, including its historical full-gate result; it is not fix verification. Its original relative artifact links refer to the ignored independent review directory. The copied screenshots/JSON preserve the confirmed stale promise. New evidence belongs under verification/.
+
+The fix carries validated storage mode/schema in headers on actual functional data responses. All three API transports publish through a latest-request generation guard, clearing prior promises on request start/error/abort/invalid metadata. No extra health request or polling. Older success/failure cannot overwrite a newer request. The prototype, data access/draft recovery and backend persistence algorithms are unchanged. No OpenAPI payload schema changed.
+
+Targeted development attempts: frontend3/3 and API contracts8/8 passed. Browser attempt1 had2 pass/2 route exceptions during intentional outage; proxy now aborts the browser route. Attempt2 had2 pass/2 incorrect expectations of verified mode following a denied selected-case read. The regression now uses existing Show accessible cases recovery, retaining unavailable-on-denial. Original logs are retained. Final targeted/full outcomes follow at closure.
+
+Future numbered migrations and Linux held-reader reset remain unverified. No production identity, security, real-release or decision-accuracy conclusion follows. Automated keyboard/axe/zoom results do not establish human screen-reader acceptance. Idle pages detect a restarted server at next contact. CI pending until 1 Dec if no hosted execution is available; local results do not establish hosted Windows/Linux verification.
+
+Attempt3 passed both real mode-switch/restart scenarios but its race scenarios failed because a broad test edit accidentally added the denied-case recovery click to the empty-list race scenario. That stray click was removed; the late-response assertions remain. Attempt4 is the focused verification after this actual harness correction.
+
+## Fresh targeted result and founder check
+
+Final targeted browser invocation: `npm run test:e2e -- tests/storage.spec.ts` —4 passed in21.9seconds, desktop/mobile. Each real process scenario creates fictional work, restarts the same SQLite path, checks retained audit, stops its owned API, verifies unavailable on failed reload, starts memory at the same address, follows denied-case recovery to accessible cases and verifies memory. It switches back to SQLite without refreshing the document and verifies persistence disclosure again. The separate race scenario releases a delayed SQLite response after a newer memory response; the notice remains memory. Unit tests also cover late failure, abort, malformed/missing metadata, pending status and recovery. No assertions/timeouts/workers/retries were weakened. The unfiltered axe/320px/native200% assertions in the existing storage scenario remain.
+
+Screenshots: verification/desktop-mode-memory.png, desktop-mode-sqlite-recovered.png, mobile-mode-memory.png and mobile-mode-sqlite-recovered.png. Native200% factor2/640px evidence is also retained. These are newly captured fix verification, separate from original-review/.
+
+For manual recheck, use only an owned disposable API. Keep the functional cases page open, switch that API from SQLite to memory at the same address, then reload/change role. A previously selected absent case correctly denies access and leaves storage unavailable; choose Show accessible cases to establish memory mode. Switch the API back to SQLite and reload to establish the SQLite notice. Test a stopped API and successful recovery. No full document refresh should be needed. Do not restart founder services or enter real data.
+
+Environment used: Python3.14.7, SQLite3.50.4, Node24.22.3, Playwright1.65.0, Windows. No dependency/system-tool changes. Complete gate results and delivery are recorded below after the single invocation finishes.
+
+## Complete-gate attempt
+
+The one scripts/check.ps1 invocation passed backend format/lint/mypy,382 backend tests in249.81seconds and live OpenAPI, then failed frontend format on storage.spec.ts. Prettier fixed that whitespace defect. The remaining documented frontend gates were executed explicitly in order: format/lint/generated contracts/drift-negative/types,77 unit tests and build passed; browser130 passed/8 failed in14.3minutes. Logs full-gates.txt and frontend-completion.txt retain these phases. This is not a passing full script.
+
+The existing cancellation-position assertion exposed a24px notice-height shift on desktop while storage changed to unknown. A scoped CSS sizing pseudo-element now reserves the longest message at the current width; the actual message remains single and live-announced, with no unsupported promise during pending/error states. Focused verification follows this real correction, without rerunning the entire suite. Other failures:2 owned storage API readiness failures before browser work (5second bound),4 evidence-history deadlines (document.hasFocus polling identified in2;1 truncated mobile trace),1 mobile council deadline. Their causes remain unverified; no resource-contention claim. All8 failure contexts and available traces are retained separately. No test timeout, retry, worker or assertion was weakened.
+
+## Final bounded verification and limitations
+
+The first layout correction was overridden by existing demo-notice flex/icon-font rules: targeted6 tests returned3 passed/3 failed (33px movement and2 startup bounds). Scoped selector specificity and inherited text size corrected that conflict. Final targeted6 tests returned4 passed/2 failed in53.5seconds: both unchanged cancellation-position/cancellation/amended-rerun tests and both late-response tests passed; both owned API initial readiness checks remained0 within5seconds before mode-switch assertions. No further unchanged repetition is performed. Early actual mode-switch4/4 evidence remains valid for transport behavior before the layout-only correction; final actual-process browser verification is incomplete. Full browser gate remains failed. No production persistence algorithm changed.
+
+Original full failures, all subsequent attempt logs, and final targeted traces are retained; no success count is used to erase earlier failures. Final frontend static/unit/build checks are recorded separately. Outstanding human/environment checks, future-schema migration, Linux held-reader reset and hosted Windows/Linux remain unverified. CI pending until 1 Dec. No hosted retry/wait or full-suite rerun.
+
+Delivery closure: final frontend format/lint/type,77 unit tests and production build passed. All required gate categories were executed; the complete browser result remains130 passed/8 failed, with final focused cancellation/race4 passed and process-startup2 failed. No full-suite/hosted success is claimed. CI pending until 1 Dec if hosted execution is unavailable.

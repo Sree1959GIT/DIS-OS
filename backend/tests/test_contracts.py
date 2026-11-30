@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 from pathlib import Path
 from uuid import UUID
 
@@ -81,3 +82,24 @@ def test_records_are_immutable_and_extra_fields_are_rejected(services: Services)
     payload["hidden_reasoning"] = "not allowed"
     with pytest.raises(ValidationError):
         ContextRecord.model_validate(payload)
+
+
+@pytest.mark.parametrize("mode,schema", [("memory", "none"), ("sqlite", "1")])
+def test_storage_headers_follow_data_response(mode: str, schema: str) -> None:
+    from typing import Literal, cast
+
+    from dis_os.contracts import utc_now
+    from dis_os.seed import seed_adapters
+
+    identity, registry, audit = seed_adapters(utc_now())
+    services = replace(
+        Services(identity, registry, audit), storage_mode=cast(Literal["memory", "sqlite"], mode)
+    )
+    with TestClient(
+        create_app(services), base_url="http://localhost", client=("127.0.0.1", 50000)
+    ) as api:
+        for path in ("/api/workspace", "/api/cases", "/api/context-registry"):
+            response = api.get(path, headers=auth())
+            assert response.status_code == 200
+            assert response.headers["X-DIS-OS-Storage-Mode"] == mode
+            assert response.headers["X-DIS-OS-Storage-Schema"] == schema

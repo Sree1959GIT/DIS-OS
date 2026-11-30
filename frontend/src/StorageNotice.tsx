@@ -1,31 +1,28 @@
-import { useEffect, useState } from 'react';
-import type { components } from './api.generated';
+import { useStorageMode } from './storage-status';
+import './StorageNotice.css';
 
-type Health = components['schemas']['HealthResponse'];
+const warning =
+  'Public demo identity only. Do not enter real or confidential data.';
+const persistent =
+  'Local SQLite storage: accepted fictional work and exact history survive API restarts. Interrupted council work is not resumed.';
 
 export function StorageNotice() {
-  const [mode, setMode] = useState<Health['storage_mode']>();
-  useEffect(() => {
-    const controller = new AbortController();
-    void fetch('/api/health', { signal: controller.signal })
-      .then(async (response) => {
-        if (!response.ok) throw new Error('Storage status unavailable');
-        const health = (await response.json()) as Health;
-        if (!controller.signal.aborted) setMode(health.storage_mode);
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setMode(undefined);
-      });
-    return () => controller.abort();
-  }, []);
+  const mode = useStorageMode();
   return (
-    <p className="demo-notice" aria-live="polite" aria-label="Storage mode">
-      {mode === 'sqlite'
-        ? 'Local SQLite storage: accepted fictional work and exact history survive API restarts. Interrupted council work is not resumed.'
-        : mode === 'memory'
-          ? 'In-memory storage: work and audit reset when the API restarts.'
-          : 'Storage mode unavailable. Confirm API status before relying on restart persistence.'}{' '}
-      Public demo identity only. Do not enter real or confidential data.
+    <p
+      className="demo-notice storage-notice"
+      data-sizing={`${persistent} ${warning}`}
+      aria-live="polite"
+      aria-label="Storage mode"
+    >
+      <span>
+        {mode === 'sqlite'
+          ? persistent
+          : mode === 'memory'
+            ? 'In-memory storage: work and audit reset when the API restarts.'
+            : 'Storage mode unavailable. Confirm API status before relying on restart persistence.'}{' '}
+        {warning}
+      </span>
     </p>
   );
 }

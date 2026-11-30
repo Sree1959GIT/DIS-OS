@@ -1,4 +1,5 @@
 import type { components } from './api.generated';
+import { connectedFetch } from './storage-status';
 
 export type Case = components['schemas']['DecisionCase'];
 export type Workspace = components['schemas']['CaseWorkspace'];
@@ -35,7 +36,7 @@ export async function request<T>(
 ): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`/api/cases${path}`, {
+    response = await connectedFetch(`/api/cases${path}`, {
       method,
       signal,
       headers: {
