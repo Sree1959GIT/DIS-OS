@@ -1,0 +1,32 @@
+# ADR0018 — authenticated access for a professional multi-user DIS-OS
+
+Date:30 November2026. Status:**proposed; founder decision required before implementation**. Documentation only, based on fd4b52e88cf49bb602bba3f37a717cb96b3182b2. No identity provider, client registration, credential, account or administrator has been created or selected.
+
+## Context and recommendation
+
+Recommend standards-based external OIDC authentication through the FastAPI backend, with an opaque server-side browser session and application-owned tenant/workspace memberships. Prefer an operated identity service for a professional multi-user deployment if its assurance, region, recovery, contract and budget fit the founder's requirements. This is an architectural recommendation, not a named-provider purchase or live integration approval. Self-hosted OIDC is another operating model with the same protocol boundary and substantially more operator responsibility.
+
+The browser handles application session/CSRF controls, not provider tokens. Authentication establishes a stable user; DIS-OS separately resolves current workspace membership to its existing Principal and then applies all case/record/history/authority policies. No provider group, email domain, UI role choice or valid identity token grants local scope automatically. See [access design](../docs/architecture/AUTHENTICATED_ACCESS.md), [acceptance matrix](../docs/testing/AUTHENTICATED_ACCESS_ACCEPTANCE.md) and [bounded implementation goal](../docs/planning/AUTHENTICATED_ACCESS_GOAL.md).
+
+## Alternatives and operating trade-offs
+
+| Concern               | Local accounts and sessions                                                                           | External OIDC plus application sessions                                                                                                        |
+| --------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identity lifecycle    | DIS-OS operates password/passkey enrollment, credential storage, MFA, abuse controls and lockout      | Provider operates authenticators/credential recovery; DIS-OS still operates sessions, mapping and authorization                                |
+| Recovery              | Build and support verified recovery, single-use challenges, notification and compromise response      | Use selected provider's documented recovery; application still needs membership recovery and local session revocation                          |
+| Professional use      | Suitable only with a staffed, reviewed identity operating capability                                  | Better fit for organization SSO/MFA and reducing application credential responsibility; provider capabilities must be verified                 |
+| Availability          | Independent of an external login service, but local mail/MFA/recovery services become dependencies    | New login depends on provider; no automatic local-account fallback during outage                                                               |
+| Development           | Offline users are easy, but test credential handling and recovery abuse comprehensively               | Local fake OIDC issuer plus real local application sessions; all mandatory gates remain offline/no paid account                                |
+| Direct costs          | No identity-service subscription assumed; secure mail/MFA, monitoring, storage and support still cost | Subscription/active-user/enterprise-SSO/MFA/support costs depend on chosen offer; no price or free-tier assumption                             |
+| Main operating burden | Own authentication security, credential breach response and account recovery continuously             | Own redirect/key validation, session and authorization security, provisioning and provider dependency management                               |
+| Deployment            | TLS, session database, backup, patching, secure delivery/recovery and operational owner               | Same application prerequisites plus registered exact callback/logout URIs, issuer/client configuration, secure backchannel and an operated IdP |
+
+If local credentials are chosen instead, a new explicit ADR amendment must define authenticator and recovery policy; do not bolt on a hidden password fallback. Passwords need a reviewed password-hashing scheme and recovery cannot be treated as a simple email edit. These are additional product/operational responsibilities. [OWASP password storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), [recovery guidance](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html).
+
+## Consequences and decision gate
+
+OIDC does not remove DIS-OS's responsibility for authorization, CSRF, session theft, revoked accounts, old references or honest audit. Authentication does not promote synthetic evidence or make SQLite production-ready. Keep authenticated access distinct from the fictional demo, with no fallback across modes and no silent reassignment of historical records. First implementation remains an isolated fictional-data deployment; production release needs a separate threat/operations/consent decision.
+
+A maintained protocol library is preferable to hand-written token cryptography. Authlib is a candidate for evaluation, not an adopted dependency: current official documentation describes Starlette/FastAPI web clients, while installed FastAPI/Python3.14 compatibility, server-side transaction integration, dependency pins, security advisories and licensing still require an implementation-time check. No package is installed by this ADR. Its current examples must not be copied as permission to place provider secrets in readable session cookies. [Official web-client documentation](https://docs.authlib.org/en/stable/oauth2/client/web/index.html), [Starlette session behavior](https://starlette.dev/middleware/#sessionmiddleware).
+
+Founder must decide the issuer/operating model, first deployment origins, explicit bootstrap/membership authority, session/assurance policy and demo archive policy before implementing the goal. Recommendation is pending that decision; it is not authorization for identity code or paid services.

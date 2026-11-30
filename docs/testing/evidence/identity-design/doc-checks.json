@@ -1,0 +1,23 @@
+{
+  "files": [
+    "adr/0018-authenticated-access-design.md",
+    "docs/architecture/AUTHENTICATED_ACCESS.md",
+    "docs/architecture/AUTHENTICATED_ACCESS_SCHEMA.md",
+    "docs/testing/AUTHENTICATED_ACCESS_ACCEPTANCE.md",
+    "docs/planning/AUTHENTICATED_ACCESS_GOAL.md",
+    "docs/testing/evidence/identity-design/README.md",
+    "docs/DIS_OS_REARCHITECTURE.md",
+    "docs/architecture/DATA_SCHEMA.md",
+    "docs/architecture/LOCAL_STORAGE.md",
+    "docs/governance/THREAT_MODEL.md",
+    "docs/testing/TEST_STRATEGY.md",
+    "docs/planning/HANDOVER.md"
+  ],
+  "local_links_checked": 93,
+  "missing_links": [],
+  "new_document_formatting": "Prettier --check passed for6 new documents",
+  "historical_document_formatting": "Prettier API checked/formatted only6 appended sections; historical evidence preserved",
+  "whitespace": "git diff --check passed",
+  "functional_tests": "not run in docs-only task;382/77/148 is historical at fd4b52e",
+  "live_provider": "not configured or tested"
+}
