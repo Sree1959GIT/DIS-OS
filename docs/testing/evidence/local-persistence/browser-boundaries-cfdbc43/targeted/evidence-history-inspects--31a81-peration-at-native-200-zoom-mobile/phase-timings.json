@@ -1,0 +1,19 @@
+{
+  "title": "inspects exact history and preserves links with keyboard operation at native 200% zoom",
+  "project": "mobile",
+  "status": "passed",
+  "phases": [
+    {
+      "name": "real API historical prerequisite",
+      "milliseconds": 207.6749000000018
+    },
+    {
+      "name": "native zoom exact historical browser journey",
+      "milliseconds": 8509.670900000001
+    },
+    {
+      "name": "remaining actions and cleanup",
+      "milliseconds": 1.6947999999974854
+    }
+  ]
+}

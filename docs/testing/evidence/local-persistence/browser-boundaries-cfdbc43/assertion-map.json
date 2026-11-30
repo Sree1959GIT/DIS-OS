@@ -1,0 +1,605 @@
+[
+  {
+    "id": "council-2",
+    "originalLine": 102,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 168,
+      "text": "await expect(\n    run.getByText('Run status: completed', { exact: true }),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "council-3",
+    "originalLine": 105,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 171,
+      "text": "await expect(\n    p.getByRole('button', { name: /Inspect completed run/ }),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "council-4",
+    "originalLine": 108,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 174,
+      "text": "await expect(\n    p.getByRole('button', { name: 'Save team changes', exact: true }),\n  ).toHaveCount(0);"
+    }
+  },
+  {
+    "id": "council-5",
+    "originalLine": 111,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 177,
+      "text": "await expect(\n    p.getByRole('button', {\n      name: 'Approve and run simulated council',\n      exact: true,\n    }),\n  ).toHaveCount(0);"
+    }
+  },
+  {
+    "id": "council-6",
+    "originalLine": 117,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 183,
+      "text": "await expect(\n    run.getByRole('heading', {\n      name: 'Execution verification: passed at execution time',\n    }),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "council-7",
+    "originalLine": 122,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 188,
+      "text": "await expect(\n    run\n      .getByText(\n        'No supported factual claims. Synthetic material cannot establish facts.',\n        { exact: true },\n      )\n      .last(),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "council-8",
+    "originalLine": 131,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 197,
+      "text": "await expect(\n    run.getByText(/Risk assessment begins before peer conclusions/),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "council-9",
+    "originalLine": 135,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 238,
+      "text": "expect(\n    await page.evaluate(\n      () => document.documentElement.scrollWidth <= innerWidth,\n    ),\n  ).toBe(true);"
+    }
+  },
+  {
+    "id": "council-10",
+    "originalLine": 145,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 248,
+      "text": "expect(axe.violations).toEqual([]);"
+    }
+  },
+  {
+    "id": "council-11",
+    "originalLine": 151,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 205,
+      "text": "await expect(inspect).toBeFocused();"
+    }
+  },
+  {
+    "id": "council-12",
+    "originalLine": 153,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 207,
+      "text": "await expect(\n    p.getByText('Run status: completed', { exact: true }),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "council-13",
+    "originalLine": 159,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 227,
+      "text": "await expect(\n    p.getByRole('button', { name: 'Propose team', exact: true }),\n  ).toHaveCount(0);"
+    }
+  },
+  {
+    "id": "council-14",
+    "originalLine": 162,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 230,
+      "text": "await expect(\n    p.getByRole('button', { name: 'Save team changes', exact: true }),\n  ).toHaveCount(0);"
+    }
+  },
+  {
+    "id": "council-15",
+    "originalLine": 165,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 233,
+      "text": "await expect(\n    p.getByText('Run status: completed', { exact: true }),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "council-16",
+    "originalLine": 175,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 257,
+      "text": "expect(\n      await zoom.page.evaluate(\n        () => document.documentElement.scrollWidth <= innerWidth,\n      ),\n    ).toBe(true);"
+    }
+  },
+  {
+    "id": "council-17",
+    "originalLine": 182,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 264,
+      "text": "await expect(\n      q.getByText(/Risk assessment begins before peer conclusions/),\n    ).toBeVisible();"
+    }
+  },
+  {
+    "id": "council-19",
+    "originalLine": 223,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 306,
+      "text": "await expect(\n    run.getByText('Run status: blocked', { exact: true }),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "council-20",
+    "originalLine": 226,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 309,
+      "text": "await expect(run.getByText(/invalid_contract/)).toBeVisible();"
+    }
+  },
+  {
+    "id": "council-21",
+    "originalLine": 227,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 310,
+      "text": "await expect(\n    run.getByText(\n      'Advisor output unavailable until all mandatory verification boundaries pass.',\n      { exact: true },\n    ),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "council-22",
+    "originalLine": 248,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 349,
+      "text": "expect(beforeProgress).not.toBeNull();"
+    }
+  },
+  {
+    "id": "council-23",
+    "originalLine": 270,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 371,
+      "text": "expect(duringCheck).not.toBeNull();"
+    }
+  },
+  {
+    "id": "council-24",
+    "originalLine": 271,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 372,
+      "text": "expect(Math.abs(duringCheck!.y - beforeProgress!.y)).toBeLessThanOrEqual(1);"
+    }
+  },
+  {
+    "id": "council-25",
+    "originalLine": 272,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 373,
+      "text": "await expect(p.getByRole('heading', { name: /Team v/ })).not.toBeVisible();"
+    }
+  },
+  {
+    "id": "council-26",
+    "originalLine": 295,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 396,
+      "text": "expect(afterProgress).not.toBeNull();"
+    }
+  },
+  {
+    "id": "council-27",
+    "originalLine": 296,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 397,
+      "text": "expect(Math.abs(afterProgress!.y - beforeProgress!.y)).toBeLessThanOrEqual(1);"
+    }
+  },
+  {
+    "id": "council-28",
+    "originalLine": 299,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 400,
+      "text": "await expect(\n    run.getByText('Run status: cancelled', { exact: true }),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "council-29",
+    "originalLine": 323,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 425,
+      "text": "await expect(\n    run.getByText('Run status: completed', { exact: true }),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "council-30",
+    "originalLine": 326,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 428,
+      "text": "await expect(p.getByRole('button', { name: /Inspect .* run/ })).toHaveCount(\n    3,\n  );"
+    }
+  },
+  {
+    "id": "council-31",
+    "originalLine": 329,
+    "after": {
+      "path": "frontend/tests/council.spec.ts",
+      "line": 431,
+      "text": "await expect(run.getByText(/previous run [0-9a-f-]{36}/)).toBeVisible();"
+    }
+  },
+  {
+    "id": "evidence-2",
+    "originalLine": 296,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 307,
+      "text": "await expect(\n    page.getByRole('heading', { name: title, exact: true }),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "evidence-3",
+    "originalLine": 315,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 326,
+      "text": "await expect(sourceForm.getByRole('status')).toHaveText(\n    'Saved. The current version is shown below.',\n  );"
+    }
+  },
+  {
+    "id": "evidence-4",
+    "originalLine": 331,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 342,
+      "text": "await expect(\n      source.getByText(new RegExp(`source \u00b7 ${target}`)),\n    ).toBeVisible();"
+    }
+  },
+  {
+    "id": "evidence-5",
+    "originalLine": 335,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 346,
+      "text": "await expect(\n    source.getByText('Expiry: not yet due.', { exact: true }),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "evidence-6",
+    "originalLine": 338,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 349,
+      "text": "await expect(\n    source.getByText(\n      'Retirement is available; enter a review reason to retire this record',\n    ),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "evidence-7",
+    "originalLine": 343,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 354,
+      "text": "await expect(\n    source.getByText('Expiry date has not been reached'),\n  ).toHaveCount(0);"
+    }
+  },
+  {
+    "id": "evidence-8",
+    "originalLine": 391,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 402,
+      "text": "await expect(\n    excerpt.getByText('excerpt \u00b7 draft \u00b7 v2', { exact: true }),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "evidence-9",
+    "originalLine": 402,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 413,
+      "text": "await expect(\n      excerpt.getByText(new RegExp(`excerpt \u00b7 ${target}`)),\n    ).toBeVisible();"
+    }
+  },
+  {
+    "id": "evidence-10",
+    "originalLine": 406,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 417,
+      "text": "await expect(\n    excerpt.getByText('excerpt \u00b7 validated \u00b7 v4', { exact: true }),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "evidence-11",
+    "originalLine": 418,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 429,
+      "text": "await expect(\n    source.getByText('source \u00b7 retired \u00b7 v5', { exact: true }),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "evidence-12",
+    "originalLine": 433,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 167,
+      "text": "await expect(picker.locator('option:checked')).toHaveText(\n      'Retained studio passage \u00b7 v1 \u00b7 historical saved link',\n    );"
+    }
+  },
+  {
+    "id": "evidence-13",
+    "originalLine": 444,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 469,
+      "text": "expect((await wordingRequest).postDataJSON().evidence_change).toBeNull();"
+    }
+  },
+  {
+    "id": "evidence-14",
+    "originalLine": 445,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 470,
+      "text": "await expect(\n    claim.getByText('Retained studio passage \u00b7 linked version 1', {\n      exact: true,\n    }),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "evidence-15",
+    "originalLine": 452,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 477,
+      "text": "await expect(\n    claim.getByText('Retained studio passage \u00b7 linked version 1', {\n      exact: true,\n    }),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "evidence-16",
+    "originalLine": 470,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 121,
+      "text": "await expect(history).toBeFocused();"
+    }
+  },
+  {
+    "id": "evidence-17",
+    "originalLine": 471,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 576,
+      "text": "await expect(\n    history.getByRole('heading', {\n      name: 'Historical excerpt \u00b7 linked v1',\n      exact: true,\n    }),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "evidence-18",
+    "originalLine": 477,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 122,
+      "text": "await expect(history).toContainText(\n      'Original fictional excerpt captured at v1.',\n    );"
+    }
+  },
+  {
+    "id": "evidence-19",
+    "originalLine": 480,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 585,
+      "text": "await expect(history).not.toContainText(\n    'Revised fictional excerpt visible only in later versions.',\n  );"
+    }
+  },
+  {
+    "id": "evidence-20",
+    "originalLine": 483,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 588,
+      "text": "await expect(history).toContainText('synthetic:acceptance/retained-source');"
+    }
+  },
+  {
+    "id": "evidence-21",
+    "originalLine": 484,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 125,
+      "text": "await expect(history).toContainText('Historical; current source version 5');"
+    }
+  },
+  {
+    "id": "evidence-22",
+    "originalLine": 485,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 590,
+      "text": "await expect(\n    history.getByRole('button', { name: 'Apply lifecycle action' }),\n  ).toHaveCount(0);"
+    }
+  },
+  {
+    "id": "evidence-23",
+    "originalLine": 488,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 593,
+      "text": "expect(\n    (\n      await new AxeBuilder({ page })\n        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])\n        .analyze()\n    ).violations,\n  ).toEqual([]);"
+    }
+  },
+  {
+    "id": "evidence-24",
+    "originalLine": 503,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 160,
+      "text": "await expect(inspect).toBeFocused();"
+    }
+  },
+  {
+    "id": "evidence-25",
+    "originalLine": 513,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 618,
+      "text": "await expect(history.getByRole('alert')).toContainText(\n    'Linked evidence not found',\n  );"
+    }
+  },
+  {
+    "id": "evidence-26",
+    "originalLine": 516,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 621,
+      "text": "await expect(history).not.toContainText('Original fictional excerpt');"
+    }
+  },
+  {
+    "id": "evidence-27",
+    "originalLine": 517,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 622,
+      "text": "await expect(history).not.toContainText('synthetic:acceptance');"
+    }
+  },
+  {
+    "id": "evidence-28",
+    "originalLine": 522,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 582,
+      "text": "await expect(history).toContainText(\n    'Original fictional excerpt captured at v1.',\n  );"
+    }
+  },
+  {
+    "id": "evidence-29",
+    "originalLine": 530,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 458,
+      "text": "await expect(picker.locator('option:checked')).toHaveText(\n    'Retained studio passage \u00b7 v1 \u00b7 historical saved link',\n  );"
+    }
+  },
+  {
+    "id": "evidence-30",
+    "originalLine": 538,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 492,
+      "text": "await expect(\n    claim.getByText('Retained studio passage \u00b7 linked version 4', {\n      exact: true,\n    }),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "evidence-31",
+    "originalLine": 545,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 499,
+      "text": "await expect(\n    claim.getByText('Retained studio passage \u00b7 linked version 4', {\n      exact: true,\n    }),\n  ).toBeVisible();"
+    }
+  },
+  {
+    "id": "evidence-32",
+    "originalLine": 554,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 508,
+      "text": "await expect(event).toContainText('claim updated');"
+    }
+  },
+  {
+    "id": "evidence-33",
+    "originalLine": 555,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 509,
+      "text": "await expect(event).toContainText('Evidence links changed from');"
+    }
+  },
+  {
+    "id": "evidence-34",
+    "originalLine": 556,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 510,
+      "text": "await expect(event).toContainText(' v1 to ');"
+    }
+  },
+  {
+    "id": "evidence-35",
+    "originalLine": 557,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 511,
+      "text": "await expect(event).toContainText(' v4.');"
+    }
+  },
+  {
+    "id": "evidence-36",
+    "originalLine": 562,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 517,
+      "text": "await expect(\n    claim.getByText('Revise claim or assumption', { exact: true }),\n  ).toHaveCount(0);"
+    }
+  },
+  {
+    "id": "evidence-37",
+    "originalLine": 575,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 530,
+      "text": "await expect(current).toContainText(\n    'Revised fictional excerpt visible only in later versions.',\n  );"
+    }
+  },
+  {
+    "id": "evidence-38",
+    "originalLine": 578,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 533,
+      "text": "await expect(current).toContainText('synthetic / synthetic_demo');"
+    }
+  },
+  {
+    "id": "evidence-39",
+    "originalLine": 580,
+    "after": {
+      "path": "frontend/tests/evidence-history.spec.ts",
+      "line": 535,
+      "text": "expect(\n    await page.evaluate(\n      () => document.documentElement.scrollWidth <= innerWidth,\n    ),\n  ).toBe(true);"
+    }
+  }
+]

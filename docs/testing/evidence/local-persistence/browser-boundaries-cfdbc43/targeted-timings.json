@@ -1,0 +1,352 @@
+[
+  {
+    "title": "core team editing, explicit approval, completion and exact completed history",
+    "project": "desktop",
+    "status": "passed",
+    "phases": [
+      {
+        "name": "browser team approval and completed run",
+        "milliseconds": 8450.0536
+      },
+      {
+        "name": "reload and keyboard completed history",
+        "milliseconds": 3671.1507
+      },
+      {
+        "name": "remaining actions and cleanup",
+        "milliseconds": 1.7414000000007945
+      }
+    ]
+  },
+  {
+    "title": "core team editing, explicit approval, completion and exact completed history",
+    "project": "mobile",
+    "status": "passed",
+    "phases": [
+      {
+        "name": "browser team approval and completed run",
+        "milliseconds": 4146.2609
+      },
+      {
+        "name": "reload and keyboard completed history",
+        "milliseconds": 579.7931999999992
+      },
+      {
+        "name": "remaining actions and cleanup",
+        "milliseconds": 1.6411000000007334
+      }
+    ]
+  },
+  {
+    "title": "pointer cancellation remains stable and explicitly approved amendment links to its predecessor",
+    "project": "desktop",
+    "status": "passed",
+    "phases": [
+      {
+        "name": "real blocked-run prerequisite",
+        "milliseconds": 648.1566999999995
+      },
+      {
+        "name": "real pointer cancellation and retained accepted status",
+        "milliseconds": 3941.7269000000015
+      },
+      {
+        "name": "browser amended approval and linked completed run",
+        "milliseconds": 2354.8905000000013
+      },
+      {
+        "name": "remaining actions and cleanup",
+        "milliseconds": 0.8011999999980617
+      }
+    ]
+  },
+  {
+    "title": "pointer cancellation remains stable and explicitly approved amendment links to its predecessor",
+    "project": "mobile",
+    "status": "passed",
+    "phases": [
+      {
+        "name": "real blocked-run prerequisite",
+        "milliseconds": 760.7559999999994
+      },
+      {
+        "name": "real pointer cancellation and retained accepted status",
+        "milliseconds": 7404.988700000002
+      },
+      {
+        "name": "browser amended approval and linked completed run",
+        "milliseconds": 2425.2788999999975
+      },
+      {
+        "name": "remaining actions and cleanup",
+        "milliseconds": 0.7788000000000466
+      }
+    ]
+  },
+  {
+    "title": "selected evidence and calculation versions survive newer case and evidence revisions",
+    "project": "desktop",
+    "status": "passed",
+    "phases": [
+      {
+        "name": "remaining actions and cleanup",
+        "milliseconds": 5164.076000000001
+      }
+    ]
+  },
+  {
+    "title": "selected evidence and calculation versions survive newer case and evidence revisions",
+    "project": "mobile",
+    "status": "passed",
+    "phases": [
+      {
+        "name": "remaining actions and cleanup",
+        "milliseconds": 8790.601
+      }
+    ]
+  },
+  {
+    "title": "verifier rejects injected specialist output and withholds Advisor",
+    "project": "desktop",
+    "status": "passed",
+    "phases": [
+      {
+        "name": "browser verifier rejection and withheld Advisor",
+        "milliseconds": 4602.821100000001
+      },
+      {
+        "name": "remaining actions and cleanup",
+        "milliseconds": 1.1657999999988533
+      }
+    ]
+  },
+  {
+    "title": "verifier rejects injected specialist output and withholds Advisor",
+    "project": "mobile",
+    "status": "passed",
+    "phases": [
+      {
+        "name": "browser verifier rejection and withheld Advisor",
+        "milliseconds": 7808.731900000001
+      },
+      {
+        "name": "remaining actions and cleanup",
+        "milliseconds": 1.0051000000003114
+      }
+    ]
+  },
+  {
+    "title": "Viewer exact council history, narrow axe and native zoom accessibility",
+    "project": "desktop",
+    "status": "passed",
+    "phases": [
+      {
+        "name": "real API completed-run prerequisite",
+        "milliseconds": 3027.81
+      },
+      {
+        "name": "Viewer history and read-only controls",
+        "milliseconds": 2234.2952000000005
+      },
+      {
+        "name": "narrow geometry and axe",
+        "milliseconds": 3748.8283999999994
+      },
+      {
+        "name": "native zoom history and keyboard events",
+        "milliseconds": 7355.158600000001
+      },
+      {
+        "name": "remaining actions and cleanup",
+        "milliseconds": 1.554100000001199
+      }
+    ]
+  },
+  {
+    "title": "Viewer exact council history, narrow axe and native zoom accessibility",
+    "project": "mobile",
+    "status": "passed",
+    "phases": [
+      {
+        "name": "real API completed-run prerequisite",
+        "milliseconds": 1526.3534999999997
+      },
+      {
+        "name": "Viewer history and read-only controls",
+        "milliseconds": 946.7028
+      },
+      {
+        "name": "narrow geometry and axe",
+        "milliseconds": 2551.067
+      },
+      {
+        "name": "native zoom history and keyboard events",
+        "milliseconds": 4417.4489
+      },
+      {
+        "name": "remaining actions and cleanup",
+        "milliseconds": 1.3606999999992695
+      }
+    ]
+  },
+  {
+    "title": "browser wording and explicit evidence replacement retain exact versions through audit and Viewer inspection",
+    "project": "desktop",
+    "status": "passed",
+    "phases": [
+      {
+        "name": "real API evidence prerequisite",
+        "milliseconds": 442.89080000000104
+      },
+      {
+        "name": "browser wording save and refresh preserve v1",
+        "milliseconds": 2097.679100000001
+      },
+      {
+        "name": "browser explicit v4 replacement through recorded audit",
+        "milliseconds": 1242.4554999999964
+      },
+      {
+        "name": "Viewer exact replaced v4 inspection and narrow geometry",
+        "milliseconds": 396.10310000000027
+      },
+      {
+        "name": "remaining actions and cleanup",
+        "milliseconds": 1.4739000000045053
+      }
+    ]
+  },
+  {
+    "title": "browser wording and explicit evidence replacement retain exact versions through audit and Viewer inspection",
+    "project": "mobile",
+    "status": "passed",
+    "phases": [
+      {
+        "name": "real API evidence prerequisite",
+        "milliseconds": 387.87950000000274
+      },
+      {
+        "name": "browser wording save and refresh preserve v1",
+        "milliseconds": 1996.561999999998
+      },
+      {
+        "name": "browser explicit v4 replacement through recorded audit",
+        "milliseconds": 1562.3639000000003
+      },
+      {
+        "name": "Viewer exact replaced v4 inspection and narrow geometry",
+        "milliseconds": 566.9461999999985
+      },
+      {
+        "name": "remaining actions and cleanup",
+        "milliseconds": 0.8907000000035623
+      }
+    ]
+  },
+  {
+    "title": "inspects exact history and preserves links with keyboard operation at native 200% zoom",
+    "project": "desktop",
+    "status": "passed",
+    "phases": [
+      {
+        "name": "real API historical prerequisite",
+        "milliseconds": 211.14199999999983
+      },
+      {
+        "name": "native zoom exact historical browser journey",
+        "milliseconds": 6391.564900000001
+      },
+      {
+        "name": "remaining actions and cleanup",
+        "milliseconds": 0.7190000000009604
+      }
+    ]
+  },
+  {
+    "title": "inspects exact history and preserves links with keyboard operation at native 200% zoom",
+    "project": "mobile",
+    "status": "passed",
+    "phases": [
+      {
+        "name": "real API historical prerequisite",
+        "milliseconds": 207.6749000000018
+      },
+      {
+        "name": "native zoom exact historical browser journey",
+        "milliseconds": 8509.670900000001
+      },
+      {
+        "name": "remaining actions and cleanup",
+        "milliseconds": 1.6947999999974854
+      }
+    ]
+  },
+  {
+    "title": "manual synthetic source review, excerpt revisions and captured-source retirement",
+    "project": "desktop",
+    "status": "passed",
+    "phases": [
+      {
+        "name": "browser manual source lifecycle, excerpt and claim setup",
+        "milliseconds": 5547.2091999999975
+      },
+      {
+        "name": "remaining actions and cleanup",
+        "milliseconds": 1.3459000000002561
+      }
+    ]
+  },
+  {
+    "title": "manual synthetic source review, excerpt revisions and captured-source retirement",
+    "project": "mobile",
+    "status": "passed",
+    "phases": [
+      {
+        "name": "browser manual source lifecycle, excerpt and claim setup",
+        "milliseconds": 6983.9848999999995
+      },
+      {
+        "name": "remaining actions and cleanup",
+        "milliseconds": 0.8649000000004889
+      }
+    ]
+  },
+  {
+    "title": "Viewer exact saved historical evidence supports keyboard inspection, denial withholding and retry",
+    "project": "desktop",
+    "status": "passed",
+    "phases": [
+      {
+        "name": "real API historical prerequisite",
+        "milliseconds": 590.2311999999984
+      },
+      {
+        "name": "Viewer historical v1 keyboard, provenance, axe, denial and retry",
+        "milliseconds": 3947.5888000000014
+      },
+      {
+        "name": "remaining actions and cleanup",
+        "milliseconds": 0.6613999999972293
+      }
+    ]
+  },
+  {
+    "title": "Viewer exact saved historical evidence supports keyboard inspection, denial withholding and retry",
+    "project": "mobile",
+    "status": "passed",
+    "phases": [
+      {
+        "name": "real API historical prerequisite",
+        "milliseconds": 548.9922999999981
+      },
+      {
+        "name": "Viewer historical v1 keyboard, provenance, axe, denial and retry",
+        "milliseconds": 4945.309799999999
+      },
+      {
+        "name": "remaining actions and cleanup",
+        "milliseconds": 1.0807000000058906
+      }
+    ]
+  }
+]

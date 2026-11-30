@@ -1,0 +1,422 @@
+[
+  {
+    "id": "council-1",
+    "kind": "council",
+    "line": 91,
+    "text": "test('team edits, verified completion, historical inspection, Viewer and accessible layouts', async ({\n  page,\n}) => {\n  let p = await create(page);\n  await propose(page);\n  await p.getByLabel('Include Business Analyst', { exact: true }).uncheck();\n  await p\n    .getByLabel('Focus for Decision Planner')\n    .fill('Compare fictional options against explicit constraints');\n  await save(page);\n  const run = await start(page);\n  await expect(\n    run.getByText('Run status: completed', { exact: true }),\n  ).toBeVisible();\n  await expect(\n    p.getByRole('button', { name: /Inspect completed run/ }),\n  ).toBeVisible();\n  await expect(\n    p.getByRole('button', { name: 'Save team changes', exact: true }),\n  ).toHaveCount(0);\n  await expect(\n    p.getByRole('button', {\n      name: 'Approve and run simulated council',\n      exact: true,\n    }),\n  ).toHaveCount(0);\n  await expect(\n    run.getByRole('heading', {\n      name: 'Execution verification: passed at execution time',\n    }),\n  ).toBeVisible();\n  await expect(\n    run\n      .getByText(\n        'No supported factual claims. Synthetic material cannot establish facts.',\n        { exact: true },\n      )\n      .last(),\n  ).toBeVisible();\n  await run.getByText('Scoped run events', { exact: true }).click();\n  await expect(\n    run.getByText(/Risk assessment begins before peer conclusions/),\n  ).toBeVisible();\n  await page.setViewportSize({ width: 320, height: 844 });\n  expect(\n    await page.evaluate(\n      () => document.documentElement.scrollWidth <= innerWidth,\n    ),\n  ).toBe(true);\n  await page.screenshot({\n    path: test.info().outputPath('council-320.png'),\n    fullPage: true,\n  });\n  const axe = await new AxeBuilder({ page }).include('.council').analyze();\n  expect(axe.violations).toEqual([]);\n  const url = page.url();\n  await page.reload();\n  p = page.getByRole('region', { name: 'Specialist council', exact: true });\n  const inspect = p.getByRole('button', { name: /Inspect completed run/ });\n  await inspect.focus();\n  await expect(inspect).toBeFocused();\n  await page.keyboard.press('Enter');\n  await expect(\n    p.getByText('Run status: completed', { exact: true }),\n  ).toBeVisible();\n  await page.getByLabel('Demo session').selectOption('viewer');\n  p = page.getByRole('region', { name: 'Specialist council', exact: true });\n  await p.getByRole('button', { name: /Inspect completed run/ }).click();\n  await expect(\n    p.getByRole('button', { name: 'Propose team', exact: true }),\n  ).toHaveCount(0);\n  await expect(\n    p.getByRole('button', { name: 'Save team changes', exact: true }),\n  ).toHaveCount(0);\n  await expect(\n    p.getByText('Run status: completed', { exact: true }),\n  ).toBeVisible();\n  const zoom = await nativeZoomWindow(url);\n  try {\n    const q = zoom.page.getByRole('region', {\n      name: 'Specialist council',\n      exact: true,\n    });\n    await q.getByRole('button', { name: /Inspect completed run/ }).click();\n    expect(\n      await zoom.page.evaluate(\n        () => document.documentElement.scrollWidth <= innerWidth,\n      ),\n    ).toBe(true);\n    await q.getByText('Scoped run events', { exact: true }).focus();\n    await zoom.page.keyboard.press('Enter');\n    await expect(\n      q.getByText(/Risk assessment begins before peer conclusions/),\n    ).toBeVisible();\n    await zoom.page.screenshot({\n      path: test.info().outputPath('council-native-200.png'),\n      fullPage: true,\n    });\n    await writeFile(\n      test.info().outputPath('council-native-200.json'),\n      JSON.stringify(\n        {\n          factor: zoom.factor,\n          geometry: await zoom.page.evaluate(() => ({\n            width: innerWidth,\n            height: innerHeight,\n            dpr: devicePixelRatio,\n            scrollWidth: document.documentElement.scrollWidth,\n          })),\n          axe_violations: axe.violations,\n          acceptance:\n            'Automated browser acceptance; not human screen-reader testing',\n        },\n        null,\n        2,\n      ),\n    );\n  } finally {\n    await zoom.context.close();\n  }\n});"
+  },
+  {
+    "id": "council-2",
+    "kind": "council",
+    "line": 102,
+    "text": "await expect(\n    run.getByText('Run status: completed', { exact: true }),\n  ).toBeVisible();"
+  },
+  {
+    "id": "council-3",
+    "kind": "council",
+    "line": 105,
+    "text": "await expect(\n    p.getByRole('button', { name: /Inspect completed run/ }),\n  ).toBeVisible();"
+  },
+  {
+    "id": "council-4",
+    "kind": "council",
+    "line": 108,
+    "text": "await expect(\n    p.getByRole('button', { name: 'Save team changes', exact: true }),\n  ).toHaveCount(0);"
+  },
+  {
+    "id": "council-5",
+    "kind": "council",
+    "line": 111,
+    "text": "await expect(\n    p.getByRole('button', {\n      name: 'Approve and run simulated council',\n      exact: true,\n    }),\n  ).toHaveCount(0);"
+  },
+  {
+    "id": "council-6",
+    "kind": "council",
+    "line": 117,
+    "text": "await expect(\n    run.getByRole('heading', {\n      name: 'Execution verification: passed at execution time',\n    }),\n  ).toBeVisible();"
+  },
+  {
+    "id": "council-7",
+    "kind": "council",
+    "line": 122,
+    "text": "await expect(\n    run\n      .getByText(\n        'No supported factual claims. Synthetic material cannot establish facts.',\n        { exact: true },\n      )\n      .last(),\n  ).toBeVisible();"
+  },
+  {
+    "id": "council-8",
+    "kind": "council",
+    "line": 131,
+    "text": "await expect(\n    run.getByText(/Risk assessment begins before peer conclusions/),\n  ).toBeVisible();"
+  },
+  {
+    "id": "council-9",
+    "kind": "council",
+    "line": 135,
+    "text": "expect(\n    await page.evaluate(\n      () => document.documentElement.scrollWidth <= innerWidth,\n    ),\n  ).toBe(true);"
+  },
+  {
+    "id": "council-10",
+    "kind": "council",
+    "line": 145,
+    "text": "expect(axe.violations).toEqual([]);"
+  },
+  {
+    "id": "council-11",
+    "kind": "council",
+    "line": 151,
+    "text": "await expect(inspect).toBeFocused();"
+  },
+  {
+    "id": "council-12",
+    "kind": "council",
+    "line": 153,
+    "text": "await expect(\n    p.getByText('Run status: completed', { exact: true }),\n  ).toBeVisible();"
+  },
+  {
+    "id": "council-13",
+    "kind": "council",
+    "line": 159,
+    "text": "await expect(\n    p.getByRole('button', { name: 'Propose team', exact: true }),\n  ).toHaveCount(0);"
+  },
+  {
+    "id": "council-14",
+    "kind": "council",
+    "line": 162,
+    "text": "await expect(\n    p.getByRole('button', { name: 'Save team changes', exact: true }),\n  ).toHaveCount(0);"
+  },
+  {
+    "id": "council-15",
+    "kind": "council",
+    "line": 165,
+    "text": "await expect(\n    p.getByText('Run status: completed', { exact: true }),\n  ).toBeVisible();"
+  },
+  {
+    "id": "council-16",
+    "kind": "council",
+    "line": 175,
+    "text": "expect(\n      await zoom.page.evaluate(\n        () => document.documentElement.scrollWidth <= innerWidth,\n      ),\n    ).toBe(true);"
+  },
+  {
+    "id": "council-17",
+    "kind": "council",
+    "line": 182,
+    "text": "await expect(\n      q.getByText(/Risk assessment begins before peer conclusions/),\n    ).toBeVisible();"
+  },
+  {
+    "id": "council-18",
+    "kind": "council",
+    "line": 213,
+    "text": "test('verifier blocks injection; cancellation and explicit amended rerun', async ({\n  page,\n}) => {\n  const p = await create(page);\n  await propose(page);\n  await p\n    .getByLabel('Simulation for Evidence Librarian')\n    .selectOption('prompt_injection');\n  await save(page);\n  let run = await start(page);\n  await expect(\n    run.getByText('Run status: blocked', { exact: true }),\n  ).toBeVisible();\n  await expect(run.getByText(/invalid_contract/)).toBeVisible();\n  await expect(\n    run.getByText(\n      'Advisor output unavailable until all mandatory verification boundaries pass.',\n      { exact: true },\n    ),\n  ).toBeVisible();\n  await page.screenshot({\n    path: test.info().outputPath('council-verifier-block.png'),\n    fullPage: true,\n  });\n  await propose(page);\n  await p\n    .getByLabel(\"Simulation for Risk / Devil's Advocate\")\n    .selectOption('slow');\n  await save(page);\n  run = await start(page);\n  await run\n    .getByLabel('Cancellation reason')\n    .fill('Cancel this fictional run before further work');\n  const cancel = run.getByRole('button', { name: 'Cancel further work' });\n  const beforeProgress = await cancel.boundingBox();\n  expect(beforeProgress).not.toBeNull();\n  let releaseProgress!: () => void;\n  let progressArrived!: () => void;\n  const held = new Promise<void>((resolve) => {\n    releaseProgress = resolve;\n  });\n  const arrived = new Promise<void>((resolve) => {\n    progressArrived = resolve;\n  });\n  const progressRoute = /\\/api\\/cases\\/[^/]+\\/council\\/runs\\/[^/]+$/;\n  await page.route(\n    progressRoute,\n    async (route) => {\n      const response = await route.fetch();\n      progressArrived();\n      await held;\n      await route.fulfill({ response });\n    },\n    { times: 1 },\n  );\n  await arrived;\n  const duringCheck = await cancel.boundingBox();\n  expect(duringCheck).not.toBeNull();\n  expect(Math.abs(duringCheck!.y - beforeProgress!.y)).toBeLessThanOrEqual(1);\n  await expect(p.getByRole('heading', { name: /Team v/ })).not.toBeVisible();\n  const freshProgress = page.waitForResponse(\n    (response) =>\n      response.request().method() === 'GET' &&\n      progressRoute.test(new URL(response.url()).pathname) &&\n      response.status() === 200,\n  );\n  releaseProgress();\n  await (await freshProgress).finished();\n  const nextProgress = await page.waitForResponse(\n    (response) =>\n      response.request().method() === 'GET' &&\n      /\\/council\\/runs\\/[0-9a-f-]+$/.test(new URL(response.url()).pathname) &&\n      response.status() === 200,\n  );\n  await nextProgress.finished();\n  await page.evaluate(\n    () =>\n      new Promise<void>((resolve) =>\n        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),\n      ),\n  );\n  const afterProgress = await cancel.boundingBox();\n  expect(afterProgress).not.toBeNull();\n  expect(Math.abs(afterProgress!.y - beforeProgress!.y)).toBeLessThanOrEqual(1);\n  // Retain real pointer cancellation on both narrow and desktop layouts.\n  await cancel.click();\n  await expect(\n    run.getByText('Run status: cancelled', { exact: true }),\n  ).toBeVisible();\n  await writeFile(\n    test.info().outputPath('council-cancel-position.json'),\n    JSON.stringify(\n      {\n        project: test.info().project.name,\n        beforeProgress,\n        afterProgress,\n        deltaY: Math.abs(afterProgress!.y - beforeProgress!.y),\n        actualPointerCancellation: true,\n        acceptedStatus: 'cancelled',\n      },\n      null,\n      2,\n    ),\n  );\n  await page.screenshot({\n    path: test.info().outputPath('council-cancelled.png'),\n    fullPage: true,\n  });\n  await propose(page);\n  run = await start(page);\n  await expect(\n    run.getByText('Run status: completed', { exact: true }),\n  ).toBeVisible();\n  await expect(p.getByRole('button', { name: /Inspect .* run/ })).toHaveCount(\n    3,\n  );\n  await expect(run.getByText(/previous run [0-9a-f-]{36}/)).toBeVisible();\n});"
+  },
+  {
+    "id": "council-19",
+    "kind": "council",
+    "line": 223,
+    "text": "await expect(\n    run.getByText('Run status: blocked', { exact: true }),\n  ).toBeVisible();"
+  },
+  {
+    "id": "council-20",
+    "kind": "council",
+    "line": 226,
+    "text": "await expect(run.getByText(/invalid_contract/)).toBeVisible();"
+  },
+  {
+    "id": "council-21",
+    "kind": "council",
+    "line": 227,
+    "text": "await expect(\n    run.getByText(\n      'Advisor output unavailable until all mandatory verification boundaries pass.',\n      { exact: true },\n    ),\n  ).toBeVisible();"
+  },
+  {
+    "id": "council-22",
+    "kind": "council",
+    "line": 248,
+    "text": "expect(beforeProgress).not.toBeNull();"
+  },
+  {
+    "id": "council-23",
+    "kind": "council",
+    "line": 270,
+    "text": "expect(duringCheck).not.toBeNull();"
+  },
+  {
+    "id": "council-24",
+    "kind": "council",
+    "line": 271,
+    "text": "expect(Math.abs(duringCheck!.y - beforeProgress!.y)).toBeLessThanOrEqual(1);"
+  },
+  {
+    "id": "council-25",
+    "kind": "council",
+    "line": 272,
+    "text": "await expect(p.getByRole('heading', { name: /Team v/ })).not.toBeVisible();"
+  },
+  {
+    "id": "council-26",
+    "kind": "council",
+    "line": 295,
+    "text": "expect(afterProgress).not.toBeNull();"
+  },
+  {
+    "id": "council-27",
+    "kind": "council",
+    "line": 296,
+    "text": "expect(Math.abs(afterProgress!.y - beforeProgress!.y)).toBeLessThanOrEqual(1);"
+  },
+  {
+    "id": "council-28",
+    "kind": "council",
+    "line": 299,
+    "text": "await expect(\n    run.getByText('Run status: cancelled', { exact: true }),\n  ).toBeVisible();"
+  },
+  {
+    "id": "council-29",
+    "kind": "council",
+    "line": 323,
+    "text": "await expect(\n    run.getByText('Run status: completed', { exact: true }),\n  ).toBeVisible();"
+  },
+  {
+    "id": "council-30",
+    "kind": "council",
+    "line": 326,
+    "text": "await expect(p.getByRole('button', { name: /Inspect .* run/ })).toHaveCount(\n    3,\n  );"
+  },
+  {
+    "id": "council-31",
+    "kind": "council",
+    "line": 329,
+    "text": "await expect(run.getByText(/previous run [0-9a-f-]{36}/)).toBeVisible();"
+  },
+  {
+    "id": "evidence-1",
+    "kind": "evidence",
+    "line": 276,
+    "text": "test('preserves historical links on wording edits and audits an explicit current-version selection', async ({\n  page,\n}) => {\n  const title = `Historical acceptance ${test.info().project.name}`;\n  await page.goto('/?view=cases');\n  await page.getByText('Create a decision case', { exact: true }).click();\n  const create = page.getByRole('form', { name: 'Create case', exact: true });\n  await create.getByLabel('Case title', { exact: true }).fill(title);\n  await create\n    .getByLabel('Decision question')\n    .fill('Which fictional studio option should we compare?');\n  await create\n    .getByLabel('Options (one per line)')\n    .fill('Keep the studio\\nUse a second studio');\n  await create\n    .getByLabel('Constraints (one per line)')\n    .fill('Fictional data only');\n  await create\n    .getByRole('button', { name: 'Create case', exact: true })\n    .click();\n  await expect(\n    page.getByRole('heading', { name: title, exact: true }),\n  ).toBeVisible();\n  await page.getByText('Add a manual source', { exact: true }).click();\n  const sourceForm = page.getByRole('form', {\n    name: 'Add source',\n    exact: true,\n  });\n  await sourceForm.getByLabel('Source title').fill('Synthetic retained source');\n  await sourceForm\n    .getByLabel('Source reference (not fetched)')\n    .fill('synthetic:acceptance/retained-source');\n  await sourceForm.getByLabel('Source origin').selectOption('synthetic');\n  await sourceForm\n    .getByLabel('Consent or permission reference')\n    .fill('Fictional local acceptance');\n  await sourceForm.getByRole('button', { name: 'Save source' }).click();\n  // Finish the visible save/refresh before changing identity: otherwise the\n  // new session can read the case before the source commit has completed.\n  await expect(sourceForm.getByRole('status')).toHaveText(\n    'Saved. The current version is shown below.',\n  );\n  await page.getByLabel('Local demo session').selectOption('steward');\n  const source = page.getByRole('article', {\n    name: 'Synthetic retained source',\n    exact: true,\n  });\n  for (const target of ['extracted', 'validated', 'canonical']) {\n    const form = source.getByRole('form', {\n      name: 'Review Synthetic retained source',\n      exact: true,\n    });\n    await form.getByLabel('Lifecycle action').selectOption(target);\n    await form.getByLabel('Review reason').fill(`Source ${target} review`);\n    await form.getByRole('button', { name: 'Apply lifecycle action' }).click();\n    await expect(\n      source.getByText(new RegExp(`source · ${target}`)),\n    ).toBeVisible();\n  }\n  await expect(\n    source.getByText('Expiry: not yet due.', { exact: true }),\n  ).toBeVisible();\n  await expect(\n    source.getByText(\n      'Retirement is available; enter a review reason to retire this record',\n    ),\n  ).toBeVisible();\n  await expect(\n    source.getByText('Expiry date has not been reached'),\n  ).toHaveCount(0);\n  await source.screenshot({\n    path: `test-results/retirement-guidance-${test.info().project.name}.png`,\n  });\n  await page.getByText('Capture an evidence excerpt', { exact: true }).click();\n  const excerptForm = page.getByRole('form', {\n    name: 'Capture excerpt',\n    exact: true,\n  });\n  await excerptForm.getByLabel('Excerpt title').fill('Retained studio passage');\n  await excerptForm\n    .getByLabel('Excerpt text', { exact: true })\n    .fill('Original fictional excerpt captured at v1.');\n  await excerptForm\n    .getByLabel('Page, section or location')\n    .fill('Fictional section 1');\n  await excerptForm.getByRole('button', { name: 'Save excerpt' }).click();\n  await page.getByText('Add a claim or assumption', { exact: true }).click();\n  const addClaim = page.getByRole('form', { name: 'Add claim', exact: true });\n  await addClaim\n    .getByLabel('Claim or assumption text')\n    .fill('An explicitly fictional assumption.');\n  await addClaim\n    .getByLabel('Evidence excerpts (optional for an assumption)')\n    .selectOption({ label: 'Retained studio passage · v1' });\n  await addClaim\n    .getByRole('button', { name: 'Save claim', exact: true })\n    .click();\n  const excerpt = page.getByRole('article', {\n    name: 'Retained studio passage',\n    exact: true,\n  });\n  await excerpt.getByText('Edit draft details', { exact: true }).click();\n  const editExcerpt = excerpt.getByRole('form', {\n    name: 'Edit Retained studio passage',\n    exact: true,\n  });\n  await editExcerpt\n    .getByRole('textbox', { name: 'Excerpt text', exact: true })\n    .fill('Revised fictional excerpt visible only in later versions.');\n  await editExcerpt\n    .getByLabel('Change reason')\n    .fill('Create a distinct historical-content fixture');\n  await editExcerpt\n    .getByRole('button', { name: 'Save record revision' })\n    .click();\n  await expect(\n    excerpt.getByText('excerpt · draft · v2', { exact: true }),\n  ).toBeVisible();\n  for (const target of ['extracted', 'validated']) {\n    const form = excerpt.getByRole('form', {\n      name: 'Review Retained studio passage',\n      exact: true,\n    });\n    await form.getByLabel('Lifecycle action').selectOption(target);\n    await form.getByLabel('Review reason').fill(`Excerpt ${target} review`);\n    await form.getByRole('button', { name: 'Apply lifecycle action' }).click();\n    await expect(\n      excerpt.getByText(new RegExp(`excerpt · ${target}`)),\n    ).toBeVisible();\n  }\n  await expect(\n    excerpt.getByText('excerpt · validated · v4', { exact: true }),\n  ).toBeVisible();\n  const retire = source.getByRole('form', {\n    name: 'Review Synthetic retained source',\n    exact: true,\n  });\n  await retire.getByLabel('Lifecycle action').selectOption('retired');\n  await retire\n    .getByLabel('Review reason')\n    .fill('Retire current source while retaining the captured v4 snapshot');\n  await retire.getByRole('button', { name: 'Apply lifecycle action' }).click();\n  await expect(\n    source.getByText('source · retired · v5', { exact: true }),\n  ).toBeVisible();\n\n  const claim = page.getByRole('article').filter({\n    has: page.getByRole('heading', {\n      name: 'Assumption — not an established fact',\n      exact: true,\n    }),\n  });\n  await claim.getByText('Revise claim or assumption', { exact: true }).click();\n  const edit = claim.getByRole('form', { name: 'Revise claim', exact: true });\n  const picker = edit.getByLabel(\n    'Evidence excerpts (optional for an assumption)',\n  );\n  await expect(picker.locator('option:checked')).toHaveText(\n    'Retained studio passage · v1 · historical saved link',\n  );\n  await edit\n    .getByLabel('Claim or assumption text')\n    .fill('Reworded explicitly fictional assumption.');\n  await edit.getByLabel('Change reason').fill('Wording only — keep v1');\n  const wordingRequest = page.waitForRequest(\n    (r) => r.method() === 'PUT' && /\\/claims\\//.test(r.url()),\n  );\n  await edit.getByRole('button', { name: 'Save claim revision' }).click();\n  expect((await wordingRequest).postDataJSON().evidence_change).toBeNull();\n  await expect(\n    claim.getByText('Retained studio passage · linked version 1', {\n      exact: true,\n    }),\n  ).toBeVisible();\n  await page.reload();\n  await page.getByLabel('Local demo session').selectOption('steward');\n  await expect(\n    claim.getByText('Retained studio passage · linked version 1', {\n      exact: true,\n    }),\n  ).toBeVisible();\n  const inspect = claim.getByRole('button', {\n    name: 'Inspect Retained studio passage · linked v1',\n    exact: true,\n  });\n  await claim.screenshot({\n    path: `test-results/history-preserved-v1-${test.info().project.name}.png`,\n  });\n  await tabTo(page, inspect);\n  await page.keyboard.press('Enter');\n  const history = page.getByRole('region', {\n    name: 'Retained studio passage linked v1 inspection',\n    exact: true,\n  });\n  await expect(history).toBeFocused();\n  await expect(\n    history.getByRole('heading', {\n      name: 'Historical excerpt · linked v1',\n      exact: true,\n    }),\n  ).toBeVisible();\n  await expect(history).toContainText(\n    'Original fictional excerpt captured at v1.',\n  );\n  await expect(history).not.toContainText(\n    'Revised fictional excerpt visible only in later versions.',\n  );\n  await expect(history).toContainText('synthetic:acceptance/retained-source');\n  await expect(history).toContainText('Historical; current source version 5');\n  await expect(\n    history.getByRole('button', { name: 'Apply lifecycle action' }),\n  ).toHaveCount(0);\n  expect(\n    (\n      await new AxeBuilder({ page })\n        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])\n        .analyze()\n    ).violations,\n  ).toEqual([]);\n  await history.screenshot({\n    path: `test-results/history-exact-${test.info().project.name}.png`,\n  });\n  await tabTo(\n    page,\n    history.getByRole('button', { name: 'Close evidence inspection' }),\n  );\n  await page.keyboard.press('Enter');\n  await expect(inspect).toBeFocused();\n\n  // Denied history must show no stale content from the earlier successful inspection.\n  await page.route('**/claims/*/evidence/*?version=1', (route) =>\n    route.fulfill({\n      status: 404,\n      json: { detail: 'Linked evidence not found' },\n    }),\n  );\n  await inspect.click();\n  await expect(history.getByRole('alert')).toContainText(\n    'Linked evidence not found',\n  );\n  await expect(history).not.toContainText('Original fictional excerpt');\n  await expect(history).not.toContainText('synthetic:acceptance');\n  await page.unroute('**/claims/*/evidence/*?version=1');\n  await history\n    .getByRole('button', { name: 'Retry evidence inspection' })\n    .click();\n  await expect(history).toContainText(\n    'Original fictional excerpt captured at v1.',\n  );\n  await history\n    .getByRole('button', { name: 'Close evidence inspection' })\n    .click();\n\n  await claim.getByText('Revise claim or assumption', { exact: true }).click();\n  await expect(picker.locator('option:checked')).toHaveText(\n    'Retained studio passage · v1 · historical saved link',\n  );\n  await picker.selectOption({\n    label: 'Retained studio passage · v4 · current version',\n  });\n  await edit.getByLabel('Change reason').fill('Explicitly replace v1 with v4');\n  await edit.getByRole('button', { name: 'Save claim revision' }).click();\n  await expect(\n    claim.getByText('Retained studio passage · linked version 4', {\n      exact: true,\n    }),\n  ).toBeVisible();\n  await page.reload();\n  await page.getByLabel('Local demo session').selectOption('steward');\n  await expect(\n    claim.getByText('Retained studio passage · linked version 4', {\n      exact: true,\n    }),\n  ).toBeVisible();\n  await page.getByRole('button', { name: 'Load case audit' }).click();\n  const event = page\n    .locator('.audit-list li')\n    .filter({ hasText: 'Explicitly replace v1 with v4' });\n  await expect(event).toContainText('claim updated');\n  await expect(event).toContainText('Evidence links changed from');\n  await expect(event).toContainText(' v1 to ');\n  await expect(event).toContainText(' v4.');\n  await event.screenshot({\n    path: `test-results/history-replacement-audit-${test.info().project.name}.png`,\n  });\n  await page.getByLabel('Local demo session').selectOption('viewer');\n  await expect(\n    claim.getByText('Revise claim or assumption', { exact: true }),\n  ).toHaveCount(0);\n  await claim\n    .getByRole('button', {\n      name: 'Inspect Retained studio passage · linked v4',\n      exact: true,\n    })\n    .click();\n  const current = page.getByRole('region', {\n    name: 'Retained studio passage linked v4 inspection',\n    exact: true,\n  });\n  await expect(current).toContainText(\n    'Revised fictional excerpt visible only in later versions.',\n  );\n  await expect(current).toContainText('synthetic / synthetic_demo');\n  await page.setViewportSize({ width: 320, height: 844 });\n  expect(\n    await page.evaluate(\n      () => document.documentElement.scrollWidth <= innerWidth,\n    ),\n  ).toBe(true);\n  await current.screenshot({\n    path: `test-results/history-narrow-${test.info().project.name}.png`,\n  });\n});"
+  },
+  {
+    "id": "evidence-2",
+    "kind": "evidence",
+    "line": 296,
+    "text": "await expect(\n    page.getByRole('heading', { name: title, exact: true }),\n  ).toBeVisible();"
+  },
+  {
+    "id": "evidence-3",
+    "kind": "evidence",
+    "line": 315,
+    "text": "await expect(sourceForm.getByRole('status')).toHaveText(\n    'Saved. The current version is shown below.',\n  );"
+  },
+  {
+    "id": "evidence-4",
+    "kind": "evidence",
+    "line": 331,
+    "text": "await expect(\n      source.getByText(new RegExp(`source · ${target}`)),\n    ).toBeVisible();"
+  },
+  {
+    "id": "evidence-5",
+    "kind": "evidence",
+    "line": 335,
+    "text": "await expect(\n    source.getByText('Expiry: not yet due.', { exact: true }),\n  ).toBeVisible();"
+  },
+  {
+    "id": "evidence-6",
+    "kind": "evidence",
+    "line": 338,
+    "text": "await expect(\n    source.getByText(\n      'Retirement is available; enter a review reason to retire this record',\n    ),\n  ).toBeVisible();"
+  },
+  {
+    "id": "evidence-7",
+    "kind": "evidence",
+    "line": 343,
+    "text": "await expect(\n    source.getByText('Expiry date has not been reached'),\n  ).toHaveCount(0);"
+  },
+  {
+    "id": "evidence-8",
+    "kind": "evidence",
+    "line": 391,
+    "text": "await expect(\n    excerpt.getByText('excerpt · draft · v2', { exact: true }),\n  ).toBeVisible();"
+  },
+  {
+    "id": "evidence-9",
+    "kind": "evidence",
+    "line": 402,
+    "text": "await expect(\n      excerpt.getByText(new RegExp(`excerpt · ${target}`)),\n    ).toBeVisible();"
+  },
+  {
+    "id": "evidence-10",
+    "kind": "evidence",
+    "line": 406,
+    "text": "await expect(\n    excerpt.getByText('excerpt · validated · v4', { exact: true }),\n  ).toBeVisible();"
+  },
+  {
+    "id": "evidence-11",
+    "kind": "evidence",
+    "line": 418,
+    "text": "await expect(\n    source.getByText('source · retired · v5', { exact: true }),\n  ).toBeVisible();"
+  },
+  {
+    "id": "evidence-12",
+    "kind": "evidence",
+    "line": 433,
+    "text": "await expect(picker.locator('option:checked')).toHaveText(\n    'Retained studio passage · v1 · historical saved link',\n  );"
+  },
+  {
+    "id": "evidence-13",
+    "kind": "evidence",
+    "line": 444,
+    "text": "expect((await wordingRequest).postDataJSON().evidence_change).toBeNull();"
+  },
+  {
+    "id": "evidence-14",
+    "kind": "evidence",
+    "line": 445,
+    "text": "await expect(\n    claim.getByText('Retained studio passage · linked version 1', {\n      exact: true,\n    }),\n  ).toBeVisible();"
+  },
+  {
+    "id": "evidence-15",
+    "kind": "evidence",
+    "line": 452,
+    "text": "await expect(\n    claim.getByText('Retained studio passage · linked version 1', {\n      exact: true,\n    }),\n  ).toBeVisible();"
+  },
+  {
+    "id": "evidence-16",
+    "kind": "evidence",
+    "line": 470,
+    "text": "await expect(history).toBeFocused();"
+  },
+  {
+    "id": "evidence-17",
+    "kind": "evidence",
+    "line": 471,
+    "text": "await expect(\n    history.getByRole('heading', {\n      name: 'Historical excerpt · linked v1',\n      exact: true,\n    }),\n  ).toBeVisible();"
+  },
+  {
+    "id": "evidence-18",
+    "kind": "evidence",
+    "line": 477,
+    "text": "await expect(history).toContainText(\n    'Original fictional excerpt captured at v1.',\n  );"
+  },
+  {
+    "id": "evidence-19",
+    "kind": "evidence",
+    "line": 480,
+    "text": "await expect(history).not.toContainText(\n    'Revised fictional excerpt visible only in later versions.',\n  );"
+  },
+  {
+    "id": "evidence-20",
+    "kind": "evidence",
+    "line": 483,
+    "text": "await expect(history).toContainText('synthetic:acceptance/retained-source');"
+  },
+  {
+    "id": "evidence-21",
+    "kind": "evidence",
+    "line": 484,
+    "text": "await expect(history).toContainText('Historical; current source version 5');"
+  },
+  {
+    "id": "evidence-22",
+    "kind": "evidence",
+    "line": 485,
+    "text": "await expect(\n    history.getByRole('button', { name: 'Apply lifecycle action' }),\n  ).toHaveCount(0);"
+  },
+  {
+    "id": "evidence-23",
+    "kind": "evidence",
+    "line": 488,
+    "text": "expect(\n    (\n      await new AxeBuilder({ page })\n        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])\n        .analyze()\n    ).violations,\n  ).toEqual([]);"
+  },
+  {
+    "id": "evidence-24",
+    "kind": "evidence",
+    "line": 503,
+    "text": "await expect(inspect).toBeFocused();"
+  },
+  {
+    "id": "evidence-25",
+    "kind": "evidence",
+    "line": 513,
+    "text": "await expect(history.getByRole('alert')).toContainText(\n    'Linked evidence not found',\n  );"
+  },
+  {
+    "id": "evidence-26",
+    "kind": "evidence",
+    "line": 516,
+    "text": "await expect(history).not.toContainText('Original fictional excerpt');"
+  },
+  {
+    "id": "evidence-27",
+    "kind": "evidence",
+    "line": 517,
+    "text": "await expect(history).not.toContainText('synthetic:acceptance');"
+  },
+  {
+    "id": "evidence-28",
+    "kind": "evidence",
+    "line": 522,
+    "text": "await expect(history).toContainText(\n    'Original fictional excerpt captured at v1.',\n  );"
+  },
+  {
+    "id": "evidence-29",
+    "kind": "evidence",
+    "line": 530,
+    "text": "await expect(picker.locator('option:checked')).toHaveText(\n    'Retained studio passage · v1 · historical saved link',\n  );"
+  },
+  {
+    "id": "evidence-30",
+    "kind": "evidence",
+    "line": 538,
+    "text": "await expect(\n    claim.getByText('Retained studio passage · linked version 4', {\n      exact: true,\n    }),\n  ).toBeVisible();"
+  },
+  {
+    "id": "evidence-31",
+    "kind": "evidence",
+    "line": 545,
+    "text": "await expect(\n    claim.getByText('Retained studio passage · linked version 4', {\n      exact: true,\n    }),\n  ).toBeVisible();"
+  },
+  {
+    "id": "evidence-32",
+    "kind": "evidence",
+    "line": 554,
+    "text": "await expect(event).toContainText('claim updated');"
+  },
+  {
+    "id": "evidence-33",
+    "kind": "evidence",
+    "line": 555,
+    "text": "await expect(event).toContainText('Evidence links changed from');"
+  },
+  {
+    "id": "evidence-34",
+    "kind": "evidence",
+    "line": 556,
+    "text": "await expect(event).toContainText(' v1 to ');"
+  },
+  {
+    "id": "evidence-35",
+    "kind": "evidence",
+    "line": 557,
+    "text": "await expect(event).toContainText(' v4.');"
+  },
+  {
+    "id": "evidence-36",
+    "kind": "evidence",
+    "line": 562,
+    "text": "await expect(\n    claim.getByText('Revise claim or assumption', { exact: true }),\n  ).toHaveCount(0);"
+  },
+  {
+    "id": "evidence-37",
+    "kind": "evidence",
+    "line": 575,
+    "text": "await expect(current).toContainText(\n    'Revised fictional excerpt visible only in later versions.',\n  );"
+  },
+  {
+    "id": "evidence-38",
+    "kind": "evidence",
+    "line": 578,
+    "text": "await expect(current).toContainText('synthetic / synthetic_demo');"
+  },
+  {
+    "id": "evidence-39",
+    "kind": "evidence",
+    "line": 580,
+    "text": "expect(\n    await page.evaluate(\n      () => document.documentElement.scrollWidth <= innerWidth,\n    ),\n  ).toBe(true);"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "title": "verifier rejects injected specialist output and withholds Advisor",
+  "project": "mobile",
+  "status": "passed",
+  "phases": [
+    {
+      "name": "browser verifier rejection and withheld Advisor",
+      "milliseconds": 8266.414799999991
+    },
+    {
+      "name": "remaining actions and cleanup",
+      "milliseconds": 0.7131000000081258
+    }
+  ]
+}

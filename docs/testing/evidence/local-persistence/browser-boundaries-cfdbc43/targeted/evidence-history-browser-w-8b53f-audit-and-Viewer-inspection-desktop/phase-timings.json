@@ -1,0 +1,27 @@
+{
+  "title": "browser wording and explicit evidence replacement retain exact versions through audit and Viewer inspection",
+  "project": "desktop",
+  "status": "passed",
+  "phases": [
+    {
+      "name": "real API evidence prerequisite",
+      "milliseconds": 442.89080000000104
+    },
+    {
+      "name": "browser wording save and refresh preserve v1",
+      "milliseconds": 2097.679100000001
+    },
+    {
+      "name": "browser explicit v4 replacement through recorded audit",
+      "milliseconds": 1242.4554999999964
+    },
+    {
+      "name": "Viewer exact replaced v4 inspection and narrow geometry",
+      "milliseconds": 396.10310000000027
+    },
+    {
+      "name": "remaining actions and cleanup",
+      "milliseconds": 1.4739000000045053
+    }
+  ]
+}

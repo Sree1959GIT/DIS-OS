@@ -7,6 +7,11 @@ import {
   type APIRequestContext,
 } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { beginPhases, markPhase, finishPhases } from './phase-timing';
+
+test.beforeEach(() => beginPhases());
+test.afterEach(() => finishPhases());
+
 import AxeBuilder from '@axe-core/playwright';
 
 async function tabTo(page: Page, target: Locator) {
@@ -194,11 +199,10 @@ async function inspectAtNativeZoom(url: string) {
   }
 }
 
-test('inspects exact history and preserves links with keyboard operation at native 200% zoom', async ({
-  request,
-}) => {
-  // Arrange fictional records through the same isolated API. The other test
-  // separately covers complete browser creation and intentional replacement.
+async function historyFixture(
+  request: APIRequestContext,
+  reference = 'synthetic:zoom/retained-source',
+) {
   const headers = { Authorization: 'Bearer demo-steward' };
   const post = async (path: string, data: object) => {
     const response = await request.post(path, { headers, data });
@@ -212,7 +216,7 @@ test('inspects exact history and preserves links with keyboard operation at nati
   const base = `/api/cases/${decision.id}`;
   let source = await post(`${base}/sources`, {
     title: 'Synthetic retained source',
-    reference: 'synthetic:zoom/retained-source',
+    reference,
     kind: 'synthetic',
     consent_reference: 'Fictional zoom acceptance',
     review_at: new Date(Date.now() + 7 * 86400000).toISOString(),
@@ -249,9 +253,16 @@ test('inspects exact history and preserves links with keyboard operation at nati
     excerpt = await advance(excerpt.record, target);
   expect(excerpt.record.version).toBe(4);
   await advance(source.record, 'retired');
-  await inspectAtNativeZoom(
-    `${test.info().project.use.baseURL}/?view=cases&case=${decision.id}`,
-  );
+  return `${test.info().project.use.baseURL}/?view=cases&case=${decision.id}`;
+}
+
+test('inspects exact history and preserves links with keyboard operation at native 200% zoom', async ({
+  request,
+}) => {
+  const url = await historyFixture(request);
+  markPhase('real API historical prerequisite');
+  await inspectAtNativeZoom(url);
+  markPhase('native zoom exact historical browser journey');
 });
 
 async function reviseExcerptFixture(
@@ -273,7 +284,7 @@ async function reviseExcerptFixture(
   return response.json();
 }
 
-test('preserves historical links on wording edits and audits an explicit current-version selection', async ({
+test('manual synthetic source review, excerpt revisions and captured-source retirement', async ({
   page,
 }) => {
   const title = `Historical acceptance ${test.info().project.name}`;
@@ -419,6 +430,20 @@ test('preserves historical links on wording edits and audits an explicit current
     source.getByText('source · retired · v5', { exact: true }),
   ).toBeVisible();
 
+  markPhase('browser manual source lifecycle, excerpt and claim setup');
+});
+
+test('browser wording and explicit evidence replacement retain exact versions through audit and Viewer inspection', async ({
+  page,
+  request,
+}) => {
+  const url = await historyFixture(
+    request,
+    'synthetic:acceptance/retained-source',
+  );
+  markPhase('real API evidence prerequisite');
+  await page.goto(url);
+  await page.getByLabel('Local demo session').selectOption('steward');
   const claim = page.getByRole('article').filter({
     has: page.getByRole('heading', {
       name: 'Assumption — not an established fact',
@@ -454,6 +479,86 @@ test('preserves historical links on wording edits and audits an explicit current
       exact: true,
     }),
   ).toBeVisible();
+  markPhase('browser wording save and refresh preserve v1');
+  await claim.getByText('Revise claim or assumption', { exact: true }).click();
+  await expect(picker.locator('option:checked')).toHaveText(
+    'Retained studio passage · v1 · historical saved link',
+  );
+  await picker.selectOption({
+    label: 'Retained studio passage · v4 · current version',
+  });
+  await edit.getByLabel('Change reason').fill('Explicitly replace v1 with v4');
+  await edit.getByRole('button', { name: 'Save claim revision' }).click();
+  await expect(
+    claim.getByText('Retained studio passage · linked version 4', {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page.reload();
+  await page.getByLabel('Local demo session').selectOption('steward');
+  await expect(
+    claim.getByText('Retained studio passage · linked version 4', {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Load case audit' }).click();
+  const event = page
+    .locator('.audit-list li')
+    .filter({ hasText: 'Explicitly replace v1 with v4' });
+  await expect(event).toContainText('claim updated');
+  await expect(event).toContainText('Evidence links changed from');
+  await expect(event).toContainText(' v1 to ');
+  await expect(event).toContainText(' v4.');
+  await event.screenshot({
+    path: `test-results/history-replacement-audit-${test.info().project.name}.png`,
+  });
+  markPhase('browser explicit v4 replacement through recorded audit');
+  await page.getByLabel('Local demo session').selectOption('viewer');
+  await expect(
+    claim.getByText('Revise claim or assumption', { exact: true }),
+  ).toHaveCount(0);
+  await claim
+    .getByRole('button', {
+      name: 'Inspect Retained studio passage · linked v4',
+      exact: true,
+    })
+    .click();
+  const current = page.getByRole('region', {
+    name: 'Retained studio passage linked v4 inspection',
+    exact: true,
+  });
+  await expect(current).toContainText(
+    'Revised fictional excerpt visible only in later versions.',
+  );
+  await expect(current).toContainText('synthetic / synthetic_demo');
+  await page.setViewportSize({ width: 320, height: 844 });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await current.screenshot({
+    path: `test-results/history-narrow-${test.info().project.name}.png`,
+  });
+  markPhase('Viewer exact replaced v4 inspection and narrow geometry');
+});
+test('Viewer exact saved historical evidence supports keyboard inspection, denial withholding and retry', async ({
+  page,
+  request,
+}) => {
+  const url = await historyFixture(
+    request,
+    'synthetic:acceptance/retained-source',
+  );
+  markPhase('real API historical prerequisite');
+  await page.goto(url);
+  await page.getByLabel('Local demo session').selectOption('viewer');
+  const claim = page.getByRole('article').filter({
+    has: page.getByRole('heading', {
+      name: 'Assumption — not an established fact',
+      exact: true,
+    }),
+  });
   const inspect = claim.getByRole('button', {
     name: 'Inspect Retained studio passage · linked v1',
     exact: true,
@@ -526,63 +631,5 @@ test('preserves historical links on wording edits and audits an explicit current
     .getByRole('button', { name: 'Close evidence inspection' })
     .click();
 
-  await claim.getByText('Revise claim or assumption', { exact: true }).click();
-  await expect(picker.locator('option:checked')).toHaveText(
-    'Retained studio passage · v1 · historical saved link',
-  );
-  await picker.selectOption({
-    label: 'Retained studio passage · v4 · current version',
-  });
-  await edit.getByLabel('Change reason').fill('Explicitly replace v1 with v4');
-  await edit.getByRole('button', { name: 'Save claim revision' }).click();
-  await expect(
-    claim.getByText('Retained studio passage · linked version 4', {
-      exact: true,
-    }),
-  ).toBeVisible();
-  await page.reload();
-  await page.getByLabel('Local demo session').selectOption('steward');
-  await expect(
-    claim.getByText('Retained studio passage · linked version 4', {
-      exact: true,
-    }),
-  ).toBeVisible();
-  await page.getByRole('button', { name: 'Load case audit' }).click();
-  const event = page
-    .locator('.audit-list li')
-    .filter({ hasText: 'Explicitly replace v1 with v4' });
-  await expect(event).toContainText('claim updated');
-  await expect(event).toContainText('Evidence links changed from');
-  await expect(event).toContainText(' v1 to ');
-  await expect(event).toContainText(' v4.');
-  await event.screenshot({
-    path: `test-results/history-replacement-audit-${test.info().project.name}.png`,
-  });
-  await page.getByLabel('Local demo session').selectOption('viewer');
-  await expect(
-    claim.getByText('Revise claim or assumption', { exact: true }),
-  ).toHaveCount(0);
-  await claim
-    .getByRole('button', {
-      name: 'Inspect Retained studio passage · linked v4',
-      exact: true,
-    })
-    .click();
-  const current = page.getByRole('region', {
-    name: 'Retained studio passage linked v4 inspection',
-    exact: true,
-  });
-  await expect(current).toContainText(
-    'Revised fictional excerpt visible only in later versions.',
-  );
-  await expect(current).toContainText('synthetic / synthetic_demo');
-  await page.setViewportSize({ width: 320, height: 844 });
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth,
-    ),
-  ).toBe(true);
-  await current.screenshot({
-    path: `test-results/history-narrow-${test.info().project.name}.png`,
-  });
+  markPhase('Viewer historical v1 keyboard, provenance, axe, denial and retry');
 });

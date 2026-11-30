@@ -2,6 +2,12 @@ import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { nativeZoomWindow } from './native-zoom';
 import { writeFile } from 'node:fs/promises';
+import { beginPhases, markPhase, finishPhases } from './phase-timing';
+import type { RunView } from '../src/council-api';
+
+test.beforeEach(() => beginPhases());
+test.afterEach(() => finishPhases());
+
 import { fictionalExample } from '../src/QuantitativeEditor';
 
 async function create(page: Page) {
@@ -88,7 +94,67 @@ async function start(page: Page) {
   return p.getByRole('article', { name: 'Council run' });
 }
 
-test('team edits, verified completion, historical inspection, Viewer and accessible layouts', async ({
+async function councilFixture(page: Page, blocked = false) {
+  const headers = { Authorization: 'Bearer demo-analyst' };
+  const created = await page.request.post('/api/cases', {
+    headers,
+    data: {
+      title: 'Scoped council prerequisite',
+      question: 'Which fictional option?',
+      options: ['A', 'B'],
+      constraints: ['Fictional only'],
+    },
+  });
+  expect(created.status()).toBe(201);
+  const decision = await created.json();
+  const base = `/api/cases/${decision.id}/council`;
+  const proposed = await page.request.post(base + '/teams', {
+    headers,
+    data: { expected_case_version: 1, reason: 'Real isolated prerequisite' },
+  });
+  expect(proposed.status()).toBe(201);
+  let plan = await proposed.json();
+  if (blocked) {
+    const edited = await page.request.put(`${base}/teams/${plan.id}`, {
+      headers,
+      data: {
+        expected_version: plan.version,
+        members: plan.members.map((m: { specialist: string }) =>
+          m.specialist === 'evidence_librarian'
+            ? { ...m, simulation: 'prompt_injection' }
+            : m,
+        ),
+        limits: plan.limits,
+        reason: 'Actual blocked predecessor fixture',
+      },
+    });
+    expect(edited.status()).toBe(200);
+    plan = await edited.json();
+  }
+  const started = await page.request.post(`${base}/teams/${plan.id}/runs`, {
+    headers,
+    data: {
+      expected_team_version: plan.version,
+      approved: true,
+      idempotency_key: crypto.randomUUID(),
+      reason: 'Explicit fixture approval through real API',
+    },
+  });
+  expect(started.status()).toBe(202);
+  const id = (await started.json()).run.id;
+  await expect
+    .poll(async () => {
+      const response = await page.request.get(`${base}/runs/${id}`, {
+        headers,
+      });
+      expect(response.status()).toBe(200);
+      return ((await response.json()) as RunView).run.status;
+    })
+    .toBe(blocked ? 'blocked' : 'completed');
+  return { id, url: `/?view=cases&case=${decision.id}` };
+}
+
+test('core team editing, explicit approval, completion and exact completed history', async ({
   page,
 }) => {
   let p = await create(page);
@@ -131,6 +197,43 @@ test('team edits, verified completion, historical inspection, Viewer and accessi
   await expect(
     run.getByText(/Risk assessment begins before peer conclusions/),
   ).toBeVisible();
+  markPhase('browser team approval and completed run');
+  await page.reload();
+  p = page.getByRole('region', { name: 'Specialist council', exact: true });
+  const inspect = p.getByRole('button', { name: /Inspect completed run/ });
+  await inspect.focus();
+  await expect(inspect).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(
+    p.getByText('Run status: completed', { exact: true }),
+  ).toBeVisible();
+  markPhase('reload and keyboard completed history');
+});
+
+test('Viewer exact council history, narrow axe and native zoom accessibility', async ({
+  page,
+}) => {
+  const fixture = await councilFixture(page);
+  markPhase('real API completed-run prerequisite');
+  await page.goto(fixture.url);
+  let p = page.getByRole('region', { name: 'Specialist council', exact: true });
+  const url = page.url();
+  await page.getByLabel('Demo session').selectOption('viewer');
+  p = page.getByRole('region', { name: 'Specialist council', exact: true });
+  await p.getByRole('button', { name: /Inspect completed run/ }).click();
+  await expect(p.getByRole('article', { name: 'Council run' })).toContainText(
+    fixture.id,
+  );
+  await expect(
+    p.getByRole('button', { name: 'Propose team', exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    p.getByRole('button', { name: 'Save team changes', exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    p.getByText('Run status: completed', { exact: true }),
+  ).toBeVisible();
+  markPhase('Viewer history and read-only controls');
   await page.setViewportSize({ width: 320, height: 844 });
   expect(
     await page.evaluate(
@@ -143,28 +246,7 @@ test('team edits, verified completion, historical inspection, Viewer and accessi
   });
   const axe = await new AxeBuilder({ page }).include('.council').analyze();
   expect(axe.violations).toEqual([]);
-  const url = page.url();
-  await page.reload();
-  p = page.getByRole('region', { name: 'Specialist council', exact: true });
-  const inspect = p.getByRole('button', { name: /Inspect completed run/ });
-  await inspect.focus();
-  await expect(inspect).toBeFocused();
-  await page.keyboard.press('Enter');
-  await expect(
-    p.getByText('Run status: completed', { exact: true }),
-  ).toBeVisible();
-  await page.getByLabel('Demo session').selectOption('viewer');
-  p = page.getByRole('region', { name: 'Specialist council', exact: true });
-  await p.getByRole('button', { name: /Inspect completed run/ }).click();
-  await expect(
-    p.getByRole('button', { name: 'Propose team', exact: true }),
-  ).toHaveCount(0);
-  await expect(
-    p.getByRole('button', { name: 'Save team changes', exact: true }),
-  ).toHaveCount(0);
-  await expect(
-    p.getByText('Run status: completed', { exact: true }),
-  ).toBeVisible();
+  markPhase('narrow geometry and axe');
   const zoom = await nativeZoomWindow(url);
   try {
     const q = zoom.page.getByRole('region', {
@@ -208,9 +290,10 @@ test('team edits, verified completion, historical inspection, Viewer and accessi
   } finally {
     await zoom.context.close();
   }
+  markPhase('native zoom history and keyboard events');
 });
 
-test('verifier blocks injection; cancellation and explicit amended rerun', async ({
+test('verifier rejects injected specialist output and withholds Advisor', async ({
   page,
 }) => {
   const p = await create(page);
@@ -219,7 +302,7 @@ test('verifier blocks injection; cancellation and explicit amended rerun', async
     .getByLabel('Simulation for Evidence Librarian')
     .selectOption('prompt_injection');
   await save(page);
-  let run = await start(page);
+  const run = await start(page);
   await expect(
     run.getByText('Run status: blocked', { exact: true }),
   ).toBeVisible();
@@ -234,6 +317,24 @@ test('verifier blocks injection; cancellation and explicit amended rerun', async
     path: test.info().outputPath('council-verifier-block.png'),
     fullPage: true,
   });
+  markPhase('browser verifier rejection and withheld Advisor');
+});
+
+test('pointer cancellation remains stable and explicitly approved amendment links to its predecessor', async ({
+  page,
+}) => {
+  const fixture = await councilFixture(page, true);
+  markPhase('real blocked-run prerequisite');
+  await page.goto(fixture.url);
+  const p = page.getByRole('region', {
+    name: 'Specialist council',
+    exact: true,
+  });
+  await p.getByRole('button', { name: /Inspect blocked run/ }).click();
+  await expect(p.getByRole('article', { name: 'Council run' })).toContainText(
+    fixture.id,
+  );
+  let run;
   await propose(page);
   await p
     .getByLabel("Simulation for Risk / Devil's Advocate")
@@ -318,6 +419,7 @@ test('verifier blocks injection; cancellation and explicit amended rerun', async
     path: test.info().outputPath('council-cancelled.png'),
     fullPage: true,
   });
+  markPhase('real pointer cancellation and retained accepted status');
   await propose(page);
   run = await start(page);
   await expect(
@@ -327,6 +429,7 @@ test('verifier blocks injection; cancellation and explicit amended rerun', async
     3,
   );
   await expect(run.getByText(/previous run [0-9a-f-]{36}/)).toBeVisible();
+  markPhase('browser amended approval and linked completed run');
 });
 
 test('selected evidence and calculation versions survive newer case and evidence revisions', async ({

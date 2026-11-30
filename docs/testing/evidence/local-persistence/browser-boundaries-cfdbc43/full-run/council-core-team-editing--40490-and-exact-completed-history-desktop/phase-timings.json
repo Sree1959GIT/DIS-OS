@@ -1,0 +1,19 @@
+{
+  "title": "core team editing, explicit approval, completion and exact completed history",
+  "project": "desktop",
+  "status": "passed",
+  "phases": [
+    {
+      "name": "browser team approval and completed run",
+      "milliseconds": 5188.216
+    },
+    {
+      "name": "reload and keyboard completed history",
+      "milliseconds": 667.9993000000031
+    },
+    {
+      "name": "remaining actions and cleanup",
+      "milliseconds": 2.132100000002538
+    }
+  ]
+}

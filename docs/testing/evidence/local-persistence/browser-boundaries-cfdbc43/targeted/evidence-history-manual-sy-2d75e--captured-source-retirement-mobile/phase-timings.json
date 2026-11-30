@@ -1,0 +1,15 @@
+{
+  "title": "manual synthetic source review, excerpt revisions and captured-source retirement",
+  "project": "mobile",
+  "status": "passed",
+  "phases": [
+    {
+      "name": "browser manual source lifecycle, excerpt and claim setup",
+      "milliseconds": 6983.9848999999995
+    },
+    {
+      "name": "remaining actions and cleanup",
+      "milliseconds": 0.8649000000004889
+    }
+  ]
+}

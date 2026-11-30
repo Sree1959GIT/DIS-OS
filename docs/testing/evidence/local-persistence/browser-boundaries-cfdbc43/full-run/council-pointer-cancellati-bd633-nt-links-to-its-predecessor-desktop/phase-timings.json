@@ -1,0 +1,23 @@
+{
+  "title": "pointer cancellation remains stable and explicitly approved amendment links to its predecessor",
+  "project": "desktop",
+  "status": "passed",
+  "phases": [
+    {
+      "name": "real blocked-run prerequisite",
+      "milliseconds": 955.2078000000038
+    },
+    {
+      "name": "real pointer cancellation and retained accepted status",
+      "milliseconds": 4167.708099999996
+    },
+    {
+      "name": "browser amended approval and linked completed run",
+      "milliseconds": 2304.240699999995
+    },
+    {
+      "name": "remaining actions and cleanup",
+      "milliseconds": 0.41050000001268927
+    }
+  ]
+}

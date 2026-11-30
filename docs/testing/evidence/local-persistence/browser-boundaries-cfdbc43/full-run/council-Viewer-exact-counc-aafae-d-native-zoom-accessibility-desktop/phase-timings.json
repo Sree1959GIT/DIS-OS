@@ -1,0 +1,27 @@
+{
+  "title": "Viewer exact council history, narrow axe and native zoom accessibility",
+  "project": "desktop",
+  "status": "passed",
+  "phases": [
+    {
+      "name": "real API completed-run prerequisite",
+      "milliseconds": 1181.5487999999968
+    },
+    {
+      "name": "Viewer history and read-only controls",
+      "milliseconds": 1081.1515999999974
+    },
+    {
+      "name": "narrow geometry and axe",
+      "milliseconds": 1731.005600000004
+    },
+    {
+      "name": "native zoom history and keyboard events",
+      "milliseconds": 3546.302300000003
+    },
+    {
+      "name": "remaining actions and cleanup",
+      "milliseconds": 0.6151999999929103
+    }
+  ]
+}
