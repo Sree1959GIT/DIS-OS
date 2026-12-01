@@ -1,0 +1,681 @@
+[
+  {
+    "title": "Launch persistent context",
+    "start_ms": 430188.271,
+    "end_ms": 431870.317,
+    "duration_ms": 1682.046,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\native-zoom.ts",
+      "line": 33,
+      "column": 34,
+      "function": "nativeZoomWindow"
+    }
+  },
+  {
+    "title": "Navigate",
+    "start_ms": 431880.187,
+    "end_ms": 433675.227,
+    "duration_ms": 1795.04,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\native-zoom.ts",
+      "line": 53,
+      "column": 14,
+      "function": "nativeZoomWindow"
+    }
+  },
+  {
+    "title": "Evaluate",
+    "start_ms": 433695.456,
+    "end_ms": 433847.174,
+    "duration_ms": 151.718,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\native-zoom.ts",
+      "line": 54,
+      "column": 31,
+      "function": "nativeZoomWindow"
+    }
+  },
+  {
+    "title": "Expect \"toBe\"",
+    "start_ms": 433848.441,
+    "end_ms": 433848.535,
+    "duration_ms": 0.094,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\native-zoom.ts",
+      "line": 63,
+      "column": 18,
+      "function": "nativeZoomWindow"
+    }
+  },
+  {
+    "title": "Evaluate",
+    "start_ms": 433865.099,
+    "end_ms": 434149.147,
+    "duration_ms": 284.048,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\native-zoom.ts",
+      "line": 64,
+      "column": 32
+    }
+  },
+  {
+    "title": "Expect \"toBe\"",
+    "start_ms": 434149.79,
+    "end_ms": 434149.859,
+    "duration_ms": 0.069,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\native-zoom.ts",
+      "line": 64,
+      "column": 3,
+      "function": "nativeZoomWindow"
+    }
+  },
+  {
+    "title": "Expect \"poll toBe\"",
+    "start_ms": 433858.606,
+    "end_ms": 434149.9,
+    "duration_ms": 291.294,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\native-zoom.ts",
+      "line": 64,
+      "column": 60,
+      "function": "nativeZoomWindow"
+    }
+  },
+  {
+    "title": "Route requests",
+    "start_ms": 434154.054,
+    "end_ms": 434186.018,
+    "duration_ms": 31.964,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 148,
+      "column": 21,
+      "function": "forward"
+    }
+  },
+  {
+    "title": "Navigate",
+    "start_ms": 434189.347,
+    "end_ms": 435790.947,
+    "duration_ms": 1601.6,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 262,
+      "column": 29
+    }
+  },
+  {
+    "title": "Expect \"toBe\"",
+    "start_ms": 435792.348,
+    "end_ms": 435792.514,
+    "duration_ms": 0.166,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 263,
+      "column": 33
+    }
+  },
+  {
+    "title": "GET",
+    "start_ms": 435744.006,
+    "end_ms": 435844.493,
+    "duration_ms": 100.487,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 154,
+      "column": 42
+    }
+  },
+  {
+    "title": "GET",
+    "start_ms": 435747.469,
+    "end_ms": 435864.214,
+    "duration_ms": 116.745,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 154,
+      "column": 42
+    }
+  },
+  {
+    "title": "GET",
+    "start_ms": 435740.441,
+    "end_ms": 435867.152,
+    "duration_ms": 126.711,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 154,
+      "column": 42
+    }
+  },
+  {
+    "title": "GET",
+    "start_ms": 435754.016,
+    "end_ms": 435869.316,
+    "duration_ms": 115.3,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 154,
+      "column": 42
+    }
+  },
+  {
+    "title": "Fulfill request",
+    "start_ms": 435846.378,
+    "end_ms": 435880.218,
+    "duration_ms": 33.84,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 162,
+      "column": 23
+    }
+  },
+  {
+    "title": "Fulfill request",
+    "start_ms": 435865.719,
+    "end_ms": 435889.047,
+    "duration_ms": 23.328,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 162,
+      "column": 23
+    }
+  },
+  {
+    "title": "Fulfill request",
+    "start_ms": 435867.849,
+    "end_ms": 435889.122,
+    "duration_ms": 21.273,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 162,
+      "column": 23
+    }
+  },
+  {
+    "title": "Fulfill request",
+    "start_ms": 435870.377,
+    "end_ms": 435889.148,
+    "duration_ms": 18.771,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 162,
+      "column": 23
+    }
+  },
+  {
+    "title": "GET",
+    "start_ms": 436054.686,
+    "end_ms": 436133.614,
+    "duration_ms": 78.928,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 154,
+      "column": 42
+    }
+  },
+  {
+    "title": "GET",
+    "start_ms": 436056.766,
+    "end_ms": 436137.935,
+    "duration_ms": 81.169,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 154,
+      "column": 42
+    }
+  },
+  {
+    "title": "Expect \"toContainText\"",
+    "start_ms": 435794.235,
+    "end_ms": 436143.483,
+    "duration_ms": 349.248,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 264,
+      "column": 64
+    }
+  },
+  {
+    "title": "Fulfill request",
+    "start_ms": 436135.378,
+    "end_ms": 436159.844,
+    "duration_ms": 24.466,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 162,
+      "column": 23
+    }
+  },
+  {
+    "title": "Fulfill request",
+    "start_ms": 436139.378,
+    "end_ms": 436159.92,
+    "duration_ms": 20.542,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 162,
+      "column": 23
+    }
+  },
+  {
+    "title": "GET",
+    "start_ms": 436074.958,
+    "end_ms": 436160.158,
+    "duration_ms": 85.2,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 154,
+      "column": 42
+    }
+  },
+  {
+    "title": "GET",
+    "start_ms": 436076.151,
+    "end_ms": 436167.227,
+    "duration_ms": 91.076,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 154,
+      "column": 42
+    }
+  },
+  {
+    "title": "GET",
+    "start_ms": 436095.117,
+    "end_ms": 436178.204,
+    "duration_ms": 83.087,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 154,
+      "column": 42
+    }
+  },
+  {
+    "title": "GET",
+    "start_ms": 436092.487,
+    "end_ms": 436184.401,
+    "duration_ms": 91.914,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 154,
+      "column": 42
+    }
+  },
+  {
+    "title": "GET",
+    "start_ms": 436078.537,
+    "end_ms": 436188.914,
+    "duration_ms": 110.377,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 154,
+      "column": 42
+    }
+  },
+  {
+    "title": "GET",
+    "start_ms": 436095.957,
+    "end_ms": 436192.582,
+    "duration_ms": 96.625,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 154,
+      "column": 42
+    }
+  },
+  {
+    "title": "Fulfill request",
+    "start_ms": 436161.644,
+    "end_ms": 436198.299,
+    "duration_ms": 36.655,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 162,
+      "column": 23
+    }
+  },
+  {
+    "title": "Fulfill request",
+    "start_ms": 436168.561,
+    "end_ms": 436201.582,
+    "duration_ms": 33.021,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 162,
+      "column": 23
+    }
+  },
+  {
+    "title": "Fulfill request",
+    "start_ms": 436179.245,
+    "end_ms": 436202.924,
+    "duration_ms": 23.679,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 162,
+      "column": 23
+    }
+  },
+  {
+    "title": "Fulfill request",
+    "start_ms": 436185.572,
+    "end_ms": 436207.245,
+    "duration_ms": 21.673,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 162,
+      "column": 23
+    }
+  },
+  {
+    "title": "Fulfill request",
+    "start_ms": 436190.354,
+    "end_ms": 436207.355,
+    "duration_ms": 17.001,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 162,
+      "column": 23
+    }
+  },
+  {
+    "title": "Fulfill request",
+    "start_ms": 436193.743,
+    "end_ms": 436210.845,
+    "duration_ms": 17.102,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 162,
+      "column": 23
+    }
+  },
+  {
+    "title": "Expect \"toBeVisible\"",
+    "start_ms": 436145.596,
+    "end_ms": 436217.848,
+    "duration_ms": 72.252,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 269,
+      "column": 15
+    }
+  },
+  {
+    "title": "Press \"Tab\"",
+    "start_ms": 436221.813,
+    "end_ms": 436380.668,
+    "duration_ms": 158.855,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 270,
+      "column": 38
+    }
+  },
+  {
+    "title": "Expect \"toBeFocused\"",
+    "start_ms": 436384.428,
+    "end_ms": 436422.366,
+    "duration_ms": 37.938,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 273,
+      "column": 15
+    }
+  },
+  {
+    "title": "Press \"Enter\"",
+    "start_ms": 436423.279,
+    "end_ms": 436486.021,
+    "duration_ms": 62.742,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 274,
+      "column": 38
+    }
+  },
+  {
+    "title": "Expect \"toBeFocused\"",
+    "start_ms": 436488.719,
+    "end_ms": 436520.278,
+    "duration_ms": 31.559,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 275,
+      "column": 54
+    }
+  },
+  {
+    "title": "Evaluate",
+    "start_ms": 436522.033,
+    "end_ms": 436547.324,
+    "duration_ms": 25.291,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 276,
+      "column": 46
+    }
+  },
+  {
+    "title": "Expect \"toBeLessThanOrEqual\"",
+    "start_ms": 436548.953,
+    "end_ms": 436549.034,
+    "duration_ms": 0.081,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 280,
+      "column": 42
+    }
+  },
+  {
+    "title": "Screenshot",
+    "start_ms": 436553.252,
+    "end_ms": 436726.756,
+    "duration_ms": 173.504,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 287,
+      "column": 29
+    }
+  },
+  {
+    "title": "Navigate",
+    "start_ms": 436734.597,
+    "end_ms": 436810.216,
+    "duration_ms": 75.619,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 292,
+      "column": 31
+    }
+  },
+  {
+    "title": "Unroute requests",
+    "start_ms": 436812.809,
+    "end_ms": 436823.072,
+    "duration_ms": 10.263,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 293,
+      "column": 34
+    }
+  },
+  {
+    "title": "Fixture \"request\"",
+    "start_ms": 440257.792,
+    "end_ms": 440390.032,
+    "duration_ms": 132.24,
+    "location": null
+  },
+  {
+    "title": "Fixture \"page\"",
+    "start_ms": 440391.821,
+    "end_ms": 440392.014,
+    "duration_ms": 0.193,
+    "location": null
+  },
+  {
+    "title": "Close context",
+    "start_ms": 437077.106,
+    "end_ms": 440596.177,
+    "duration_ms": 3519.071,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 295,
+      "column": 15
+    }
+  },
+  {
+    "title": "Navigate",
+    "start_ms": 440597.65,
+    "end_ms": 440636.427,
+    "duration_ms": 38.777,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 301,
+      "column": 18
+    }
+  },
+  {
+    "title": "Unroute requests",
+    "start_ms": 440637.498,
+    "end_ms": 440643.079,
+    "duration_ms": 5.581,
+    "location": {
+      "file": "C:\\DIS-OS\\frontend\\tests\\storage.spec.ts",
+      "line": 302,
+      "column": 21
+    }
+  },
+  {
+    "title": "Close context",
+    "start_ms": 441298.338,
+    "end_ms": 441310.64,
+    "duration_ms": 12.302,
+    "location": null
+  },
+  {
+    "title": "Fixture \"context\"",
+    "start_ms": 440393.02,
+    "end_ms": 441310.763,
+    "duration_ms": 917.743,
+    "location": null
+  },
+  {
+    "title": "Attach \"error-context\"",
+    "start_ms": 441319.766,
+    "end_ms": 441319.823,
+    "duration_ms": 0.057,
+    "location": null
+  },
+  {
+    "title": "Fixture \"baseURL\"",
+    "start_ms": 441321.665,
+    "end_ms": 441321.701,
+    "duration_ms": 0.036,
+    "location": {
+      "file": "project#desktop",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "title": "Fixture \"userAgent\"",
+    "start_ms": 441321.719,
+    "end_ms": 441321.772,
+    "duration_ms": 0.053,
+    "location": {
+      "file": "project#desktop",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "title": "Fixture \"viewport\"",
+    "start_ms": 441322.316,
+    "end_ms": 441322.339,
+    "duration_ms": 0.023,
+    "location": {
+      "file": "project#desktop",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "title": "Fixture \"screen\"",
+    "start_ms": 441322.848,
+    "end_ms": 441322.869,
+    "duration_ms": 0.021,
+    "location": {
+      "file": "project#desktop",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "title": "Fixture \"isMobile\"",
+    "start_ms": 441326.665,
+    "end_ms": 441326.68,
+    "duration_ms": 0.015,
+    "location": {
+      "file": "project#desktop",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "title": "Fixture \"hasTouch\"",
+    "start_ms": 441327.331,
+    "end_ms": 441327.342,
+    "duration_ms": 0.011,
+    "location": {
+      "file": "project#desktop",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "title": "Fixture \"deviceScaleFactor\"",
+    "start_ms": 441328.233,
+    "end_ms": 441328.249,
+    "duration_ms": 0.016,
+    "location": {
+      "file": "project#desktop",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "title": "After Hooks",
+    "start_ms": 440257.051,
+    "end_ms": 441333.922,
+    "duration_ms": 1076.871,
+    "location": null
+  },
+  {
+    "title": "Fixture \"browser\"",
+    "start_ms": 441336.171,
+    "end_ms": 443038.298,
+    "duration_ms": 1702.127,
+    "location": null
+  },
+  {
+    "title": "Fixture \"defaultBrowserType\"",
+    "start_ms": 443041.005,
+    "end_ms": 443041.028,
+    "duration_ms": 0.023,
+    "location": {
+      "file": "project#desktop",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "title": "Worker Cleanup",
+    "start_ms": 441334.372,
+    "end_ms": 443045.751,
+    "duration_ms": 1711.379,
+    "location": null
+  }
+]

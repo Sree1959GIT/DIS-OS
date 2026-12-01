@@ -1,6 +1,6 @@
 """Case-scoped evaluation, blinded assessment and explicit demo activation routes."""
 
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from typing import Annotated
 from uuid import UUID
 
@@ -24,7 +24,9 @@ from dis_os.evaluation_service import EvaluationService
 
 
 def register_evaluation_routes(
-    app: FastAPI, service: EvaluationService, authenticate: Callable[..., Principal]
+    app: FastAPI,
+    service: EvaluationService,
+    authenticate: Callable[..., Principal | Awaitable[Principal]],
 ) -> None:
     router = APIRouter(prefix="/api/cases/{case_id}/evaluations")
 

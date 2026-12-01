@@ -1,3 +1,7 @@
+# Local fictional authentication composition
+
+ADR0019 adds AuthConfig/AuthService, typed session/membership ports, OIDCClient and AuthStorage behind the existing modular-monolith adapters. Authenticated schema2 shares the SQLite transaction/audit/idempotency coordinator, with current-authority guards before commits and output release. It has no demo seed/fallback; existing demo schema1/memory adapters stay supported. Read [LOCAL_AUTHENTICATION.md](LOCAL_AUTHENTICATION.md) for exact configuration, limitations and restore quarantine. No live identity provider is configured.
+
 # DIS-OS implementation architecture
 
 Current implemented milestone: Sprint4 Stage4A, detailed in the final section and ADR0010. The following Sprint3 paragraph is historical: Sprint3 council with the four acceptance corrections. It composes the existing FastAPI modular monolith and React/Vite case shell using council contracts/service/runtime/verifier and in-memory scoped adapters. [Specialist Registry](SPECIALIST_REGISTRY.md) and [schema](DATA_SCHEMA.md) describe current run3.1/provider1.1 and retained historical versions. [Governed architecture](../DIS_OS_REARCHITECTURE.md) and [ADR0009](../../adr/0009-adaptive-review-and-longitudinal-decision-contracts.md) specify the approved future Sprint4 direction; this checkpoint adds no runtime module, endpoint, dependency, storage or permission.

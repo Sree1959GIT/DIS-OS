@@ -1,0 +1,11 @@
+{
+  "title": "Fictional pending/Viewer boundaries, keyboard, 320px and native 200% zoom",
+  "project": "desktop",
+  "status": "timedOut",
+  "phases": [
+    {
+      "name": "remaining actions and cleanup",
+      "milliseconds": 30013.798
+    }
+  ]
+}

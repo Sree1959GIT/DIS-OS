@@ -1,3 +1,7 @@
+# Local fictional authentication amendment — 1 December 2026
+
+ADR0019 implements the approved offline OIDC/code+PKCE and durable opaque-session foundation on the isolated feature branch. See [operations and actual boundaries](architecture/LOCAL_AUTHENTICATION.md). Demo and authenticated stores/actors remain separate; no external provider, production identity, founder-store migration or Sprint5 authorization is implied. Historical stage plans below remain evidence, not instructions to expand this task.
+
 # DIS-OS Architecture Amendment: Governed Decision Memory
 
 Current local-development storage amendment (29 November 2026): [ADR0017](../adr/0017-local-sqlite-persistence.md) and [storage contract](architecture/LOCAL_STORAGE.md) supersede process-local-only statements for explicitly selected SQLite mode. In-memory adapters remain for isolation. The Windows launcher selects SQLite; demo identity, simulated providers and real-release blockers remain unchanged.

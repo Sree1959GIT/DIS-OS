@@ -1,3 +1,7 @@
+# Implementation status — 1 December 2026
+
+The bounded offline fictional foundation is implemented under ADR0019; [LOCAL_AUTHENTICATION.md](LOCAL_AUTHENTICATION.md) records the actual modes, controls, reset/restore limits and founder review commands. This does not choose an external provider or authorize real users/data. The original design below remains the professional-app target; external-provider, MFA, recovery, deployment and operational gates remain unverified. Explicit account refresh conservatively unmounts protected drafts while checking current authority.
+
 # Authenticated-access design — decision gate
 
 Proposed30 November2026 under [ADR0018](../../adr/0018-authenticated-access-design.md); no authentication code exists from this task. Requirements below are DIS-OS design choices unless explicitly attributed to a standard. Validate the selected provider and pinned library before implementation. Keep all existing business roles, current/historical ACLs, synthetic evidence restrictions, version checks, transactional audit and recursive specialist filtering.

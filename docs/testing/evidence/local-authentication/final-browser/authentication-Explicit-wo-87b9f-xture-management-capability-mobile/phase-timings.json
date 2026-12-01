@@ -1,0 +1,27 @@
+{
+  "title": "Explicit workspace rotation and separate fixture-management capability",
+  "project": "mobile",
+  "status": "passed",
+  "phases": [
+    {
+      "name": "isolated TLS services ready",
+      "milliseconds": 11606.6021
+    },
+    {
+      "name": "workspace rotation and scoped case isolation",
+      "milliseconds": 4307.1288
+    },
+    {
+      "name": "separate fictional manager sign-in",
+      "milliseconds": 870.3364999999976
+    },
+    {
+      "name": "explicit membership change accepted",
+      "milliseconds": 336.1905000000006
+    },
+    {
+      "name": "remaining actions and cleanup",
+      "milliseconds": 2466.188900000001
+    }
+  ]
+}

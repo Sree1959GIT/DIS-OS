@@ -1,0 +1,24 @@
+[
+  {
+    "mode": "sqlite",
+    "pid": 35624,
+    "cwd": "C:\\DIS-OS\\backend",
+    "upstream": "http://127.0.0.1:61797",
+    "elapsedMs": 4390.1486999999615,
+    "exit": null,
+    "alive": true,
+    "stdout": "{\"fixture_phase\": \"uvicorn imported fixture module\", \"milliseconds\": 0.005599984433501959}\r\n{\"fixture_phase\": \"before actual API import\", \"milliseconds\": 100.24499997962266}\r\n{\"fixture_phase\": \"actual API import complete\", \"milliseconds\": 2324.3324999930337}\r\n{\"fixture_phase\": \"actual API composition complete\", \"milliseconds\": 3057.696699979715}\r\nINFO:     127.0.0.1:61803 - \"GET /api/health HTTP/1.1\" 200 OK\r\n",
+    "stderr": "INFO:     Started server process [17684]\r\nINFO:     Waiting for application startup.\r\nINFO:     Application startup complete.\r\nINFO:     Uvicorn running on http://127.0.0.1:61797 (Press CTRL+C to quit)\r\n"
+  },
+  {
+    "mode": "sqlite",
+    "pid": 38556,
+    "cwd": "C:\\DIS-OS\\backend",
+    "upstream": "http://127.0.0.1:61797",
+    "elapsedMs": 4369.816300000006,
+    "exit": null,
+    "alive": true,
+    "stdout": "{\"fixture_phase\": \"uvicorn imported fixture module\", \"milliseconds\": 0.011800031643360853}\r\n{\"fixture_phase\": \"before actual API import\", \"milliseconds\": 90.10430000489578}\r\n{\"fixture_phase\": \"actual API import complete\", \"milliseconds\": 2138.529300049413}\r\n{\"fixture_phase\": \"actual API composition complete\", \"milliseconds\": 2864.3386000185274}\r\nINFO:     127.0.0.1:61849 - \"GET /api/health HTTP/1.1\" 200 OK\r\n",
+    "stderr": "INFO:     Started server process [37000]\r\nINFO:     Waiting for application startup.\r\nINFO:     Application startup complete.\r\nINFO:     Uvicorn running on http://127.0.0.1:61797 (Press CTRL+C to quit)\r\n"
+  }
+]

@@ -1,3 +1,7 @@
+# Local foundation acceptance status — 1 December 2026
+
+The I01–I19 matrix below remains the design contract. Actual offline tests, every targeted attempt, screenshots and full-gate/hosted status are recorded in [local-authentication evidence](evidence/local-authentication/README.md). Do not treat offline subject selection as real-user verification or substitute local results for hosted, human/environment or external-provider acceptance.
+
 # Authenticated-access acceptance matrix — planned
 
 Design-only30 November2026. No authentication tests have been implemented or passed by this document. [Access design](../architecture/AUTHENTICATED_ACCESS.md), [schema/transition](../architecture/AUTHENTICATED_ACCESS_SCHEMA.md) and ADR0018 define expected behavior. Retain all current in-memory/SQLite regressions and generated-contract drift checks.

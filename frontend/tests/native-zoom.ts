@@ -9,7 +9,11 @@ type ZoomAPI = {
   };
 };
 
-export async function nativeZoomWindow(url: string) {
+export async function nativeZoomWindow(
+  url: string,
+  extraArgs: string[] = [],
+  privateProfile?: string,
+) {
   const extension = test.info().outputPath('quant-zoom-extension');
   await mkdir(extension, { recursive: true });
   await writeFile(
@@ -27,7 +31,7 @@ export async function nativeZoomWindow(url: string) {
     'chrome.runtime.onInstalled.addListener(() => {});',
   );
   const context = await chromium.launchPersistentContext(
-    test.info().outputPath('quant-zoom-profile'),
+    privateProfile ?? test.info().outputPath('quant-zoom-profile'),
     {
       headless: true,
       executablePath: chromium.executablePath(),
@@ -36,6 +40,7 @@ export async function nativeZoomWindow(url: string) {
       deviceScaleFactor: 1,
       viewport: { width: 1280, height: 900 },
       args: [
+        ...extraArgs,
         `--disable-extensions-except=${extension}`,
         `--load-extension=${extension}`,
       ],
@@ -46,15 +51,15 @@ export async function nativeZoomWindow(url: string) {
     (await context.waitForEvent('serviceworker'));
   const page = context.pages()[0];
   await page.goto(url);
-  const factor = await worker.evaluate(async () => {
+  const factor = await worker.evaluate(async (origin) => {
     const chrome = (globalThis as unknown as { chrome: ZoomAPI }).chrome;
     const tab = (await chrome.tabs.query({})).find((t) =>
-      t.url?.startsWith('http://127.0.0.1:'),
+      t.url?.startsWith(origin),
     );
     if (!tab) throw new Error('Acceptance tab not found');
     await chrome.tabs.setZoom(tab.id, 2);
     return chrome.tabs.getZoom(tab.id);
-  });
+  }, new URL(url).origin);
   expect(factor).toBe(2);
   await expect.poll(() => page.evaluate(() => innerWidth)).toBe(640);
   return { context, page, factor };

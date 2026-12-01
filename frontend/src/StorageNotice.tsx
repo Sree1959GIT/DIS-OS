@@ -6,12 +6,17 @@ const warning =
 const persistent =
   'Local SQLite storage: accepted fictional work and exact history survive API restarts. Interrupted council work is not resumed.';
 
-export function StorageNotice() {
+export function StorageNotice({
+  authenticated = false,
+}: { authenticated?: boolean } = {}) {
   const mode = useStorageMode();
+  const identityWarning = authenticated
+    ? 'Fictional authenticated identity only. No production identity provider. Do not enter real or confidential data.'
+    : warning;
   return (
     <p
       className="demo-notice storage-notice"
-      data-sizing={`${persistent} ${warning}`}
+      data-sizing={`${persistent} ${identityWarning}`}
       aria-live="polite"
       aria-label="Storage mode"
     >
@@ -21,7 +26,7 @@ export function StorageNotice() {
           : mode === 'memory'
             ? 'In-memory storage: work and audit reset when the API restarts.'
             : 'Storage mode unavailable. Confirm API status before relying on restart persistence.'}{' '}
-        {warning}
+        {identityWarning}
       </span>
     </p>
   );

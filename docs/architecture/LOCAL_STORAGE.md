@@ -1,3 +1,7 @@
+# Authenticated local storage amendment — 1 December 2026
+
+Schema1 demo operations below remain unchanged. The explicit local-authentication task adds a separate schema2 realm, never an automatic founder-store migration. Authenticated backup/quarantine/reconciliation use [LOCAL_AUTHENTICATION.md](LOCAL_AUTHENTICATION.md) and dis_os.auth_operations; schema1 reset/restore commands refuse schema2. A restored copy cannot authenticate with old sessions until an explicit reviewed fresh-epoch reconciliation, which invalidates them. Existing founder backup remains unverified. Future-schema migrations and Linux held-reader reset remain separate unverified checks.
+
 # Local-development storage contract
 
 Design recorded before implementation, 29 November 2026. ADR0017 authorizes this bounded addition; earlier in-memory-only descriptions are historical.

@@ -1,0 +1,71 @@
+[
+  {
+    "attempt": 1,
+    "elapsed_seconds": 6.724,
+    "exit": 0,
+    "relevant_imports": [
+      "import time:      2166 |       2166 |                 authlib.oauth2.rfc7523.client",
+      "import time:      2560 |       4725 |               authlib.oauth2.rfc7523.auth",
+      "import time:      1891 |       1891 |               authlib.oauth2.rfc7523.jwt_bearer",
+      "import time:      1783 |       1783 |               authlib.oauth2.rfc7523.token",
+      "import time:      2229 |       2229 |               authlib.oauth2.rfc7523.validator",
+      "import time:      2549 |      16032 |             authlib.oauth2.rfc7523",
+      "import time:      1533 |       1533 |             authlib.integrations.httpx_client._compat",
+      "import time:      1765 |       1765 |               authlib.integrations.httpx_client.utils",
+      "import time:      2324 |       4089 |             authlib.integrations.httpx_client.oauth2_client",
+      "import time:      3148 |      29811 |           authlib.integrations.httpx_client.assertion_client",
+      "import time:      2203 |       2203 |             authlib.oauth1.client",
+      "import time:      2432 |       4635 |           authlib.integrations.httpx_client.oauth1_client",
+      "import time:      3367 |     714244 |         authlib.integrations.httpx_client",
+      "import time:      4800 |    1283599 |       dis_os.oidc_client",
+      "import time:      1511 |    1740075 |     dis_os.auth_routes",
+      "import time:     41078 |    5920016 | dis_os.api"
+    ]
+  },
+  {
+    "attempt": 2,
+    "elapsed_seconds": 4.448,
+    "exit": 0,
+    "relevant_imports": [
+      "import time:      2429 |       2429 |                 authlib.oauth2.rfc7523.client",
+      "import time:      2269 |       4698 |               authlib.oauth2.rfc7523.auth",
+      "import time:      2177 |       2177 |               authlib.oauth2.rfc7523.jwt_bearer",
+      "import time:      2617 |       2617 |               authlib.oauth2.rfc7523.token",
+      "import time:      2289 |       2289 |               authlib.oauth2.rfc7523.validator",
+      "import time:      2185 |      16078 |             authlib.oauth2.rfc7523",
+      "import time:      1918 |       1918 |             authlib.integrations.httpx_client._compat",
+      "import time:      1933 |       1933 |               authlib.integrations.httpx_client.utils",
+      "import time:      2591 |       4523 |             authlib.integrations.httpx_client.oauth2_client",
+      "import time:      3211 |      31449 |           authlib.integrations.httpx_client.assertion_client",
+      "import time:      2259 |       2259 |             authlib.oauth1.client",
+      "import time:      3752 |       6011 |           authlib.integrations.httpx_client.oauth1_client",
+      "import time:      4854 |     584571 |         authlib.integrations.httpx_client",
+      "import time:      3761 |     923594 |       dis_os.oidc_client",
+      "import time:      5092 |    1180150 |     dis_os.auth_routes",
+      "import time:     16713 |    3884674 | dis_os.api"
+    ]
+  },
+  {
+    "attempt": 3,
+    "elapsed_seconds": 7.818,
+    "exit": 0,
+    "relevant_imports": [
+      "import time:      1718 |       1718 |                 authlib.oauth2.rfc7523.client",
+      "import time:      2194 |       3911 |               authlib.oauth2.rfc7523.auth",
+      "import time:      2524 |       2524 |               authlib.oauth2.rfc7523.jwt_bearer",
+      "import time:      2160 |       2160 |               authlib.oauth2.rfc7523.token",
+      "import time:      2496 |       2496 |               authlib.oauth2.rfc7523.validator",
+      "import time:      2772 |      16772 |             authlib.oauth2.rfc7523",
+      "import time:      2311 |       2311 |             authlib.integrations.httpx_client._compat",
+      "import time:      2318 |       2318 |               authlib.integrations.httpx_client.utils",
+      "import time:      2081 |       4398 |             authlib.integrations.httpx_client.oauth2_client",
+      "import time:      4564 |      33304 |           authlib.integrations.httpx_client.assertion_client",
+      "import time:      3418 |       3418 |             authlib.oauth1.client",
+      "import time:     14210 |      17628 |           authlib.integrations.httpx_client.oauth1_client",
+      "import time:      4799 |     626607 |         authlib.integrations.httpx_client",
+      "import time:      4508 |    1310670 |       dis_os.oidc_client",
+      "import time:      2325 |    1676160 |     dis_os.auth_routes",
+      "import time:     54161 |    6481748 | dis_os.api"
+    ]
+  }
+]

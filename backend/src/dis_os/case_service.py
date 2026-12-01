@@ -93,11 +93,14 @@ class CaseService:
             "business-1.6",
         ] = "business-1.1",
     ) -> AuditEvent:
+        actor.ensure_current()
         return AuditEvent(
+            schema_version="1.1" if actor.auth else "1.0",
             id=uuid4(),
             tenant_id=actor.tenant_id,
             workspace_id=actor.workspace_id,
             actor_id=actor.subject_id,
+            actor_context=actor.auth,
             occurred_at=self.clock(),
             action=action,
             resource_id=resource_id,
@@ -130,6 +133,7 @@ class CaseService:
         return case
 
     def require_write(self, actor: Principal, case_id: UUID | None) -> None:
+        actor.ensure_current()
         if actor.role not in (Role.ANALYST, Role.STEWARD):
             self.fail(actor, case_id, 403, "Editing requires an analyst or steward demo session")
 

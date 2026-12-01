@@ -1,6 +1,6 @@
 """Scoped council HTTP contract. No caller identity or executable tool arguments."""
 
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from typing import Annotated
 from uuid import UUID
 
@@ -22,7 +22,9 @@ from dis_os.council_runtime import CouncilRuntime
 
 
 def register_council_routes(
-    app: FastAPI, runtime: CouncilRuntime, authenticate: Callable[..., Principal]
+    app: FastAPI,
+    runtime: CouncilRuntime,
+    authenticate: Callable[..., Principal | Awaitable[Principal]],
 ) -> None:
     service = runtime.service
     router = APIRouter(

@@ -1,6 +1,6 @@
 """HTTP adapters for the governed case service; no client identity fields."""
 
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from typing import Annotated
 from uuid import UUID
 
@@ -30,7 +30,9 @@ from dis_os.contracts import AuditEvent, Principal
 
 
 def register_case_routes(
-    app: FastAPI, service: CaseService, authenticate: Callable[..., Principal]
+    app: FastAPI,
+    service: CaseService,
+    authenticate: Callable[..., Principal | Awaitable[Principal]],
 ) -> None:
     router = APIRouter(
         responses={
@@ -55,6 +57,17 @@ def register_case_routes(
                 case_id = None
             service.audit.append(
                 service.event(actor, "access_denied", case_id, reason="Input validation rejected")
+            )
+        if getattr(app.state, "authenticated", False):
+            # Never echo arbitrary submitted fields/credentials in an error body.
+            return JSONResponse(
+                status_code=422,
+                content={
+                    "detail": [
+                        {"loc": list(e["loc"]), "msg": e["msg"], "type": e["type"]}
+                        for e in error.errors()
+                    ]
+                },
             )
         return await request_validation_exception_handler(request, error)
 

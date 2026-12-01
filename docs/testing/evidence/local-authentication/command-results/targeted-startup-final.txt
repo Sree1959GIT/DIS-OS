@@ -1,0 +1,67 @@
+[WebServer] INFO:     Started server process [38312]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:35512) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 12 tests using 2 workers
+
+(node:26724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31896) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [desktop] › tests\authentication.spec.ts:19:1 › Explicit workspace rotation and separate fixture-management capability (18.2s)
+  ok  2 [desktop] › tests\authentication.spec.ts:298:1 › Fictional OIDC session, case history, actual API restart and logout (24.2s)
+(node:31144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  3 [desktop] › tests\authentication.spec.ts:399:1 › Fictional pending/Viewer boundaries, keyboard, 320px and native 200% zoom (24.4s)
+(node:30016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   5 [desktop] › tests\storage.spec.ts:42:3 › SQLite mode-switch: exact restart history or same-address mode switches (6.9s)
+  ok  4 [desktop] › tests\storage.spec.ts:42:3 › SQLite restart: exact restart history or same-address mode switches (27.2s)
+(node:6780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 [desktop] › tests\storage.spec.ts:311:1 › late old storage headers cannot restore a stale promise after a newer data reload (2.2s)
+(node:34004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  7 [mobile] › tests\authentication.spec.ts:19:1 › Explicit workspace rotation and separate fixture-management capability (18.5s)
+  ok  8 [mobile] › tests\authentication.spec.ts:298:1 › Fictional OIDC session, case history, actual API restart and logout (25.3s)
+(node:37724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 [mobile] › tests\authentication.spec.ts:399:1 › Fictional pending/Viewer boundaries, keyboard, 320px and native 200% zoom (26.2s)
+(node:37080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 10 [mobile] › tests\storage.spec.ts:42:3 › SQLite restart: exact restart history or same-address mode switches (23.7s)
+  ok 12 [mobile] › tests\storage.spec.ts:311:1 › late old storage headers cannot restore a stale promise after a newer data reload (2.0s)
+  ok 11 [mobile] › tests\storage.spec.ts:42:3 › SQLite mode-switch: exact restart history or same-address mode switches (19.4s)
+
+
+  1) [desktop] › tests\storage.spec.ts:42:3 › SQLite mode-switch: exact restart history or same-address mode switches
+
+    Error: Owned API did not bind within 5000ms
+
+      104 |         await new Promise<void>((resolve, reject) => {
+      105 |           const timer = setTimeout(
+    > 106 |             () => reject(new Error('Owned API did not bind within 5000ms')),
+          |                          ^
+      107 |             5000,
+      108 |           );
+      109 |           const bound = () => {
+        at Timeout.<anonymous> (C:\DIS-OS\frontend\tests\storage.spec.ts:106:26)
+
+    Error Context: test-results\storage-SQLite-mode-switch-1c0e4--same-address-mode-switches-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\storage-SQLite-mode-switch-1c0e4--same-address-mode-switches-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\storage-SQLite-mode-switch-1c0e4--same-address-mode-switches-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop] › tests\storage.spec.ts:42:3 › SQLite mode-switch: exact restart history or same-address mode switches
+  11 passed (2.3m)

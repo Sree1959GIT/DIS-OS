@@ -17,6 +17,166 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/auth/login': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Login
+     * @description Local fictional authenticated mode only, except session mode discovery. Mutations additionally require the exact configured Origin and JSON. Management needs an explicit fixture capability and recent authentication. Demo mode does not accept authenticated operations.
+     */
+    post: operations['login_api_auth_login_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/logout': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Logout
+     * @description Local fictional authenticated mode only, except session mode discovery. Mutations additionally require the exact configured Origin and JSON. Management needs an explicit fixture capability and recent authentication. Demo mode does not accept authenticated operations.
+     */
+    post: operations['logout_api_auth_logout_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/logout-all': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Logout All
+     * @description Local fictional authenticated mode only, except session mode discovery. Mutations additionally require the exact configured Origin and JSON. Management needs an explicit fixture capability and recent authentication. Demo mode does not accept authenticated operations.
+     */
+    post: operations['logout_all_api_auth_logout_all_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/management': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Management
+     * @description Local fictional authenticated mode only, except session mode discovery. Mutations additionally require the exact configured Origin and JSON. Management needs an explicit fixture capability and recent authentication. Demo mode does not accept authenticated operations.
+     */
+    get: operations['management_api_auth_management_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/memberships': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Membership
+     * @description Local fictional authenticated mode only, except session mode discovery. Mutations additionally require the exact configured Origin and JSON. Management needs an explicit fixture capability and recent authentication. Demo mode does not accept authenticated operations.
+     */
+    post: operations['membership_api_auth_memberships_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/session': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Session
+     * @description Local fictional authenticated mode only, except session mode discovery. Mutations additionally require the exact configured Origin and JSON. Management needs an explicit fixture capability and recent authentication. Demo mode does not accept authenticated operations.
+     */
+    get: operations['session_api_auth_session_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/users': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * User
+     * @description Local fictional authenticated mode only, except session mode discovery. Mutations additionally require the exact configured Origin and JSON. Management needs an explicit fixture capability and recent authentication. Demo mode does not accept authenticated operations.
+     */
+    post: operations['user_api_auth_users_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/workspace': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Workspace
+     * @description Local fictional authenticated mode only, except session mode discovery. Mutations additionally require the exact configured Origin and JSON. Management needs an explicit fixture capability and recent authentication. Demo mode does not accept authenticated operations.
+     */
+    post: operations['workspace_api_auth_workspace_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/cases': {
     parameters: {
       query?: never;
@@ -902,6 +1062,11 @@ export interface components {
      * @enum {string}
      */
     AccessClass: 'internal' | 'restricted';
+    /**
+     * AccountAction
+     * @description An explicit empty action; identity/provider fields are never accepted.
+     */
+    AccountAction: Record<string, never>;
     /** ActivationCreate */
     ActivationCreate: {
       /**
@@ -1083,6 +1248,7 @@ export interface components {
     /** AuditEvent */
     AuditEvent: {
       action: components['schemas']['AuditAction'];
+      actor_context?: components['schemas']['AuthBinding'] | null;
       /**
        * Actor Id
        * Format: uuid
@@ -1132,9 +1298,9 @@ export interface components {
       /**
        * Schema Version
        * @default 1.0
-       * @constant
+       * @enum {string}
        */
-      schema_version: '1.0';
+      schema_version: '1.0' | '1.1';
       /**
        * Tenant Id
        * Format: uuid
@@ -1146,6 +1312,29 @@ export interface components {
        * Format: uuid
        */
       workspace_id: string;
+    };
+    /** AuthBinding */
+    AuthBinding: {
+      /**
+       * Membership Id
+       * Format: uuid
+       */
+      membership_id: string;
+      /** Membership Version */
+      membership_version: number;
+      /**
+       * Realm
+       * @default authenticated
+       * @constant
+       */
+      realm: 'authenticated';
+      /**
+       * Session Id
+       * Format: uuid
+       */
+      session_id: string;
+      /** User Epoch */
+      user_epoch: number;
     };
     /**
      * Authority
@@ -3177,9 +3366,9 @@ export interface components {
       /**
        * Mode
        * @default local_demo
-       * @constant
+       * @enum {string}
        */
-      mode: 'local_demo';
+      mode: 'local_demo' | 'local_authenticated';
       /**
        * Status
        * @default ok
@@ -3215,6 +3404,43 @@ export interface components {
       current_source_version: number;
       excerpt: components['schemas']['MemoryView'];
     };
+    /** LocalUser */
+    LocalUser: {
+      /** Display Name */
+      display_name: string;
+      /**
+       * Enabled
+       * @default true
+       */
+      enabled: boolean;
+      /** Epoch */
+      epoch: number;
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Issuer */
+      issuer: string;
+      /**
+       * Management
+       * @default false
+       */
+      management: boolean;
+      /** Subject */
+      subject: string;
+      /** Version */
+      version: number;
+    };
+    /** ManagementView */
+    ManagementView: {
+      /** Events */
+      events: components['schemas']['SecurityEvent'][];
+      /** Memberships */
+      memberships: components['schemas']['Membership'][];
+      /** Users */
+      users: components['schemas']['LocalUser'][];
+    };
     /** Measure */
     Measure: {
       context: components['schemas']['Units'];
@@ -3243,6 +3469,69 @@ export interface components {
        * @default 4096
        */
       token_units: number;
+    };
+    /** Membership */
+    Membership: {
+      /**
+       * Changed At
+       * Format: date-time
+       */
+      changed_at: string;
+      /**
+       * Enabled
+       * @default true
+       */
+      enabled: boolean;
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Reason */
+      reason: string;
+      role: components['schemas']['Role'];
+      /**
+       * Tenant Id
+       * Format: uuid
+       */
+      tenant_id: string;
+      /**
+       * User Id
+       * Format: uuid
+       */
+      user_id: string;
+      /** Version */
+      version: number;
+      /**
+       * Workspace Id
+       * Format: uuid
+       */
+      workspace_id: string;
+    };
+    /** MembershipChange */
+    MembershipChange: {
+      /** Enabled */
+      enabled: boolean;
+      /** Expected Version */
+      expected_version: number;
+      /** Reason */
+      reason: string;
+      role: components['schemas']['Role'];
+      /**
+       * Tenant Id
+       * Format: uuid
+       */
+      tenant_id: string;
+      /**
+       * User Id
+       * Format: uuid
+       */
+      user_id: string;
+      /**
+       * Workspace Id
+       * Format: uuid
+       */
+      workspace_id: string;
     };
     /** MemoryUpdate */
     MemoryUpdate: {
@@ -5150,6 +5439,37 @@ export interface components {
       /** Target Start */
       target_start?: string | null;
     };
+    /** SecurityEvent */
+    SecurityEvent: {
+      /** Action */
+      action: string;
+      /** Actor Id */
+      actor_id: string | null;
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /**
+       * Occurred At
+       * Format: date-time
+       */
+      occurred_at: string;
+      /** Reason */
+      reason: string;
+      /** Session Id */
+      session_id?: string | null;
+      /** Target Id */
+      target_id?: string | null;
+      /** Target Version */
+      target_version?: number | null;
+      /**
+       * Version
+       * @default 1
+       * @constant
+       */
+      version: 1;
+    };
     /** SelectionCreate */
     SelectionCreate: {
       /** Expected Case Version */
@@ -5285,6 +5605,47 @@ export interface components {
        * Format: uuid
        */
       workspace_id: string;
+    };
+    /** SessionView */
+    SessionView: {
+      /** Absolute Expires */
+      absolute_expires?: string | null;
+      active_membership?: components['schemas']['Membership'] | null;
+      /** Csrf */
+      csrf?: string | null;
+      /** Display Name */
+      display_name?: string | null;
+      /** Idle Expires */
+      idle_expires?: string | null;
+      /**
+       * Management
+       * @default false
+       */
+      management: boolean;
+      /**
+       * Memberships
+       * @default []
+       */
+      memberships: components['schemas']['Membership'][];
+      /**
+       * Mode
+       * @enum {string}
+       */
+      mode: 'local_demo' | 'local_authenticated';
+      /**
+       * Recovery
+       * @default Local fictional issuer only; no password/MFA/account recovery service configured.
+       */
+      recovery: string;
+      /** Session Id */
+      session_id?: string | null;
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: 'anonymous' | 'pending' | 'active';
+      /** User Id */
+      user_id?: string | null;
     };
     /** Source */
     Source: {
@@ -5755,6 +6116,20 @@ export interface components {
        */
       unit: 'score' | 'currency' | 'count' | 'probability';
     };
+    /** UserChange */
+    UserChange: {
+      /** Enabled */
+      enabled: boolean;
+      /** Expected Version */
+      expected_version: number;
+      /** Reason */
+      reason: string;
+      /**
+       * User Id
+       * Format: uuid
+       */
+      user_id: string;
+    };
     /** ValidationError */
     ValidationError: {
       /** Context */
@@ -5853,9 +6228,8 @@ export interface components {
       /**
        * Demo
        * @default true
-       * @constant
        */
-      demo: true;
+      demo: boolean;
       /** Name */
       name: string;
       role: components['schemas']['Role'];
@@ -5877,6 +6251,19 @@ export interface components {
        * Format: uuid
        */
       workspace_id: string;
+    };
+    /** WorkspaceSelection */
+    WorkspaceSelection: {
+      /**
+       * Expected Session Id
+       * Format: uuid
+       */
+      expected_session_id: string;
+      /**
+       * Membership Id
+       * Format: uuid
+       */
+      membership_id: string;
     };
   };
   responses: never;
@@ -5903,6 +6290,250 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['AuditEvent'][];
+        };
+      };
+    };
+  };
+  login_api_auth_login_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AccountAction'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            [key: string]: string;
+          };
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  logout_api_auth_logout_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AccountAction'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            [key: string]: string;
+          };
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  logout_all_api_auth_logout_all_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AccountAction'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            [key: string]: string;
+          };
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  management_api_auth_management_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ManagementView'];
+        };
+      };
+    };
+  };
+  membership_api_auth_memberships_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MembershipChange'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Membership'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  session_api_auth_session_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SessionView'];
+        };
+      };
+    };
+  };
+  user_api_auth_users_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UserChange'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LocalUser'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  workspace_api_auth_workspace_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['WorkspaceSelection'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SessionView'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
         };
       };
     };

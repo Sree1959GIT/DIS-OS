@@ -1,3 +1,7 @@
+# Active bounded implementation record — 1 December 2026
+
+The founder explicitly authorized the local fictional foundation in a separate request, recorded in ADR0019. The historical implementation goal below is no longer an automatic authorization to configure external providers or production features. Actual behavior, results and remaining gates are in [local-authentication evidence](../testing/evidence/local-authentication/README.md) and HANDOVER. Work stays on feature/local-authentication-foundation; main and checkpoint/pre-authentication remain unchanged.
+
 # Proposed authenticated-access implementation goal
 
 **Not an active implementation request.** Founder decision gate under ADR0018 must be resolved first. Do not execute this prompt from documentation. It is substantial scoped work, not Sprint5. No provider/client/admin values are invented here.

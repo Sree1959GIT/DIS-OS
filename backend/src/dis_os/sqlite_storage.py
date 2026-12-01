@@ -66,7 +66,8 @@ class OwnerLock:
 class Database:
     """One owner, shared short transactions; nested saves use SQLite savepoints."""
 
-    def __init__(self, path: Path, *, busy_ms: int = 2000) -> None:
+    def __init__(self, path: Path, *, busy_ms: int = 2000, authenticated: bool = False) -> None:
+        self.schema_version = 2 if authenticated else SCHEMA_VERSION
         self.path = path.resolve()
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.owner = OwnerLock(self.path)
@@ -102,25 +103,33 @@ class Database:
     def validate(self) -> None:
         if (
             self.connection.execute("PRAGMA application_id").fetchone()[0] != APPLICATION_ID
-            or self.connection.execute("PRAGMA user_version").fetchone()[0] != SCHEMA_VERSION
+            or self.connection.execute("PRAGMA user_version").fetchone()[0] != self.schema_version
             or self.connection.execute("PRAGMA integrity_check").fetchone()[0] != "ok"
         ):
             raise StorageError("Unsupported storage schema or failed integrity check")
         if self.connection.execute("SELECT value FROM metadata WHERE key='schema'").fetchone() != (
-            "1",
+            str(self.schema_version),
         ):
             raise StorageError("Missing storage schema metadata")
         for family in FAMILIES:
             self.connection.execute(f"SELECT id,version,payload FROM {family} LIMIT 0")
+        if self.schema_version == 2:
+            if self.connection.execute(
+                "SELECT value FROM metadata WHERE key='security_realm'"
+            ).fetchone() != ("authenticated",):
+                raise StorageError("Authenticated realm manifest unavailable")
+            self.connection.execute("SELECT kind,id,version,payload FROM identity_records LIMIT 0")
 
     def _initialize(self) -> None:
         with self.transaction():
             self.connection.execute(f"PRAGMA application_id={APPLICATION_ID}")
-            self.connection.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
+            self.connection.execute(f"PRAGMA user_version={self.schema_version}")
             self.connection.execute(
                 "CREATE TABLE metadata (key TEXT PRIMARY KEY,value TEXT NOT NULL)"
             )
-            self.connection.execute("INSERT INTO metadata VALUES ('schema','1')")
+            self.connection.execute(
+                "INSERT INTO metadata VALUES ('schema',?)", (str(self.schema_version),)
+            )
             for family in FAMILIES:
                 self.connection.execute(
                     f"CREATE TABLE {family} (sequence INTEGER PRIMARY KEY AUTOINCREMENT,"
@@ -141,6 +150,21 @@ class Database:
                 "CREATE TABLE state (namespace TEXT NOT NULL,key TEXT NOT NULL,"
                 "value TEXT NOT NULL CHECK(json_valid(value)),PRIMARY KEY(namespace,key))"
             )
+            if self.schema_version == 2:
+                self.connection.execute(
+                    "INSERT INTO metadata VALUES ('security_realm','authenticated')"
+                )
+                self.connection.execute(
+                    "CREATE TABLE identity_records (kind TEXT NOT NULL,id TEXT NOT NULL,"
+                    "version INTEGER NOT NULL CHECK(version>0),payload TEXT NOT NULL "
+                    "CHECK(json_valid(payload)),PRIMARY KEY(kind,id,version))"
+                )
+                for operation in ("UPDATE", "DELETE"):
+                    self.connection.execute(
+                        f"CREATE TRIGGER identity_no_{operation.lower()} BEFORE {operation} "
+                        "ON identity_records BEGIN "
+                        "SELECT RAISE(ABORT,'Immutable identity history'); END"
+                    )
 
     @contextmanager
     def transaction(self) -> Iterator[None]:
@@ -157,7 +181,11 @@ class Database:
                 ) from error
             self.depth += 1
             try:
+                from dis_os.auth_guard import check_current
+
+                check_current()
                 yield
+                check_current()
                 if level == 0:
                     # A scoped aggregate may catch a nested denial and return a
                     # withheld view. Its savepoint rolled back the row, not the

@@ -1,0 +1,27 @@
+{
+  "title": "Fictional pending/Viewer boundaries, keyboard, 320px and native 200% zoom",
+  "project": "desktop",
+  "status": "failed",
+  "phases": [
+    {
+      "name": "before native context cleanup",
+      "milliseconds": 13101.8295
+    },
+    {
+      "name": "native context cleanup complete",
+      "milliseconds": 0.15420000000085565
+    },
+    {
+      "name": "main browser cleanup complete",
+      "milliseconds": 0.15949999999975262
+    },
+    {
+      "name": "owned service and private fixture cleanup complete",
+      "milliseconds": 1364.4133999999995
+    },
+    {
+      "name": "remaining actions and cleanup",
+      "milliseconds": 13.884900000000926
+    }
+  ]
+}

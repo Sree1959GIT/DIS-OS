@@ -1,6 +1,6 @@
 # ADR0018 — authenticated access for a professional multi-user DIS-OS
 
-Date:30 November2026. Status:**proposed; founder decision required before implementation**. Documentation only, based on fd4b52e88cf49bb602bba3f37a717cb96b3182b2. No identity provider, client registration, credential, account or administrator has been created or selected.
+Date:30 November2026. Status:**accepted for the bounded local fictional foundation by the1December request and ADR0019; external-provider/production decisions remain open**. Documentation only, based on fd4b52e88cf49bb602bba3f37a717cb96b3182b2. No identity provider, client registration, credential, account or administrator has been created or selected.
 
 ## Context and recommendation
 

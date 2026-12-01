@@ -4,7 +4,11 @@ version = "0.1.0"
 description = "Local-only Business Decision Memory foundation"
 requires-python = ">=3.14,<3.15"
 dependencies = [
+  "authlib==1.9.10",
+  "cryptography==50.0.2",
   "fastapi>=0.115,<1",
+  "httpx2>=2.16,<3",
+  "joserfc>=1.5,<2",
   "pydantic>=2.10,<3",
   "uvicorn>=0.34,<1",
 ]
@@ -40,3 +44,8 @@ select = ["E", "F", "I", "UP", "B"]
 python_version = "3.14"
 strict = true
 plugins = ["pydantic.mypy"]
+
+# Authlib has no py.typed marker; protocol behavior is covered by offline negative tests.
+[[tool.mypy.overrides]]
+module = ["authlib.*"]
+ignore_missing_imports = true

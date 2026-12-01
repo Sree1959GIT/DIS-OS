@@ -4,13 +4,15 @@ import asyncio
 from collections.abc import Iterator, MutableMapping, MutableSet
 from contextlib import AbstractContextManager, contextmanager
 from dataclasses import dataclass, field
+from datetime import datetime
 from threading import RLock
 from typing import Protocol
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from dis_os.case_store import CaseRepository
 from dis_os.contracts import AuditEvent, Principal, Role
 from dis_os.council_contracts import (
+    CouncilEvent,
     CouncilRun,
     Specialist,
     SpecialistOutput,
@@ -51,6 +53,7 @@ class CouncilStore(Protocol):
     ) -> None: ...
     def update(self, actor: Principal, record: CouncilRun, event: AuditEvent) -> None: ...
     def active(self) -> int: ...
+    def interrupt_authorization(self, run_id: UUID, at: datetime) -> None: ...
 
 
 class InMemoryCouncil:
@@ -63,6 +66,67 @@ class InMemoryCouncil:
         self._runs: MutableMapping[UUID, RunState] = {}
         self._keys: MutableMapping[tuple[UUID, UUID, UUID, UUID, UUID], tuple[str, UUID]] = {}
         self._approved: MutableSet[tuple[UUID, int]] = set()
+
+    def interrupt_authorization(self, run_id: UUID, at: datetime) -> None:
+        # Internal scheduler capability: terminalize an existing run only. No
+        # caller-provided scope/content/actor and no release of provider output.
+        with self.transaction():
+            state = self._runs[run_id]
+            old = state.record
+            if old.status in TERMINAL:
+                return
+            message = (
+                "Session access ended; work interrupted; outputs withheld; accepted writes remain"
+            )
+            event = AuditEvent(
+                id=uuid4(),
+                tenant_id=old.tenant_id,
+                workspace_id=old.workspace_id,
+                actor_id=UUID(int=9000),
+                occurred_at=at,
+                action="council_run_finished",
+                resource_id=old.id,
+                resource_version=old.version + 1,
+                case_id=old.case_id,
+                outcome="allowed",
+                reason=message,
+                policy_version="local-storage-1",
+            )
+            self.audit.append(event)
+            state.record = old.model_copy(
+                update={
+                    "version": old.version + 1,
+                    "status": "blocked",
+                    "finished_at": at,
+                    "outputs": (),
+                    "advisor": None,
+                    "round_results": (),
+                    "verification": None,
+                    "verification_status": "interrupted",
+                    "activities": tuple(
+                        a.model_copy(
+                            update={
+                                "status": "interrupted" if a.attempts else "cancelled",
+                                "message": message,
+                            }
+                        )
+                        if a.status in {"queued", "running", "retrying"}
+                        else a
+                        for a in old.activities
+                    ),
+                    "events": old.events
+                    + (
+                        CouncilEvent(
+                            sequence=len(old.events) + 1,
+                            occurred_at=at,
+                            status="interrupted",
+                            message=message,
+                            audit_event_id=event.id,
+                        ),
+                    ),
+                }
+            )
+            state.cancellation.set()
 
     @contextmanager
     def transaction(self) -> Iterator[None]:

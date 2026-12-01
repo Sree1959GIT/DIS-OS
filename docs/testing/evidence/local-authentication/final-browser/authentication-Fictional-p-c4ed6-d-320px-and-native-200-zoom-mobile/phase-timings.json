@@ -1,0 +1,55 @@
+{
+  "title": "Fictional pending/Viewer boundaries, keyboard, 320px and native 200% zoom",
+  "project": "mobile",
+  "status": "passed",
+  "phases": [
+    {
+      "name": "Viewer fixture services ready",
+      "milliseconds": 11616.372300000003
+    },
+    {
+      "name": "pending identity verified",
+      "milliseconds": 3556.652599999994
+    },
+    {
+      "name": "Viewer identity verified",
+      "milliseconds": 885.6212000000014
+    },
+    {
+      "name": "Viewer keyboard narrow layout and axe complete",
+      "milliseconds": 3399.196100000001
+    },
+    {
+      "name": "native 200 percent assertions complete",
+      "milliseconds": 3259.165500000003
+    },
+    {
+      "name": "logout-all accepted and primary browser anonymous",
+      "milliseconds": 137.60009999999602
+    },
+    {
+      "name": "second browser verified anonymous and content absent",
+      "milliseconds": 100.65989999999874
+    },
+    {
+      "name": "before native context cleanup",
+      "milliseconds": 0.003200000006472692
+    },
+    {
+      "name": "native context cleanup complete",
+      "milliseconds": 467.47899999999936
+    },
+    {
+      "name": "main browser cleanup complete",
+      "milliseconds": 122.67719999999827
+    },
+    {
+      "name": "owned service and private fixture cleanup complete",
+      "milliseconds": 1344.404300000002
+    },
+    {
+      "name": "remaining actions and cleanup",
+      "milliseconds": 1.4191999999966356
+    }
+  ]
+}

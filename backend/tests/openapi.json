@@ -77,6 +77,13 @@
         "title": "AccessClass",
         "type": "string"
       },
+      "AccountAction": {
+        "additionalProperties": false,
+        "description": "An explicit empty action; identity/provider fields are never accepted.",
+        "properties": {},
+        "title": "AccountAction",
+        "type": "object"
+      },
       "ActivationCreate": {
         "additionalProperties": false,
         "properties": {
@@ -395,6 +402,16 @@
           "action": {
             "$ref": "#/components/schemas/AuditAction"
           },
+          "actor_context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AuthBinding"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "actor_id": {
             "format": "uuid",
             "title": "Actor Id",
@@ -515,8 +532,11 @@
             "title": "Resource Version"
           },
           "schema_version": {
-            "const": "1.0",
             "default": "1.0",
+            "enum": [
+              "1.0",
+              "1.1"
+            ],
             "title": "Schema Version",
             "type": "string"
           },
@@ -551,6 +571,45 @@
           "outcome"
         ],
         "title": "AuditEvent",
+        "type": "object"
+      },
+      "AuthBinding": {
+        "additionalProperties": false,
+        "properties": {
+          "membership_id": {
+            "format": "uuid",
+            "title": "Membership Id",
+            "type": "string"
+          },
+          "membership_version": {
+            "minimum": 1.0,
+            "title": "Membership Version",
+            "type": "integer"
+          },
+          "realm": {
+            "const": "authenticated",
+            "default": "authenticated",
+            "title": "Realm",
+            "type": "string"
+          },
+          "session_id": {
+            "format": "uuid",
+            "title": "Session Id",
+            "type": "string"
+          },
+          "user_epoch": {
+            "minimum": 1.0,
+            "title": "User Epoch",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "session_id",
+          "membership_id",
+          "membership_version",
+          "user_epoch"
+        ],
+        "title": "AuthBinding",
         "type": "object"
       },
       "Authority": {
@@ -4987,8 +5046,11 @@
         "additionalProperties": false,
         "properties": {
           "mode": {
-            "const": "local_demo",
             "default": "local_demo",
+            "enum": [
+              "local_demo",
+              "local_authenticated"
+            ],
             "title": "Mode",
             "type": "string"
           },
@@ -5063,6 +5125,95 @@
         "title": "LinkedEvidenceView",
         "type": "object"
       },
+      "LocalUser": {
+        "additionalProperties": false,
+        "properties": {
+          "display_name": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Display Name",
+            "type": "string"
+          },
+          "enabled": {
+            "default": true,
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "epoch": {
+            "minimum": 1.0,
+            "title": "Epoch",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "issuer": {
+            "title": "Issuer",
+            "type": "string"
+          },
+          "management": {
+            "default": false,
+            "title": "Management",
+            "type": "boolean"
+          },
+          "subject": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Subject",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "issuer",
+          "subject",
+          "display_name",
+          "epoch"
+        ],
+        "title": "LocalUser",
+        "type": "object"
+      },
+      "ManagementView": {
+        "additionalProperties": false,
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/SecurityEvent"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "memberships": {
+            "items": {
+              "$ref": "#/components/schemas/Membership"
+            },
+            "title": "Memberships",
+            "type": "array"
+          },
+          "users": {
+            "items": {
+              "$ref": "#/components/schemas/LocalUser"
+            },
+            "title": "Users",
+            "type": "array"
+          }
+        },
+        "required": [
+          "users",
+          "memberships",
+          "events"
+        ],
+        "title": "ManagementView",
+        "type": "object"
+      },
       "Measure": {
         "additionalProperties": false,
         "properties": {
@@ -5115,6 +5266,116 @@
           }
         },
         "title": "MemberLimits",
+        "type": "object"
+      },
+      "Membership": {
+        "additionalProperties": false,
+        "properties": {
+          "changed_at": {
+            "format": "date-time",
+            "title": "Changed At",
+            "type": "string"
+          },
+          "enabled": {
+            "default": true,
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "tenant_id": {
+            "format": "uuid",
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          },
+          "workspace_id": {
+            "format": "uuid",
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "user_id",
+          "tenant_id",
+          "workspace_id",
+          "role",
+          "reason",
+          "changed_at"
+        ],
+        "title": "Membership",
+        "type": "object"
+      },
+      "MembershipChange": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "expected_version": {
+            "minimum": 0.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "tenant_id": {
+            "format": "uuid",
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          },
+          "workspace_id": {
+            "format": "uuid",
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "tenant_id",
+          "workspace_id",
+          "expected_version",
+          "role",
+          "enabled",
+          "reason"
+        ],
+        "title": "MembershipChange",
         "type": "object"
       },
       "MemoryUpdate": {
@@ -9735,6 +9996,93 @@
         "title": "ScoredOption",
         "type": "object"
       },
+      "SecurityEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "actor_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actor Id"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "title": "Occurred At",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Id"
+          },
+          "target_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Id"
+          },
+          "target_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Version"
+          },
+          "version": {
+            "const": 1,
+            "default": 1,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "actor_id",
+          "action",
+          "occurred_at",
+          "reason"
+        ],
+        "title": "SecurityEvent",
+        "type": "object"
+      },
       "SelectionCreate": {
         "additionalProperties": false,
         "properties": {
@@ -9979,6 +10327,132 @@
           "differed_from_recommendation"
         ],
         "title": "SelectionRecord",
+        "type": "object"
+      },
+      "SessionView": {
+        "additionalProperties": false,
+        "properties": {
+          "absolute_expires": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Absolute Expires"
+          },
+          "active_membership": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Membership"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "csrf": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Csrf"
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "idle_expires": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Idle Expires"
+          },
+          "management": {
+            "default": false,
+            "title": "Management",
+            "type": "boolean"
+          },
+          "memberships": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Membership"
+            },
+            "title": "Memberships",
+            "type": "array"
+          },
+          "mode": {
+            "enum": [
+              "local_demo",
+              "local_authenticated"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "recovery": {
+            "default": "Local fictional issuer only; no password/MFA/account recovery service configured.",
+            "title": "Recovery",
+            "type": "string"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Id"
+          },
+          "status": {
+            "enum": [
+              "anonymous",
+              "pending",
+              "active"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id"
+          }
+        },
+        "required": [
+          "mode",
+          "status"
+        ],
+        "title": "SessionView",
         "type": "object"
       },
       "Source": {
@@ -10996,6 +11470,39 @@
         "title": "Units",
         "type": "object"
       },
+      "UserChange": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "expected_version": {
+            "minimum": 1.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "expected_version",
+          "enabled",
+          "reason"
+        ],
+        "title": "UserChange",
+        "type": "object"
+      },
       "ValidationError": {
         "properties": {
           "ctx": {
@@ -11198,7 +11705,6 @@
         "additionalProperties": false,
         "properties": {
           "demo": {
-            "const": true,
             "default": true,
             "title": "Demo",
             "type": "boolean"
@@ -11249,12 +11755,48 @@
         ],
         "title": "WorkspaceResponse",
         "type": "object"
+      },
+      "WorkspaceSelection": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_session_id": {
+            "format": "uuid",
+            "title": "Expected Session Id",
+            "type": "string"
+          },
+          "membership_id": {
+            "format": "uuid",
+            "title": "Membership Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "membership_id",
+          "expected_session_id"
+        ],
+        "title": "WorkspaceSelection",
+        "type": "object"
       }
     },
     "securitySchemes": {
+      "BrowserLoginBinding": {
+        "in": "cookie",
+        "name": "__Host-dis_os_login",
+        "type": "apiKey"
+      },
       "HTTPBearer": {
         "scheme": "bearer",
         "type": "http"
+      },
+      "OpaqueSession": {
+        "in": "cookie",
+        "name": "__Host-dis_os_session",
+        "type": "apiKey"
+      },
+      "SynchronizerCSRF": {
+        "in": "header",
+        "name": "X-DIS-OS-CSRF",
+        "type": "apiKey"
       }
     }
   },
@@ -11289,6 +11831,332 @@
           }
         ],
         "summary": "Audit"
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "description": "Local fictional authenticated mode only, except session mode discovery. Mutations additionally require the exact configured Origin and JSON. Management needs an explicit fixture capability and recent authentication. Demo mode does not accept authenticated operations.",
+        "operationId": "login_api_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountAction"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Login Api Auth Login Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "BrowserLoginBinding": [],
+            "SynchronizerCSRF": []
+          }
+        ],
+        "summary": "Login"
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "description": "Local fictional authenticated mode only, except session mode discovery. Mutations additionally require the exact configured Origin and JSON. Management needs an explicit fixture capability and recent authentication. Demo mode does not accept authenticated operations.",
+        "operationId": "logout_api_auth_logout_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountAction"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Logout Api Auth Logout Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OpaqueSession": [],
+            "SynchronizerCSRF": []
+          }
+        ],
+        "summary": "Logout"
+      }
+    },
+    "/api/auth/logout-all": {
+      "post": {
+        "description": "Local fictional authenticated mode only, except session mode discovery. Mutations additionally require the exact configured Origin and JSON. Management needs an explicit fixture capability and recent authentication. Demo mode does not accept authenticated operations.",
+        "operationId": "logout_all_api_auth_logout_all_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountAction"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Logout All Api Auth Logout All Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OpaqueSession": [],
+            "SynchronizerCSRF": []
+          }
+        ],
+        "summary": "Logout All"
+      }
+    },
+    "/api/auth/management": {
+      "get": {
+        "description": "Local fictional authenticated mode only, except session mode discovery. Mutations additionally require the exact configured Origin and JSON. Management needs an explicit fixture capability and recent authentication. Demo mode does not accept authenticated operations.",
+        "operationId": "management_api_auth_management_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManagementView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "OpaqueSession": []
+          }
+        ],
+        "summary": "Management"
+      }
+    },
+    "/api/auth/memberships": {
+      "post": {
+        "description": "Local fictional authenticated mode only, except session mode discovery. Mutations additionally require the exact configured Origin and JSON. Management needs an explicit fixture capability and recent authentication. Demo mode does not accept authenticated operations.",
+        "operationId": "membership_api_auth_memberships_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MembershipChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Membership"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OpaqueSession": [],
+            "SynchronizerCSRF": []
+          }
+        ],
+        "summary": "Membership"
+      }
+    },
+    "/api/auth/session": {
+      "get": {
+        "description": "Local fictional authenticated mode only, except session mode discovery. Mutations additionally require the exact configured Origin and JSON. Management needs an explicit fixture capability and recent authentication. Demo mode does not accept authenticated operations.",
+        "operationId": "session_api_auth_session_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [],
+        "summary": "Session"
+      }
+    },
+    "/api/auth/users": {
+      "post": {
+        "description": "Local fictional authenticated mode only, except session mode discovery. Mutations additionally require the exact configured Origin and JSON. Management needs an explicit fixture capability and recent authentication. Demo mode does not accept authenticated operations.",
+        "operationId": "user_api_auth_users_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocalUser"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OpaqueSession": [],
+            "SynchronizerCSRF": []
+          }
+        ],
+        "summary": "User"
+      }
+    },
+    "/api/auth/workspace": {
+      "post": {
+        "description": "Local fictional authenticated mode only, except session mode discovery. Mutations additionally require the exact configured Origin and JSON. Management needs an explicit fixture capability and recent authentication. Demo mode does not accept authenticated operations.",
+        "operationId": "workspace_api_auth_workspace_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkspaceSelection"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OpaqueSession": [],
+            "SynchronizerCSRF": []
+          }
+        ],
+        "summary": "Workspace"
       }
     },
     "/api/cases": {

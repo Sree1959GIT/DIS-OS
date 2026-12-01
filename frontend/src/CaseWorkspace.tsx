@@ -1083,8 +1083,11 @@ function CaseSession({ role }: { role: Role }) {
   );
 }
 
-export function CaseWorkspace() {
-  const [role, setRole] = useState<Role>('analyst');
+export function CaseWorkspace({
+  authenticatedRole,
+}: { authenticatedRole?: Role } = {}) {
+  const [demoRole, setRole] = useState<Role>('analyst');
+  const role = authenticatedRole ?? demoRole;
   return (
     <>
       <div className="section-heading">
@@ -1092,23 +1095,27 @@ export function CaseWorkspace() {
           <p className="eyebrow">BUSINESS DECISIONS · SPRINT 4A</p>
           <h1>Decision cases</h1>
         </div>
-        <label className="session-picker">
-          Local demo session
-          <select
-            value={role}
-            onChange={(event) => setRole(event.target.value as Role)}
-          >
-            <option value="analyst">Analyst · prepare</option>
-            <option value="steward">Steward · review</option>
-            <option value="viewer">Viewer · read</option>
-            <option value="auditor">Auditor · inspect</option>
-          </select>
-        </label>
+        {!authenticatedRole && (
+          <label className="session-picker">
+            Local demo session
+            <select
+              value={role}
+              onChange={(event) => setRole(event.target.value as Role)}
+            >
+              <option value="analyst">Analyst · prepare</option>
+              <option value="steward">Steward · review</option>
+              <option value="viewer">Viewer · read</option>
+              <option value="auditor">Auditor · inspect</option>
+            </select>
+          </label>
+        )}
       </div>
       <p className="demo-notice">
-        Local demo identities, not production authentication. All entered data
-        is demo-only; restart behavior follows the storage mode above. Do not
-        enter confidential data.
+        {authenticatedRole
+          ? 'Fictional authenticated subjects; no production identity service.'
+          : 'Local demo identities, not production authentication.'}{' '}
+        All entered data is demo-only; restart behavior follows the storage mode
+        above. Do not enter confidential data.
       </p>
       <CaseSession key={role} role={role} />
     </>

@@ -8,7 +8,7 @@ from functools import partial
 from pathlib import Path
 from uuid import UUID, uuid4
 
-from dis_os.adapters import DemoIdentity, InMemoryRegistry
+from dis_os.adapters import InMemoryRegistry, RejectBearerIdentity
 from dis_os.case_contracts import CaseClaim, CaseMemory, DecisionCase
 from dis_os.case_store import InMemoryCases
 from dis_os.contracts import AuditEvent, ContextRecord, Principal, utc_now
@@ -19,6 +19,7 @@ from dis_os.decision_store import InMemoryDecisions
 from dis_os.evaluation_contracts import EvaluationRecord
 from dis_os.evaluation_store import InMemoryEvaluations
 from dis_os.policy import can_audit
+from dis_os.ports import IdentityProvider
 from dis_os.quant_contracts import CalculationResult, QuantitativeInput
 from dis_os.quant_store import InMemoryQuantitative
 from dis_os.review_contracts import ReviewRecord
@@ -142,6 +143,16 @@ class SQLiteCouncil(InMemoryCouncil):
             super().update(actor, record, event)
             self.retained[record.id] = record
 
+    def interrupt_authorization(self, run_id: UUID, at: datetime) -> None:
+        with self.transaction():
+            state = self._runs[run_id]
+            old = state.record
+            if old.status in TERMINAL:
+                return
+            self.db.undos.append(partial(setattr, state, "record", old))
+            super().interrupt_authorization(run_id, at)
+            self.retained[run_id] = state.record
+
     def recover(self, at: datetime) -> None:
         with self.transaction():
             for state in self._runs.values():
@@ -201,8 +212,9 @@ class SQLiteCouncil(InMemoryCouncil):
 
 
 class SQLiteBundle:
-    def __init__(self, path: Path) -> None:
-        self.db = Database(path)
+    def __init__(self, path: Path, *, authenticated: bool = False) -> None:
+        self.authenticated = authenticated
+        self.db = Database(path, authenticated=authenticated)
         try:
             self._open()
         except Exception as error:
@@ -217,8 +229,12 @@ class SQLiteBundle:
         db = self.db
         self.audit = SQLiteAudit(db)
         registry: RecordMap[ContextRecord] = RecordMap(db, "registry", ContextRecord)
-        self.identity: DemoIdentity
-        identity, seed_registry, seed_audit = seed_adapters(utc_now())
+        self.identity: IdentityProvider
+        identity, seed_registry, seed_audit = (
+            (RejectBearerIdentity(), InMemoryRegistry(()), None)
+            if self.authenticated
+            else seed_adapters(utc_now())
+        )
         self.identity = identity
         with db.transaction():
             seeded = db.connection.execute(
@@ -231,7 +247,7 @@ class SQLiteBundle:
                     raise ValueError("Incomplete seed state; restore a verified backup")
                 for record in seed_registry._records.values():
                     registry[record.id] = record
-                for event in seed_audit._events:
+                for event in seed_audit._events if seed_audit else ():
                     self.audit.append(event)
                 db.connection.execute("INSERT INTO metadata VALUES ('seeded','1')")
         self.registry = InMemoryRegistry(tuple(registry.values()))

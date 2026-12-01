@@ -1,4 +1,8 @@
-# DIS-OS — Sprint 4 Stage 4C demo engineering
+# DIS-OS — local fictional authentication foundation
+
+The isolated `feature/local-authentication-foundation` adds an offline OIDC/code+PKCE issuer, durable opaque sessions, explicit fixture memberships and atomic security audit. It has not merged into main. Read [local authentication operations and review](docs/architecture/LOCAL_AUTHENTICATION.md), [ADR0019](adr/0019-local-authentication-foundation.md) and [actual verification](docs/testing/evidence/local-authentication/README.md). No real identity provider/person assurance, production identity, real data, founder-store migration or Sprint5 is authorized. Demo mode and legacy attribution remain separate; the founder backup remains unverified.
+
+## Retained Sprint4 scope
 
 Current milestone: immutable case-scoped evaluation datasets/rubrics/splits/configurations/reports, availability-safe chronological baselines, blinded fixture assessment/adjudication and explicit demo configuration activation/rollback. Stages4A/4B remain implemented. This request stops after4C, before Sprint5; it does not establish real default-path acceptance or production readiness. See [HANDOVER](docs/planning/HANDOVER.md), [ADR0014](adr/0014-immutable-fixture-evaluations-and-demo-release.md), [evaluation model card](docs/models/EVALUATION_HARNESS.md) and [durable verification](docs/testing/evidence/sprint-4/4c/README.md).
 

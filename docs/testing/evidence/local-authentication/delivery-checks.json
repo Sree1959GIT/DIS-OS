@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-01",
+  "changed_text_files_scanned": 126,
+  "suspected_secrets": [],
+  "unexpected_runtime_files": [],
+  "local_links_checked": 120,
+  "missing_links": [],
+  "scoped_prettier": "PASS: new ADR, operations guide, evidence README/reliability/environment",
+  "overall_browser_gate": "FAIL: 151 passed / 3 failed; no unchanged rerun",
+  "native_zoom_visual_acceptance": "UNVERIFIED: clipped saved full-page image"
+}

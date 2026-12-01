@@ -17,6 +17,13 @@ class DemoIdentity:
         return self._sessions.get(token)
 
 
+class RejectBearerIdentity:
+    """Authenticated composition has no public-token identity adapter/fallback."""
+
+    def authenticate(self, token: str) -> None:
+        return None
+
+
 class InMemoryRegistry:
     def __init__(self, records: tuple[ContextRecord, ...]) -> None:
         self._records = {record.id: record for record in records}

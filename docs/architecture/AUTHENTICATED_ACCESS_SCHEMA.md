@@ -1,3 +1,7 @@
+# Implemented schema2 boundary — 1 December 2026
+
+ADR0019 implements the approved local fictional subset: typed immutable identity_records rows (user, membership, session, prelogin, login, security_event), authenticated manifest/path/recovery-epoch binding and additive business audit1.1 context. Management capability is an explicitly configured global fixture-directory capability, versioned on LocalUser; not a business role or a separate administrative superuser. No first-login grants, demo conversion, production provisioning, archive import or live recovery workflow. Current membership/session pointers are the latest immutable revisions, not client metadata. Encrypted PKCE values in older immutable revisions remain sensitive backup material; terminal revisions clear their live value. See [actual transaction/restore contract](LOCAL_AUTHENTICATION.md). The original proposed table layout below is design context, not a claim of additional implemented tables/features.
+
 # Proposed identity storage and demo transition contract
 
 Design only,30 November2026. [ADR0018](../../adr/0018-authenticated-access-design.md) and [access design](AUTHENTICATED_ACCESS.md) control this proposal. Existing storage schema1 and data contracts remain implemented as-is. Schema2 below is a proposed numbered migration, not an available command or accepted production schema. Authentication/session state must be typed/versioned, not an opaque application dump.

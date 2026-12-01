@@ -1,6 +1,6 @@
 """Case-scoped Stage 4A HTTP boundaries. No update/delete or later-stage endpoints."""
 
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from typing import Annotated
 from uuid import UUID
 
@@ -19,7 +19,9 @@ from dis_os.decision_service import DecisionService
 
 
 def register_decision_routes(
-    app: FastAPI, service: DecisionService, authenticate: Callable[..., Principal]
+    app: FastAPI,
+    service: DecisionService,
+    authenticate: Callable[..., Principal | Awaitable[Principal]],
 ) -> None:
     router = APIRouter(
         prefix="/api/cases/{case_id}",

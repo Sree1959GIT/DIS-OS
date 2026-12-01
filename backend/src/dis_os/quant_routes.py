@@ -1,6 +1,6 @@
 """Typed manual calculation HTTP boundary; the server resolves all identity."""
 
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from typing import Annotated
 from uuid import UUID
 
@@ -20,7 +20,9 @@ from dis_os.quant_service import QuantitativeService
 
 
 def register_quant_routes(
-    app: FastAPI, service: QuantitativeService, authenticate: Callable[..., Principal]
+    app: FastAPI,
+    service: QuantitativeService,
+    authenticate: Callable[..., Principal | Awaitable[Principal]],
 ) -> None:
     router = APIRouter(
         prefix="/api/cases/{case_id}",

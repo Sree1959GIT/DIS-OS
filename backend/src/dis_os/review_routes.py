@@ -1,6 +1,6 @@
 """Stage4B case-scoped HTTP boundary; no execution, release or backtest routes."""
 
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from typing import Annotated
 from uuid import UUID
 
@@ -20,7 +20,9 @@ from dis_os.review_service import ReviewService
 
 
 def register_review_routes(
-    app: FastAPI, service: ReviewService, authenticate: Callable[..., Principal]
+    app: FastAPI,
+    service: ReviewService,
+    authenticate: Callable[..., Principal | Awaitable[Principal]],
 ) -> None:
     router = APIRouter(
         prefix="/api/cases/{case_id}",

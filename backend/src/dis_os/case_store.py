@@ -14,6 +14,7 @@ from dis_os.ports import AuditStore
 
 
 def case_visible(actor: Principal, case: DecisionCase) -> bool:
+    actor.ensure_current()
     return (
         actor.tenant_id == case.tenant_id
         and actor.workspace_id == case.workspace_id

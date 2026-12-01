@@ -1,0 +1,26 @@
+[
+  {
+    "name": "prepare",
+    "elapsedMs": 3327.2734999999993,
+    "pid": 30568,
+    "exit": 0,
+    "stdout": "C:\\DIS-OS\\.cache\\auth-browser\\05bcabd7-2466-484e-9519-63d5c33b4d8a\\config.json\r\n",
+    "stderr": ""
+  },
+  {
+    "name": "issuer",
+    "elapsedMs": 3588.9750999999997,
+    "pid": 12868,
+    "exit": null,
+    "stdout": "",
+    "stderr": "INFO:     Started server process [27372]\r\nINFO:     Waiting for application startup.\r\nINFO:     Application startup complete.\r\nINFO:     Uvicorn running on https://127.0.0.1:62513 (Press CTRL+C to quit)\r\n"
+  },
+  {
+    "name": "api",
+    "elapsedMs": 4517.394900000003,
+    "pid": 29240,
+    "exit": null,
+    "stdout": "",
+    "stderr": "INFO:     Started server process [7428]\r\nINFO:     Waiting for application startup.\r\nINFO:     Application startup complete.\r\nINFO:     Uvicorn running on https://127.0.0.1:62512 (Press CTRL+C to quit)\r\n"
+  }
+]

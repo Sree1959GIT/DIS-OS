@@ -66,7 +66,7 @@ for (const scenario of ['restart', 'mode-switch'] as const) {
         [
           '-m',
           'uvicorn',
-          'dis_os.api:create_app',
+          'tests.storage_browser_server:make_app',
           '--factory',
           '--host',
           '127.0.0.1',

@@ -3,6 +3,7 @@
 import asyncio
 from uuid import UUID
 
+from dis_os.auth_guard import security_operation
 from dis_os.case_service import CaseService, WorkflowError
 from dis_os.contracts import Principal
 from dis_os.council_contracts import (
@@ -487,7 +488,13 @@ class CouncilRuntime:
                 self.finish(actor, state, "completed" if complete else "partial")
         except TimeoutError:
             self.finish(actor, state, "timed_out")
-        except WorkflowError:
+        except WorkflowError as error:
+            if actor.auth is not None and error.status == 401:
+                with security_operation():
+                    self.service.store.interrupt_authorization(
+                        state.record.id, self.service.cases.clock()
+                    )
+                return
             state.issues += (
                 VerificationIssue(
                     specialist=Specialist.VERIFIER,
@@ -498,5 +505,13 @@ class CouncilRuntime:
             self.finish(actor, state, "blocked")
         except asyncio.CancelledError:
             if state.record.status not in TERMINAL:
-                self.finish(actor, state, "cancelled")
+                try:
+                    self.finish(actor, state, "cancelled")
+                except WorkflowError as error:
+                    if actor.auth is None or error.status != 401:
+                        raise
+                    with security_operation():
+                        self.service.store.interrupt_authorization(
+                            state.record.id, self.service.cases.clock()
+                        )
             raise

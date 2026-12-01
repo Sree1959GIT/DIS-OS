@@ -8,6 +8,7 @@ POLICY_VERSION = "business-1.0"
 
 
 def can_read(principal: Principal, record: ContextRecord) -> bool:
+    principal.ensure_current()
     return (
         principal.tenant_id == record.tenant_id
         and principal.workspace_id == record.workspace_id
@@ -16,6 +17,7 @@ def can_read(principal: Principal, record: ContextRecord) -> bool:
 
 
 def can_audit(principal: Principal) -> bool:
+    principal.ensure_current()
     return principal.role in (Role.AUDITOR, Role.STEWARD)
 
 

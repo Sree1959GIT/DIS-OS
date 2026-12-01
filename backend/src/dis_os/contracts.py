@@ -1,11 +1,20 @@
 """Versioned, immutable boundary contracts for governed Decision Memory."""
 
+from collections.abc import Callable
 from datetime import UTC, datetime
 from enum import StrEnum
 from typing import Annotated, Final, Literal, Self
 from uuid import UUID
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StrictInt, model_validator
+from pydantic import (
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    Field,
+    PrivateAttr,
+    StrictInt,
+    model_validator,
+)
 
 SCHEMA_VERSION: Final[Literal["1.0"]] = "1.0"
 NonEmpty = Annotated[str, Field(min_length=1, max_length=500)]
@@ -100,11 +109,27 @@ class SourceKind(StrEnum):
     AGENT = "agent"
 
 
+class AuthBinding(Contract):
+    realm: Literal["authenticated"] = "authenticated"
+    session_id: UUID
+    membership_id: UUID
+    membership_version: int = Field(ge=1)
+    user_epoch: int = Field(ge=1)
+
+
 class Principal(Contract):
     subject_id: UUID
     tenant_id: UUID
     workspace_id: UUID
     role: Role
+    auth: AuthBinding | None = None
+    _guard: Callable[[], None] | None = PrivateAttr(default=None)
+
+    def ensure_current(self) -> None:
+        if self.auth is not None:
+            if self._guard is None:
+                raise PermissionError("Authenticated authority has no current resolver")
+            self._guard()
 
 
 class Source(Contract):
@@ -207,7 +232,7 @@ class DemoConfigurationPin(Contract):
 
 
 class AuditEvent(Contract):
-    schema_version: Literal["1.0"] = SCHEMA_VERSION
+    schema_version: Literal["1.0", "1.1"] = SCHEMA_VERSION
     id: UUID
     tenant_id: UUID
     workspace_id: UUID
@@ -233,6 +258,7 @@ class AuditEvent(Contract):
     from_lifecycle: Lifecycle | None = None
     to_lifecycle: Lifecycle | None = None
     evidence_change: ClaimEvidenceChange | None = None
+    actor_context: AuthBinding | None = None
 
 
 class CalculationLineage(Contract):
@@ -269,14 +295,14 @@ class WorkspaceResponse(Contract):
     workspace_id: UUID
     name: str
     role: Role
-    demo: Literal[True] = True
+    demo: bool = True
     storage_mode: Literal["memory", "sqlite"] = "memory"
     storage_schema: int | None = None
 
 
 class HealthResponse(Contract):
     status: Literal["ok"] = "ok"
-    mode: Literal["local_demo"] = "local_demo"
+    mode: Literal["local_demo", "local_authenticated"] = "local_demo"
     storage_mode: Literal["memory", "sqlite"] = "memory"
     storage_schema: int | None = None
 

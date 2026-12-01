@@ -1,3 +1,7 @@
+# Authentication schema amendment — 1 December 2026
+
+The additive schema2 authenticated realm stores typed immutable identity revisions alongside unchanged per-family business histories. New business audit schema1.1 adds non-secret session/membership/version/epoch actor_context; original1.0 actors/owners/approvals are never reassigned. Demo schema1 and authenticated schema2 refuse each other. [Implemented identity/storage semantics](LOCAL_AUTHENTICATION.md) supersede design-only statements in the historical proposal where explicitly described; no demo conversion or future-version migration exists.
+
 # Governed Decision Memory — current schema contracts
 
 Current implementation includes Stage4A/4B/4C contracts and synchronized OpenAPI/client. The [local SQLite contract](LOCAL_STORAGE.md) adds storage schema1 for individual immutable revisions, scoped keys, current pointers and audit; exact wire identities/history remain unchanged. Earlier process-lifetime descriptions below are historical for memory mode. New retention wording follows storage mode; existing payloads are never rewritten. Health/workspace expose storage_mode/storage_schema; audit admits the explicit local-storage-1 recovery policy.

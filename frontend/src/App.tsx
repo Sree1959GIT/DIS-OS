@@ -111,7 +111,9 @@ function RecordCard({ record }: { record: ContextRecord }) {
   );
 }
 
-export function App() {
+export function App({
+  authenticatedRole,
+}: { authenticatedRole?: import('./api').Role } = {}) {
   const caseView =
     new URLSearchParams(window.location.search).get('view') === 'cases';
   const [state, setState] = useState<State>({ status: 'loading' });
@@ -178,9 +180,13 @@ export function App() {
             DB
           </span>
           <div>
-            Demo business
+            {authenticatedRole ? 'Fictional account' : 'Demo business'}
             <small>
-              {caseView ? 'Local · Demo sessions' : 'Local · View access'}
+              {authenticatedRole
+                ? `Local · ${authenticatedRole}`
+                : caseView
+                  ? 'Local · Demo sessions'
+                  : 'Local · View access'}
             </small>
           </div>
         </div>
@@ -192,13 +198,14 @@ export function App() {
             <strong>{caseView ? 'Decision cases' : 'Overview'}</strong>
           </span>
           <span className="local-label">
-            <span aria-hidden="true">●</span> Local demo
+            <span aria-hidden="true">●</span>{' '}
+            {authenticatedRole ? 'Fictional authenticated' : 'Local demo'}
           </span>
         </header>
         <main id="main" tabIndex={-1}>
-          <StorageNotice />
+          <StorageNotice authenticated={!!authenticatedRole} />
           {caseView ? (
-            <CaseWorkspace />
+            <CaseWorkspace authenticatedRole={authenticatedRole} />
           ) : (
             <>
               <div className="intro">

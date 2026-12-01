@@ -1,0 +1,11 @@
+{
+  "title": "Fictional OIDC session, case history, actual API restart and logout",
+  "project": "mobile",
+  "status": "passed",
+  "phases": [
+    {
+      "name": "remaining actions and cleanup",
+      "milliseconds": 26231.4653
+    }
+  ]
+}

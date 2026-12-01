@@ -1,0 +1,75 @@
+PASS: PowerShell setup regression checks (five boundaries and native invocation).
+82 files already formatted
+All checks passed!
+Success: no issues found in 82 source files
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\DIS-OS\backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 426 items
+
+tests\test_authentication.py ................................            [  7%]
+tests\test_authentication_boundaries.py ....                             [  8%]
+tests\test_authentication_history.py .....                               [  9%]
+tests\test_authentication_storage_limits.py ...                          [ 10%]
+tests\test_authorization.py ................................             [ 17%]
+tests\test_case_workflows.py ........................................... [ 27%]
+....                                                                     [ 28%]
+tests\test_contracts.py ........                                         [ 30%]
+tests\test_council.py ......................                             [ 35%]
+tests\test_council_acceptance_fixes.py ...........                       [ 38%]
+tests\test_engines.py .................................................. [ 50%]
+........                                                                 [ 52%]
+tests\test_policy.py .............................                       [ 58%]
+tests\test_quant_workflows.py ....................                       [ 63%]
+tests\test_sqlite_process.py .                                           [ 63%]
+tests\test_sqlite_storage.py ...F............                            [ 67%]
+tests\test_stage4a.py ...........................                        [ 73%]
+tests\test_stage4a_acceptance_fixes.py ............                      [ 76%]
+tests\test_stage4a_boundaries.py .......                                 [ 78%]
+tests\test_stage4b.py .........................................          [ 88%]
+tests\test_stage4c.py ..........................................         [ 97%]
+tests\test_stage4c_fixes.py .........                                    [100%]
+
+================================== FAILURES ===================================
+_______________ test_atomic_pointer_fault_and_committed_replay ________________
+
+tmp_path = WindowsPath('C:/Users/Sreedhar/AppData/Local/Temp/pytest-of-Sreedhar/pytest-33/test_atomic_pointer_fault_and_0')
+
+    def test_atomic_pointer_fault_and_committed_replay(tmp_path: Path) -> None:
+        b = SQLiteBundle(tmp_path / "pointer.sqlite3")
+        with client(b, Clock()) as c:
+            case = new_case(c)
+            ep = f"/api/cases/{case.id}/evaluations"
+            *_, config, report = artifacts(c, ep)
+            body = {
+                "configuration": {"record_id": config["summary"]["id"], "version": 1},
+                "report": {"record_id": report["summary"]["id"], "version": 1},
+                "expected_active": None,
+                "approved": True,
+                "expected_case_version": 1,
+                "reason": "Atomic fixture activation",
+                "idempotency_key": str(uuid4()),
+            }
+            before = counts(b)
+            b.db.connection.execute(
+                "CREATE TRIGGER fault_active BEFORE INSERT ON state "
+                "WHEN NEW.namespace='active_configuration' "
+                "BEGIN SELECT RAISE(ABORT,'injected pointer failure'); END"
+            )
+>           with pytest.raises(sqlite3.IntegrityError, match="injected"):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE IntegrityError
+
+tests\test_sqlite_storage.py:229: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_sqlite_storage.py::test_atomic_pointer_fault_and_committed_replay
+================== 1 failed, 425 passed in 532.25s (0:08:52) ==================
+C:\DIS-OS\backend\.venv\Scripts\python.exe failed with exit code 1
+At C:\DIS-OS\scripts\common.ps1:12 char:9
++         throw "$Tool failed with exit code $LASTEXITCODE"
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (C:\DIS-OS\backe...ith exit code 1:String) [], RuntimeException
+    + FullyQualifiedErrorId : C:\DIS-OS\backend\.venv\Scripts\python.exe failed with exit code 1
