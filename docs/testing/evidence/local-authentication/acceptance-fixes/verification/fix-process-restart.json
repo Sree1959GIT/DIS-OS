@@ -1,0 +1,62 @@
+{
+  "results": [
+    {
+      "name": "actual TLS authenticated create",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "accepted run before owned process termination",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "actual process restart interrupts rather than resumes",
+      "status": "FAIL",
+      "detail": {
+        "run_status": "failed",
+        "verification": "interrupted"
+      }
+    },
+    {
+      "name": "interrupted output withheld",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "accepted run history retained",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "restart idempotent replay no new execution",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "name": "only one accepted council run",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "observations": [
+    {
+      "pid": 12276,
+      "stdout": "",
+      "stderr": "INFO:     Started server process [20688]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on https://127.0.0.1:59097 (Press CTRL+C to quit)\n",
+      "elapsed_ms": 1587.31,
+      "exit": null,
+      "ready": true,
+      "owned_stop_exit": 1
+    },
+    {
+      "pid": 8612,
+      "stdout": "",
+      "stderr": "INFO:     Started server process [30884]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on https://127.0.0.1:59097 (Press CTRL+C to quit)\n",
+      "elapsed_ms": 1582.51,
+      "exit": null,
+      "ready": true,
+      "owned_stop_exit": 1
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "status": "FAIL",
+  "administrative_change_names_initiating_manager": true,
+  "target_session_revocation_events": 1,
+  "target_revocations_name_target_not_initiator": true
+}

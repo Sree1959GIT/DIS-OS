@@ -1,0 +1,74 @@
+[WebServer] INFO:     Started server process [11616]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:39564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 2 workers
+
+(node:30416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [desktop] › tests\authentication.spec.ts:543:1 › Management newer denial owns publication after held success and logout; fresh login recovers (12.9s)
+  x  2 [mobile] › tests\authentication.spec.ts:543:1 › Management newer denial owns publication after held success and logout; fresh login recovers (12.9s)
+
+
+  1) [desktop] › tests\authentication.spec.ts:543:1 › Management newer denial owns publication after held success and logout; fresh login recovers
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('form', { name: 'Change fictional membership' })
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('form', { name: 'Change fictional membership' }) with timeout 5000ms
+      - waiting for getByRole('form', { name: 'Change fictional membership' })
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      619 |     await expect(
+      620 |       page.getByRole('form', { name: 'Change fictional membership' }),
+    > 621 |     ).toHaveCount(0);
+          |       ^
+      622 |     await expect(denied).toBeVisible();
+      623 |     await page.screenshot({
+      624 |       path: info.outputPath('management-denial-retained.png'),
+        at C:\DIS-OS\frontend\tests\authentication.spec.ts:621:7
+
+    Error Context: test-results\authentication-Management--8324d-logout-fresh-login-recovers-desktop\error-context.md
+
+  2) [mobile] › tests\authentication.spec.ts:543:1 › Management newer denial owns publication after held success and logout; fresh login recovers
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('form', { name: 'Change fictional membership' })
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('form', { name: 'Change fictional membership' }) with timeout 5000ms
+      - waiting for getByRole('form', { name: 'Change fictional membership' })
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      619 |     await expect(
+      620 |       page.getByRole('form', { name: 'Change fictional membership' }),
+    > 621 |     ).toHaveCount(0);
+          |       ^
+      622 |     await expect(denied).toBeVisible();
+      623 |     await page.screenshot({
+      624 |       path: info.outputPath('management-denial-retained.png'),
+        at C:\DIS-OS\frontend\tests\authentication.spec.ts:621:7
+
+    Error Context: test-results\authentication-Management--8324d-logout-fresh-login-recovers-mobile\error-context.md
+
+  2 failed
+    [desktop] › tests\authentication.spec.ts:543:1 › Management newer denial owns publication after held success and logout; fresh login recovers
+    [mobile] › tests\authentication.spec.ts:543:1 › Management newer denial owns publication after held success and logout; fresh login recovers

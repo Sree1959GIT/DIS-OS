@@ -71,6 +71,11 @@ test('Explicit workspace rotation and separate fixture-management capability', a
     await expect(
       page.getByRole('button', { name: /Fictional first workspace only/ }),
     ).toBeVisible();
+    await page.getByText('Create a decision case', { exact: true }).click();
+    await page
+      .getByRole('form', { name: 'Create case', exact: true })
+      .getByLabel('Case title', { exact: true })
+      .fill('Unsaved scope-bound draft');
     await page.getByLabel('Active workspace').selectOption(viewer.id);
     markPhase('workspace rotation and scoped case isolation');
     await expect(
@@ -537,5 +542,113 @@ test('Fictional pending/Viewer boundaries, keyboard, 320px and native 200% zoom'
     markPhase('main browser cleanup complete');
     await fixture.close();
     markPhase('owned service and private fixture cleanup complete');
+  }
+});
+
+test('Management newer denial owns publication after held success and logout; fresh login recovers', async ({
+  playwright,
+}, info) => {
+  const fixture = new Fixture();
+  let browser:
+    Awaited<ReturnType<typeof playwright.chromium.launch>> | undefined;
+  let release: (() => void) | undefined;
+  try {
+    await fixture.start();
+    const spki = (
+      await readFile(path.join(fixture.directory, 'spki.txt'), 'utf8')
+    ).trim();
+    browser = await playwright.chromium.launch({
+      args: [`--ignore-certificate-errors-spki-list=${spki}`],
+    });
+    const context = await browser.newContext({ ...info.project.use });
+    const page = await context.newPage();
+    await login(page, fixture.origin, 'Fictional Identity Manager');
+    const held = await page.evaluate(async () => {
+      const r = await fetch('/api/auth/management');
+      return {
+        status: r.status,
+        headers: Object.fromEntries(r.headers),
+        body: await r.text(),
+      };
+    });
+    expect(held.status).toBe(200);
+    let acquired!: () => void;
+    const ready = new Promise<void>((r) => {
+      acquired = r;
+    });
+    const gate = new Promise<void>((r) => {
+      release = r;
+    });
+    let requests = 0;
+    await page.route('**/api/auth/management', async (route) => {
+      if (++requests === 1) {
+        acquired();
+        await gate;
+        await route.fulfill(held);
+      } else await route.continue();
+    });
+    const inspect = page.getByRole('button', {
+      name: 'Inspect fixture memberships',
+    });
+    await inspect.click();
+    await ready;
+    expect(
+      await page.evaluate(async () => {
+        const s = await (await fetch('/api/auth/session')).json();
+        return (
+          await fetch('/api/auth/logout', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-DIS-OS-CSRF': s.csrf,
+            },
+            body: '{}',
+          })
+        ).status;
+      }),
+    ).toBe(200);
+    await inspect.click();
+    const denied = page.getByRole('alert').filter({
+      hasText: 'Recent sign-in and explicit management capability required.',
+    });
+    await expect(denied).toBeVisible();
+    const oldDelivered = page.waitForResponse(
+      (r) => r.url().endsWith('/api/auth/management') && r.status() === 200,
+    );
+    release?.();
+    await oldDelivered;
+    // A following browser action flushes the response publication before assertions.
+    await inspect.focus();
+    await expect(
+      page.getByRole('form', { name: 'Change fictional membership' }),
+    ).toHaveCount(0);
+    await expect(denied).toBeVisible();
+    await page.screenshot({
+      path: info.outputPath('management-denial-retained.png'),
+      fullPage: true,
+    });
+    await page.unroute('**/api/auth/management');
+    await page.getByRole('button', { name: 'Reload account status' }).click();
+    await expect(
+      page.getByRole('button', {
+        name: 'Sign in with fictional issuer',
+        exact: true,
+      }),
+    ).toBeVisible();
+    await login(page, fixture.origin, 'Fictional Identity Manager');
+    await inspect.click();
+    await expect(
+      page.getByRole('form', { name: 'Change fictional membership' }),
+    ).toBeVisible();
+    await page
+      .getByRole('button', { name: 'Sign out locally', exact: true })
+      .click();
+    await expect(
+      page.getByRole('form', { name: 'Change fictional membership' }),
+    ).toHaveCount(0);
+  } finally {
+    release?.();
+    if (browser) await browser.close();
+    await fixture.close();
   }
 });

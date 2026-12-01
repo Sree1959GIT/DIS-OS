@@ -89,12 +89,15 @@ class AuthService:
         target: UUID | None,
         version: int | None,
         reason: str,
+        affected: Session | None = None,
     ) -> None:
         self.store.events.save(
             SecurityEvent(
                 id=uuid4(),
                 actor_id=actor.user_id if actor else None,
                 session_id=actor.id if actor else None,
+                affected_user_id=affected.user_id if affected else None,
+                affected_session_id=affected.id if affected else None,
                 action=action,
                 target_id=target,
                 target_version=version,
@@ -248,7 +251,7 @@ class AuthService:
             key=lambda s: s.issued_at,
         )
         for old in active[:-4]:
-            self.revoke(old)
+            self.revoke(old, actor=None, reason="System session-limit eviction")
         members = self.memberships(user.id)
         member = members[0] if len(members) == 1 else None
         return self.issue(user, member, authenticated_at or self.clock())
@@ -275,17 +278,18 @@ class AuthService:
         self.event(session, "session_issued", session.id, 1, "OIDC verified; opaque local session")
         return cookie
 
-    def revoke(self, session: Session) -> None:
+    def revoke(self, session: Session, *, actor: Session | None, reason: str) -> None:
         if not session.revoked:
             self.sessions.save(
                 session.model_copy(update={"revoked": True, "version": session.version + 1})
             )
             self.event(
-                session,
+                actor,
                 "session_revoked",
                 session.id,
                 session.version + 1,
-                "Local revocation; accepted business writes and history remain",
+                reason,
+                affected=session,
             )
 
     def logout(self, cookie: str, *, all_sessions: bool = False) -> None:
@@ -298,9 +302,9 @@ class AuthService:
                 )
                 for other in self.sessions.all():
                     if other.user_id == user.id:
-                        self.revoke(other)
+                        self.revoke(other, actor=session, reason="Self-service logout-all")
             else:
-                self.revoke(session)
+                self.revoke(session, actor=session, reason="Self-service logout")
 
     def recent(self, session: Session) -> None:
         if self.clock() >= session.authenticated_at + RECENT:
@@ -314,7 +318,7 @@ class AuthService:
             member = next((m for m in self.memberships(user.id) if m.id == member_id), None)
             if member is None:
                 raise WorkflowError(403, "Workspace unavailable")
-            self.revoke(session)
+            self.revoke(session, actor=session, reason="Self-service workspace rotation")
             return self.issue(user, member, session.authenticated_at)
 
     def touch(self, cookie: str) -> None:
@@ -386,7 +390,7 @@ class AuthService:
             )
             for old_session in self.sessions.all():
                 if old_session.user_id == user.id:
-                    self.revoke(old_session)
+                    self.revoke(old_session, actor=session, reason=data.reason)
             self.event(session, "membership_changed", member.id, member.version, data.reason)
             return member
 
@@ -414,6 +418,6 @@ class AuthService:
             self.store.users.save(updated)
             for old in self.sessions.all():
                 if old.user_id == user.id:
-                    self.revoke(old)
+                    self.revoke(old, actor=session, reason=data.reason)
             self.event(session, "account_status_changed", user.id, updated.version, data.reason)
             return updated

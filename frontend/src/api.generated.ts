@@ -5445,6 +5445,10 @@ export interface components {
       action: string;
       /** Actor Id */
       actor_id: string | null;
+      /** Affected Session Id */
+      affected_session_id?: string | null;
+      /** Affected User Id */
+      affected_user_id?: string | null;
       /**
        * Id
        * Format: uuid

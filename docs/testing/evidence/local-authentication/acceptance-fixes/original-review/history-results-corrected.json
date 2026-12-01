@@ -1,0 +1,112 @@
+[
+  {
+    "name": "three-step chain readable through authenticated Viewer",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "corrections single denominator",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "older plan revocation withholds transitive detail",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "older plan revocation removes score contribution",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "older plan revocation preserves authorized exact history",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "older checkin revocation withholds transitive detail",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "older checkin revocation removes score contribution",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "older checkin revocation preserves authorized exact history",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "foreign nested history denial",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "pending nested history denial",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "manager nested history denial",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "cross-case historical direct ID denied",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "authenticated evaluation report created",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "accepted evaluation replay exact record",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "empty report real release remains blocked",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "foreign evaluation history denial",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "pending evaluation history denial",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "manager evaluation history denial",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Viewer evaluation mutation denial",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "caller identity fields reject without evaluation mutation",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "authenticated replay after storage reopen exact report",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "correction history unchanged after reopen",
+    "status": "PASS",
+    "detail": ""
+  }
+]

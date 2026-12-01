@@ -10015,6 +10015,30 @@
             ],
             "title": "Actor Id"
           },
+          "affected_session_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Affected Session Id"
+          },
+          "affected_user_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Affected User Id"
+          },
           "id": {
             "format": "uuid",
             "title": "Id",

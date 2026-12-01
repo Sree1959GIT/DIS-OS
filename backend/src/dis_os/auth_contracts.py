@@ -78,6 +78,8 @@ class SecurityEvent(Contract):
     version: Literal[1] = 1
     actor_id: UUID | None
     session_id: UUID | None = None
+    affected_user_id: UUID | None = None
+    affected_session_id: UUID | None = None
     action: str
     target_id: UUID | None = None
     target_version: int | None = None

@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useRef,
   useState,
   useSyncExternalStore,
   type ReactNode,
@@ -16,29 +17,24 @@ import {
 
 type Role = components['schemas']['Role'];
 type Management = components['schemas']['ManagementView'];
+import { ManagementLoader } from './management-loader';
 const errorText = (error: unknown) =>
   error instanceof Error ? error.message : 'Account request unavailable.';
 
 function ManagementControls() {
   const [data, setData] = useState<Management>();
   const [error, setError] = useState('');
+  const loader = useRef<ManagementLoader | null>(null);
+  useEffect(() => {
+    const current = new ManagementLoader(setData, setError);
+    loader.current = current;
+    return () => {
+      current.dispose();
+      loader.current = null;
+    };
+  }, []);
   async function load() {
-    try {
-      const response = await fetch('/api/auth/management', {
-        credentials: 'same-origin',
-        cache: 'no-store',
-      });
-      if (!response.ok)
-        throw new Error(
-          'Recent sign-in and explicit management capability required.',
-        );
-      const next = (await response.json()) as Management;
-      setData(next);
-      setError('');
-    } catch (cause) {
-      setData(undefined);
-      setError(errorText(cause));
-    }
+    await loader.current?.load();
   }
   return (
     <section

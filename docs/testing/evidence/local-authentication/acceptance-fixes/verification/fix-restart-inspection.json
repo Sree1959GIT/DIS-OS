@@ -1,0 +1,32 @@
+{
+  "disposition": "PASS for actual interruption and replay; initial probe expected nonexistent interrupted run enum",
+  "documented_run_status": "failed",
+  "verification_status": "interrupted",
+  "final_event": "API restarted: unfinished work interrupted; no automatic resume or unverified output release",
+  "activities": [
+    {
+      "specialist": "business_analyst",
+      "status": "interrupted",
+      "attempts": 0
+    },
+    {
+      "specialist": "risk_advocate",
+      "status": "interrupted",
+      "attempts": 1
+    },
+    {
+      "specialist": "verifier",
+      "status": "interrupted",
+      "attempts": 0
+    },
+    {
+      "specialist": "advisor",
+      "status": "interrupted",
+      "attempts": 0
+    }
+  ],
+  "outputs": 0,
+  "advisor_absent": true,
+  "run_identities": 1,
+  "idempotency_entries": 1
+}

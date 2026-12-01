@@ -44,3 +44,7 @@ Backups of authenticated storage contain sensitive identity/session material and
 6. Preserve old replay namespaces with the legacy realm/subject. New subjects cannot replay legacy demo keys, claim earlier writes or consume old approvals. Authentication does not make stale, synthetic, extracted, unapproved or inaccessible evidence support facts. New review must follow all existing lifecycle and authority requirements; no automatic promotion workflow is introduced.
 
 No ownership/import/conversion operation is executed by this design. Realm separation and refusal tests are mandatory before authenticated mode is enabled.
+
+### Revocation audit attribution correction
+
+SecurityEvent's additive optional affected_user_id/affected_session_id identify the target independently of actor_id/session_id (initiator). Revocation target_id/target_version bind the affected session revision. Server-verified manager or self-service context supplies the initiator; automatic session-limit eviction has no initiating user/session and explicitly states the system policy reason. No caller actor field is accepted. Existing immutable identity history is retained without retroactive attribution rewriting.

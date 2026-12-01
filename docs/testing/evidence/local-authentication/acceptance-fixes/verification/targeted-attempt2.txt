@@ -1,0 +1,90 @@
+[WebServer] INFO:     Started server process [31124]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:34596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 2 workers
+
+(node:26068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [desktop] › tests\authentication.spec.ts:548:1 › Management newer denial owns publication after held success and logout; fresh login recovers (12.6s)
+(node:30124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [desktop] › tests\authentication.spec.ts:19:1 › Explicit workspace rotation and separate fixture-management capability (30.0s)
+(node:33236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 [mobile] › tests\authentication.spec.ts:548:1 › Management newer denial owns publication after held success and logout; fresh login recovers (11.5s)
+  x  3 [mobile] › tests\authentication.spec.ts:19:1 › Explicit workspace rotation and separate fixture-management capability (30.0s)
+
+
+  1) [desktop] › tests\authentication.spec.ts:19:1 › Explicit workspace rotation and separate fixture-management capability
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: test-results\authentication-Explicit-wo-87b9f-xture-management-capability-desktop\error-context.md
+
+  2) [desktop] › tests\authentication.spec.ts:548:1 › Management newer denial owns publication after held success and logout; fresh login recovers
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('form', { name: 'Change fictional membership' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('form', { name: 'Change fictional membership' }) with timeout 5000ms
+      - waiting for getByRole('form', { name: 'Change fictional membership' })
+
+
+      640 |     await expect(
+      641 |       page.getByRole('form', { name: 'Change fictional membership' }),
+    > 642 |     ).toBeVisible();
+          |       ^
+      643 |     await page
+      644 |       .getByRole('button', { name: 'Sign out locally', exact: true })
+      645 |       .click();
+        at C:\DIS-OS\frontend\tests\authentication.spec.ts:642:7
+
+    Error Context: test-results\authentication-Management--8324d-logout-fresh-login-recovers-desktop\error-context.md
+
+  3) [mobile] › tests\authentication.spec.ts:19:1 › Explicit workspace rotation and separate fixture-management capability
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: test-results\authentication-Explicit-wo-87b9f-xture-management-capability-mobile\error-context.md
+
+  4) [mobile] › tests\authentication.spec.ts:548:1 › Management newer denial owns publication after held success and logout; fresh login recovers
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('form', { name: 'Change fictional membership' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('form', { name: 'Change fictional membership' }) with timeout 5000ms
+      - waiting for getByRole('form', { name: 'Change fictional membership' })
+
+
+      640 |     await expect(
+      641 |       page.getByRole('form', { name: 'Change fictional membership' }),
+    > 642 |     ).toBeVisible();
+          |       ^
+      643 |     await page
+      644 |       .getByRole('button', { name: 'Sign out locally', exact: true })
+      645 |       .click();
+        at C:\DIS-OS\frontend\tests\authentication.spec.ts:642:7
+
+    Error Context: test-results\authentication-Management--8324d-logout-fresh-login-recovers-mobile\error-context.md
+
+  4 failed
+    [desktop] › tests\authentication.spec.ts:19:1 › Explicit workspace rotation and separate fixture-management capability
+    [desktop] › tests\authentication.spec.ts:548:1 › Management newer denial owns publication after held success and logout; fresh login recovers
+    [mobile] › tests\authentication.spec.ts:19:1 › Explicit workspace rotation and separate fixture-management capability
+    [mobile] › tests\authentication.spec.ts:548:1 › Management newer denial owns publication after held success and logout; fresh login recovers

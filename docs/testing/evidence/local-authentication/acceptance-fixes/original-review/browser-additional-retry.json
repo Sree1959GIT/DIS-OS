@@ -1,0 +1,61 @@
+{
+  "results": [
+    {
+      "name": "held management response authorized at acquisition",
+      "status": "PASS"
+    },
+    {
+      "name": "independent second manager revoked first",
+      "status": "PASS"
+    },
+    {
+      "name": "new denied response clears management",
+      "status": "PASS"
+    },
+    {
+      "name": "old authorized response cannot restore revoked directory",
+      "status": "FAIL",
+      "detail": "Actual allowed response obtained before revocation was released after a newer real API denial; protected form and directory reappeared."
+    },
+    {
+      "name": "explicit account refresh clears revoked directory",
+      "status": "PASS"
+    },
+    {
+      "name": "review execution",
+      "status": "UNVERIFIED",
+      "detail": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('button', { name: 'Create case', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\n"
+    }
+  ],
+  "observations": [
+    {
+      "args": "prepare",
+      "ms": 2695.4239,
+      "exit": 0,
+      "stdout": "C:\\DIS-OS\\.cache\\independent-auth-1356787-completion\\browser-fixture-retry\\config.json\r\n",
+      "stderr": ""
+    },
+    {
+      "args": "issuer",
+      "ms": 2283.3743,
+      "exit": null,
+      "stdout": "",
+      "stderr": "INFO:     Started server process [7472]\r\nINFO:     Waiting for application startup.\r\nINFO:     Application startup complete.\r\nINFO:     Uvicorn running on https://127.0.0.1:61909 (Press CTRL+C to quit)\r\n"
+    },
+    {
+      "args": "api",
+      "ms": 3509.565700000001,
+      "exit": null,
+      "stdout": "",
+      "stderr": "INFO:     Started server process [37232]\r\nINFO:     Waiting for application startup.\r\nINFO:     Application startup complete.\r\nINFO:     Uvicorn running on https://127.0.0.1:61908 (Press CTRL+C to quit)\r\n"
+    },
+    {
+      "operation": "context.close",
+      "ms": 423.6267000000007
+    },
+    {
+      "operation": "context.close",
+      "ms": 445.15869999999995
+    }
+  ]
+}

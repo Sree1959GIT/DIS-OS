@@ -1,0 +1,23 @@
+[WebServer] INFO:     Started server process [36248]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:5060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 2 workers
+
+(node:19680) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [desktop] › tests\authentication.spec.ts:548:1 › Management newer denial owns publication after held success and logout; fresh login recovers (7.9s)
+  ok 2 [desktop] › tests\authentication.spec.ts:19:1 › Explicit workspace rotation and separate fixture-management capability (8.0s)
+(node:19392) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 [mobile] › tests\authentication.spec.ts:548:1 › Management newer denial owns publication after held success and logout; fresh login recovers (7.1s)
+  ok 3 [mobile] › tests\authentication.spec.ts:19:1 › Explicit workspace rotation and separate fixture-management capability (7.6s)
+
+  4 passed (21.4s)

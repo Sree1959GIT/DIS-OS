@@ -1,0 +1,162 @@
+[
+  {
+    "name": "other browser rejected before exchange",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "forged state rejected before exchange",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "full actual issuer/client code exchange",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "consumed state replay no exchange",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "issuer rejects redirect_uri",
+    "status": "PASS",
+    "detail": "400"
+  },
+  {
+    "name": "issuer rejects code_challenge_method",
+    "status": "PASS",
+    "detail": "400"
+  },
+  {
+    "name": "wrong verifier rejected",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "failed verifier code stays consumed",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "correct verifier succeeds",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "token code replay rejected",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "login audit failure leaves no accepted session",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "failed login consumes exchange not retryable state",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "failed local login requires fresh authorization",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "fresh authorization recovers after login audit fault",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "unknown key burst bounded by refresh cooldown",
+    "status": "PASS",
+    "detail": "additional JWKS calls 0"
+  },
+  {
+    "name": "one bounded refresh accepts rotated signing key",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "missing token claim sub",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "missing token claim iss",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "missing token claim aud",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "missing token claim iat",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "missing token claim exp",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "missing token claim auth_time",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "missing token claim nonce",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "scope rotates cookie and preserves absolute/auth time",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "absolute expiry exact equality rejects",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "logout required audit rollback",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "logout all revokes both sessions",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "business required audit rollback all durable counts",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "captured actor denied after concurrent logout",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "concurrent version compare-and-swap",
+    "status": "PASS",
+    "detail": "[409, 200]"
+  },
+  {
+    "name": "revocation during real provider await blocks output",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "revocation retains accepted run and system interruption audit",
+    "status": "PASS",
+    "detail": ""
+  }
+]

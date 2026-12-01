@@ -17,7 +17,7 @@ from joserfc.jwk import KeySet, RSAKey
 
 from dis_os.api import Services, create_app
 from dis_os.auth_config import AuthConfig
-from dis_os.auth_contracts import MembershipChange, UserChange
+from dis_os.auth_contracts import MembershipChange, SecurityEvent, UserChange
 from dis_os.auth_guard import current_actor
 from dis_os.auth_operations import backup, reconcile
 from dis_os.auth_routes import COOKIE
@@ -656,3 +656,95 @@ def test_postcommit_authorization_storage_outage_withholds_but_reports_acceptanc
     assert "Injected release-only" not in response.text
     assert len(h.bundle.cases._cases) == 1
     assert str(next(iter(h.bundle.cases._cases))) not in response.text
+
+
+@pytest.mark.parametrize("operation", ["membership", "disable"])
+def test_administrative_revocation_attributes_initiator_and_affected_session(
+    harness: Harness, operation: str
+) -> None:
+    h = harness
+    victim = h.login()
+    affected, _ = h.auth.session(victim)
+    manager = h.login("fictional-manager")
+    initiator, user = h.auth.session(manager)
+    if operation == "membership":
+        member = h.auth.view(victim).active_membership
+        assert member
+        h.auth.change_membership(
+            manager,
+            MembershipChange(
+                user_id=member.user_id,
+                tenant_id=member.tenant_id,
+                workspace_id=member.workspace_id,
+                expected_version=member.version,
+                role=member.role,
+                enabled=False,
+                reason="M" * 500,
+            ),
+        )
+    else:
+        target = h.auth.store.users.get(affected.user_id)
+        assert target
+        h.auth.change_user(
+            manager,
+            UserChange(
+                user_id=target.id,
+                expected_version=target.version,
+                enabled=False,
+                reason="M" * 500,
+            ),
+        )
+    event = next(
+        e
+        for e in h.auth.store.events.all()
+        if e.action == "session_revoked" and e.target_id == affected.id
+    )
+    assert event.actor_id == user.id and event.session_id == initiator.id
+    assert event.affected_user_id == affected.user_id
+    assert event.affected_session_id == affected.id
+    assert event.target_version == affected.version + 1
+    assert event.reason == "M" * 500
+
+
+def test_self_service_and_system_eviction_have_distinct_attribution(harness: Harness) -> None:
+    h = harness
+    first = h.login()
+    target, user = h.auth.session(first)
+    for _ in range(5):
+        h.login()
+    eviction = next(
+        e
+        for e in h.auth.store.events.all()
+        if e.action == "session_revoked" and e.target_id == target.id
+    )
+    assert eviction.actor_id is None and eviction.session_id is None
+    assert eviction.affected_user_id == user.id and eviction.affected_session_id == target.id
+    assert "System session-limit eviction" in eviction.reason
+    cookie = h.login()
+    session, _ = h.auth.session(cookie)
+    h.auth.logout(cookie)
+    event = next(
+        e
+        for e in h.auth.store.events.all()
+        if e.action == "session_revoked" and e.target_id == session.id
+    )
+    assert event.actor_id == user.id and event.session_id == session.id
+    assert event.affected_session_id == session.id
+
+
+def test_eviction_required_audit_failure_rolls_back_login(harness: Harness) -> None:
+    h = harness
+    for _ in range(5):
+        h.login()
+    before = h.auth.sessions.all(), h.auth.store.events.all()
+    original = h.auth.store.events.save
+
+    def fail(event: SecurityEvent) -> None:
+        if event.action == "session_revoked":
+            raise OSError("required eviction audit fault")
+        original(event)
+
+    with patch.object(h.auth.store.events, "save", side_effect=fail):
+        with pytest.raises(OSError):
+            h.login()
+    assert (h.auth.sessions.all(), h.auth.store.events.all()) == before
