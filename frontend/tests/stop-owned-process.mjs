@@ -4,17 +4,25 @@ const owned = new WeakMap();
 export function spawnOwnedProcess(command, args, options = {}) {
   const windows = process.platform === 'win32';
   const python = fileURLToPath(
-    new URL('../../backend/.venv/Scripts/python.exe', import.meta.url),
+    new URL(
+      windows
+        ? '../../backend/.venv/Scripts/python.exe'
+        : '../../backend/.venv/bin/python',
+      import.meta.url,
+    ),
   );
   const child = spawn(
-    windows ? python : command,
-    windows
-      ? [
-          fileURLToPath(new URL('./owned-job.py', import.meta.url)),
-          command,
-          ...args,
-        ]
-      : args,
+    python,
+    [
+      fileURLToPath(
+        new URL(
+          windows ? './owned-job.py' : './owned-linux.py',
+          import.meta.url,
+        ),
+      ),
+      command,
+      ...args,
+    ],
     { ...options, detached: !windows, stdio: 'pipe', windowsHide: true },
   );
   const state = { closed: false, error: undefined, confirmed: false };
@@ -37,20 +45,17 @@ export function spawnOwnedProcess(command, args, options = {}) {
   owned.set(child, state);
   return child;
 }
-export async function stopOwnedProcess(child) {
+export function stopOwnedProcess(child) {
   const state = owned.get(child);
-  if (!state) throw new Error('Process was not registered as owned');
-  if (process.platform === 'win32') {
-    if (!state.closed) {
-      child.stdin.on('error', () => {});
-      child.stdin.end('x');
-    }
-  } else {
-    try {
-      process.kill(-child.pid, 'SIGKILL');
-    } catch (error) {
-      if (error.code !== 'ESRCH') throw error;
-    }
+  if (!state)
+    return Promise.reject(new Error('Process was not registered as owned'));
+  state.stop ??= closeOwnedProcess(child, state);
+  return state.stop;
+}
+async function closeOwnedProcess(child, state) {
+  if (!state.closed) {
+    child.stdin.on('error', () => {});
+    child.stdin.end('x');
   }
   await Promise.race([
     state.close,
@@ -67,7 +72,7 @@ export async function stopOwnedProcess(child) {
     }),
   ]);
   if (state.error) throw state.error;
-  if (process.platform === 'win32' && !state.confirmed)
+  if (!state.confirmed)
     throw new Error(
       `Owned supervisor exited ${state.code}; cleanup not confirmed`,
     );

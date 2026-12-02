@@ -54,8 +54,7 @@ test('parent exits first, surviving owned child is stopped, unrelated sibling su
     assert.throws(() => process.kill(ids.parent, 0));
     process.kill(ids.child, 0);
     await stopOwnedProcess(root);
-    if (process.platform === 'win32')
-      assert.throws(() => process.kill(ids.child, 0));
+    assert.throws(() => process.kill(ids.child, 0));
     process.kill(sibling.pid, 0);
   } finally {
     await stopOwnedProcess(root);
@@ -83,3 +82,90 @@ for (const failures of [['browser'], ['fixture'], ['browser', 'fixture']])
     assert.equal(result.errors[0], original);
     assert.equal(result.errors.length, failures.length + 1);
   });
+
+test('concurrent and terminal stops share one cleanup result', async () => {
+  const child = spawnOwnedProcess(process.execPath, [
+    '-e',
+    'console.log("ready");setInterval(()=>{},1000)',
+  ]);
+  await once(child.stdout, 'data');
+  const first = stopOwnedProcess(child);
+  assert.equal(stopOwnedProcess(child), first);
+  await first;
+  assert.equal(stopOwnedProcess(child), first);
+  await stopOwnedProcess(child);
+});
+
+test('delayed first cleanup retains ownership after target exit', async () => {
+  const child = spawnOwnedProcess(process.execPath, ['-e', 'process.exit(0)']);
+  await once(child, 'close');
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  await stopOwnedProcess(child);
+});
+
+test('failed target spawn reports explicit unconfirmed cleanup', async () => {
+  const child = spawnOwnedProcess('dis-os-nonexistent-test-executable', []);
+  await once(child, 'close');
+  const result = stopOwnedProcess(child);
+  await assert.rejects(result, /cleanup not confirmed/);
+  assert.equal(stopOwnedProcess(child), result);
+});
+
+import vm from 'node:vm';
+import { readFile } from 'node:fs/promises';
+import { EventEmitter } from 'node:events';
+test('deterministic Linux control ownership: no numeric signals on delayed, concurrent or failed stop', async () => {
+  const source = (
+    await readFile(new URL('./stop-owned-process.mjs', import.meta.url), 'utf8')
+  )
+    .replace(/^import .*;\r?\n/gm, '')
+    .replaceAll('export ', '')
+    .replaceAll('import.meta.url', JSON.stringify(import.meta.url));
+  for (const failure of [false, true, 'spawn']) {
+    const child = new EventEmitter();
+    child.stderr = new EventEmitter();
+    let commands = 0;
+    child.stdin = new EventEmitter();
+    child.stdin.end = () => {
+      commands++;
+      queueMicrotask(() => {
+        if (!failure) child.stderr.emit('data', 'DIS_OS_OWNED_JOB_CLOSED');
+        child.emit('close', failure ? 1 : 0);
+      });
+    };
+    const signals = [];
+    const sandbox = {
+      URL,
+      WeakMap,
+      Promise,
+      Error,
+      String,
+      setTimeout,
+      clearTimeout,
+      spawn: () => child,
+      fileURLToPath: (url) => String(url),
+      process: { platform: 'linux', kill: (...args) => signals.push(args) },
+    };
+    vm.createContext(sandbox);
+    vm.runInContext(
+      source + ';globalThis.api={spawnOwnedProcess,stopOwnedProcess}',
+      sandbox,
+    );
+    const owned = sandbox.api.spawnOwnedProcess('fixture', []);
+    if (failure === 'spawn') {
+      child.emit('error', new Error('injected supervisor spawn failure'));
+      child.emit('close', -1);
+    }
+    const first = sandbox.api.stopOwnedProcess(owned);
+    assert.equal(sandbox.api.stopOwnedProcess(owned), first);
+    if (failure)
+      await assert.rejects(
+        first,
+        /cleanup not confirmed|supervisor spawn failure/,
+      );
+    else await first;
+    assert.equal(sandbox.api.stopOwnedProcess(owned), first);
+    assert.equal(commands, failure === 'spawn' ? 0 : 1);
+    assert.deepEqual(signals, []);
+  }
+});

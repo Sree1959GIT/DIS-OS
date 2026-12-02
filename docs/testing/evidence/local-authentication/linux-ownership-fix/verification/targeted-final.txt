@@ -1,0 +1,23 @@
+
+> dis-os-shell@0.1.0 test:harness
+> node --test tests/owned-process.test.mjs
+
+✔ owned tree exits before cleanup; repeat stop is safe (659.2937ms)
+✔ already naturally exited owned process is accepted without killing another PID (623.791ms)
+✔ unregistered process is never terminated (2.6344ms)
+✔ parent exits first, surviving owned child is stopped, unrelated sibling survives (1055.8371ms)
+✔ independent cleanup browser (5.2663ms)
+✔ independent cleanup fixture (0.8429ms)
+✔ independent cleanup browser+fixture (0.8772ms)
+✔ concurrent and terminal stops share one cleanup result (630.1153ms)
+✔ delayed first cleanup retains ownership after target exit (764.4885ms)
+✔ failed target spawn reports explicit unconfirmed cleanup (544.459ms)
+✔ deterministic Linux control ownership: no numeric signals on delayed, concurrent or failed stop (24.7866ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4695.5259

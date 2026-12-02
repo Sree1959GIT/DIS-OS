@@ -15,3 +15,6 @@ Browser setup owns each acquired context until successful handoff. Configuration
 ## Alternatives and consequences
 
 Rejected: parent-exit shortcuts, polling by executable/port, ignoring taskkill errors, increasing deadlines and retrying tests. No new dependency, provider or production behavior is needed. Windows job assignment must be permitted; failure is explicit. Profiles/evidence files are retained intentionally. Original EBUSY lock-holder and cold-start uncertainty remain unknown; successful checks do not establish a reliability guarantee. Required regressions cover real surviving children, unrelated siblings, actual browser resource counts and combined cleanup faults.
+
+
+Linux follow-up: [ADR0021](0021-linux-fixture-session-ownership.md) supersedes numeric process-group shutdown with a private control channel and live session anchor; Windows Job behavior remains unchanged.

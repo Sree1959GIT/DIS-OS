@@ -1,0 +1,157 @@
+[
+  {
+    "name": "Windows parent exited, child alive before stop, both gone afterward; unrelated sibling survives",
+    "status": "PASS",
+    "detail": {
+      "parent": 25024,
+      "child": 39100,
+      "sibling": 10480,
+      "childAliveBefore": true,
+      "childAliveAfter": false,
+      "elapsedMs": 21.122400000000084
+    }
+  },
+  {
+    "name": "Repeated Windows stop preserves unrelated sibling",
+    "status": "PASS",
+    "detail": {}
+  },
+  {
+    "name": "Unregistered real sibling rejected and remains alive",
+    "status": "PASS",
+    "detail": {}
+  },
+  {
+    "name": "Failed executable setup fails explicitly without closure claim",
+    "status": "PASS",
+    "detail": {
+      "exit": 1,
+      "error": "Error: Owned supervisor exited 1; cleanup not confirmed",
+      "diagnostic": "Traceback (most recent call last):\r\n  File \"C:\\DIS-OS\\frontend\\tests\\owned-job.py\", line 134, in <module>\r\n    require(\r\n    ~~~~~~~^\r\n        k.CreateProcessW(\r\n        ^^^^^^^^^^^^^^^^^\r\n    ...<10 lines>...\r\n        )\r\n        ^\r\n    )\r\n    ^\r\n  File \"C:\\DIS-OS\\frontend\\tests\\owned-job.py\", line 117, in require\r\n    raise c.WinError(c.get_last_error())\r\nFileNotFoundError: [WinError 2] The system cannot find the file specified.\r\n"
+    }
+  },
+  {
+    "name": "Native configure rejection releases actual browser/forwarding/service resources",
+    "status": "FAIL",
+    "detail": {
+      "error": "Error: independent configure rejection",
+      "primaryClosed": true,
+      "primaryPages": 0,
+      "secondaryClosed": true,
+      "remainingContexts": 0,
+      "serviceAlive": false,
+      "proxyClosed": true,
+      "proxyReachable": false,
+      "transportDisposed": false
+    }
+  },
+  {
+    "name": "Native navigation rejection releases actual browser/forwarding/service resources",
+    "status": "FAIL",
+    "detail": {
+      "error": "Error: page.goto: net::ERR_UNSAFE_PORT at http://127.0.0.1:1/\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:1/\", waiting until \"load\"\u001b[22m\n",
+      "primaryClosed": true,
+      "primaryPages": 0,
+      "secondaryClosed": true,
+      "remainingContexts": 0,
+      "serviceAlive": false,
+      "proxyClosed": true,
+      "proxyReachable": false,
+      "transportDisposed": false
+    }
+  },
+  {
+    "name": "Independent cleanup browser",
+    "status": "PASS",
+    "detail": {
+      "steps": [
+        "browser",
+        "fixture",
+        "remaining"
+      ],
+      "errors": [
+        "Error: independent original assertion",
+        "Error: injected before browser close"
+      ],
+      "serviceAlive": false,
+      "intentionallyOpen": true,
+      "unhandled": 0
+    }
+  },
+  {
+    "name": "Reviewer releases deliberately open browser browser",
+    "status": "PASS",
+    "detail": {}
+  },
+  {
+    "name": "Independent cleanup fixture",
+    "status": "PASS",
+    "detail": {
+      "steps": [
+        "browser",
+        "fixture",
+        "remaining"
+      ],
+      "errors": [
+        "Error: independent original assertion",
+        "Error: injected fixture failure after confirmed closure"
+      ],
+      "serviceAlive": false,
+      "intentionallyOpen": false,
+      "unhandled": 0
+    }
+  },
+  {
+    "name": "Reviewer releases deliberately open browser fixture",
+    "status": "PASS",
+    "detail": {}
+  },
+  {
+    "name": "Independent cleanup browser+fixture",
+    "status": "PASS",
+    "detail": {
+      "steps": [
+        "browser",
+        "fixture",
+        "remaining"
+      ],
+      "errors": [
+        "Error: independent original assertion",
+        "Error: injected before browser close",
+        "Error: injected fixture failure after confirmed closure"
+      ],
+      "serviceAlive": false,
+      "intentionallyOpen": true,
+      "unhandled": 0
+    }
+  },
+  {
+    "name": "Reviewer releases deliberately open browser browser+fixture",
+    "status": "PASS",
+    "detail": {}
+  },
+  {
+    "name": "Non-Windows closed-root/repeated-stop does not issue stale group signals",
+    "status": "FAIL",
+    "detail": {
+      "method": "unchanged source branch in VM; simulated signal sink, not Linux execution",
+      "signals": [
+        [
+          -34567,
+          "SIGKILL"
+        ],
+        [
+          -34567,
+          "SIGKILL"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "No unhandled rejection observed",
+    "status": "PASS",
+    "detail": {
+      "unhandled": []
+    }
+  }
+]

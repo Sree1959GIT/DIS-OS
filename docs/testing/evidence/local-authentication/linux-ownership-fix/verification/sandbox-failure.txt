@@ -1,0 +1,60 @@
+PASS: PowerShell setup regression checks (five boundaries and native invocation).
+84 files already formatted
+All checks passed!
+Success: no issues found in 84 source files
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\DIS-OS\backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 437 items
+
+tests\test_authentication.py EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE  [  9%]
+tests\test_authentication_boundaries.py EEEE                             [ 10%]
+tests\test_authentication_history.py EEEEE                               [ 11%]
+tests\test_authentication_import_boundary.py .                           [ 11%]
+tests\test_authentication_storage_limits.py EEE                          [ 12%]
+tests\test_authorization.py ................................             [ 19%]
+tests\test_case_workflows.py ........................................... [ 29%]
+....                                                                     [ 30%]
+tests\test_contracts.py ........                                         [ 32%]
+tests\test_council.py ......................                             [ 37%]
+tests\test_council_acceptance_fixes.py ...........                       [ 40%]
+tests\test_engines.py .................................................. [ 51%]
+........                                                                 [ 53%]
+tests\test_policy.py .............................                       [ 59%]
+tests\test_quant_workflows.py ....................                       [ 64%]
+tests\test_sqlite_process.py E                                           [ 64%]
+tests\test_sqlite_storage.py EEEEEEEEEEEEEEEE                            [ 68%]
+tests\test_stage4a.py ...........................                        [ 74%]
+tests\test_stage4a_acceptance_fixes.py ............                      [ 77%]
+tests\test_stage4a_boundaries.py .......                                 [ 78%]
+tests\test_stage4b.py .........................................          [ 88%]
+tests\test_stage4c.py ..........................................         [ 97%]
+tests\test_stage4c_fixes.py .........                                    [100%]
+
+=================================== ERRORS ====================================
+_ ERROR at setup of test_real_authlib_public_metadata_requests_and_endpoint_pins _
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\_pytest\pathlib.py:231: in extract_suffixes
+    for entry in iter:
+                 ^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Sreedhar/AppData/Local/Temp/pytest-of-Sreedhar')
+prefix = 'pytest-'
+
+    def find_prefixed(root: Path, prefix: str) -> Iterator[os.DirEntry[str]]:
+        """Find all elements in root that begin with the prefix, case-insensitive."""
+        l_prefix = prefix.lower()
+>       for x in os.scandir(root):
+                 ^^^^^^^^^^^^^^^^
+E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Sreedhar\\AppData\\Local\\Temp\\pytest-of-Sreedhar'
+
+.venv\Lib\site-packages\_pytest\pathlib.py:219: PermissionError
+_____ ERROR at setup of test_authenticated_realm_no_demo_seed_or_fallback _____
+ERROR tests/test_sqlite_storage.py::test_bounded_external_lock_and_append_only
+ERROR tests/test_sqlite_storage.py::test_interrupted_start_reservations_and_replay
+ERROR tests/test_sqlite_storage.py::test_rejected_cancel_restores_durable_record_and_live_signal
+=========== 366 passed, 2 warnings, 71 errors in 245.39s (0:04:05) ============

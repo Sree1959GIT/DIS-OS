@@ -1,0 +1,13 @@
+[
+  {
+    "mode": "sqlite",
+    "pid": 32412,
+    "cwd": "C:\\DIS-OS\\backend",
+    "upstream": "http://127.0.0.1:61660",
+    "elapsedMs": 5002.412400000001,
+    "exit": null,
+    "alive": true,
+    "stdout": "{\"fixture_phase\": \"uvicorn imported fixture module\", \"milliseconds\": 0.011399970389902592}\r\n{\"fixture_phase\": \"before actual API import\", \"milliseconds\": 91.5977000258863}\r\n",
+    "stderr": ""
+  }
+]
