@@ -16,6 +16,7 @@ from dis_os.council_contracts import (
     SpecialistOutput,
     TeamMember,
 )
+from dis_os.ollama_allocation import AllocationFailure
 from dis_os.ollama_provider import OllamaConfig, OllamaSpecialist, UncertainCompute
 from dis_os.specialists import ASSUMPTION_TEXT
 
@@ -111,6 +112,13 @@ def expected_properties(index: int, payload: dict[str, Any]) -> dict[str, bool]:
 
 
 async def benchmark(config: OllamaConfig, target: Path) -> None:
+    # Read existing authorization before creating even an empty journal.
+    try:
+        remaining = OllamaSpecialist(config).allocation
+        if remaining is None or remaining.remaining() == 0:
+            raise AllocationFailure("Pilot inference allowance exhausted")
+    except AllocationFailure as error:
+        raise ValueError(str(error)) from None
     # Exclusive creation prevents accidental repeated generation under the same journal.
     with target.open("x", encoding="utf-8") as stream:
         provider = OllamaSpecialist(config)
@@ -143,7 +151,11 @@ async def benchmark(config: OllamaConfig, target: Path) -> None:
                 row.update(event="result", observation=provider.last_observation.copy())
                 stream.write(json.dumps(row) + "\n")
                 stream.flush()
-                if row.get("remote_compute_unknown"):
+                if (
+                    row.get("remote_compute_unknown")
+                    or row.get("observation", {}).get("failure_code")
+                    == "Pilot inference allowance exhausted"
+                ):
                     return  # Never queue another request behind uncertain remote computation.
 
 

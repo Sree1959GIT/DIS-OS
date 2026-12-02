@@ -15,6 +15,7 @@ import httpx2
 
 from dis_os.council_context import require_domains
 from dis_os.council_contracts import ProviderReply, Specialist, SpecialistInput, SpecialistOutput
+from dis_os.ollama_allocation import AllocationFailure, AllocationStore
 from dis_os.specialists import ASSUMPTION_TEXT, DEFINITIONS, NOTES
 
 # Founder-approved origin, without committing the LAN address. No runtime URL override.
@@ -37,6 +38,7 @@ class OllamaConfig:
     endpoint: str = ""
     model: str = ""
     model_digest: str = ""
+    allocation_path: str = ""
     timeout_seconds: float = 30
     output_tokens: int = 512
     context_tokens: int = 4096
@@ -53,6 +55,8 @@ class OllamaConfig:
             raise ValueError("Ollama endpoint is not the founder-approved origin")
         if self.model != "qwen3:8b" or not re.fullmatch(r"[0-9a-f]{64}", self.model_digest):
             raise ValueError("Explicit approved model and full digest required")
+        if not self.allocation_path:
+            raise ValueError("Explicit existing allocation path required")
         if (
             not math.isfinite(self.timeout_seconds)
             or not 0 < self.timeout_seconds <= 60
@@ -77,7 +81,15 @@ class OllamaSpecialist:
         self.config = config
         self.transport = transport
         self.lock = asyncio.Lock()
-        self.attempts = 0
+        self.allocation = (
+            AllocationStore(
+                Path(config.allocation_path),
+                hashlib.sha256(config.endpoint.encode()).hexdigest(),
+                config.model_digest,
+            )
+            if config.enabled
+            else None
+        )
         self.last_observation: dict[str, Any] = {}
 
     async def execute(self, request: SpecialistInput, cancellation: asyncio.Event) -> ProviderReply:
@@ -108,11 +120,13 @@ class OllamaSpecialist:
         async with self.lock:
             if cancellation.is_set():
                 raise asyncio.CancelledError
-            if self.attempts >= 12:
-                raise PilotFailure("Pilot inference allowance exhausted")
-            self.attempts += 1
+            try:
+                assert self.allocation is not None
+                attempt = self.allocation.reserve()
+            except AllocationFailure as error:
+                raise PilotFailure(str(error)) from None
             self.last_observation = {
-                "attempt": self.attempts,
+                "attempt": attempt,
                 "think": False,
                 "json_valid": False,
                 "schema_valid": False,
@@ -266,8 +280,12 @@ class OllamaSpecialist:
                 raise ValueError("Provider identity mismatch")
         except ValueError, TypeError, KeyError:
             raise PilotFailure("Ollama response failed strict JSON/contract validation") from None
+        try:
+            reply = ProviderReply(
+                payload=output.model_dump(mode="json"),
+                reported_token_units=data["prompt_eval_count"] + data["eval_count"],
+            )
+        except ValueError, TypeError, KeyError:
+            raise PilotFailure("Ollama response failed final reply validation") from None
         self.last_observation.update(schema_valid=True, stage="validated_untrusted")
-        return ProviderReply(
-            payload=output.model_dump(mode="json"),
-            reported_token_units=data["prompt_eval_count"] + data["eval_count"],
-        )
+        return reply

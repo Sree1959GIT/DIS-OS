@@ -3,6 +3,10 @@
 import asyncio
 import hashlib
 import json
+import subprocess
+import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
@@ -12,6 +16,7 @@ import httpx2
 import pytest
 
 from dis_os.council_contracts import Specialist, SpecialistOutput
+from dis_os.ollama_allocation import AllocationFailure, AllocationStore, create_allocation
 from dis_os.ollama_benchmark import TASKS, expected_properties, task_input
 from dis_os.ollama_provider import OllamaConfig, OllamaSpecialist, PilotFailure
 from dis_os.specialists import ASSUMPTION_TEXT
@@ -84,14 +89,31 @@ def test_benchmark_journal_refuses_reuse_and_stops_uncertain_compute(tmp_path: P
 
 ORIGIN = "http://ollama.invalid:11434"
 DIGEST = "a" * 64
+TEST_LEDGERS = tempfile.TemporaryDirectory(prefix="ollama-offline-ledgers-")
+LEDGER_COUNT = 0
 
 
 def config(**options: Any) -> OllamaConfig:
+    global LEDGER_COUNT
+    LEDGER_COUNT += 1
+    ledger = Path(TEST_LEDGERS.name) / f"ledger-{LEDGER_COUNT}.sqlite"
+    create_allocation(
+        ledger,
+        "offline-test-authorization",
+        hashlib.sha256(ORIGIN.encode()).hexdigest(),
+        DIGEST,
+        12,
+    )
     with patch(
         "dis_os.ollama_provider.APPROVED_ORIGIN_SHA256", hashlib.sha256(ORIGIN.encode()).hexdigest()
     ):
         return OllamaConfig(
-            enabled=True, endpoint=ORIGIN, model="qwen3:8b", model_digest=DIGEST, **options
+            enabled=True,
+            endpoint=ORIGIN,
+            model="qwen3:8b",
+            model_digest=DIGEST,
+            allocation_path=str(ledger),
+            **options,
         )
 
 
@@ -187,7 +209,7 @@ def test_redirect_overload_and_server_failure_never_retry(status: int) -> None:
     provider = OllamaSpecialist(config(), transport(envelope(), status))
     with pytest.raises(PilotFailure, match="no retry"):
         asyncio.run(provider.execute(task_input(0), asyncio.Event()))
-    assert provider.attempts == 1
+    assert provider.last_observation["attempt"] == 1
     assert provider.last_observation["generation_http_status"] == status
     assert provider.last_observation["generation_dispatched"] is True
     assert provider.last_observation["failure_code"] == f"Ollama HTTP status {status}; no retry"
@@ -226,7 +248,7 @@ def test_nested_domain_and_role_denial_before_network() -> None:
     request = request.model_copy(update={"case": {"domain": "quantitative_lineage"}})
     with pytest.raises(ValueError, match="domain denied"):
         asyncio.run(provider.execute(request, asyncio.Event()))
-    assert provider.attempts == 0
+    assert provider.allocation is not None and provider.allocation.remaining() == 12
 
 
 def test_timeout_cancellation_and_late_reply_withheld() -> None:
@@ -252,7 +274,7 @@ def test_timeout_cancellation_and_late_reply_withheld() -> None:
         with pytest.raises(asyncio.CancelledError):
             await provider.execute(task_input(0), cancellation)
         assert provider.last_observation["schema_valid"] is False
-        assert provider.attempts == 1
+        assert provider.last_observation["attempt"] == 1
 
     asyncio.run(run())
 
@@ -278,3 +300,167 @@ def test_twelve_request_cap_and_independent_expected_properties() -> None:
         {"id": "a", "label": "explicit_assumption", "text": ASSUMPTION_TEXT, "user_claim": None}
     ]
     assert expected_properties(3, raw)["explicit_assumption_present"]
+
+
+def test_allocation_shared_across_journals_and_adapter_instances(tmp_path: Path) -> None:
+    cfg = config()
+    calls: list[str] = []
+
+    def mock(request: httpx2.Request) -> httpx2.Response:
+        calls.append(request.method)
+        if request.method == "GET":
+            return httpx2.Response(
+                200, json={"models": [{"name": cfg.model, "digest": cfg.model_digest}]}
+            )
+        return httpx2.Response(200, json=envelope())
+
+    class OfflineSpecialist(OllamaSpecialist):
+        def __init__(self, configured: OllamaConfig) -> None:
+            super().__init__(configured, httpx2.MockTransport(mock))
+
+    config_path = tmp_path / "fictional-config.json"
+    config_path.write_text(json.dumps(cfg.__dict__), encoding="utf-8")
+
+    def run_cli(journal: Path) -> None:
+        with patch(
+            "sys.argv",
+            [
+                "ollama_benchmark",
+                "--config",
+                str(config_path),
+                "--new-journal",
+                str(journal),
+                "--run-fictional-benchmark",
+            ],
+        ):
+            from dis_os.ollama_benchmark import main
+
+            main()
+
+    with (
+        patch("dis_os.ollama_benchmark.OllamaSpecialist", OfflineSpecialist),
+        patch(
+            "dis_os.ollama_provider.APPROVED_ORIGIN_SHA256",
+            hashlib.sha256(ORIGIN.encode()).hexdigest(),
+        ),
+    ):
+        run_cli(tmp_path / "first.jsonl")
+        with pytest.raises(ValueError, match="exhausted"):
+            run_cli(tmp_path / "second.jsonl")
+    assert calls.count("POST") == 12
+    assert not (tmp_path / "second.jsonl").exists()
+    assert (
+        AllocationStore(
+            Path(cfg.allocation_path), hashlib.sha256(ORIGIN.encode()).hexdigest(), DIGEST
+        ).remaining()
+        == 0
+    )
+
+
+def test_allocation_process_restart_concurrency_and_fail_closed(tmp_path: Path) -> None:
+    path = tmp_path / "owned ledger.sqlite"
+    origin_hash = hashlib.sha256(ORIGIN.encode()).hexdigest()
+    create_allocation(path, "offline operator action", origin_hash, DIGEST, 3)
+    store = AllocationStore(path, origin_hash, DIGEST)
+    script = (
+        "from dis_os.ollama_allocation import AllocationStore; "
+        "from pathlib import Path; import sys; "
+        "AllocationStore(Path(sys.argv[1]), sys.argv[2], sys.argv[3]).reserve()"
+    )
+    # Real independent interpreter exits after reserving, modelling an interrupted run.
+    completed = subprocess.run(
+        [sys.executable, "-c", script, str(path), origin_hash, DIGEST],
+        cwd=Path(__file__).parents[1],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stderr
+    assert store.remaining() == 2
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results = list(pool.map(lambda _: _reserve_result(store), range(6)))
+    assert results.count(True) == 2 and results.count(False) == 4
+    assert AllocationStore(path, origin_hash, DIGEST).remaining() == 0
+    with pytest.raises(AllocationFailure, match="exhausted"):
+        store.reserve()
+    path.unlink()
+    with pytest.raises(AllocationFailure, match="unavailable"):
+        store.reserve()
+    with pytest.raises(FileNotFoundError):
+        path.open("rb")
+
+    # Separate processes race for one remaining slot; only one atomic commit wins.
+    race = tmp_path / "race.sqlite"
+    create_allocation(race, "offline concurrent authorization", origin_hash, DIGEST, 1)
+    children = [
+        subprocess.Popen(
+            [sys.executable, "-c", script, str(race), origin_hash, DIGEST],
+            cwd=Path(__file__).parents[1],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        for _ in range(3)
+    ]
+    outcomes = [child.communicate(timeout=10) for child in children]
+    assert sum(child.returncode == 0 for child in children) == 1, outcomes
+    assert AllocationStore(race, origin_hash, DIGEST).remaining() == 0
+
+
+def _reserve_result(store: AllocationStore) -> bool:
+    try:
+        store.reserve()
+        return True
+    except AllocationFailure:
+        return False
+
+
+def test_reservation_survives_failure_and_historical_exhaustion(tmp_path: Path) -> None:
+
+    cfg = config()
+    provider = OllamaSpecialist(cfg, transport(envelope()))
+
+    def failed_journal() -> None:
+        raise OSError("fictional disk fault")
+
+    with pytest.raises(OSError):
+        asyncio.run(provider.measure(task_input(0), asyncio.Event(), failed_journal))
+    assert provider.allocation is not None and provider.allocation.remaining() == 11
+    bad = tmp_path / "corrupt.sqlite"
+    bad.write_text("not sqlite", encoding="utf-8")
+    with pytest.raises(AllocationFailure):
+        AllocationStore(bad, hashlib.sha256(ORIGIN.encode()).hexdigest(), DIGEST).reserve()
+    historical = (
+        Path(__file__).parents[2] / "docs/testing/evidence/ollama-pilot/benchmark/attempts.jsonl"
+    )
+    ledger = tmp_path / "historical.sqlite"
+    create_allocation(
+        ledger,
+        "original twelve, exhausted",
+        hashlib.sha256(ORIGIN.encode()).hexdigest(),
+        "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        12,
+        historical,
+    )
+    exhausted = AllocationStore(
+        ledger,
+        hashlib.sha256(ORIGIN.encode()).hexdigest(),
+        "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    )
+    assert exhausted.remaining() == 0
+    with pytest.raises(AllocationFailure, match="exhausted"):
+        exhausted.reserve()
+    with pytest.raises(FileExistsError):
+        create_allocation(
+            ledger, "replenish", hashlib.sha256(ORIGIN.encode()).hexdigest(), DIGEST, 12
+        )
+
+
+def test_excessive_usage_is_not_classified_as_validated() -> None:
+    provider = OllamaSpecialist(config(), transport(envelope(prompt_eval_count=1000001)))
+    with pytest.raises(PilotFailure, match="final reply validation"):
+        asyncio.run(provider.execute(task_input(0), asyncio.Event()))
+    assert provider.last_observation["stage"] == "contract_validation"
+    assert provider.last_observation["schema_valid"] is False
+    assert (
+        provider.last_observation["failure_code"] == "Ollama response failed final reply validation"
+    )

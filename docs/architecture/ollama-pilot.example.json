@@ -3,6 +3,7 @@
   "endpoint": "<founder-approved-origin-from-local-configuration>",
   "model": "qwen3:8b",
   "model_digest": "<full-digest-from-readiness>",
+  "allocation_path": "<existing-operator-created-private-ledger>",
   "timeout_seconds": 30,
   "output_tokens": 512,
   "context_tokens": 4096
