@@ -1,7 +1,8 @@
-import { stopOwnedProcess, trackOwnedProcess } from './stop-owned-process.mjs';
+import { cleanupAll } from './cleanup.mjs';
+import { stopOwnedProcess, spawnOwnedProcess } from './stop-owned-process.mjs';
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { spawn, type ChildProcess } from 'node:child_process';
+import { type ChildProcess } from 'node:child_process';
 import { once } from 'node:events';
 import { readFile, writeFile, rm, readdir, stat } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
@@ -23,6 +24,7 @@ test('Explicit workspace rotation and separate fixture-management capability', a
   const fixture = new Fixture();
   let browser:
     Awaited<ReturnType<typeof playwright.chromium.launch>> | undefined;
+  let failure: unknown;
   try {
     await fixture.start();
     markPhase('isolated TLS services ready');
@@ -131,9 +133,11 @@ test('Explicit workspace rotation and separate fixture-management capability', a
       path: info.outputPath('fixture-management-320.png'),
       fullPage: true,
     });
+  } catch (error) {
+    failure = error;
+    throw error;
   } finally {
-    if (browser) await browser.close();
-    await fixture.close();
+    await cleanupAll([() => browser?.close(), () => fixture.close()], failure);
   }
 });
 
@@ -162,7 +166,7 @@ class Fixture {
   );
   observations: object[] = [];
   async command(args: string[], name: string, server = false) {
-    const child = spawn(
+    const child = spawnOwnedProcess(
       this.python,
       ['-m', 'dis_os.local_auth_fixture', ...args],
       {
@@ -172,7 +176,6 @@ class Fixture {
         env: { ...process.env, PYTHONUNBUFFERED: '1' },
       },
     );
-    trackOwnedProcess(child);
     this.children.add(child);
     let stdout = '';
     let stderr = '';
@@ -269,7 +272,7 @@ class Fixture {
     await stopOwnedProcess(child);
   }
   async close() {
-    for (const child of this.children) await this.stop(child);
+    await cleanupAll([...this.children].map((child) => () => this.stop(child)));
     if (path.dirname(this.directory) !== path.resolve('../.cache/auth-browser'))
       throw new Error('Unsafe fixture cleanup path');
     await rm(this.directory, { recursive: true, force: true });
@@ -296,6 +299,7 @@ test('Fictional OIDC session, case history, actual API restart and logout', asyn
   const fixture = new Fixture();
   let browser:
     Awaited<ReturnType<typeof playwright.chromium.launch>> | undefined;
+  let failure: unknown;
   try {
     await fixture.start();
     const spki = (
@@ -385,9 +389,11 @@ test('Fictional OIDC session, case history, actual API restart and logout', asyn
     await expect(
       page.getByRole('button', { name: 'Reload case', exact: true }),
     ).toHaveCount(0);
+  } catch (error) {
+    failure = error;
+    throw error;
   } finally {
-    if (browser) await browser.close();
-    await fixture.close();
+    await cleanupAll([() => browser?.close(), () => fixture.close()], failure);
   }
 });
 
@@ -398,6 +404,7 @@ test('Fictional pending/Viewer boundaries, keyboard, 320px and native 200% zoom'
   let browser:
     Awaited<ReturnType<typeof playwright.chromium.launch>> | undefined;
   let zoom: Awaited<ReturnType<typeof nativeZoomWindow>> | undefined;
+  let failure: unknown;
   try {
     await fixture.start();
     markPhase('Viewer fixture services ready');
@@ -524,14 +531,19 @@ test('Fictional pending/Viewer boundaries, keyboard, 320px and native 200% zoom'
       zoom.page.getByRole('heading', { name: 'Decision cases', exact: true }),
     ).toHaveCount(0);
     markPhase('second browser verified anonymous and content absent');
+  } catch (error) {
+    failure = error;
+    throw error;
   } finally {
     markPhase('before native context cleanup');
-    if (zoom) await zoom.context.close();
-    markPhase('native context cleanup complete');
-    if (browser) await browser.close();
-    markPhase('main browser cleanup complete');
-    await fixture.close();
-    markPhase('owned service and private fixture cleanup complete');
+    await cleanupAll(
+      [
+        () => zoom?.context.close(),
+        () => browser?.close(),
+        () => fixture.close(),
+      ],
+      failure,
+    );
   }
 });
 
@@ -542,6 +554,7 @@ test('Management newer denial owns publication after held success and logout; fr
   let browser:
     Awaited<ReturnType<typeof playwright.chromium.launch>> | undefined;
   let release: (() => void) | undefined;
+  let failure: unknown;
   try {
     await fixture.start();
     const spki = (
@@ -636,9 +649,11 @@ test('Management newer denial owns publication after held success and logout; fr
     await expect(
       page.getByRole('form', { name: 'Change fictional membership' }),
     ).toHaveCount(0);
+  } catch (error) {
+    failure = error;
+    throw error;
   } finally {
     release?.();
-    if (browser) await browser.close();
-    await fixture.close();
+    await cleanupAll([() => browser?.close(), () => fixture.close()], failure);
   }
 });

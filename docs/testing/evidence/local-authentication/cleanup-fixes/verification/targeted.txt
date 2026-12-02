@@ -1,0 +1,41 @@
+
+> dis-os-shell@0.1.0 test:e2e
+> playwright test tests/cleanup-faults.spec.ts tests/authentication.spec.ts tests/storage.spec.ts -g native setup|failed browser cleanup|actual API restart|SQLite mode-switch|Management newer --reporter=list --output=../.cache/harness-cleanup-fix/targeted-results
+
+[WebServer] INFO:     Started server process [41940]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:42288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 12 tests using 2 workers
+
+(node:36256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:35700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  2 [desktop] › tests\authentication.spec.ts:550:1 › Management newer denial owns publication after held success and logout; fresh login recovers (11.7s)
+(node:40932) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  3 [desktop] › tests\cleanup-faults.spec.ts:5:3 › native setup configure failure closes actual resources (1.5s)
+  ok  4 [desktop] › tests\cleanup-faults.spec.ts:5:3 › native setup navigation failure closes actual resources (1.7s)
+  ok  1 [desktop] › tests\authentication.spec.ts:296:1 › Fictional OIDC session, case history, actual API restart and logout (16.3s)
+  ok  5 [desktop] › tests\cleanup-faults.spec.ts:30:1 › failed browser cleanup still stops actual owned fixture and retains errors (284ms)
+(node:33284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:40652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 [desktop] › tests\storage.spec.ts:27:3 › SQLite mode-switch: exact restart history or same-address mode switches (8.7s)
+(node:29044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  7 [mobile] › tests\authentication.spec.ts:296:1 › Fictional OIDC session, case history, actual API restart and logout (12.9s)
+(node:29080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 [mobile] › tests\cleanup-faults.spec.ts:5:3 › native setup configure failure closes actual resources (1.2s)
+  ok 10 [mobile] › tests\cleanup-faults.spec.ts:5:3 › native setup navigation failure closes actual resources (1.2s)
+  ok 11 [mobile] › tests\cleanup-faults.spec.ts:30:1 › failed browser cleanup still stops actual owned fixture and retains errors (234ms)
+  ok  8 [mobile] › tests\authentication.spec.ts:550:1 › Management newer denial owns publication after held success and logout; fresh login recovers (9.8s)
+  ok 12 [mobile] › tests\storage.spec.ts:27:3 › SQLite mode-switch: exact restart history or same-address mode switches (9.2s)
+
+  12 passed (57.3s)

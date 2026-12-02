@@ -1,0 +1,38 @@
+[
+  {
+    "name": "normal owned tree gone; unrelated sibling survives",
+    "status": "PASS",
+    "detail": {
+      "parent": 41304,
+      "child": 36348
+    }
+  },
+  {
+    "name": "already-exited parent cannot conceal live descendant",
+    "status": "PASS",
+    "detail": {
+      "parent": 42484,
+      "child": 35276,
+      "returned_ms": 0.2013000000001739,
+      "child_alive": false
+    }
+  },
+  {
+    "name": "native zoom propagates setup failure",
+    "status": "PASS"
+  },
+  {
+    "name": "failed native zoom setup closes its context",
+    "status": "FAIL",
+    "detail": {
+      "open_pages": 1
+    }
+  },
+  {
+    "name": "auth fixture cleanup runs after browser close failure",
+    "status": "FAIL",
+    "detail": {
+      "actual_finally": "if (browser) await browser.close();\n    await fixture.close();"
+    }
+  }
+]

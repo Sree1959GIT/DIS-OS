@@ -1,0 +1,19 @@
+
+> dis-os-shell@0.1.0 test:harness
+> node --test tests/owned-process.test.mjs
+
+✔ owned tree exits before cleanup; repeat stop is safe (673.3353ms)
+✔ already naturally exited owned process is accepted without killing another PID (627.6899ms)
+✔ unregistered process is never terminated (3.0759ms)
+✔ parent exits first, surviving owned child is stopped, unrelated sibling survives (996.8802ms)
+✔ independent cleanup browser (4.793ms)
+✔ independent cleanup fixture (0.6471ms)
+✔ independent cleanup browser+fixture (0.7927ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2648.3796

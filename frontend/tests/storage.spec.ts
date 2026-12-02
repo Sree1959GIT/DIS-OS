@@ -1,7 +1,7 @@
-import { stopOwnedProcess, trackOwnedProcess } from './stop-owned-process.mjs';
+import { stopOwnedProcess, spawnOwnedProcess } from './stop-owned-process.mjs';
 import { test, expect, type BrowserContext } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { spawn, type ChildProcess } from 'node:child_process';
+import { type ChildProcess } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:net';
@@ -56,7 +56,7 @@ for (const scenario of ['restart', 'mode-switch'] as const) {
     }
     async function launch(mode = 'sqlite') {
       transport = await playwright.request.newContext();
-      child = spawn(
+      child = spawnOwnedProcess(
         python,
         [
           '-m',
@@ -80,7 +80,6 @@ for (const scenario of ['restart', 'mode-switch'] as const) {
           stdio: 'pipe',
         },
       );
-      trackOwnedProcess(child);
       const started = performance.now();
       let stdout = '';
       let logs = '';
