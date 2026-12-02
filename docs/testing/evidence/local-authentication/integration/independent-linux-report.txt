@@ -1,0 +1,56 @@
+# Independent Linux ownership recheck
+
+2 December 2026. Reviewed c74b241de5e21450b261d08f905c834830843663 on feature/local-authentication-foundation. Read AGENTS, HANDOVER, original ownership finding, ADR0021, fixing evidence, implementation and regression sources. No source/committed-documentation edits, installations, commits, pushes, workflow retries, PR or merge. No full-suite run.
+
+## Verdict
+
+| Area | Result | Basis |
+| --- | --- | --- |
+| Delayed/repeated/concurrent ownership | PASS within supported fixture contract | Numeric caller-side group signalling removed. Live anchor signals its own group; retained Promise prevents later commands after terminal success/failure. Real Linux CI cases and source inspection agree. |
+| Parent-first exit / unrelated process protection | PASS | Exact Linux CI log records real parent-first/surviving-child test success; source asserts parent absent, child alive before cleanup, child absent afterward and unrelated sibling alive. No Linux platform skip on these assertions. |
+| EOF, setup/spawn failure, supervisor failure and ownership release | PASS inspected/simulated branches; exhaustive Linux fault injection UNVERIFIED | Private-pipe ownership and subreaping inspected. Eight fresh simulated branches passed. Real Linux target-spawn failure and repeated rejection passed in CI. Abrupt outer-supervisor death and arbitrary escaping processes were not kernel-injected. |
+| Actual Linux regression execution | PASS | Ubuntu job143316536479, exact SHA, attempt1:11 harness tests passed,0 skipped,906.52ms; includes real process tests plus separately named deterministic VM probe. |
+| Windows/authentication preservation | PASS | Windows Job Python, native-zoom helper, cleanupAll, production frontend/backend and Playwright configuration have no diff from a8385aa. JS stop lifecycle shares its promise on both platforms; Windows CI tests pass. No previously accepted authentication boundary reopened. |
+| Local startup reliability | UNVERIFIED cause; retained local gate FAIL | Desktop first SQLite API launch exceeded5000ms. Hosted success does not resolve this or establish contention. |
+
+The stale process-group ownership blocker is cleared. No new ownership/product/security merge blocker was found within the supported fixture lifecycle. A controlled merge of the offline fictional foundation is supported on this narrow acceptance, with the local startup reliability issue explicitly retained; this is not a claim that the final local gate passed, that all failure modes are covered, or that production readiness is established. No merge was performed or authorized by this review.
+
+## Ownership reasoning and limits
+
+Sources: frontend/tests/owned-linux.py, stop-owned-process.mjs, owned-process.test.mjs; ADR0021.
+
+The Linux outer supervisor establishes subreaping before fork. Its anchor closes the unused write end, creates a new session, enables subreaping and starts the target. The control descriptors are Python non-inheritable descriptors; subprocess defaults close extra descriptors and gives the target DEVNULL stdin. The target cannot accidentally hold the private writer across exec. The anchor retains the private reader; only the outer supervisor retains its writer. EOF is readable and triggers cleanup just like the explicit byte.
+
+The anchor reaps all direct/adopted children. Target-parent exit is not sufficient to exit while descendants remain. Its only group termination is killpg(getpgrp(), SIGKILL) while the anchor itself is alive in that group, so a delayed request cannot refer to a reused unrelated group. Outside processes cannot join this session. No remembered PID/group is signalled by JavaScript or the outer supervisor. If natural cleanup finishes first, retained confirmation and closure allow a later stop without sending any command.
+
+After group termination the outer subreaper waits/reaps anchor and adopted descendants until ECHILD, then confirms closure. BrokenPipe on a stale control channel is not treated as proof of closure; reaping is still required. An unexpected negative anchor exit before requested shutdown or reserved setup-failure125 withholds confirmation. Setup errors before fork/spawn fail explicitly. A timeout remains an error. Concurrent/repeated JS calls receive the same promise, including rejection; retained ownership state is not discarded. Missing closure confirmation is never accepted as successful cleanup. Unsupported non-Linux platforms reject before acquiring the Linux resources (or fail launching the platform interpreter); macOS support is not claimed.
+
+Supported fixture descendants must not deliberately call setsid/setpgid, escape the group or sabotage their supervisor. A forcibly killed outer supervisor closes the pipe, allowing the anchor to initiate cleanup, but the caller has no verified confirmation and must reject; comprehensive real-kernel death/escape containment is not tested or promised. These are documented harness limitations, not permission to broaden termination by PID/name/port. A retained failed promise intentionally does not retry uncertain termination.
+
+## Fresh bounded supplemental probe
+
+One source-branch probe batch (branches.py) executes the actual Python supervisor source with fake OS/process functions; it creates no child process, sends no OS signal and uses no founder resource. Cases: anchor EOF after target exit, anchor natural release, outer caller EOF, delayed natural completion, setup failure125, unexpected anchor death, unreaped-child timeout, unsupported platform. Final branches.json records8 PASS. This supports control-flow inspection, not Linux kernel claims.
+
+Probe construction had three Windows-adapter errors (missing fork, WNOHANG, SIGKILL) before a complete batch. The first complete batch recorded6 PASS/2 apparent FAIL because the reviewer captured stdout but the confirmation is correctly written to stderr. Correcting capture gave8 PASS, with source unchanged. The initial complete results remain in branches-before-capture-correction.json. These are reviewer probe errors, not product failures or repeated full suites. No additional kernel/full-suite attempt was made. Actual Linux process evidence below is independent of this simulation.
+
+## Exact hosted attribution
+
+Run46839602415, attempt1, feature/local-authentication-foundation, c74b241de5e21450b261d08f905c834830843663: completed/success.
+
+- Linux job143316536479: completed/success. Log records exact checkout SHA, Ubuntu runner and node --test tests/owned-process.test.mjs. Real parent-first/unrelated-sibling368.57ms; concurrent57.66ms; delayed166.36ms; failed target spawn124.05ms. All11 passed,0 skipped. The separately named deterministic VM check is only one of those11; it did not replace real process cases. Full hosted gate437 backend/91 frontend/162 browser passed, PASS line at08:25:17 UTC.
+- Windows job143316536914: completed/success. Log confirms11 harness tests,0 skipped,437 backend and162 browser passed; full PASS line08:31:52 UTC.
+- Linux artifact15584306637 and Windows artifact15584167490 are non-expired, bound to this run/SHA. Artifact manifest inspected; ZIP payloads were not downloaded because job logs directly establish lifecycle execution. No claim of fresh visual inspection of their screenshots.
+
+Links:
+
+- https://github.com/Sree1959GIT/DIS-OS/actions/runs/46839602415
+- https://github.com/Sree1959GIT/DIS-OS/actions/runs/46839602415/job/143316536479
+- https://github.com/Sree1959GIT/DIS-OS/actions/runs/46839602415/job/143316536914
+
+ci.json and linux-lifecycle-ci.txt retain attribution and exact lifecycle log excerpt. Hosted execution occurred earlier; fetching/inspecting its evidence is fresh review work, not a new test run. No workflows triggered/retried.
+
+## Separate local failure and preservation
+
+Committed startup-failure.json records first SQLite launch at5002.41ms, supervisor alive, no exit/stderr, last stdout marker before actual API import at91.60ms. No switching had yet occurred. This demonstrates failure of the test readiness deadline, without a demonstrated authorization, data integrity or product/security assertion failure. Import delay, scheduling/resource effects and any underlying product startup cause remain unverified; successful CI does not choose among them. The local full gate remains161 browser passed/1 failed. Historical EBUSY holder remains unknown. Neither is relabelled as resolved.
+
+Clean working tree and exact HEAD verified. Main local/remote remains7fa55635ecd5e7e2242fd2d0e998453dafcad12a. Recovery tag object remains0d723d825a5c98b2e4f270b9938ebf695390e1f5, peeled934cd0cb266fc020e1be067f98963d5f7dedbea2, locally/remotely. All new artifacts are under ignored .cache/independent-linux-c74b241. No founder services/data used. Real-provider/MFA/recovery, production and human/environment acceptance remain outside this narrow offline-fictional engineering verdict.

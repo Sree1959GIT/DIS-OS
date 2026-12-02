@@ -1,0 +1,26 @@
+2026-12-02T08:19:02.4101020Z > dis-os-shell@0.1.0 test:harness
+2026-12-02T08:19:02.4101650Z > node --test tests/owned-process.test.mjs
+2026-12-02T08:19:02.4101958Z
+2026-12-02T08:19:02.5486423Z ✔ owned tree exits before cleanup; repeat stop is safe (65.847425ms)
+2026-12-02T08:19:02.6202872Z ✔ already naturally exited owned process is accepted without killing another PID (68.060217ms)
+2026-12-02T08:19:02.6241987Z ✔ unregistered process is never terminated (0.621081ms)
+2026-12-02T08:19:02.9868947Z ✔ parent exits first, surviving owned child is stopped, unrelated sibling survives (368.573125ms)
+2026-12-02T08:19:02.9892815Z ✔ independent cleanup browser (1.149215ms)
+2026-12-02T08:19:02.9893365Z ✔ independent cleanup fixture (0.122191ms)
+2026-12-02T08:19:02.9893862Z ✔ independent cleanup browser+fixture (0.1143ms)
+2026-12-02T08:19:03.0438142Z ✔ concurrent and terminal stops share one cleanup result (57.661823ms)
+2026-12-02T08:19:03.2109529Z ✔ delayed first cleanup retains ownership after target exit (166.35764ms)
+2026-12-02T08:19:03.3328241Z ✔ failed target spawn reports explicit unconfirmed cleanup (124.045703ms)
+2026-12-02T08:19:03.3365519Z ✔ deterministic Linux control ownership: no numeric signals on delayed, concurrent or failed stop (4.459013ms)
+2026-12-02T08:19:03.3455673Z ℹ tests 11
+2026-12-02T08:19:03.3456178Z ℹ suites 0
+2026-12-02T08:19:03.3456490Z ℹ pass 11
+2026-12-02T08:19:03.3456767Z ℹ fail 0
+2026-12-02T08:19:03.3457065Z ℹ cancelled 0
+2026-12-02T08:19:03.3457362Z ℹ skipped 0
+2026-12-02T08:19:03.3457630Z ℹ todo 0
+2026-12-02T08:19:03.3457948Z ℹ duration_ms 906.518702
+2026-12-02T08:19:03.4241607Z
+2026-12-02T08:19:03.4242390Z > dis-os-shell@0.1.0 typecheck
+2026-12-02T08:19:03.4242726Z > tsc -b
+2026-12-02T08:19:03.4242879Z

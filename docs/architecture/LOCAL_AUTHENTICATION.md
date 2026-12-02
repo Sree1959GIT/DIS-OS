@@ -1,6 +1,6 @@
 # Local fictional authentication operations
 
-Implemented under ADR0019 on `feature/local-authentication-foundation`, not merged into main. This exercises an actual OIDC authorization-code/S256 PKCE exchange and signed ID-token verification against an **offline fictional issuer**. Choosing a fixture subject is not authentication of a real person. No external provider, credentials, MFA, password recovery, production operator or deployment has been configured. Business specialists remain simulated and real default-path release stays blocked.
+Implemented under ADR0019 and accepted into `main` by fast-forward at `c74b241de5e21450b261d08f905c834830843663`; the feature branch remains retained. See [integration evidence](../testing/evidence/local-authentication/integration/README.md). This exercises an actual OIDC authorization-code/S256 PKCE exchange and signed ID-token verification against an **offline fictional issuer**. Choosing a fixture subject is not authentication of a real person. No external provider, credentials, MFA, password recovery, production operator or deployment has been configured. Business specialists remain simulated and real default-path release stays blocked.
 
 ## Modes and trust
 

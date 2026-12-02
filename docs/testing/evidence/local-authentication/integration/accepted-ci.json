@@ -1,0 +1,241 @@
+{
+  "run": {
+    "id": 46839602415,
+    "head_sha": "c74b241de5e21450b261d08f905c834830843663",
+    "head_branch": "feature/local-authentication-foundation",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/Sree1959GIT/DIS-OS/actions/runs/46839602415"
+  },
+  "jobs": [
+    {
+      "id": 143316536479,
+      "name": "foundation (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46839602415,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install locked dependencies and browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install Chromium OS libraries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "All required checks including API and client drift",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 143316536914,
+      "name": "foundation (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46839602415,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install locked dependencies and browser",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install Chromium OS libraries",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "All required checks including API and client drift",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15584306637,
+      "name": "browser-evidence-ubuntu-latest",
+      "size_in_bytes": 124450857,
+      "url": "https://api.github.com/repos/Sree1959GIT/DIS-OS/actions/artifacts/15584306637",
+      "archive_download_url": "https://api.github.com/repos/Sree1959GIT/DIS-OS/actions/artifacts/15584306637/zip",
+      "expired": false,
+      "created_at": "2026-12-02T08:25:24Z",
+      "expires_at": "2026-12-09T08:25:18Z",
+      "updated_at": "2026-12-02T08:25:24Z",
+      "digest": "sha256:87a0d0f951981b086c650f803d3e8a648968ca2884610677a941a4c37b27504d",
+      "workflow_run": {
+        "id": 46839602415,
+        "repository_id": 1456429680,
+        "head_repository_id": 1456429680,
+        "head_branch": "feature/local-authentication-foundation",
+        "head_sha": "c74b241de5e21450b261d08f905c834830843663"
+      }
+    },
+    {
+      "id": 15584167490,
+      "name": "browser-evidence-windows-latest",
+      "size_in_bytes": 97017665,
+      "url": "https://api.github.com/repos/Sree1959GIT/DIS-OS/actions/artifacts/15584167490",
+      "archive_download_url": "https://api.github.com/repos/Sree1959GIT/DIS-OS/actions/artifacts/15584167490/zip",
+      "expired": false,
+      "created_at": "2026-12-02T08:32:09Z",
+      "expires_at": "2026-12-09T08:31:56Z",
+      "updated_at": "2026-12-02T08:32:09Z",
+      "digest": "sha256:13a889ce8a23fa3497e93f840256bc477fdedd5499ec4f8b44f9f96ff13b0a86",
+      "workflow_run": {
+        "id": 46839602415,
+        "repository_id": 1456429680,
+        "head_repository_id": 1456429680,
+        "head_branch": "feature/local-authentication-foundation",
+        "head_sha": "c74b241de5e21450b261d08f905c834830843663"
+      }
+    }
+  ]
+}

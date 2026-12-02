@@ -1,0 +1,71 @@
+[
+  {
+    "name": "anchor EOF after parent exit retains child then signals own live group",
+    "status": "PASS",
+    "calls": [
+      ["close", 11],
+      ["setsid"],
+      ["wait"],
+      ["wait"],
+      ["kill_self_group", 77, 9]
+    ],
+    "output": "",
+    "exit_or_error": "self group terminated"
+  },
+  {
+    "name": "anchor natural completion reaps and exits without signalling",
+    "status": "PASS",
+    "calls": [["close", 11], ["setsid"], ["wait"], ["wait"]],
+    "output": "",
+    "exit_or_error": "0"
+  },
+  {
+    "name": "outer caller EOF sends private control and reaps killed anchor",
+    "status": "PASS",
+    "calls": [
+      ["close", 10],
+      ["wait"],
+      ["write", 11, "x"],
+      ["wait"],
+      ["wait"],
+      ["close", 11]
+    ],
+    "output": "DIS_OS_OWNED_JOB_CLOSED\n",
+    "exit_or_error": "0"
+  },
+  {
+    "name": "outer delayed natural completion never sends a signal or command",
+    "status": "PASS",
+    "calls": [["close", 10], ["wait"], ["wait"], ["close", 11]],
+    "output": "DIS_OS_OWNED_JOB_CLOSED\n",
+    "exit_or_error": "0"
+  },
+  {
+    "name": "setup failure remains unconfirmed",
+    "status": "PASS",
+    "calls": [["close", 10], ["wait"], ["wait"], ["close", 11]],
+    "output": "",
+    "exit_or_error": "Owned Linux anchor failed: 125"
+  },
+  {
+    "name": "unexpected anchor death remains unconfirmed",
+    "status": "PASS",
+    "calls": [["close", 10], ["wait"], ["wait"], ["close", 11]],
+    "output": "",
+    "exit_or_error": "Owned Linux anchor failed: -9"
+  },
+  {
+    "name": "unreaped descendants timeout remains unconfirmed, closes control writer",
+    "status": "PASS",
+    "calls": [["close", 10], ["wait"], ["write", 11, "x"], ["close", 11]],
+    "output": "",
+    "exit_or_error": "Owned Linux descendants did not close within 5000ms"
+  },
+  {
+    "name": "unsupported platform rejects before acquiring resources",
+    "status": "PASS",
+    "calls": [],
+    "output": "",
+    "exit_or_error": "Owned fixture supervisor requires Linux or Windows"
+  }
+]

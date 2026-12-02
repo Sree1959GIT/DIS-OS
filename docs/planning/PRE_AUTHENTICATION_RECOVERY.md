@@ -93,8 +93,48 @@ Inventory filenames only, keep sensitive copies in approved encrypted/restricted
 - Future identity issuer/client configuration, server-side keys, external recovery epoch and credential-store entries require their own secure backup/rotation runbook. No provider credential is created by this checkpoint. Do not export credentials to a plaintext repository file.
 - Installed `.venv`, `node_modules`, caches and generated builds are rebuilt from tracked setup/locks rather than treated as recovery data. Current database files, WAL/journals, backups and owner locks remain ignored; do not delete owner locks as a recovery shortcut.
 
-## Future authentication isolation
+## Historical authentication isolation plan
 
 After the founder resolves ADR0018 and issues an implementation request, create a separate `codex/authenticated-access` feature branch/worktree from the then-current reviewed main. Use a fresh authenticated **test** database at an explicit isolated path; no automatic conversion, migration, replacement or ownership reassignment of the founder demo store. Do not use the founder's running services or secrets for mandatory tests. The legacy archive remains separate; login does not make old public demo actors verified human authors.
 
 This checkpoint task implements no authentication and grants no deployment/real-data permission. Data backup/restore acceptance remains blocked until an actual source database is identified and verified through the procedure above.
+
+## Current accepted offline foundation - 2 December 2026
+
+Main was fast-forwarded from7fa55635ecd5e7e2242fd2d0e998453dafcad12a to reviewed application commit **c74b241de5e21450b261d08f905c834830843663**. The accepted feature branch remains feature/local-authentication-foundation at that commit. Integration acceptance documentation is committed separately afterward. This section supersedes the historical implementation plan above; it does not change the pre-authentication checkpoint or its recovery procedure.
+
+Exact accepted CI: [run46839602415 attempt1](https://github.com/Sree1959GIT/DIS-OS/actions/runs/46839602415), feature SHA c74b241, Windows/Linux completed success. [Independent report and safe evidence](../testing/evidence/local-authentication/integration/README.md) are tracked. The local desktop SQLite initial-startup deadline failure remains unresolved despite hosted success; neither contention nor a product/security cause has been established. New main push/documentation CI is reported separately.
+
+The annotated recovery tag still targets **934cd0cb266fc020e1be067f98963d5f7dedbea2**, tag object0d723d825a5c98b2e4f270b9938ebf695390e1f5. Code rollback and database rollback remain separate. **Founder backup remains unverified.** Never open an authenticated schema2 store with pre-auth schema1 tools. Keep local_demo/schema1 and local_authenticated/schema2 stores separate; integration performs no migration or reattribution. Real-provider/MFA/recovery, human/environment and production gates remain unverified. Landing-page/navigation refinement remains deferred.
+
+### Later fictional review commands (not run during integration)
+
+Use an unused fixture directory and unoccupied loopback ports18443/18444. If either is occupied, stop and choose a new pair; do not stop another service. Existing fixture directories must not be reused or overwritten for a fresh review. These commands create only the explicit disposable fictional store, not a founder-data migration. Existing locked dependencies/Chromium must already be available; use the documented setup separately if needed.
+
+```powershell
+Set-Location C:\DIS-OS
+npm --prefix frontend run build
+if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+if (Test-Path -LiteralPath C:\DIS-OS\.cache\auth-review-after-integration) { throw 'Choose a new fixture directory' }
+backend\.venv\Scripts\python.exe -m dis_os.local_auth_fixture prepare --directory C:\DIS-OS\.cache\auth-review-after-integration --app-port 18443 --issuer-port 18444
+if ($LASTEXITCODE -ne 0) { throw 'Preparation failed' }
+```
+
+In two separate terminals, each starting in C:\DIS-OS:
+
+```powershell
+backend\.venv\Scripts\python.exe -m dis_os.local_auth_fixture issuer --config C:\DIS-OS\.cache\auth-review-after-integration\config.json
+```
+
+```powershell
+backend\.venv\Scripts\python.exe -m dis_os.local_auth_fixture api --config C:\DIS-OS\.cache\auth-review-after-integration\config.json
+```
+
+In a third terminal:
+
+```powershell
+Set-Location C:\DIS-OS\frontend
+node scripts/review-auth.mjs C:\DIS-OS\.cache\auth-review-after-integration
+```
+
+The isolated browser opens https://127.0.0.1:18443/?view=cases with only the fixture certificate SPKI exception, no system trust change. Use fictional Steward/Viewer/Identity Manager subjects; see [operations](../architecture/LOCAL_AUTHENTICATION.md) for exact behavior. Close only the owned review browser/terminals afterward. Do not publish fixture keys/config/database/private profiles. For code-only inspection use git show c74b241:docs/architecture/LOCAL_AUTHENTICATION.md; no services are needed.
