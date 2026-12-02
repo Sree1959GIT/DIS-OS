@@ -1,0 +1,83 @@
+{
+  "results": [
+    {
+      "name": "held management response authorized at acquisition",
+      "status": "PASS"
+    },
+    {
+      "name": "independent second manager revoked first",
+      "status": "PASS"
+    },
+    {
+      "name": "new denied response clears management",
+      "status": "PASS"
+    },
+    {
+      "name": "old authorized response cannot restore revoked directory or clear newer denial",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit account refresh clears revoked directory",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit manager reenable succeeds",
+      "status": "PASS"
+    },
+    {
+      "name": "legitimate subsequent management recovery",
+      "status": "PASS"
+    },
+    {
+      "name": "held management success after browser logout stays withheld",
+      "status": "PASS"
+    },
+    {
+      "name": "scope change clears protected draft",
+      "status": "PASS"
+    },
+    {
+      "name": "native200 unclipped account controls",
+      "status": "PASS"
+    },
+    {
+      "name": "native200 keyboard reaches scope",
+      "status": "PASS"
+    },
+    {
+      "name": "browser logout-all clears protected workspace",
+      "status": "PASS"
+    }
+  ],
+  "observations": [
+    {
+      "args": "prepare",
+      "ms": 3619.4199,
+      "exit": 0,
+      "stdout": "C:\\DIS-OS\\.cache\\independent-auth-d476476-recheck\\browser-fixture-attempt2\\config.json\r\n",
+      "stderr": ""
+    },
+    {
+      "args": "issuer",
+      "ms": 3463.1318999999994,
+      "exit": null,
+      "stdout": "",
+      "stderr": "INFO:     Started server process [35512]\r\nINFO:     Waiting for application startup.\r\nINFO:     Application startup complete.\r\nINFO:     Uvicorn running on https://127.0.0.1:56981 (Press CTRL+C to quit)\r\n"
+    },
+    {
+      "args": "api",
+      "ms": 4600.7626,
+      "exit": null,
+      "stdout": "",
+      "stderr": "INFO:     Started server process [8820]\r\nINFO:     Waiting for application startup.\r\nINFO:     Application startup complete.\r\nINFO:     Uvicorn running on https://127.0.0.1:56980 (Press CTRL+C to quit)\r\n"
+    },
+    {
+      "operation": "context.close",
+      "ms": 658.8123999999989
+    },
+    {
+      "operation": "context.close",
+      "ms": 900.6389999999992
+    }
+  ]
+}

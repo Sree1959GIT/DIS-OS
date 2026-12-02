@@ -1,6 +1,7 @@
+import { stopOwnedProcess, trackOwnedProcess } from './stop-owned-process.mjs';
 import { test, expect, type BrowserContext } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { execFile, spawn, type ChildProcess } from 'node:child_process';
+import { spawn, type ChildProcess } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:net';
@@ -22,27 +23,11 @@ async function freePort() {
   return port;
 }
 
-async function stop(child: ChildProcess) {
-  if (child.exitCode !== null) return;
-  const exited = once(child, 'exit');
-  if (process.platform === 'win32') {
-    await new Promise<void>((resolve, reject) =>
-      execFile(
-        'taskkill',
-        ['/PID', String(child.pid), '/T', '/F'],
-        { windowsHide: true },
-        (error) => (error ? reject(error) : resolve()),
-      ),
-    );
-  } else child.kill('SIGKILL');
-  await exited;
-}
-
 for (const scenario of ['restart', 'mode-switch'] as const) {
   test(`SQLite ${scenario}: exact restart history or same-address mode switches`, async ({
     page,
     context,
-    request,
+    playwright,
   }, info) => {
     const directory = await mkdtemp(
       path.join(os.tmpdir(), 'dis-os-sqlite-browser-'),
@@ -60,7 +45,17 @@ for (const scenario of ['restart', 'mode-switch'] as const) {
     );
     let child: ChildProcess | undefined;
     const startups: object[] = [];
+    // New transport for each API incarnation: never reuse dead keep-alive sockets.
+    let transport: Awaited<ReturnType<typeof playwright.request.newContext>>;
+    async function stopAPI() {
+      try {
+        await transport?.dispose();
+      } finally {
+        if (child) await stopOwnedProcess(child);
+      }
+    }
     async function launch(mode = 'sqlite') {
+      transport = await playwright.request.newContext();
       child = spawn(
         python,
         [
@@ -85,6 +80,7 @@ for (const scenario of ['restart', 'mode-switch'] as const) {
           stdio: 'pipe',
         },
       );
+      trackOwnedProcess(child);
       const started = performance.now();
       let stdout = '';
       let logs = '';
@@ -123,7 +119,7 @@ for (const scenario of ['restart', 'mode-switch'] as const) {
           });
           bound();
         });
-        expect((await request.get(upstream + '/api/health')).status()).toBe(
+        expect((await transport.get(upstream + '/api/health')).status()).toBe(
           200,
         );
       } finally {
@@ -151,9 +147,10 @@ for (const scenario of ['restart', 'mode-switch'] as const) {
         const headers = { ...original.headers() };
         delete headers.host;
         try {
-          const response = await request.fetch(
+          const response = await transport.fetch(
             upstream + url.pathname + url.search,
             {
+              maxRetries: 0,
               method: original.method(),
               headers,
               data: original.postDataBuffer() ?? undefined,
@@ -194,7 +191,7 @@ for (const scenario of ['restart', 'mode-switch'] as const) {
         await page.goto('about:blank');
         const current = child;
         if (!current) throw new Error('Missing owned API');
-        await stop(current);
+        await stopAPI();
         await launch();
         await page.goto(url);
         await expect(
@@ -211,7 +208,7 @@ for (const scenario of ['restart', 'mode-switch'] as const) {
         // Keep the document alive while replacing only our owned API at the same address.
         await page.waitForLoadState('networkidle');
         if (!child) throw new Error('Missing owned API');
-        await stop(child);
+        await stopAPI();
         await page.getByLabel('Local demo session').selectOption('analyst');
         await expect(page.getByLabel('Storage mode')).toContainText(
           'Storage mode unavailable',
@@ -230,7 +227,7 @@ for (const scenario of ['restart', 'mode-switch'] as const) {
         });
         await page.waitForLoadState('networkidle');
         if (!child) throw new Error('Missing owned API');
-        await stop(child);
+        await stopAPI();
         await launch('sqlite');
         await page.getByLabel('Local demo session').selectOption('steward');
         await expect(page.getByLabel('Storage mode')).toContainText(
@@ -256,10 +253,8 @@ for (const scenario of ['restart', 'mode-switch'] as const) {
           fullPage: true,
         });
         if (info.project.name === 'desktop') {
-          const zoom = await nativeZoomWindow(String(info.project.use.baseURL));
+          const zoom = await nativeZoomWindow(url, [], undefined, forward);
           try {
-            await forward(zoom.context);
-            await zoom.page.goto(url);
             expect(zoom.factor).toBe(2);
             await expect(zoom.page.getByLabel('Storage mode')).toContainText(
               'Local SQLite storage',
@@ -298,12 +293,18 @@ for (const scenario of ['restart', 'mode-switch'] as const) {
         }
       }
     } finally {
-      await page.goto('about:blank');
-      await context.unrouteAll({ behavior: 'wait' });
-      if (child) await stop(child);
-      await context.unroute('**/api/**');
-      // Only the directory returned by mkdtemp for this test is removed.
-      await rm(directory, { recursive: true });
+      try {
+        if (!page.isClosed()) await page.goto('about:blank');
+      } finally {
+        try {
+          await context.unrouteAll({ behavior: 'wait' });
+        } finally {
+          await stopAPI();
+          // Only the directory returned by mkdtemp for this test is removed,
+          // and only after successful owned-process termination.
+          await rm(directory, { recursive: true });
+        }
+      }
     }
   });
 }

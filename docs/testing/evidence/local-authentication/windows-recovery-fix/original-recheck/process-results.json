@@ -1,0 +1,122 @@
+{
+  "results": [
+    {
+      "name": "actual TLS authenticated create",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "accepted run before owned process termination",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "pending execution observed before kill",
+      "status": "PASS",
+      "detail": {
+        "status": "running",
+        "activities": [
+          {
+            "specialist": "business_analyst",
+            "round_number": 1,
+            "status": "queued",
+            "attempts": 0,
+            "message": "Waiting for its bounded turn",
+            "token_units": 0,
+            "cost_microusd": 0
+          },
+          {
+            "specialist": "risk_advocate",
+            "round_number": 1,
+            "status": "running",
+            "attempts": 1,
+            "message": "Bounded simulated attempt started",
+            "token_units": 1536,
+            "cost_microusd": 1536
+          },
+          {
+            "specialist": "verifier",
+            "round_number": 1,
+            "status": "queued",
+            "attempts": 0,
+            "message": "Waiting for its bounded turn",
+            "token_units": 0,
+            "cost_microusd": 0
+          },
+          {
+            "specialist": "advisor",
+            "round_number": 1,
+            "status": "queued",
+            "attempts": 0,
+            "message": "Waiting for its bounded turn",
+            "token_units": 0,
+            "cost_microusd": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "actual process restart interrupts rather than resumes",
+      "status": "PASS",
+      "detail": {
+        "run_status": "failed",
+        "verification": "interrupted"
+      }
+    },
+    {
+      "name": "interrupted output withheld",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "accepted run history retained",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "restart idempotent replay no new execution",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "only one accepted council run",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "current session explicitly revoked after replay",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "revoked session cannot replay retained reservation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "revoked session cannot release retained history",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "observations": [
+    {
+      "pid": 39552,
+      "stdout": "",
+      "stderr": "INFO:     Started server process [35088]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on https://127.0.0.1:55755 (Press CTRL+C to quit)\n",
+      "elapsed_ms": 4884.06,
+      "exit": null,
+      "ready": true,
+      "owned_stop_exit": 1
+    },
+    {
+      "pid": 25172,
+      "stdout": "",
+      "stderr": "INFO:     Started server process [22404]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nINFO:     Uvicorn running on https://127.0.0.1:55755 (Press CTRL+C to quit)\n",
+      "elapsed_ms": 4740.73,
+      "exit": null,
+      "ready": true,
+      "owned_stop_exit": 1
+    }
+  ]
+}

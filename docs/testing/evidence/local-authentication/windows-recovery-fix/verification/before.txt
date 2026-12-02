@@ -1,0 +1,61 @@
+
+> dis-os-shell@0.1.0 test:e2e
+> playwright test tests/storage.spec.ts tests/authentication.spec.ts -g SQLite|actual API restart --output=../.cache/auth-recovery-windows/before-results
+
+[WebServer] INFO:     Started server process [39212]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:19808) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 2 workers
+
+(node:42756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [desktop] › tests\authentication.spec.ts:303:1 › Fictional OIDC session, case history, actual API restart and logout (19.3s)
+(node:29560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [desktop] › tests\storage.spec.ts:42:3 › SQLite restart: exact restart history or same-address mode switches (30.7s)
+(node:41716) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [desktop] › tests\storage.spec.ts:42:3 › SQLite mode-switch: exact restart history or same-address mode switches (15.4s)
+(node:12052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 [mobile] › tests\authentication.spec.ts:303:1 › Fictional OIDC session, case history, actual API restart and logout (16.4s)
+(node:32412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 5 [mobile] › tests\storage.spec.ts:42:3 › SQLite restart: exact restart history or same-address mode switches (15.9s)
+  ok 6 [mobile] › tests\storage.spec.ts:42:3 › SQLite mode-switch: exact restart history or same-address mode switches (10.1s)
+
+
+  1) [desktop] › tests\storage.spec.ts:42:3 › SQLite restart: exact restart history or same-address mode switches 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.goto: Target page, context or browser has been closed
+
+      299 |       }
+      300 |     } finally {
+    > 301 |       await page.goto('about:blank');
+          |                  ^
+      302 |       await context.unrouteAll({ behavior: 'wait' });
+      303 |       if (child) await stop(child);
+      304 |       await context.unroute('**/api/**');
+        at C:\DIS-OS\frontend\tests\storage.spec.ts:301:18
+
+    Error Context: ..\.cache\auth-recovery-windows\before-results\storage-SQLite-restart-exa-7c536--same-address-mode-switches-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\.cache\auth-recovery-windows\before-results\storage-SQLite-restart-exa-7c536--same-address-mode-switches-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\.cache\auth-recovery-windows\before-results\storage-SQLite-restart-exa-7c536--same-address-mode-switches-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop] › tests\storage.spec.ts:42:3 › SQLite restart: exact restart history or same-address mode switches 
+  5 passed (1.3m)

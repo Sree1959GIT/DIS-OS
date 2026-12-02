@@ -1,6 +1,7 @@
+import { stopOwnedProcess, trackOwnedProcess } from './stop-owned-process.mjs';
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { spawn, execFile, type ChildProcess } from 'node:child_process';
+import { spawn, type ChildProcess } from 'node:child_process';
 import { once } from 'node:events';
 import { readFile, writeFile, rm, readdir, stat } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
@@ -171,6 +172,7 @@ class Fixture {
         env: { ...process.env, PYTHONUNBUFFERED: '1' },
       },
     );
+    trackOwnedProcess(child);
     this.children.add(child);
     let stdout = '';
     let stderr = '';
@@ -264,19 +266,7 @@ class Fixture {
     expect(JSON.parse(health).mode).toBe('local_authenticated');
   }
   async stop(child: ChildProcess) {
-    if (child.exitCode !== null || child.signalCode !== null) return;
-    const exited = once(child, 'exit');
-    if (process.platform === 'win32')
-      await new Promise<void>((resolve, reject) =>
-        execFile(
-          'taskkill',
-          ['/PID', String(child.pid), '/T', '/F'],
-          { windowsHide: true },
-          (error) => (error ? reject(error) : resolve()),
-        ),
-      );
-    else child.kill('SIGKILL');
-    await exited;
+    await stopOwnedProcess(child);
   }
   async close() {
     for (const child of this.children) await this.stop(child);

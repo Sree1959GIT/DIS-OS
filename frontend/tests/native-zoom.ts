@@ -1,4 +1,4 @@
-import { chromium, expect, test } from '@playwright/test';
+import { chromium, expect, test, type BrowserContext } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 type ZoomAPI = {
@@ -13,6 +13,7 @@ export async function nativeZoomWindow(
   url: string,
   extraArgs: string[] = [],
   privateProfile?: string,
+  configure?: (context: BrowserContext) => Promise<void>,
 ) {
   const extension = test.info().outputPath('quant-zoom-extension');
   await mkdir(extension, { recursive: true });
@@ -49,6 +50,7 @@ export async function nativeZoomWindow(
   const worker =
     context.serviceWorkers()[0] ??
     (await context.waitForEvent('serviceworker'));
+  await configure?.(context);
   const page = context.pages()[0];
   await page.goto(url);
   const factor = await worker.evaluate(async (origin) => {

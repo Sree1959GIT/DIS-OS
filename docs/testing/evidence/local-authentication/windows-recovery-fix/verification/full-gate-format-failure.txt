@@ -1,0 +1,45 @@
+PASS: PowerShell setup regression checks (five boundaries and native invocation).
+84 files already formatted
+All checks passed!
+Success: no issues found in 84 source files
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\DIS-OS\backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 437 items
+
+tests\test_authentication.py ..........................................  [  9%]
+tests\test_authentication_boundaries.py ....                             [ 10%]
+tests\test_authentication_history.py .....                               [ 11%]
+tests\test_authentication_import_boundary.py .                           [ 11%]
+tests\test_authentication_storage_limits.py ...                          [ 12%]
+tests\test_authorization.py ................................             [ 19%]
+tests\test_case_workflows.py ........................................... [ 29%]
+....                                                                     [ 30%]
+tests\test_contracts.py ........                                         [ 32%]
+tests\test_council.py ......................                             [ 37%]
+tests\test_council_acceptance_fixes.py ...........                       [ 40%]
+tests\test_engines.py .................................................. [ 51%]
+........                                                                 [ 53%]
+tests\test_policy.py .............................                       [ 59%]
+tests\test_quant_workflows.py ....................                       [ 64%]
+tests\test_sqlite_process.py .                                           [ 64%]
+tests\test_sqlite_storage.py ................                            [ 68%]
+tests\test_stage4a.py ...........................                        [ 74%]
+tests\test_stage4a_acceptance_fixes.py ............                      [ 77%]
+tests\test_stage4a_boundaries.py .......                                 [ 78%]
+tests\test_stage4b.py .........................................          [ 88%]
+tests\test_stage4c.py ..........................................         [ 97%]
+tests\test_stage4c_fixes.py .........                                    [100%]
+
+======================= 437 passed in 303.59s (0:05:03) =======================
+PASS: live OpenAPI matches committed schema.
+
+> dis-os-shell@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+[warn] tests/stop-owned-process.mjs
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.

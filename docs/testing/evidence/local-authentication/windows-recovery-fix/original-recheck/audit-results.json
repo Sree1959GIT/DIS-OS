@@ -1,0 +1,178 @@
+{
+  "results": [
+    {
+      "name": "memberships required-audit failure rejected atomically",
+      "status": "PASS",
+      "detail": {
+        "status": 503,
+        "all_identity_rows_unchanged": true
+      }
+    },
+    {
+      "name": "memberships corrected retry accepted",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "memberships initiating manager and affected sessions distinct",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "memberships immutable historical rows retained",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "users required-audit failure rejected atomically",
+      "status": "PASS",
+      "detail": {
+        "status": 503,
+        "all_identity_rows_unchanged": true
+      }
+    },
+    {
+      "name": "users corrected retry accepted",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "users initiating manager and affected sessions distinct",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "users immutable historical rows retained",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "self-service logout-all accepted",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "self-service initiator distinct from each affected session",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "self-service preserves old event bytes",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "session-limit required audit rolls back new login and eviction",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "system eviction has null initiator and explicit cause",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eviction retains immutable original session/event rows",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "reopen retains exact identity and audit bytes",
+      "status": "PASS",
+      "detail": null
+    }
+  ],
+  "revocation_events": [
+    {
+      "id": "cfaff3ff-ed0b-4cb1-ae6d-d66e53d9a415",
+      "version": 1,
+      "actor_id": "529534a5-d78b-4950-a81f-89d0a0a8a19a",
+      "session_id": "0fd2e126-7da2-42ce-9a87-93a49fd8cb8d",
+      "affected_user_id": "aecb9d63-641c-4ec0-82d7-ffa25720077f",
+      "affected_session_id": "497f10b9-8dc1-45e9-8054-6427c0c3988f",
+      "action": "session_revoked",
+      "target_id": "497f10b9-8dc1-45e9-8054-6427c0c3988f",
+      "target_version": 2,
+      "occurred_at": "2026-12-01T13:13:22.775520Z",
+      "reason": "Independent memberships removal by designated fixture manager"
+    },
+    {
+      "id": "955e3427-382e-4e8a-90d1-384a781c8dd7",
+      "version": 1,
+      "actor_id": "529534a5-d78b-4950-a81f-89d0a0a8a19a",
+      "session_id": "0fd2e126-7da2-42ce-9a87-93a49fd8cb8d",
+      "affected_user_id": "aecb9d63-641c-4ec0-82d7-ffa25720077f",
+      "affected_session_id": "82fcd2db-a5f4-4178-8935-4d3953e12786",
+      "action": "session_revoked",
+      "target_id": "82fcd2db-a5f4-4178-8935-4d3953e12786",
+      "target_version": 2,
+      "occurred_at": "2026-12-01T13:13:22.775873Z",
+      "reason": "Independent memberships removal by designated fixture manager"
+    },
+    {
+      "id": "797c9dc3-55be-4aba-bace-ce767eeabd74",
+      "version": 1,
+      "actor_id": "529534a5-d78b-4950-a81f-89d0a0a8a19a",
+      "session_id": "0fd2e126-7da2-42ce-9a87-93a49fd8cb8d",
+      "affected_user_id": "3a60f6cc-2521-4264-ba2b-28d0a2b7dcf9",
+      "affected_session_id": "bbfa1d8c-5771-4d2f-9b14-8075ec958c31",
+      "action": "session_revoked",
+      "target_id": "bbfa1d8c-5771-4d2f-9b14-8075ec958c31",
+      "target_version": 2,
+      "occurred_at": "2026-12-01T13:13:22.839670Z",
+      "reason": "Independent users removal by designated fixture manager"
+    },
+    {
+      "id": "0754cb40-224a-4b2a-8697-2653c047e8ca",
+      "version": 1,
+      "actor_id": "529534a5-d78b-4950-a81f-89d0a0a8a19a",
+      "session_id": "0fd2e126-7da2-42ce-9a87-93a49fd8cb8d",
+      "affected_user_id": "3a60f6cc-2521-4264-ba2b-28d0a2b7dcf9",
+      "affected_session_id": "2d16a75b-efcb-448b-bceb-ea8d59c81fd3",
+      "action": "session_revoked",
+      "target_id": "2d16a75b-efcb-448b-bceb-ea8d59c81fd3",
+      "target_version": 2,
+      "occurred_at": "2026-12-01T13:13:22.840069Z",
+      "reason": "Independent users removal by designated fixture manager"
+    },
+    {
+      "id": "fc98c798-b159-4f7d-bc5a-043fde937693",
+      "version": 1,
+      "actor_id": "26cd8d41-e4e5-46c1-87d1-6374c0e6c8a8",
+      "session_id": "353ad35d-ac99-4528-87d9-0fd97f1fa415",
+      "affected_user_id": "26cd8d41-e4e5-46c1-87d1-6374c0e6c8a8",
+      "affected_session_id": "9d003ed1-bb73-41e7-a0f6-3064a42ee1d7",
+      "action": "session_revoked",
+      "target_id": "9d003ed1-bb73-41e7-a0f6-3064a42ee1d7",
+      "target_version": 2,
+      "occurred_at": "2026-12-01T13:13:22.878468Z",
+      "reason": "Self-service logout-all"
+    },
+    {
+      "id": "a050dc00-64f1-4d1e-ace1-d50e48162070",
+      "version": 1,
+      "actor_id": "26cd8d41-e4e5-46c1-87d1-6374c0e6c8a8",
+      "session_id": "353ad35d-ac99-4528-87d9-0fd97f1fa415",
+      "affected_user_id": "26cd8d41-e4e5-46c1-87d1-6374c0e6c8a8",
+      "affected_session_id": "353ad35d-ac99-4528-87d9-0fd97f1fa415",
+      "action": "session_revoked",
+      "target_id": "353ad35d-ac99-4528-87d9-0fd97f1fa415",
+      "target_version": 2,
+      "occurred_at": "2026-12-01T13:13:22.878943Z",
+      "reason": "Self-service logout-all"
+    },
+    {
+      "id": "1190350c-bad1-40c3-b00b-7798109177ad",
+      "version": 1,
+      "actor_id": null,
+      "session_id": null,
+      "affected_user_id": "4f300217-d55f-42cf-8b86-b560bd33ce92",
+      "affected_session_id": "284f4ffa-c957-4864-bb36-17a89d0ccd75",
+      "action": "session_revoked",
+      "target_id": "284f4ffa-c957-4864-bb36-17a89d0ccd75",
+      "target_version": 2,
+      "occurred_at": "2026-12-01T13:13:22.916637Z",
+      "reason": "System session-limit eviction"
+    }
+  ]
+}

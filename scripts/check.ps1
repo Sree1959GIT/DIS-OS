@@ -12,7 +12,7 @@ try {
 } finally { Pop-Location }
 Push-Location (Join-Path $ProjectRoot 'frontend')
 try {
-    foreach ($gate in @('format:check', 'lint', 'check:api', 'test:contracts', 'typecheck', 'test', 'build', 'test:e2e')) {
+    foreach ($gate in @('format:check', 'lint', 'check:api', 'test:contracts', 'test:harness', 'typecheck', 'test', 'build', 'test:e2e')) {
         Invoke-Checked 'npm' @('run', $gate)
     }
 } finally { Pop-Location }
