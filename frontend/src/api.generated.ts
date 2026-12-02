@@ -5765,9 +5765,10 @@ export interface components {
       /**
        * Explanation
        * @default simulated_structured_review
-       * @constant
+       * @enum {string}
        */
-      explanation: 'simulated_structured_review';
+      explanation:
+        'simulated_structured_review' | 'untrusted_local_model_review';
       /**
        * Next Actions
        * @default []
@@ -5782,9 +5783,9 @@ export interface components {
       /**
        * Schema Version
        * @default 1.0
-       * @constant
+       * @enum {string}
        */
-      schema_version: '1.0';
+      schema_version: '1.0' | '1.1';
       specialist: components['schemas']['Specialist'];
       /**
        * Uncertainties

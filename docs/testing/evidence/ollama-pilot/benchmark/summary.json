@@ -1,0 +1,29 @@
+{
+  "benchmark_attempts_reserved": 12,
+  "attempts_ended_in_generic_failure": 12,
+  "successfully_validated_results": 0,
+  "actual_generation_post_count": "unverified: reservation was before metadata; at most12",
+  "quality_assessment": "unavailable: no retained final model output",
+  "wall_seconds_failed_attempts_including_metadata": {
+    "minimum": 0.286732199951075,
+    "median": 0.32966924997163005,
+    "maximum": 10.427567899983842,
+    "observations": [
+      10.427567899983842, 0.328948299982585, 0.286732199951075,
+      0.3950751000083983, 0.4080408000154421, 0.3303901999606751,
+      0.29313679999904707, 0.2919132999959402, 0.29614789999322966,
+      0.32104399998206645, 0.4096974999993108, 0.40737570001510903
+    ]
+  },
+  "timing_and_token_fields": "not captured; unavailable",
+  "hidden_reasoning": "none retained",
+  "effective_thinking": "requested false; unverified in generation",
+  "gpu_residency": "no running model entry observed before/at completion",
+  "configured_context": 4096,
+  "effective_context": "unverified",
+  "requested_output_token_cap": 512,
+  "requested_deadline_seconds": 30,
+  "remaining_inference_budget": 0,
+  "recommendation": "NO-GO for live-specialist activation; insufficient valid output/latency evidence",
+  "journal_sha256": "54eab32eedeedaebadf3521701c1c5febb4d2ec2082b1fb7a851952f41c94483"
+}

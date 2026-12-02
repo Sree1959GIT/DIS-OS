@@ -1,0 +1,9 @@
+{
+  "enabled": false,
+  "endpoint": "<founder-approved-origin-from-local-configuration>",
+  "model": "qwen3:8b",
+  "model_digest": "<full-digest-from-readiness>",
+  "timeout_seconds": 30,
+  "output_tokens": 512,
+  "context_tokens": 4096
+}

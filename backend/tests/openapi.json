@@ -10698,8 +10698,11 @@
             "type": "array"
           },
           "explanation": {
-            "const": "simulated_structured_review",
             "default": "simulated_structured_review",
+            "enum": [
+              "simulated_structured_review",
+              "untrusted_local_model_review"
+            ],
             "title": "Explanation",
             "type": "string"
           },
@@ -10722,8 +10725,11 @@
             "type": "string"
           },
           "schema_version": {
-            "const": "1.0",
             "default": "1.0",
+            "enum": [
+              "1.0",
+              "1.1"
+            ],
             "title": "Schema Version",
             "type": "string"
           },

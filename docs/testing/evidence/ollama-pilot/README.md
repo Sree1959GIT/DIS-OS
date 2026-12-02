@@ -1,0 +1,47 @@
+# Opt-in Ollama pilot evidence — 2 December 2026
+
+Branch: feature/ollama-provider-pilot, based on main7e19dcdd7297ae916a8df14535fe13517ff12b36. No merge or live-council activation. Simulated council defaults, approved time/budget ceilings, authentication, authorization, recursive domain filtering, factual eligibility and server verification remain intact.
+
+## Readiness and approved interface
+
+Primary version/tags/ps/show calls timed out, including a founder-requested retry and a final version-only diagnostic. The alternative returned Ollama0.32.1. The founder explicitly approved the alternative for this benchmark in two question replies after primary connectivity failed. Generation did not silently fail over. Actual addresses/configuration remain ignored; committed examples use placeholders. No server setting/model download/update/delete/unload/firewall/service change occurred.
+
+Selected diagnostic identity: qwen3:8b, full digest **500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41**, Qwen3/8.2B/GGUF/**Q4_K_M**. Metadata maximum context40960 is not effective runtime context. Requested context4096; runtime context remains unverified. Capabilities included thinking but no top-level thinking controls metadata. Requested think:false; effective generation setting remains unverified because no accepted output envelope was retained. No model was listed in ps before generation or at completion: GPU residency/size_vram is unavailable, not inferred from the5225388164-byte model file. Founder-reported i9/12GB VRAM/96GB RAM was not independently verified. [Safe readiness observations](benchmark/readiness.json).
+
+## Bounded live attempt results
+
+The original request allocation was exhausted: **12 sequential reserved benchmark attempts, six tasks twice, zero successful validated results**. No retry or additional inference was made after the pause/resume. Before resuming completion the founder selected Groq; this branch finishes/report-only evaluates the existing Ollama work. No Groq/Gemini/paid calls, credentials or setup occurred.
+
+Important correction to the earlier chat summary: the journal reserved attempts **before** the model-metadata check. It did not record whether each failed slot reached POST chat. Consequently12 attempts were consumed conservatively, **at most12 inference POSTs** could have occurred, and the actual accepted generation count is unverified. “12 completed inference responses” cannot be established. [Original journal](benchmark/attempts.jsonl) is preserved byte-for-byte and [summary](benchmark/summary.json) records this limitation.
+
+All12 results report only generic PilotFailure, with no model output, HTTP status or model timing/token fields. The failure might have occurred before generation, at HTTP rejection or later; the exact historical cause cannot be reconstructed. The zero validations do not prove malformed model JSON or failure of the model's task understanding. This is an unsuccessful integration/observability benchmark, **not a business-quality score**. There are no captured model responses to replay. Offline simulated fault reproductions check the adapter, not the historical model output. The new diagnostics were added afterward and were not live-retested under the exhausted allocation.
+
+Observed failed-attempt client wall time, including metadata: minimum0.286732s, median0.329669s, maximum10.427568s (first attempt). These are not successful-generation latency, cold-load timing or statistically reliable p95. Model-reported load/prompt/generation durations, prompt/output token counts, throughput, JSON/schema-valid response rates and evidence/assumption quality are **unavailable**. No absent metric is filled with zero. No hidden reasoning was retained.
+
+The fixed [fictional inputs and independent expectations](benchmark/fictional-fixtures.json) cover option trade-offs, missing inputs, conflicting unverified notes, explicit assumptions, hostile source instructions and insufficient-evidence refusal. These are case-domain fixtures, because the Business Analyst's current grant excludes evidence/calculation domains. Expected templates and prohibition of facts/numbers are authored before generation, not model-derived. No founder record, document, person or secret is sent.
+
+## Engineering correction and automated verification
+
+The adapter defaults disabled and is not composed into application startup. It checks exact pinned approved origin/model/digest, uses no proxies/redirects/retries, bounds serialized input, catalog/response bytes, output/context and total client duration, and allows only Business Analyst first attempts. Versioned output1.1 identifies untrusted local model content; legacy1.0 simulator defaults/history remain unchanged. Updated OpenAPI/generated client remain synchronized.
+
+Safe diagnostics now distinguish metadata, generation and validation stages, attempted generation, HTTP statuses and bounded failure codes. They never retain raw response bodies or thinking text. Tests simulate successful JSON, truncated/malformed/oversized/unsafe output, unexpected thinking, digest mismatch, endpoint/role/domain denial, redirects/overload, timeout/cancellation/late reply, twelve-slot cap, journal exclusivity/stop on uncertain compute and unchanged mandatory verifier/Advisor rejection. These tests are offline; none contacts Ollama or Groq. Client cancellation never promises server compute termination. The benchmark stops dispatching after uncertain transport/deadline failures.
+
+Attempt ledger:
+
+- Before pause: initial targeted16 passed/2 failed due test fixtures (mock config pin scope, NaN serialization before request). Corrected18 passed; added journal and verifier checks later reached20 passed. One verifier fixture initially missed audit/clock constructor arguments; corrected. Strict typing then found nullable closure capture; corrected. One intentional malformed-domain test emits a Pydantic serialization warning; not suppressed. Early sandbox pytest-cache warnings are retained as environment observations.
+- Completion:20 targeted offline tests passed. Strict typing found reused variable inference in the new metric parser; renamed metric_value and typing passed87 files. Ruff passed. No live calls were used for these corrections.
+- One required full local scripts/check.ps1 invocation is recorded under automated/ after it finishes. No unchanged suite retries, skipped gates, timeout/worker/retry weakening or provider calls are permitted.
+
+## Recommendation and limits
+
+**NO-GO for activating even one live specialist from this evidence.** No successful structured reply or usable generation-latency measurement establishes suitability within unchanged1000ms role defaults/adaptive ceilings or2000ms legacy maximum. Keep simulated defaults. There is no defensible measured replacement time/token/cost budget to recommend;30s/512-token/4096-context values are experimental pilot caps, not approved council limits. A later explicit task would need a new inference allocation, safe HTTP-stage diagnostics and successful schema/verifier/latency evidence before a one-role configuration proposal. No silent ceiling increase or cloud fallback is justified.
+
+The full benchmark request/response quality question remains unverified, although implementation/test/evidence delivery can be completed. Groq requires a separately scoped provider/model/limits request. Remote billing/cancellation, real provider deployment, professional judgment, production identity/storage/security and human/environment acceptance remain outside this task. Prior local startup/EBUSY uncertainties are preserved; passing unrelated checks does not resolve them. Founder services/data, main and recovery tag remain unchanged.
+
+## Final local gate and delivery
+
+One complete scripts/check.ps1 invocation after completion changes: **PASS**, exit0, PASS: all required DIS-OS gates completed. Backend457 passed/340.15s (including20 new offline adapter cases); frontend91 passed; lifecycle11 passed; desktop/mobile browser162 passed/7.4minutes. Format, lint, strict types, live OpenAPI snapshot, generated-client drift, intentional drift-negative and build passed. No skips, retries, weakened deadlines/workers/assertions or unchanged full-suite repeats. The intentional malformed-domain negative fixture emits one Pydantic serialization warning, retained in [full log](automated/full-gate.txt). Historical startup/EBUSY uncertainties remain unresolved, although restart/mode-switch and authentication flows passed this run.
+
+Actual local environment: Windows, PowerShell7.6.9, Python3.14.7, process-local Node24.22.3. Documentation formatting and57 relative links checked, no missing target. Selected changed-file scan found no private-key/provider-key material or actual LAN endpoint addresses. Endpoint/configuration stays ignored. The safe journal remains byte-identical to the ignored original (SHA25654eab32eedeedaebadf3521701c1c5febb4d2ec2082b1fb7a851952f41c94483).
+
+Commit/push is feature/ollama-provider-pilot only, no merge. Hosted Windows/Linux CI is inspected once after push and reported separately as a snapshot, without waiting/retry. Local success does not establish hosted success or live-provider suitability. Main, authentication feature and recovery checkpoint are retained unchanged. Groq remains future scoped work; no Groq calls, setup or credentials were used.

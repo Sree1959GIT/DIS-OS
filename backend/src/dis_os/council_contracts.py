@@ -248,16 +248,24 @@ class CouncilNote(Contract):
 
 
 class SpecialistOutput(Contract):
-    schema_version: Literal["1.0"] = "1.0"
+    schema_version: Literal["1.0", "1.1"] = "1.0"
     specialist: Specialist
     registry_version: Literal["1.0", "1.1"] = "1.0"
-    explanation: Literal["simulated_structured_review"] = "simulated_structured_review"
+    explanation: Literal["simulated_structured_review", "untrusted_local_model_review"] = (
+        "simulated_structured_review"
+    )
     claims: tuple[FactualClaim, ...] = Field(default=(), max_length=8)
     assumptions: tuple[ExplicitAssumption, ...] = Field(default=(), max_length=8)
     calculations: tuple[CalculationCitation, ...] = Field(default=(), max_length=8)
     uncertainties: tuple[CouncilNote, ...] = Field(default=(), max_length=8)
     counterarguments: tuple[CouncilNote, ...] = Field(default=(), max_length=8)
     next_actions: tuple[CouncilNote, ...] = Field(default=(), max_length=8)
+
+    @model_validator(mode="after")
+    def provider_label(self) -> SpecialistOutput:
+        if (self.schema_version == "1.1") != (self.explanation == "untrusted_local_model_review"):
+            raise ValueError("Output version and provider label must agree")
+        return self
 
 
 class CaseContext(DecisionCase):

@@ -1,5 +1,9 @@
 # Sprint 3 specialist council
 
+## Opt-in provider pilot — 2 December 2026
+
+ADR0022 and the [Ollama provider card](../models/OLLAMA_PILOT.md) describe an isolated fictional Business Analyst adapter. It is not composed into council startup or activated by registry/configuration promotion. Simulator defaults and all existing limits remain. Provider output1.1 explicitly labels untrusted local-model material; retained output1.0 remains simulated. Both pass the same strict contract and server verification boundary before any future council release. The pilot's twelve-slot benchmark produced no validated result and cannot justify activation, greater budgets or a business-accuracy claim. See [durable evidence](../testing/evidence/ollama-pilot/README.md); current Groq preference authorizes no Groq integration in this task. Historical sprint-status sections below remain unchanged.
+
 Current implementation: Stage4A adaptive registry1.1, described in the final section. Registry1.0 and the Sprint3 sections below are retained compatibility/history. The planned Sprint4 section preserves the broader design;4B/4C remain unimplemented.
 
 Registry **1.0**, team envelope **3.0**, new run envelope **3.1** (historical3.0 retained), provider input **1.1**, structured provider output **1.0**, server verification **business-1.3**. Implementation: `council_contracts.py`, `specialists.py`, `council_service.py`, `council_runtime.py`, `council_verifier.py` in `backend/src/dis_os/`. ADR 0007 records the boundary.
@@ -116,6 +120,5 @@ The authorized4B implementation adds no live specialist, provider SDK, context g
 ## Stage4C configuration identity
 
 Future team proposals capture the current case-local approved demo configuration's UUID/version/digest and activation identity, with fixed compatible prompt `simulated-notes-1.0`, registry `1.1` and model reference `deterministic-simulator-1.0`. Its default Quick/Standard/Deep depth affects actual bounded schedule; explicit user routing still wins and exact approval is required. Prior plans/runs retain their pin. Configuration does not expand permitted domains/tools, multiply budgets, upgrade evidence, supply professional judgment or activate a live provider. Standard/Deep may still repeat simulated conclusions. Stale/revoked/case-inapplicable active evaluation blocks new proposals pending explicit eligible recovery. See ADR0014.
-
 
 Configuration4c-1.1 pins the existing RunLimits alongside version identities. All admitted Quick/Standard/Deep defaults must fit their explicitly saved caps. Deep three rounds require an explicitly entered15000ms allowance; no time/unit/cost/concurrency budget increases automatically. New proposals inherit exact saved limits unless the user supplies explicit team overrides; approved actual schedules and old runs retain their original limits.
