@@ -22,6 +22,15 @@ from dis_os.ollama_provider import OllamaConfig, OllamaSpecialist, PilotFailure
 from dis_os.specialists import ASSUMPTION_TEXT
 
 
+@pytest.fixture(autouse=True)
+def prohibit_provider_network(monkeypatch: pytest.MonkeyPatch) -> None:
+    def denied(*args: Any, **kwargs: Any) -> Any:
+        raise AssertionError("Provider network transport prohibited in offline pilot tests")
+
+    monkeypatch.setattr(httpx2.HTTPTransport, "handle_request", denied)
+    monkeypatch.setattr(httpx2.AsyncHTTPTransport, "handle_async_request", denied)
+
+
 def test_untrusted_model_label_cannot_bypass_server_factual_verifier() -> None:
     from dis_os.adapters import InMemoryAudit
     from dis_os.case_service import CaseService
@@ -71,7 +80,9 @@ def test_benchmark_journal_refuses_reuse_and_stops_uncertain_compute(tmp_path: P
 
     calls = []
 
-    async def uncertain(self: Any, request: Any, cancel: Any, reserve: Any) -> Any:
+    async def uncertain(
+        self: Any, request: Any, cancel: Any, reserve: Any, observation: Any
+    ) -> Any:
         reserve()
         calls.append(request)
         raise UncertainCompute("deadline")
@@ -273,7 +284,7 @@ def test_timeout_cancellation_and_late_reply_withheld() -> None:
         provider = OllamaSpecialist(config(), httpx2.MockTransport(late))
         with pytest.raises(asyncio.CancelledError):
             await provider.execute(task_input(0), cancellation)
-        assert provider.last_observation["schema_valid"] is False
+        assert provider.last_observation["outcome"] == "cancelled_withheld"
         assert provider.last_observation["attempt"] == 1
 
     asyncio.run(run())
@@ -464,3 +475,105 @@ def test_excessive_usage_is_not_classified_as_validated() -> None:
     assert (
         provider.last_observation["failure_code"] == "Ollama response failed final reply validation"
     )
+
+
+@pytest.mark.parametrize("late", [False, True])
+def test_validated_then_cancelled_has_terminal_withheld_outcome(late: bool) -> None:
+    async def run() -> None:
+        cancellation = asyncio.Event()
+
+        class CancelAfterValidation(OllamaSpecialist):
+            async def generate(self, request: Any, observation: dict[str, Any]) -> Any:
+                if late:
+                    cancellation.set()
+                    try:
+                        await asyncio.sleep(1)
+                    except asyncio.CancelledError:
+                        pass
+                reply = await super().generate(request, observation)
+                cancellation.set()
+                return reply
+
+        provider = CancelAfterValidation(config(), transport(envelope()))
+        record: dict[str, Any] = {}
+        with pytest.raises(asyncio.CancelledError):
+            await provider.measure(task_input(0), cancellation, observation=record)
+        assert record["schema_valid"] is True
+        assert record["generation_dispatched"] is True
+        assert record["stage"] == "cancelled"
+        assert record["outcome"] == "cancelled_withheld"
+        assert record["reply_withheld"] is True
+        assert provider.last_observation == record
+
+    asyncio.run(run())
+
+
+def test_success_then_exhausted_has_fresh_benchmark_observation(tmp_path: Path) -> None:
+    from dis_os.ollama_benchmark import benchmark
+
+    cfg = config()
+    ledger = AllocationStore(
+        Path(cfg.allocation_path), hashlib.sha256(ORIGIN.encode()).hexdigest(), DIGEST
+    )
+    for _ in range(11):
+        ledger.reserve()
+
+    class Offline(OllamaSpecialist):
+        def __init__(self, configured: OllamaConfig) -> None:
+            super().__init__(configured, transport(envelope()))
+
+    target = tmp_path / "fresh.jsonl"
+    with patch("dis_os.ollama_benchmark.OllamaSpecialist", Offline):
+        asyncio.run(benchmark(cfg, target))
+    results = [
+        json.loads(line)
+        for line in target.read_text().splitlines()
+        if json.loads(line)["event"] == "result"
+    ]
+    assert len(results) == 2
+    success, failure = [r["observation"] for r in results]
+    assert success["outcome"] == "returned_untrusted"
+    assert failure["failure_code"] == "Pilot inference allowance exhausted"
+    assert failure["attempt"] is None and failure["generation_dispatched"] is False
+    assert failure["schema_valid"] is None and failure["reply_withheld"] is True
+    assert not {"generation_http_status", "eval_count", "wall_seconds"} & failure.keys()
+    assert success["diagnostic_id"] != failure["diagnostic_id"]
+
+
+def test_concurrent_observations_owned_and_consecutive_rejections_fresh() -> None:
+    async def run() -> None:
+        entered, release = asyncio.Event(), asyncio.Event()
+
+        async def held(request: httpx2.Request) -> httpx2.Response:
+            if request.method == "GET":
+                entered.set()
+                await release.wait()
+                return httpx2.Response(
+                    200, json={"models": [{"name": "qwen3:8b", "digest": DIGEST}]}
+                )
+            return httpx2.Response(200, json=envelope())
+
+        provider = OllamaSpecialist(config(), httpx2.MockTransport(held))
+        first: dict[str, Any] = {}
+        second: dict[str, Any] = {}
+        pending = asyncio.create_task(
+            provider.measure(task_input(0), asyncio.Event(), observation=first)
+        )
+        await entered.wait()
+        rejected = task_input(0).model_copy(update={"attempt": 2})
+        with pytest.raises(PilotFailure):
+            await provider.measure(rejected, asyncio.Event(), observation=second)
+        snapshot = second.copy()
+        release.set()
+        await pending
+        assert provider.last_observation == snapshot
+        assert first["outcome"] == "returned_untrusted" and second["outcome"] == "failed_withheld"
+        assert first["diagnostic_id"] != second["diagnostic_id"]
+        for _ in range(2):
+            current: dict[str, Any] = {}
+            with pytest.raises(PilotFailure):
+                await provider.measure(rejected, asyncio.Event(), observation=current)
+            assert current["generation_dispatched"] is False and "eval_count" not in current
+            assert current["diagnostic_id"] != second["diagnostic_id"]
+
+    asyncio.run(run())

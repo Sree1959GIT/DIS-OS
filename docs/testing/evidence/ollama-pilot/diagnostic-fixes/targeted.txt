@@ -1,0 +1,9 @@
+............................                                             [100%]
+============================== warnings summary ===============================
+tests/test_ollama_provider.py::test_nested_domain_and_role_denial_before_network
+  C:\DIS-OS\backend\.venv\Lib\site-packages\pydantic\main.py:520: UserWarning: Pydantic serializer warnings:
+    PydanticSerializationUnexpectedValue(Expected `CaseContext` - serialized value may not be as expected [field_name='case', input_value={'domain': 'quantitative_lineage'}, input_type=dict])
+    return self.__pydantic_serializer__.to_python(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+28 passed, 1 warning in 1.70s

@@ -135,8 +135,11 @@ async def benchmark(config: OllamaConfig, target: Path) -> None:
                     stream.write(json.dumps({**row, "event": "attempt_reserved"}) + "\n")
                     stream.flush()
 
+                observation: dict[str, Any] = {}
                 try:
-                    reply = await provider.measure(task_input(index), asyncio.Event(), reserved)
+                    reply = await provider.measure(
+                        task_input(index), asyncio.Event(), reserved, observation
+                    )
                     row.update(
                         payload=reply.payload, expected=expected_properties(index, reply.payload)
                     )
@@ -148,7 +151,7 @@ async def benchmark(config: OllamaConfig, target: Path) -> None:
                         error=type(error).__name__,
                         remote_compute_unknown=isinstance(error, UncertainCompute),
                     )
-                row.update(event="result", observation=provider.last_observation.copy())
+                row.update(event="result", observation=observation.copy())
                 stream.write(json.dumps(row) + "\n")
                 stream.flush()
                 if (

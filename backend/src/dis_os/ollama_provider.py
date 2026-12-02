@@ -10,6 +10,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+from uuid import uuid4
 
 import httpx2
 
@@ -91,6 +92,7 @@ class OllamaSpecialist:
             else None
         )
         self.last_observation: dict[str, Any] = {}
+        self._latest_diagnostic_id: str | None = None
 
     async def execute(self, request: SpecialistInput, cancellation: asyncio.Event) -> ProviderReply:
         return await self.measure(request, cancellation)
@@ -100,6 +102,59 @@ class OllamaSpecialist:
         request: SpecialistInput,
         cancellation: asyncio.Event,
         before_dispatch: Callable[[], None] | None = None,
+        observation: dict[str, Any] | None = None,
+    ) -> ProviderReply:
+        # Caller-owned record is initialized before any validation, queue or ledger check.
+        current: dict[str, Any] = {} if observation is None else observation
+        current.clear()
+        current.update(
+            diagnostic_id=str(uuid4()),
+            attempt=None,
+            think=False,
+            json_valid=None,
+            schema_valid=None,
+            generation_dispatched=False,
+            stage="preconditions",
+            outcome="pending",
+            reply_withheld=True,
+        )
+        self._latest_diagnostic_id = current["diagnostic_id"]
+        try:
+            reply = await self._measure(request, cancellation, before_dispatch, current)
+            # Cleanup/late completion must finish before the caller-visible outcome.
+            if cancellation.is_set():
+                raise asyncio.CancelledError
+            current.update(outcome="returned_untrusted", reply_withheld=False)
+            return reply
+        except asyncio.CancelledError:
+            current.update(
+                validation_stage=current["stage"],
+                stage="cancelled",
+                outcome="cancelled_withheld",
+                failure_code="cancelled",
+            )
+            raise
+        except BaseException as error:
+            current.update(outcome="failed_withheld")
+            if isinstance(error, (PilotFailure, ValueError)):
+                current.setdefault(
+                    "failure_code",
+                    str(error) if isinstance(error, PilotFailure) else "input_domain_validation",
+                )
+            else:
+                current.setdefault("failure_code", "attempt_failed")
+            raise
+        finally:
+            # Older concurrent invocations cannot overwrite a newer invocation's summary.
+            if self._latest_diagnostic_id == current["diagnostic_id"]:
+                self.last_observation = current.copy()
+
+    async def _measure(
+        self,
+        request: SpecialistInput,
+        cancellation: asyncio.Event,
+        before_dispatch: Callable[[], None] | None,
+        observation: dict[str, Any],
     ) -> ProviderReply:
         if not self.config.enabled:
             raise PilotFailure("Ollama pilot disabled")
@@ -125,18 +180,11 @@ class OllamaSpecialist:
                 attempt = self.allocation.reserve()
             except AllocationFailure as error:
                 raise PilotFailure(str(error)) from None
-            self.last_observation = {
-                "attempt": attempt,
-                "think": False,
-                "json_valid": False,
-                "schema_valid": False,
-                "generation_dispatched": False,
-                "stage": "reserved",
-            }
+            observation.update(attempt=attempt, stage="reserved")
             if before_dispatch:
                 before_dispatch()
             started = time.monotonic()
-            operation = asyncio.create_task(self.generate(request))
+            operation = asyncio.create_task(self.generate(request, observation))
             stopped = asyncio.create_task(cancellation.wait())
             try:
                 async with asyncio.timeout(self.config.timeout_seconds):
@@ -150,21 +198,23 @@ class OllamaSpecialist:
                         raise asyncio.CancelledError
                     return result
             except PilotFailure as error:
-                self.last_observation["failure_code"] = str(error)
+                observation["failure_code"] = str(error)
                 raise
             except TimeoutError:
-                self.last_observation["failure_code"] = "total_deadline"
+                observation["failure_code"] = "total_deadline"
                 raise UncertainCompute("Ollama total request deadline exceeded") from None
             except httpx2.HTTPError:
-                self.last_observation["failure_code"] = "transport_unavailable"
+                observation["failure_code"] = "transport_unavailable"
                 raise UncertainCompute("Ollama transport unavailable") from None
             finally:
                 operation.cancel()
                 stopped.cancel()
                 await asyncio.gather(operation, stopped, return_exceptions=True)
-                self.last_observation["wall_seconds"] = time.monotonic() - started
+                observation["wall_seconds"] = time.monotonic() - started
 
-    async def generate(self, request: SpecialistInput) -> ProviderReply:
+    async def generate(
+        self, request: SpecialistInput, observation: dict[str, Any]
+    ) -> ProviderReply:
         schema = SpecialistOutput.model_json_schema()
         for name, value in {
             "schema_version": "1.1",
@@ -209,9 +259,9 @@ class OllamaSpecialist:
             follow_redirects=False,
             timeout=self.config.timeout_seconds,
         ) as client:
-            self.last_observation["stage"] = "metadata"
+            observation["stage"] = "metadata"
             async with client.stream("GET", self.config.endpoint + "/api/tags") as tags:
-                self.last_observation["metadata_http_status"] = tags.status_code
+                observation["metadata_http_status"] = tags.status_code
                 if tags.status_code != 200:
                     raise PilotFailure("Cannot establish installed model identity")
                 catalog = bytearray()
@@ -229,11 +279,11 @@ class OllamaSpecialist:
                         raise ValueError("Model pin differs")
                 except ValueError, TypeError, KeyError, AttributeError:
                     raise PilotFailure("Installed model does not match approved digest") from None
-            self.last_observation.update(stage="generation", generation_dispatched=True)
+            observation.update(stage="generation", generation_dispatched=True)
             async with client.stream(
                 "POST", self.config.endpoint + "/api/chat", json=body
             ) as response:
-                self.last_observation["generation_http_status"] = response.status_code
+                observation["generation_http_status"] = response.status_code
                 if response.status_code != 200:
                     raise PilotFailure(f"Ollama HTTP status {response.status_code}; no retry")
                 raw = bytearray()
@@ -242,12 +292,12 @@ class OllamaSpecialist:
                     if len(raw) > 65536:
                         raise PilotFailure("Ollama response exceeded byte limit")
         try:
-            self.last_observation["stage"] = "contract_validation"
+            observation.update(stage="contract_validation", json_valid=False, schema_valid=False)
             data = json.loads(raw)
             if not isinstance(data, dict) or not isinstance(data.get("message"), dict):
                 raise ValueError("Invalid envelope shape")
             message = data["message"]
-            self.last_observation["unexpected_thinking"] = bool(message.get("thinking"))
+            observation["unexpected_thinking"] = bool(message.get("thinking"))
             for name in (
                 "total_duration",
                 "load_duration",
@@ -259,7 +309,7 @@ class OllamaSpecialist:
                 metric_value = data.get(name)
                 if type(metric_value) is not int or metric_value < 0:
                     raise ValueError("Invalid timing/usage")
-                self.last_observation[name] = metric_value
+                observation[name] = metric_value
             if (
                 data.get("model") != self.config.model
                 or data.get("done") is not True
@@ -270,7 +320,7 @@ class OllamaSpecialist:
             ):
                 raise ValueError("Incomplete or unsafe provider envelope")
             content = json.loads(message["content"])
-            self.last_observation["json_valid"] = True
+            observation["json_valid"] = True
             output = SpecialistOutput.model_validate(content)
             if (
                 output.schema_version != "1.1"
@@ -287,5 +337,5 @@ class OllamaSpecialist:
             )
         except ValueError, TypeError, KeyError:
             raise PilotFailure("Ollama response failed final reply validation") from None
-        self.last_observation.update(schema_valid=True, stage="validated_untrusted")
+        observation.update(schema_valid=True, stage="validated_untrusted")
         return reply
