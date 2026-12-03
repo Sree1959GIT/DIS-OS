@@ -1,0 +1,109 @@
+[WebServer] INFO:     Started server process [20228]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:42828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 2 workers
+
+(node:8528) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [desktop] › tests\groq-mvp.spec.ts:4:1 › explicit BA preview approval, saved exact inputs and Viewer history remain offline (4.0s)
+  x  2 [mobile] › tests\groq-mvp.spec.ts:4:1 › explicit BA preview approval, saved exact inputs and Viewer history remain offline (5.0s)
+
+
+  1) [desktop] › tests\groq-mvp.spec.ts:4:1 › explicit BA preview approval, saved exact inputs and Viewer history remain offline 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      127 |       () => document.documentElement.scrollWidth <= innerWidth,
+      128 |     ),
+    > 129 |   ).toBe(true);
+          |     ^
+      130 |   expect(
+      131 |     (
+      132 |       await new AxeBuilder({ page })
+        at C:\DIS-OS\frontend\tests\groq-mvp.spec.ts:129:5
+
+    Error Context: ..\.cache\groq-mvp\browser-target2\groq-mvp-explicit-BA-previ-3ec8e-ewer-history-remain-offline-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\.cache\groq-mvp\browser-target2\groq-mvp-explicit-BA-previ-3ec8e-ewer-history-remain-offline-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\.cache\groq-mvp\browser-target2\groq-mvp-explicit-BA-previ-3ec8e-ewer-history-remain-offline-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [mobile] › tests\groq-mvp.spec.ts:4:1 › explicit BA preview approval, saved exact inputs and Viewer history remain offline 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 35
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure the order of headings is semantically correct",
+    +     "help": "Heading levels should only increase by one",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=playwright",
+    +     "id": "heading-order",
+    +     "impact": "moderate",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "heading-order",
+    +             "impact": "moderate",
+    +             "message": "Heading order invalid",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Heading order invalid",
+    +         "html": "<h4>Historical question: Keep in-house control or use vendor capacity?</h4>",
+    +         "impact": "moderate",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "h4:nth-child(5)",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.semantics",
+    +       "best-practice",
+    +     ],
+    +   },
+    + ]
+
+      134 |         .analyze()
+      135 |     ).violations,
+    > 136 |   ).toEqual([]);
+          |     ^
+      137 |   await page.screenshot({
+      138 |     path: info.outputPath('groq-offline-workflow.png'),
+      139 |     fullPage: true,
+        at C:\DIS-OS\frontend\tests\groq-mvp.spec.ts:136:5
+
+    Error Context: ..\.cache\groq-mvp\browser-target2\groq-mvp-explicit-BA-previ-3ec8e-ewer-history-remain-offline-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\.cache\groq-mvp\browser-target2\groq-mvp-explicit-BA-previ-3ec8e-ewer-history-remain-offline-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\.cache\groq-mvp\browser-target2\groq-mvp-explicit-BA-previ-3ec8e-ewer-history-remain-offline-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop] › tests\groq-mvp.spec.ts:4:1 › explicit BA preview approval, saved exact inputs and Viewer history remain offline 
+    [mobile] › tests\groq-mvp.spec.ts:4:1 › explicit BA preview approval, saved exact inputs and Viewer history remain offline 

@@ -353,6 +353,7 @@
       },
       "AuditAction": {
         "enum": [
+          "business_analyst_written",
           "demo_seeded",
           "registry_read",
           "record_read",
@@ -620,6 +621,497 @@
         ],
         "title": "Authority",
         "type": "string"
+      },
+      "BAApproval": {
+        "additionalProperties": false,
+        "properties": {
+          "consent_to_groq": {
+            "const": true,
+            "title": "Consent To Groq",
+            "type": "boolean"
+          },
+          "digest": {
+            "title": "Digest",
+            "type": "string"
+          },
+          "expected_version": {
+            "minimum": 1.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "fictional_data": {
+            "const": true,
+            "title": "Fictional Data",
+            "type": "boolean"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_version",
+          "digest",
+          "fictional_data",
+          "consent_to_groq",
+          "reason"
+        ],
+        "title": "BAApproval",
+        "type": "object"
+      },
+      "BACancel": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "minimum": 1.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_version",
+          "reason"
+        ],
+        "title": "BACancel",
+        "type": "object"
+      },
+      "BADiagnostics": {
+        "additionalProperties": false,
+        "properties": {
+          "completion_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completion Seconds"
+          },
+          "completion_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completion Tokens"
+          },
+          "dispatch_attempted": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "title": "Dispatch Attempted"
+          },
+          "envelope_validated": {
+            "default": false,
+            "title": "Envelope Validated",
+            "type": "boolean"
+          },
+          "failure": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure"
+          },
+          "http_status": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Http Status"
+          },
+          "prompt_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Seconds"
+          },
+          "prompt_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Tokens"
+          },
+          "queue_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Queue Seconds"
+          },
+          "reservation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reservation"
+          },
+          "stage": {
+            "default": "preconditions",
+            "title": "Stage",
+            "type": "string"
+          },
+          "total_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Seconds"
+          },
+          "total_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Tokens"
+          },
+          "wall_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wall Ms"
+          }
+        },
+        "title": "BADiagnostics",
+        "type": "object"
+      },
+      "BAHistory": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/BARecord"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "setup_message": {
+            "title": "Setup Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "available",
+          "setup_message",
+          "records"
+        ],
+        "title": "BAHistory",
+        "type": "object"
+      },
+      "BAInputs": {
+        "additionalProperties": false,
+        "properties": {
+          "assumptions": {
+            "items": {
+              "$ref": "#/components/schemas/CaseClaim"
+            },
+            "title": "Assumptions",
+            "type": "array"
+          },
+          "case": {
+            "$ref": "#/components/schemas/DecisionCase"
+          }
+        },
+        "required": [
+          "case",
+          "assumptions"
+        ],
+        "title": "BAInputs",
+        "type": "object"
+      },
+      "BAOutput": {
+        "additionalProperties": false,
+        "properties": {
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/OptionReview"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "questions": {
+            "items": {
+              "enum": [
+                "cost",
+                "capacity",
+                "evidence",
+                "reversibility"
+              ],
+              "type": "string"
+            },
+            "title": "Questions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "options",
+          "questions"
+        ],
+        "title": "BAOutput",
+        "type": "object"
+      },
+      "BAPreviewRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_case_version": {
+            "minimum": 1.0,
+            "title": "Expected Case Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "expected_case_version"
+        ],
+        "title": "BAPreviewRequest",
+        "type": "object"
+      },
+      "BARecord": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "approved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved At"
+          },
+          "audit_event_ids": {
+            "default": [],
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Audit Event Ids",
+            "type": "array"
+          },
+          "case_id": {
+            "format": "uuid",
+            "title": "Case Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "diagnostics": {
+            "$ref": "#/components/schemas/BADiagnostics",
+            "default": {
+              "dispatch_attempted": false,
+              "envelope_validated": false,
+              "stage": "preconditions"
+            }
+          },
+          "digest": {
+            "title": "Digest",
+            "type": "string"
+          },
+          "factual_support_eligible": {
+            "const": false,
+            "default": false,
+            "title": "Factual Support Eligible",
+            "type": "boolean"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "inputs": {
+            "$ref": "#/components/schemas/BAInputs"
+          },
+          "model": {
+            "const": "openai/gpt-oss-20b",
+            "default": "openai/gpt-oss-20b",
+            "title": "Model",
+            "type": "string"
+          },
+          "output": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BAOutput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provider": {
+            "default": "groq",
+            "enum": [
+              "groq",
+              "offline_mock"
+            ],
+            "title": "Provider",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "retries": {
+            "const": 0,
+            "default": 0,
+            "title": "Retries",
+            "type": "integer"
+          },
+          "schema_version": {
+            "const": "groq-ba-1",
+            "default": "groq-ba-1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "preview",
+              "pending",
+              "completed",
+              "failed",
+              "cancelled",
+              "interrupted"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "tenant_id": {
+            "format": "uuid",
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "timeout_ms": {
+            "const": 1000,
+            "default": 1000,
+            "title": "Timeout Ms",
+            "type": "integer"
+          },
+          "token_units": {
+            "const": 4096,
+            "default": 4096,
+            "title": "Token Units",
+            "type": "integer"
+          },
+          "verification": {
+            "default": "not_started",
+            "enum": [
+              "not_started",
+              "passed",
+              "failed",
+              "interrupted"
+            ],
+            "title": "Verification",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          },
+          "workspace_id": {
+            "format": "uuid",
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "case_id",
+          "actor_id",
+          "tenant_id",
+          "workspace_id",
+          "created_at",
+          "inputs",
+          "digest",
+          "status",
+          "reason"
+        ],
+        "title": "BARecord",
+        "type": "object"
       },
       "BaselineOrigin": {
         "additionalProperties": false,
@@ -6363,6 +6855,44 @@
           "missing_information"
         ],
         "title": "OptionAssessment",
+        "type": "object"
+      },
+      "OptionReview": {
+        "additionalProperties": false,
+        "properties": {
+          "assumptions": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Assumptions",
+            "type": "array"
+          },
+          "benefits": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Benefits",
+            "type": "array"
+          },
+          "option": {
+            "title": "Option",
+            "type": "integer"
+          },
+          "risks": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Risks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "option",
+          "benefits",
+          "risks",
+          "assumptions"
+        ],
+        "title": "OptionReview",
         "type": "object"
       },
       "OutcomeObservation": {
@@ -12606,6 +13136,234 @@
           }
         ],
         "summary": "Case Audit"
+      }
+    },
+    "/api/cases/{case_id}/business-analyst": {
+      "get": {
+        "operationId": "history_api_cases__case_id__business_analyst_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BAHistory"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "History"
+      },
+      "post": {
+        "operationId": "preview_api_cases__case_id__business_analyst_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BAPreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BARecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Preview"
+      }
+    },
+    "/api/cases/{case_id}/business-analyst/{identity}/approve": {
+      "post": {
+        "operationId": "approve_api_cases__case_id__business_analyst__identity__approve_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "identity",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identity",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BAApproval"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BARecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Approve"
+      }
+    },
+    "/api/cases/{case_id}/business-analyst/{identity}/cancel": {
+      "post": {
+        "operationId": "cancel_api_cases__case_id__business_analyst__identity__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Case Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "identity",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Identity",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BACancel"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BARecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Cancel"
       }
     },
     "/api/cases/{case_id}/calculations": {

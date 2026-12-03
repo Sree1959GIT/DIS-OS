@@ -1,0 +1,13 @@
+
+> dis-os-shell@0.1.0 test
+> vitest run BusinessAnalyst.test.tsx
+
+
+ RUN  v4.1.12 C:/DIS-OS/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  11:59:46
+   Duration  2.18s (transform 138ms, setup 259ms, import 198ms, tests 478ms, environment 998ms)
+

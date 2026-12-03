@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { CouncilWorkspace } from './CouncilWorkspace';
+import { BusinessAnalyst } from './BusinessAnalyst';
 import { DecisionWorkspace } from './DecisionWorkspace';
 import { ReviewWorkspace } from './ReviewWorkspace';
 import { EvaluationWorkspace } from './EvaluationWorkspace';
@@ -760,6 +761,11 @@ function CaseSession({ role }: { role: Role }) {
                 )}
                 <QuantitativeWorkspace workspace={current} role={role} />
                 <CouncilWorkspace workspace={current} role={role} />
+                <BusinessAnalyst
+                  key={`${current.case.id}:${current.case.version}:${role}`}
+                  workspace={current}
+                  role={role}
+                />
                 <DecisionWorkspace workspace={current} role={role} />
                 <ReviewWorkspace workspace={current} role={role} />
                 <EvaluationWorkspace workspace={current} role={role} />

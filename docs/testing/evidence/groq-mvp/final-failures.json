@@ -1,0 +1,393 @@
+[
+  {
+    "test": "authentication-Explicit-wo-87b9f-xture-management-capability-desktop",
+    "error": "Error: Fixture api readiness exceeded 5000ms",
+    "auth-startups.json": [
+      {
+        "name": "prepare",
+        "mode": null,
+        "elapsedMs": 4126.753000000001,
+        "pid": 37348,
+        "exit": 0,
+        "alive": null,
+        "stdout_empty": false,
+        "stderr_empty": false,
+        "phase_markers": []
+      },
+      {
+        "name": "issuer",
+        "mode": null,
+        "elapsedMs": 3989.021200000001,
+        "pid": 9552,
+        "exit": null,
+        "alive": null,
+        "stdout_empty": true,
+        "stderr_empty": false,
+        "phase_markers": []
+      },
+      {
+        "name": "api",
+        "mode": null,
+        "elapsedMs": 5007.0481,
+        "pid": 24476,
+        "exit": null,
+        "alive": null,
+        "stdout_empty": true,
+        "stderr_empty": true,
+        "phase_markers": []
+      }
+    ]
+  },
+  {
+    "test": "authentication-Explicit-wo-87b9f-xture-management-capability-mobile",
+    "error": "Error: Fixture api readiness exceeded 5000ms",
+    "auth-startups.json": [
+      {
+        "name": "prepare",
+        "mode": null,
+        "elapsedMs": 4349.3688999999995,
+        "pid": 23332,
+        "exit": 0,
+        "alive": null,
+        "stdout_empty": false,
+        "stderr_empty": false,
+        "phase_markers": []
+      },
+      {
+        "name": "issuer",
+        "mode": null,
+        "elapsedMs": 3685.709100000001,
+        "pid": 38548,
+        "exit": null,
+        "alive": null,
+        "stdout_empty": true,
+        "stderr_empty": false,
+        "phase_markers": []
+      },
+      {
+        "name": "api",
+        "mode": null,
+        "elapsedMs": 5005.2179000000015,
+        "pid": 36480,
+        "exit": null,
+        "alive": null,
+        "stdout_empty": true,
+        "stderr_empty": true,
+        "phase_markers": []
+      }
+    ]
+  },
+  {
+    "test": "authentication-Fictional-O-5fe34-tual-API-restart-and-logout-desktop",
+    "error": "Error: Fixture api readiness exceeded 5000ms",
+    "auth-startups.json": [
+      {
+        "name": "prepare",
+        "mode": null,
+        "elapsedMs": 3814.9721000000004,
+        "pid": 5028,
+        "exit": 0,
+        "alive": null,
+        "stdout_empty": false,
+        "stderr_empty": false,
+        "phase_markers": []
+      },
+      {
+        "name": "issuer",
+        "mode": null,
+        "elapsedMs": 3916.7529000000004,
+        "pid": 10388,
+        "exit": null,
+        "alive": null,
+        "stdout_empty": true,
+        "stderr_empty": false,
+        "phase_markers": []
+      },
+      {
+        "name": "api",
+        "mode": null,
+        "elapsedMs": 5016.294100000001,
+        "pid": 11096,
+        "exit": null,
+        "alive": null,
+        "stdout_empty": true,
+        "stderr_empty": true,
+        "phase_markers": []
+      }
+    ]
+  },
+  {
+    "test": "authentication-Fictional-O-5fe34-tual-API-restart-and-logout-mobile",
+    "error": "Error: Fixture api readiness exceeded 5000ms",
+    "auth-startups.json": [
+      {
+        "name": "prepare",
+        "mode": null,
+        "elapsedMs": 3736.1517,
+        "pid": 22408,
+        "exit": 0,
+        "alive": null,
+        "stdout_empty": false,
+        "stderr_empty": false,
+        "phase_markers": []
+      },
+      {
+        "name": "issuer",
+        "mode": null,
+        "elapsedMs": 3718.0981999999995,
+        "pid": 14640,
+        "exit": null,
+        "alive": null,
+        "stdout_empty": true,
+        "stderr_empty": false,
+        "phase_markers": []
+      },
+      {
+        "name": "api",
+        "mode": null,
+        "elapsedMs": 5014.1302,
+        "pid": 8364,
+        "exit": null,
+        "alive": null,
+        "stdout_empty": true,
+        "stderr_empty": true,
+        "phase_markers": []
+      }
+    ]
+  },
+  {
+    "test": "authentication-Management--8324d-logout-fresh-login-recovers-desktop",
+    "error": "Error: Fixture api readiness exceeded 5000ms",
+    "auth-startups.json": [
+      {
+        "name": "prepare",
+        "mode": null,
+        "elapsedMs": 3853.0551,
+        "pid": 33616,
+        "exit": 0,
+        "alive": null,
+        "stdout_empty": false,
+        "stderr_empty": false,
+        "phase_markers": []
+      },
+      {
+        "name": "issuer",
+        "mode": null,
+        "elapsedMs": 3704.1550000000007,
+        "pid": 35192,
+        "exit": null,
+        "alive": null,
+        "stdout_empty": true,
+        "stderr_empty": false,
+        "phase_markers": []
+      },
+      {
+        "name": "api",
+        "mode": null,
+        "elapsedMs": 5021.4310000000005,
+        "pid": 30976,
+        "exit": null,
+        "alive": null,
+        "stdout_empty": true,
+        "stderr_empty": true,
+        "phase_markers": []
+      }
+    ]
+  },
+  {
+    "test": "authentication-Management--8324d-logout-fresh-login-recovers-mobile",
+    "error": "Error: Fixture api readiness exceeded 5000ms",
+    "auth-startups.json": [
+      {
+        "name": "prepare",
+        "mode": null,
+        "elapsedMs": 3538.6055,
+        "pid": 34236,
+        "exit": 0,
+        "alive": null,
+        "stdout_empty": false,
+        "stderr_empty": false,
+        "phase_markers": []
+      },
+      {
+        "name": "issuer",
+        "mode": null,
+        "elapsedMs": 3756.3536000000004,
+        "pid": 31892,
+        "exit": null,
+        "alive": null,
+        "stdout_empty": true,
+        "stderr_empty": false,
+        "phase_markers": []
+      },
+      {
+        "name": "api",
+        "mode": null,
+        "elapsedMs": 5006.136399999999,
+        "pid": 11704,
+        "exit": null,
+        "alive": null,
+        "stdout_empty": true,
+        "stderr_empty": true,
+        "phase_markers": []
+      }
+    ]
+  },
+  {
+    "test": "stage4b-SMART-history-supp-3106e-t-claiming-human-acceptance-mobile",
+    "error": "Test timeout of 30000ms exceeded.",
+    "last_actions": [
+      {
+        "callId": "airx@7361",
+        "title": "Create CDP session",
+        "startTime": 903700.931
+      },
+      {
+        "callId": "airx@7363",
+        "title": "Send CDP command",
+        "startTime": 903736.995
+      },
+      {
+        "callId": "airx@7370",
+        "title": "Close context",
+        "startTime": 904314.103
+      },
+      {
+        "callId": "airx@7381",
+        "title": "Close context",
+        "startTime": 924803.819
+      }
+    ],
+    "completed_actions": [
+      {
+        "callId": "airx@7361",
+        "endTime": 903735.039,
+        "error": null
+      },
+      {
+        "callId": "airx@7363",
+        "endTime": 903889.169,
+        "error": null
+      },
+      {
+        "callId": "airx@7381",
+        "endTime": 924816.258,
+        "error": null
+      }
+    ]
+  },
+  {
+    "test": "storage-SQLite-mode-switch-1c0e4--same-address-mode-switches-mobile",
+    "error": "Error: Owned API did not bind within 5000ms",
+    "api-startups.json": [
+      {
+        "name": null,
+        "mode": "sqlite",
+        "elapsedMs": 5058.786299999978,
+        "pid": 23956,
+        "exit": null,
+        "alive": true,
+        "stdout_empty": false,
+        "stderr_empty": false,
+        "phase_markers": [
+          {
+            "fixture_phase": "uvicorn imported fixture module",
+            "milliseconds": 0.01179997343569994
+          },
+          {
+            "fixture_phase": "before actual API import",
+            "milliseconds": 110.98240001592785
+          },
+          {
+            "fixture_phase": "actual API import complete",
+            "milliseconds": 2789.119299966842
+          },
+          {
+            "fixture_phase": "actual API composition complete",
+            "milliseconds": 3533.4521000040695
+          }
+        ]
+      },
+      {
+        "name": null,
+        "mode": "memory",
+        "elapsedMs": 5007.616000000038,
+        "pid": 35340,
+        "exit": null,
+        "alive": true,
+        "stdout_empty": false,
+        "stderr_empty": true,
+        "phase_markers": [
+          {
+            "fixture_phase": "uvicorn imported fixture module",
+            "milliseconds": 0.008100061677396297
+          },
+          {
+            "fixture_phase": "before actual API import",
+            "milliseconds": 105.16689997166395
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "test": "storage-SQLite-restart-exa-7c536--same-address-mode-switches-desktop",
+    "error": "Error: Owned API did not bind within 5000ms",
+    "api-startups.json": [
+      {
+        "name": null,
+        "mode": "sqlite",
+        "elapsedMs": 5013.46179999999,
+        "pid": 33668,
+        "exit": null,
+        "alive": true,
+        "stdout_empty": false,
+        "stderr_empty": true,
+        "phase_markers": [
+          {
+            "fixture_phase": "uvicorn imported fixture module",
+            "milliseconds": 0.013199984095990658
+          },
+          {
+            "fixture_phase": "before actual API import",
+            "milliseconds": 119.2265999270603
+          },
+          {
+            "fixture_phase": "actual API import complete",
+            "milliseconds": 2706.1870999168605
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "test": "storage-SQLite-restart-exa-7c536--same-address-mode-switches-mobile",
+    "error": "Error: Owned API did not bind within 5000ms",
+    "api-startups.json": [
+      {
+        "name": null,
+        "mode": "sqlite",
+        "elapsedMs": 5016.792699999998,
+        "pid": 9364,
+        "exit": null,
+        "alive": true,
+        "stdout_empty": false,
+        "stderr_empty": true,
+        "phase_markers": [
+          {
+            "fixture_phase": "uvicorn imported fixture module",
+            "milliseconds": 0.006500049494206905
+          },
+          {
+            "fixture_phase": "before actual API import",
+            "milliseconds": 121.57620000652969
+          },
+          {
+            "fixture_phase": "actual API import complete",
+            "milliseconds": 3018.3543000603095
+          }
+        ]
+      }
+    ]
+  }
+]

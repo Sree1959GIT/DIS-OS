@@ -230,6 +230,58 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/cases/{case_id}/business-analyst': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** History */
+    get: operations['history_api_cases__case_id__business_analyst_get'];
+    put?: never;
+    /** Preview */
+    post: operations['preview_api_cases__case_id__business_analyst_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/business-analyst/{identity}/approve': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Approve */
+    post: operations['approve_api_cases__case_id__business_analyst__identity__approve_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cases/{case_id}/business-analyst/{identity}/cancel': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Cancel */
+    post: operations['cancel_api_cases__case_id__business_analyst__identity__cancel_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/cases/{case_id}/calculations': {
     parameters: {
       query?: never;
@@ -1205,6 +1257,7 @@ export interface components {
     };
     /** @enum {string} */
     AuditAction:
+      | 'business_analyst_written'
       | 'demo_seeded'
       | 'registry_read'
       | 'record_read'
@@ -1341,6 +1394,216 @@ export interface components {
      * @enum {string}
      */
     Authority: 'unverified' | 'reviewed' | 'authoritative';
+    /** BAApproval */
+    BAApproval: {
+      /**
+       * Consent To Groq
+       * @constant
+       */
+      consent_to_groq: true;
+      /** Digest */
+      digest: string;
+      /** Expected Version */
+      expected_version: number;
+      /**
+       * Fictional Data
+       * @constant
+       */
+      fictional_data: true;
+      /** Reason */
+      reason: string;
+    };
+    /** BACancel */
+    BACancel: {
+      /** Expected Version */
+      expected_version: number;
+      /** Reason */
+      reason: string;
+    };
+    /** BADiagnostics */
+    BADiagnostics: {
+      /** Completion Seconds */
+      completion_seconds?: number | null;
+      /** Completion Tokens */
+      completion_tokens?: number | null;
+      /**
+       * Dispatch Attempted
+       * @default false
+       */
+      dispatch_attempted: boolean | null;
+      /**
+       * Envelope Validated
+       * @default false
+       */
+      envelope_validated: boolean;
+      /** Failure */
+      failure?: string | null;
+      /** Http Status */
+      http_status?: number | null;
+      /** Prompt Seconds */
+      prompt_seconds?: number | null;
+      /** Prompt Tokens */
+      prompt_tokens?: number | null;
+      /** Queue Seconds */
+      queue_seconds?: number | null;
+      /** Reservation */
+      reservation?: string | null;
+      /**
+       * Stage
+       * @default preconditions
+       */
+      stage: string;
+      /** Total Seconds */
+      total_seconds?: number | null;
+      /** Total Tokens */
+      total_tokens?: number | null;
+      /** Wall Ms */
+      wall_ms?: number | null;
+    };
+    /** BAHistory */
+    BAHistory: {
+      /** Available */
+      available: boolean;
+      /** Records */
+      records: components['schemas']['BARecord'][];
+      /** Setup Message */
+      setup_message: string;
+    };
+    /** BAInputs */
+    BAInputs: {
+      /** Assumptions */
+      assumptions: components['schemas']['CaseClaim'][];
+      case: components['schemas']['DecisionCase'];
+    };
+    /** BAOutput */
+    BAOutput: {
+      /** Options */
+      options: components['schemas']['OptionReview'][];
+      /** Questions */
+      questions: ('cost' | 'capacity' | 'evidence' | 'reversibility')[];
+    };
+    /** BAPreviewRequest */
+    BAPreviewRequest: {
+      /** Expected Case Version */
+      expected_case_version: number;
+    };
+    /** BARecord */
+    BARecord: {
+      /**
+       * Actor Id
+       * Format: uuid
+       */
+      actor_id: string;
+      /** Approved At */
+      approved_at?: string | null;
+      /**
+       * Audit Event Ids
+       * @default []
+       */
+      audit_event_ids: string[];
+      /**
+       * Case Id
+       * Format: uuid
+       */
+      case_id: string;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * @default {
+       *       "dispatch_attempted": false,
+       *       "envelope_validated": false,
+       *       "stage": "preconditions"
+       *     }
+       */
+      diagnostics: components['schemas']['BADiagnostics'];
+      /** Digest */
+      digest: string;
+      /**
+       * Factual Support Eligible
+       * @default false
+       * @constant
+       */
+      factual_support_eligible: false;
+      /** Finished At */
+      finished_at?: string | null;
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      inputs: components['schemas']['BAInputs'];
+      /**
+       * Model
+       * @default openai/gpt-oss-20b
+       * @constant
+       */
+      model: 'openai/gpt-oss-20b';
+      output?: components['schemas']['BAOutput'] | null;
+      /**
+       * Provider
+       * @default groq
+       * @enum {string}
+       */
+      provider: 'groq' | 'offline_mock';
+      /** Reason */
+      reason: string;
+      /**
+       * Retries
+       * @default 0
+       * @constant
+       */
+      retries: 0;
+      /**
+       * Schema Version
+       * @default groq-ba-1
+       * @constant
+       */
+      schema_version: 'groq-ba-1';
+      /**
+       * Status
+       * @enum {string}
+       */
+      status:
+        | 'preview'
+        | 'pending'
+        | 'completed'
+        | 'failed'
+        | 'cancelled'
+        | 'interrupted';
+      /**
+       * Tenant Id
+       * Format: uuid
+       */
+      tenant_id: string;
+      /**
+       * Timeout Ms
+       * @default 1000
+       * @constant
+       */
+      timeout_ms: 1000;
+      /**
+       * Token Units
+       * @default 4096
+       * @constant
+       */
+      token_units: 4096;
+      /**
+       * Verification
+       * @default not_started
+       * @enum {string}
+       */
+      verification: 'not_started' | 'passed' | 'failed' | 'interrupted';
+      /** Version */
+      version: number;
+      /**
+       * Workspace Id
+       * Format: uuid
+       */
+      workspace_id: string;
+    };
     /** BaselineOrigin */
     BaselineOrigin: {
       /**
@@ -3904,6 +4167,17 @@ export interface components {
       residual_risks: string;
       /** Resources */
       resources: string;
+    };
+    /** OptionReview */
+    OptionReview: {
+      /** Assumptions */
+      assumptions: number[];
+      /** Benefits */
+      benefits: number[];
+      /** Option */
+      option: number;
+      /** Risks */
+      risks: number[];
     };
     /** OutcomeObservation */
     OutcomeObservation: {
@@ -6877,6 +7151,144 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['CaseError'];
+        };
+      };
+    };
+  };
+  history_api_cases__case_id__business_analyst_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['BAHistory'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  preview_api_cases__case_id__business_analyst_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['BAPreviewRequest'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['BARecord'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  approve_api_cases__case_id__business_analyst__identity__approve_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+        identity: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['BAApproval'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['BARecord'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  cancel_api_cases__case_id__business_analyst__identity__cancel_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        case_id: string;
+        identity: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['BACancel'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['BARecord'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
         };
       };
     };

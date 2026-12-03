@@ -1,0 +1,88 @@
+[WebServer] INFO:     Started server process [6844]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:31228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 2 workers
+
+(node:31168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31192) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [desktop] › tests\groq-mvp.spec.ts:4:1 › explicit BA preview approval, saved exact inputs and Viewer history remain offline (2.3s)
+  x  2 [mobile] › tests\groq-mvp.spec.ts:4:1 › explicit BA preview approval, saved exact inputs and Viewer history remain offline (2.3s)
+
+
+  1) [desktop] › tests\groq-mvp.spec.ts:4:1 › explicit BA preview approval, saved exact inputs and Viewer history remain offline 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('region', { name: 'Opt-in Business Analyst' }).getByText(/Potential advantages.*In-house control matters/)
+    Expected: visible
+    Error: strict mode violation: getByRole('region', { name: 'Opt-in Business Analyst' }).getByText(/Potential advantages.*In-house control matters/) resolved to 2 elements:
+        1) <p>Potential advantages to investigate: In-house con…</p> aka getByText('Potential advantages to investigate: In-house control matters')
+        2) <article>…</article> aka getByText('VendorModel-assigned')
+
+    Call log:
+      - Expect "toBeVisible" getByRole('region', { name: 'Opt-in Business Analyst' }).getByText(/Potential advantages.*In-house control matters/) with timeout 5000ms
+      - waiting for getByRole('region', { name: 'Opt-in Business Analyst' }).getByText(/Potential advantages.*In-house control matters/)
+
+
+      72 |   await expect(
+      73 |     panel.getByText(/Potential advantages.*In-house control matters/),
+    > 74 |   ).toBeVisible();
+         |     ^
+      75 |   const history = await request.get(`/api/cases/${value.id}/business-analyst`, {
+      76 |     headers,
+      77 |   });
+        at C:\DIS-OS\frontend\tests\groq-mvp.spec.ts:74:5
+
+    Error Context: ..\.cache\groq-mvp\browser-target\groq-mvp-explicit-BA-previ-3ec8e-ewer-history-remain-offline-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\.cache\groq-mvp\browser-target\groq-mvp-explicit-BA-previ-3ec8e-ewer-history-remain-offline-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\.cache\groq-mvp\browser-target\groq-mvp-explicit-BA-previ-3ec8e-ewer-history-remain-offline-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [mobile] › tests\groq-mvp.spec.ts:4:1 › explicit BA preview approval, saved exact inputs and Viewer history remain offline 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('region', { name: 'Opt-in Business Analyst' }).getByText(/Potential advantages.*In-house control matters/)
+    Expected: visible
+    Error: strict mode violation: getByRole('region', { name: 'Opt-in Business Analyst' }).getByText(/Potential advantages.*In-house control matters/) resolved to 2 elements:
+        1) <p>Potential advantages to investigate: In-house con…</p> aka getByText('Potential advantages to investigate: In-house control matters')
+        2) <article>…</article> aka getByText('VendorModel-assigned')
+
+    Call log:
+      - Expect "toBeVisible" getByRole('region', { name: 'Opt-in Business Analyst' }).getByText(/Potential advantages.*In-house control matters/) with timeout 5000ms
+      - waiting for getByRole('region', { name: 'Opt-in Business Analyst' }).getByText(/Potential advantages.*In-house control matters/)
+
+
+      72 |   await expect(
+      73 |     panel.getByText(/Potential advantages.*In-house control matters/),
+    > 74 |   ).toBeVisible();
+         |     ^
+      75 |   const history = await request.get(`/api/cases/${value.id}/business-analyst`, {
+      76 |     headers,
+      77 |   });
+        at C:\DIS-OS\frontend\tests\groq-mvp.spec.ts:74:5
+
+    Error Context: ..\.cache\groq-mvp\browser-target\groq-mvp-explicit-BA-previ-3ec8e-ewer-history-remain-offline-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\.cache\groq-mvp\browser-target\groq-mvp-explicit-BA-previ-3ec8e-ewer-history-remain-offline-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\.cache\groq-mvp\browser-target\groq-mvp-explicit-BA-previ-3ec8e-ewer-history-remain-offline-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop] › tests\groq-mvp.spec.ts:4:1 › explicit BA preview approval, saved exact inputs and Viewer history remain offline 
+    [mobile] › tests\groq-mvp.spec.ts:4:1 › explicit BA preview approval, saved exact inputs and Viewer history remain offline 

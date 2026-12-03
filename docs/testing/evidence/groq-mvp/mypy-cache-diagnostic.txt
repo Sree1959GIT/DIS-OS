@@ -1,0 +1,25 @@
+error: INTERNAL ERROR -- Please try using mypy master on GitHub:
+https://mypy.readthedocs.io/en/stable/common_issues.html#using-a-development-mypy-build
+Please report a bug at https://github.com/python/mypy/issues
+version: 1.20.2
+note: use --pdb to drop into pdb
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\DIS-OS\backend\.venv\Lib\site-packages\mypy\__main__.py", line 15, in console_entry
+    main()
+    ~~~~^^
+  File "mypy\main.py", line 141, in main
+  File "mypy\main.py", line 231, in run_build
+    res = build.build(sources, options, None, flush_errors, fscache, stdout, stderr)
+  File "mypy\build.py", line 388, in build
+  File "mypy\build.py", line 462, in build_inner
+    manager = BuildManager(
+  File "mypy\build.py", line 877, in __init__
+    self.metastore = create_metastore(options, parallel_worker=parallel_worker)
+  File "mypy\build.py", line 1619, in create_metastore
+    mds: MetadataStore = SqliteMetadataStore(
+  File "mypy\metastore.py", line 181, in __init__
+  File "mypy\metastore.py", line 164, in connect_db
+    db.execute("PRAGMA synchronous=OFF")
+OperationalError: unable to open database file

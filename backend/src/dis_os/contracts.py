@@ -19,6 +19,7 @@ from pydantic import (
 SCHEMA_VERSION: Final[Literal["1.0"]] = "1.0"
 NonEmpty = Annotated[str, Field(min_length=1, max_length=500)]
 type AuditAction = Literal[
+    "business_analyst_written",
     "demo_seeded",
     "registry_read",
     "record_read",

@@ -1,0 +1,52 @@
+[WebServer] INFO:     Started server process [41280]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:8432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 2 workers
+
+(node:7824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [desktop] › tests\groq-mvp.spec.ts:147:1 › BA exact preview remains keyboard usable at native 200 percent without dispatch (4.6s)
+  x  1 [desktop] › tests\groq-mvp.spec.ts:5:1 › explicit BA preview approval, saved exact inputs and Viewer history remain offline (4.5s)
+(node:11032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 [mobile] › tests\groq-mvp.spec.ts:147:1 › BA exact preview remains keyboard usable at native 200 percent without dispatch (4.3s)
+  ok 3 [mobile] › tests\groq-mvp.spec.ts:5:1 › explicit BA preview approval, saved exact inputs and Viewer history remain offline (6.6s)
+
+
+  1) [desktop] › tests\groq-mvp.spec.ts:5:1 › explicit BA preview approval, saved exact inputs and Viewer history remain offline 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      131 |       () => document.documentElement.scrollWidth <= innerWidth,
+      132 |     ),
+    > 133 |   ).toBe(true);
+          |     ^
+      134 |   expect(
+      135 |     (
+      136 |       await new AxeBuilder({ page })
+        at C:\DIS-OS\frontend\tests\groq-mvp.spec.ts:133:5
+
+    Error Context: ..\.cache\groq-mvp\browser-target3\groq-mvp-explicit-BA-previ-3ec8e-ewer-history-remain-offline-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\.cache\groq-mvp\browser-target3\groq-mvp-explicit-BA-previ-3ec8e-ewer-history-remain-offline-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\.cache\groq-mvp\browser-target3\groq-mvp-explicit-BA-previ-3ec8e-ewer-history-remain-offline-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop] › tests\groq-mvp.spec.ts:5:1 › explicit BA preview approval, saved exact inputs and Viewer history remain offline 
+  3 passed (18.6s)

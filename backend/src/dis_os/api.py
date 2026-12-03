@@ -22,6 +22,9 @@ from dis_os.auth_config import AuthConfig
 from dis_os.auth_guard import current_actor
 from dis_os.auth_openapi import IdentityAPI
 from dis_os.auth_routes import COOKIE, register_auth_routes
+from dis_os.groq_provider import GroqBA, configured_provider
+from dis_os.groq_routes import register_groq_routes
+from dis_os.groq_service import BusinessAnalyst
 
 if TYPE_CHECKING:
     from dis_os.auth_service import AuthService
@@ -78,6 +81,7 @@ class Services:
     evaluations: EvaluationStore | None = None
     storage_mode: Literal["memory", "sqlite"] = "memory"
     auth: AuthService | None = None
+    business_analyst: GroqBA | None = None
 
 
 def create_app(services: Services | None = None) -> FastAPI:
@@ -174,6 +178,7 @@ def create_app(services: Services | None = None) -> FastAPI:
             yield
         finally:
             await runtime.close()
+            await business_analyst.close()
             if storage:
                 storage.close()
 
@@ -409,6 +414,13 @@ def create_app(services: Services | None = None) -> FastAPI:
     cases = dependencies.cases or InMemoryCases(dependencies.audit)
     case_service = CaseService(cases, dependencies.audit, dependencies.clock)
     register_case_routes(app, case_service, principal)
+    business_analyst = BusinessAnalyst(
+        case_service,
+        dependencies.business_analyst or configured_provider(),
+        storage.db if storage else None,
+    )
+    app.state.business_analyst = business_analyst
+    register_groq_routes(app, business_analyst, principal)
     quant_store = dependencies.quantitative or InMemoryQuantitative(cases, dependencies.audit)
     quantitative = QuantitativeService(case_service, quant_store)
     register_quant_routes(app, quantitative, principal)
@@ -418,6 +430,7 @@ def create_app(services: Services | None = None) -> FastAPI:
         dependencies.specialist_provider or SimulatedSpecialists(),
     )
     register_council_routes(app, runtime, principal)
+    business_analyst.slots = runtime.slots
     decisions = dependencies.decisions or InMemoryDecisions(council_store, dependencies.audit)
     decision_service = DecisionService(runtime.service, decisions)
     register_decision_routes(app, decision_service, principal)

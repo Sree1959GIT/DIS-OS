@@ -765,6 +765,14 @@ h3 {
 .evidence-inspection h4 {
   margin-top: 0;
 }
+.business-analyst {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.business-analyst button,
+.business-analyst input {
+  max-width: 100%;
+}
 .quant-panel {
   min-width: 0;
   overflow-wrap: anywhere;

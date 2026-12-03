@@ -188,9 +188,12 @@ Configuration4c-1.1 adds immutable existing RunLimits to ConfigurationCreate/Dat
 
 Stage4C acceptance corrections use evaluation-1.1 with exact cutoff case-only comparator snapshots, no future-origin lineage, complete baseline exclusion rows, rational threshold comparisons, a Steward-only scoped activation recovery cursor, and response preparation/audit before commit. ADR0014 specifies the contracts and failure semantics. Legacy immutable records remain unchanged. Real default-path release and real provider/human/outcome evidence remain blocked/unverified.
 
-
 ## Proposed authenticated-access schema —not implemented
 
 [ADR0018](../../adr/0018-authenticated-access-design.md) and the [identity storage/transition contract](AUTHENTICATED_ACCESS_SCHEMA.md) specify an additive future storage schema2: actor directory, issuer+subject mappings, users, tenant/workspace memberships, separate management grants, opaque sessions, pre-login/login transactions and security audit. Existing Principal remains a server-resolved business projection; existing record/version and original actor identities are unchanged. Business AuditEvent1.1 is proposed to bind realm/session-correlation/membership revision/auth epoch while still accepting immutable historical1.0 payloads. No schema version, migration command, OpenAPI or runtime type was changed in this documentation task.
 
 Authenticated stores must be separate from old demo stores; classification/inspection cannot silently import or relabel old data. Restore must invalidate sessions with a new external recovery epoch and reconcile grants before reopening. Exact table fields, transaction rules, scope boundaries and demo attribution are in the linked contract. Provider authentication is not evidence authority or permission to view a historical record.
+
+## Groq BA MVP version1
+
+ADR0023 adds typed BAInputs/BARecord/BAOutput. BARecord retains exact case/assumption versions, linked evidence IDs, digest, original actor, preview/approval/completion times and audit-event IDs. Only case question/options/constraints/assumption text reaches the provider. Immutable per-record revisions use StateMap namespace groq_ba_v1_revisions, not application-object serialization or schema migration. Status preview to pending to completed/failed/cancelled/interrupted is append-only. Consumed approvals cannot replay; restart interrupts pending work under system9000. Current and exact historical ACLs apply on every read. Results remain non-authoritative and do not change user choice. The separate fixed private eight-slot allocation is never seeded by app startup. See GROQ_BUSINESS_ANALYST.md.

@@ -5,9 +5,11 @@ other parallel test cases keep real time. This is not real longitudinal evidence
 """
 
 import re
+import tempfile
 from collections.abc import Awaitable, Callable
 from contextvars import ContextVar
 from datetime import datetime, timedelta
+from pathlib import Path
 from threading import RLock
 from uuid import UUID
 
@@ -18,6 +20,7 @@ from dis_os.api import Services, create_app
 from dis_os.case_store import InMemoryCases
 from dis_os.contracts import Contract, Role, utc_now
 from dis_os.seed import seed_adapters
+from tests.groq_fixture import offline_provider
 
 
 class FictionalClock(Contract):
@@ -34,7 +37,11 @@ def make_app() -> FastAPI:
 
     identity, registry, audit = seed_adapters(utc_now())
     cases = InMemoryCases(audit)
-    app = create_app(Services(identity, registry, audit, clock, cases))
+    fixture_directory = tempfile.TemporaryDirectory(prefix="dis-os-groq-offline-")
+    provider = offline_provider(Path(fixture_directory.name) / "allocation.sqlite")
+    app = create_app(Services(identity, registry, audit, clock, cases, business_analyst=provider))
+    # Keep the disposable fixture alive until this isolated test process exits.
+    app.state.groq_fixture_directory = fixture_directory
 
     @app.middleware("http")
     async def fixture_clock(
