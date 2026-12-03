@@ -1,0 +1,41 @@
+[WebServer] INFO:     Started server process [17900]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18000 (Press CTRL+C to quit)
+[WebServer] (node:26900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:10052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [desktop] › tests\storage.spec.ts:27:3 › SQLite restart: exact restart history or same-address mode switches (30.8s)
+
+
+  1) [desktop] › tests\storage.spec.ts:27:3 › SQLite restart: exact restart history or same-address mode switches 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: browserContext.unrouteAll: Target page, context or browser has been closed
+
+      297 |       } finally {
+      298 |         try {
+    > 299 |           await context.unrouteAll({ behavior: 'wait' });
+          |                         ^
+      300 |         } finally {
+      301 |           await stopAPI();
+      302 |           // Only the directory returned by mkdtemp for this test is removed,
+        at C:\DIS-OS\frontend\tests\storage.spec.ts:299:25
+
+    Error Context: ..\.cache\ollama-portable-fix\startup-attempt1\storage-SQLite-restart-exa-7c536--same-address-mode-switches-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\.cache\ollama-portable-fix\startup-attempt1\storage-SQLite-restart-exa-7c536--same-address-mode-switches-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\.cache\ollama-portable-fix\startup-attempt1\storage-SQLite-restart-exa-7c536--same-address-mode-switches-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [desktop] › tests\storage.spec.ts:27:3 › SQLite restart: exact restart history or same-address mode switches 

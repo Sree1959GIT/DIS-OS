@@ -37,6 +37,8 @@ Checked2 December2026: [chat/structured schema, durations and counts](https://do
 
 ## Pilot conclusion
 
+Historical import portability correction (3 December 2026): only CRLF-to-LF conversion is allowed before exact pinned content verification. LF identityb3faa0aa859cb1954ca68f6f67c976f42d94a5ee948066e8e14a25dd8e51647d differs from raw CRLF capture54eab32eedeedaebadf3521701c1c5febb4d2ec2082b1fb7a851952f41c94483. No other whitespace/content changes are accepted; the original journal is never rewritten. Either representation creates exhausted12/12 history, never a new allowance. See [verification and unresolved Windows startup diagnosis](../testing/evidence/ollama-pilot/portable-history-fix/README.md).
+
 The original12-slot allocation is consumed. See the evidence for12 generic failures and the observability gap; actual accepted generation count, output quality and model-reported timing/token measures remain unverified. No additional inference was sent to complete this report. NO-GO for live-specialist activation. Groq was selected by the founder as a future direction; no Groq adapter/calls are part of this delivery. Safe stage/status diagnostics added afterward have offline coverage only. No measured basis exists to raise existing council ceilings.
 
 ## Allocation correction (2 December 2026)

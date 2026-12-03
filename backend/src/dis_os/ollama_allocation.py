@@ -13,7 +13,9 @@ class AllocationFailure(Exception):
     """Safe allocation diagnostic; never exposes local paths or source content."""
 
 
+# Raw Windows capture identity is retained for historical provenance only.
 HISTORICAL_SHA256 = "54eab32eedeedaebadf3521701c1c5febb4d2ec2082b1fb7a851952f41c94483"
+HISTORICAL_LF_SHA256 = "b3faa0aa859cb1954ca68f6f67c976f42d94a5ee948066e8e14a25dd8e51647d"
 
 
 def create_allocation(
@@ -37,9 +39,12 @@ def create_allocation(
     consumed = 0
     if historical_journal is not None:
         raw = historical_journal.read_bytes()
-        if hashlib.sha256(raw).hexdigest() != HISTORICAL_SHA256:
+        # Only CRLF -> LF is permitted. No stripping, JSON reserialization,
+        # record sorting, missing-final-newline repair or bare-CR conversion.
+        normalized = raw.replace(b"\r\n", b"\n")
+        if b"\r" in normalized or hashlib.sha256(normalized).hexdigest() != HISTORICAL_LF_SHA256:
             raise AllocationFailure("Historical journal identity differs")
-        rows = [json.loads(line) for line in raw.splitlines()]
+        rows = [json.loads(line) for line in normalized.splitlines()]
         reservations = [row for row in rows if row.get("event") == "attempt_reserved"]
         if len(reservations) != 12 or capacity != 12:
             raise AllocationFailure("Historical reservation count differs")
@@ -51,6 +56,7 @@ def create_allocation(
         pass
     try:
         with closing(sqlite3.connect(path, timeout=2)) as db, db:
+            db.execute("BEGIN IMMEDIATE")
             db.execute(
                 "CREATE TABLE allocation ("
                 "id INTEGER PRIMARY KEY CHECK(id=1), authorization TEXT NOT NULL, "

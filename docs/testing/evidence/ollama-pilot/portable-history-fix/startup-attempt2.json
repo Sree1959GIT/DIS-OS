@@ -1,0 +1,138 @@
+[
+  {
+    "index": 0,
+    "launchUTC": "2026-12-03T05:18:07.409Z",
+    "observations": [
+      {
+        "type": "stdout",
+        "elapsedMs": 1175.4591,
+        "data": "{\"fixture_phase\": \"uvicorn imported fixture module\", \"milliseconds\": 0.011499971151351929}\r\n"
+      },
+      {
+        "type": "stdout",
+        "elapsedMs": 1265.861,
+        "data": "{\"fixture_phase\": \"before actual API import\", \"milliseconds\": 92.36319991759956}\r\n"
+      },
+      {
+        "type": "stdout",
+        "elapsedMs": 3319.359,
+        "data": "{\"fixture_phase\": \"actual API import complete\", \"milliseconds\": 2145.7929000025615}\r\n"
+      },
+      {
+        "type": "stdout",
+        "elapsedMs": 4070.5438000000004,
+        "data": "{\"fixture_phase\": \"actual API composition complete\", \"milliseconds\": 2895.1974000083283}\r\n"
+      },
+      {
+        "type": "stderr",
+        "elapsedMs": 4071.9614,
+        "data": "INFO:     Started server process [37636]\r\n"
+      },
+      {
+        "type": "stderr",
+        "elapsedMs": 4072.2904,
+        "data": "INFO:     Waiting for application startup.\r\n"
+      },
+      {
+        "type": "stderr",
+        "elapsedMs": 4077.4192000000003,
+        "data": "INFO:     Application startup complete.\r\n"
+      },
+      {
+        "type": "stderr",
+        "elapsedMs": 4083.9610000000002,
+        "data": "INFO:     Uvicorn running on http://127.0.0.1:57435 (Press CTRL+C to quit)\r\n"
+      },
+      {
+        "type": "stdout",
+        "elapsedMs": 4308.7456,
+        "data": "INFO:     127.0.0.1:57444 - \"GET /api/health HTTP/1.1\" 200 OK\r\n"
+      },
+      {
+        "type": "stderr",
+        "elapsedMs": 4337.1998,
+        "data": "DIS_OS_OWNED_JOB_CLOSED\r\n"
+      },
+      {
+        "type": "exit",
+        "elapsedMs": 4374.7187,
+        "data": "{\"code\":0,\"signal\":null}"
+      }
+    ],
+    "supervisorPID": 17080,
+    "bindMs": 4084.1663,
+    "health": 200,
+    "aliveAtCleanup": true,
+    "closedMs": 4374.9733,
+    "exitCode": 0,
+    "cleanup": "confirmed owned closure"
+  },
+  {
+    "index": 1,
+    "launchUTC": "2026-12-03T05:18:11.795Z",
+    "observations": [
+      {
+        "type": "stdout",
+        "elapsedMs": 1158.0338000000002,
+        "data": "{\"fixture_phase\": \"uvicorn imported fixture module\", \"milliseconds\": 0.005699926987290382}\r\n"
+      },
+      {
+        "type": "stdout",
+        "elapsedMs": 1241.4800999999998,
+        "data": "{\"fixture_phase\": \"before actual API import\", \"milliseconds\": 83.36509997025132}\r\n"
+      },
+      {
+        "type": "stdout",
+        "elapsedMs": 3532.7151000000003,
+        "data": "{\"fixture_phase\": \"actual API import complete\", \"milliseconds\": 2374.7038999572396}\r\n"
+      },
+      {
+        "type": "stdout",
+        "elapsedMs": 4401.3315,
+        "data": "{\"fixture_phase\": \"actual API composition complete\", \"milliseconds\": 3242.881799931638}\r\n"
+      },
+      {
+        "type": "stderr",
+        "elapsedMs": 4402.239799999999,
+        "data": "INFO:     Started server process [20412]\r\n"
+      },
+      {
+        "type": "stderr",
+        "elapsedMs": 4402.5488000000005,
+        "data": "INFO:     Waiting for application startup.\r\n"
+      },
+      {
+        "type": "stderr",
+        "elapsedMs": 4407.0103,
+        "data": "INFO:     Application startup complete.\r\n"
+      },
+      {
+        "type": "stderr",
+        "elapsedMs": 4408.2029999999995,
+        "data": "INFO:     Uvicorn running on http://127.0.0.1:57435 (Press CTRL+C to quit)\r\n"
+      },
+      {
+        "type": "stdout",
+        "elapsedMs": 4538.0242,
+        "data": "INFO:     127.0.0.1:57456 - \"GET /api/health HTTP/1.1\" 200 OK\r\n"
+      },
+      {
+        "type": "stderr",
+        "elapsedMs": 4542.4728,
+        "data": "DIS_OS_OWNED_JOB_CLOSED\r\n"
+      },
+      {
+        "type": "exit",
+        "elapsedMs": 4598.820299999999,
+        "data": "{\"code\":0,\"signal\":null}"
+      }
+    ],
+    "supervisorPID": 36208,
+    "bindMs": 4408.3374,
+    "health": 200,
+    "aliveAtCleanup": true,
+    "closedMs": 4598.982900000001,
+    "exitCode": 0,
+    "cleanup": "confirmed owned closure"
+  }
+]
