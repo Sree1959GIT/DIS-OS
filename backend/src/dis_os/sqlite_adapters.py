@@ -9,6 +9,7 @@ from pathlib import Path
 from uuid import UUID, uuid4
 
 from dis_os.adapters import InMemoryRegistry, RejectBearerIdentity
+from dis_os.advisor_store import AdvisorStore
 from dis_os.case_contracts import CaseClaim, CaseMemory, DecisionCase
 from dis_os.case_store import InMemoryCases
 from dis_os.contracts import AuditEvent, ContextRecord, Principal, utc_now
@@ -228,6 +229,7 @@ class SQLiteBundle:
     def _open(self) -> None:
         db = self.db
         self.audit = SQLiteAudit(db)
+        self.advisor = AdvisorStore(self.audit, db)
         registry: RecordMap[ContextRecord] = RecordMap(db, "registry", ContextRecord)
         self.identity: IdentityProvider
         identity, seed_registry, seed_audit = (

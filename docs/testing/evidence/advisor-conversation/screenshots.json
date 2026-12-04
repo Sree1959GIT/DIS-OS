@@ -1,0 +1,44 @@
+[
+  {
+    "file": "simple-plan-desktop.png",
+    "sha256": "8ba6b27d479ee19c64d9fabc7d1b0df3dbbcf4ec63766e280dbedcb0297a6807",
+    "width": 1280,
+    "height": 3525
+  },
+  {
+    "file": "simple-plan-mobile.png",
+    "sha256": "b7adc11e6e62b6d11f6cd7633f7bf38b39e01519c2809b825e48231c9d986f9c",
+    "width": 1170,
+    "height": 14133
+  },
+  {
+    "file": "complex-plan-desktop.png",
+    "sha256": "a71edd9f06680f3b195a9439a2cf2f255385e80ed89a0d96c7a6414fb14c86e6",
+    "width": 1280,
+    "height": 5493
+  },
+  {
+    "file": "complex-plan-320.png",
+    "sha256": "93688fdd2e851e1d2e68ed5565bdc5dfd346857848e8f84ba0be5c46b16306a9",
+    "width": 960,
+    "height": 24495
+  },
+  {
+    "file": "conversation-native-200.png",
+    "sha256": "e9b991915dfeea49eabc8b512e741ecea27774840bb02a43648bd55023e9871c",
+    "width": 640,
+    "height": 846
+  },
+  {
+    "file": "signed-in-context.png",
+    "sha256": "f33bb12d4e8031150bc8c31e7acb72836ebdbf28fb42c57a78e189f6d66aa1f8",
+    "width": 1280,
+    "height": 5178
+  },
+  {
+    "file": "conversation-native-200-viewport.png",
+    "sha256": "d977a43889ae3d1a4fd5b627948ae79b8ede852c03ca392e5bb72005cd6e3531",
+    "width": 1280,
+    "height": 900
+  }
+]

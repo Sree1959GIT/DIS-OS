@@ -1,0 +1,16 @@
+{
+  "observations": [
+    {
+      "secureContext": true,
+      "mediaDevices": true,
+      "mediaRecorder": true,
+      "speechRecognition": true,
+      "processLocallyProperty": true,
+      "availabilityAPI": true,
+      "installAPI": true,
+      "captureRequested": false,
+      "transcriptionOrModelDownloadAttempted": false
+    }
+  ],
+  "meaning": "Feature detection only; no capture, availability probe, recognition, download or transcription was invoked. Flags do not establish privacy or service readiness."
+}

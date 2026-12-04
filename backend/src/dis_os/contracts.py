@@ -59,6 +59,9 @@ type AuditAction = Literal[
     "outcome_review_read",
     "evaluation_written",
     "evaluation_read",
+    "advisor_plan_saved",
+    "advisor_plan_approved",
+    "advisor_plan_read",
 ]
 
 

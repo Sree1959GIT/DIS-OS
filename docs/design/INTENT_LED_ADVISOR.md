@@ -1,5 +1,9 @@
 # Intent-led advisor — founder review
 
+The new primary first stage is the [advisor conversation and planning-only proposal](ADVISOR_CONVERSATION.md) at `/?view=conversation`. The structured intake and downstream journey described below remain available as the earlier implementation. **Start with your decision** now opens the conversation; it does not execute a team.
+
+The new primary first stage is the [advisor conversation and planning-only proposal](ADVISOR_CONVERSATION.md) at `/?view=conversation`. The structured intake and downstream journey described below remain available as the earlier implementation. **Start with your decision** now opens the conversation; it does not execute a team.
+
 The product helps people make consequential decisions by understanding intent, proposing appropriate analysis, comparing options and supporting the user's own decision. Business is the first supported domain. Future career, education, legal and personal workflows need their own evidence and professional-review gates; none is activated here.
 
 ## Entry and retention

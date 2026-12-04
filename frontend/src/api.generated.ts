@@ -1,5 +1,75 @@
 // Generated from backend/tests/openapi.json. Do not edit manually.
 export interface paths {
+  '/api/advisor/plans': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Listing */
+    get: operations['listing_api_advisor_plans_get'];
+    put?: never;
+    /** Create */
+    post: operations['create_api_advisor_plans_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/advisor/plans/{plan_id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get */
+    get: operations['get_api_advisor_plans__plan_id__get'];
+    /** Revise */
+    put: operations['revise_api_advisor_plans__plan_id__put'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/advisor/plans/{plan_id}/approval': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Approve */
+    post: operations['approve_api_advisor_plans__plan_id__approval_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/advisor/preview': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Preview */
+    post: operations['preview_api_advisor_preview_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/audit': {
     parameters: {
       query?: never;
@@ -1173,6 +1243,175 @@ export interface components {
        */
       verification_units: number;
     };
+    /** AdvisorInput */
+    AdvisorInput: {
+      /**
+       * Assignments
+       * @default []
+       */
+      assignments: components['schemas']['AssignmentEdit'][];
+      /**
+       * Confirmed
+       * @constant
+       */
+      confirmed: true;
+      /**
+       * Contexts
+       * @default []
+       */
+      contexts: components['schemas']['ContextSelection'][];
+      /**
+       * Impact
+       * @enum {string}
+       */
+      impact: 'simple' | 'complex' | 'uncertain';
+      /**
+       * @default {
+       *       "breadth": "balanced",
+       *       "excluded": [],
+       *       "requested": []
+       *     }
+       */
+      preferences: components['schemas']['Preferences'];
+      /** Transcript */
+      transcript: components['schemas']['ConversationTurn'][];
+      understanding: components['schemas']['Understanding'];
+      /**
+       * Unknown Fields
+       * @default []
+       */
+      unknown_fields: components['schemas']['CaseField'][];
+    };
+    /** AdvisorPlan */
+    AdvisorPlan: {
+      /**
+       * Actor Id
+       * Format: uuid
+       */
+      actor_id: string;
+      /** Allowed Roles */
+      allowed_roles: components['schemas']['Role'][];
+      approval?: components['schemas']['PlanningApproval'] | null;
+      /**
+       * Audit Event Id
+       * Format: uuid
+       */
+      audit_event_id: string;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Execution Allowed
+       * @default false
+       * @constant
+       */
+      execution_allowed: false;
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      input: components['schemas']['AdvisorInput'];
+      /**
+       * Owner Id
+       * Format: uuid
+       */
+      owner_id: string;
+      proposal: components['schemas']['AdvisorProposal'];
+      /** Reason */
+      reason: string;
+      /**
+       * Tenant Id
+       * Format: uuid
+       */
+      tenant_id: string;
+      /** Version */
+      version: number;
+      /**
+       * Workspace Id
+       * Format: uuid
+       */
+      workspace_id: string;
+    };
+    /** AdvisorPlanSummary */
+    AdvisorPlanSummary: {
+      /** Approved For Planning */
+      approved_for_planning: boolean;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Execution Allowed
+       * @default false
+       * @constant
+       */
+      execution_allowed: false;
+      /**
+       * Id
+       * Format: uuid
+       */
+      id: string;
+      /** Question */
+      question: string;
+      /** Version */
+      version: number;
+    };
+    /** AdvisorProposal */
+    AdvisorProposal: {
+      /** Contexts */
+      contexts: components['schemas']['SavedPlanningContext'][];
+      /** Digest */
+      digest: string;
+      /**
+       * Execution Allowed
+       * @default false
+       * @constant
+       */
+      execution_allowed: false;
+      /** Explanation */
+      explanation: string;
+      /**
+       * @default {
+       *       "concurrency": 2,
+       *       "cost_microusd": 40000,
+       *       "duration_ms": 10000,
+       *       "token_units": 32768
+       *     }
+       */
+      limits: components['schemas']['RunLimits'];
+      /** Missing Information */
+      missing_information: string[];
+      /**
+       * Mode
+       * @enum {string}
+       */
+      mode: 'one_to_one' | 'specialist_team';
+      /** Omissions */
+      omissions: string[];
+      /** Perspectives */
+      perspectives: components['schemas']['PlannedPerspective'][];
+      /**
+       * Policy Version
+       * @default advisor-rules-1.0
+       * @constant
+       */
+      policy_version: 'advisor-rules-1.0';
+      /** Provider Cost Estimate */
+      provider_cost_estimate?: null;
+      /** Provider Time Estimate Ms */
+      provider_time_estimate_ms?: null;
+      /**
+       * Schema Version
+       * @default advisor-plan-1.0
+       * @constant
+       */
+      schema_version: 'advisor-plan-1.0';
+      summary: components['schemas']['Understanding'];
+    };
     /** Approval */
     Approval: {
       /**
@@ -1187,6 +1426,31 @@ export interface components {
       approved_by: string;
       /** Policy Version */
       policy_version: string;
+    };
+    /** ApproveAdvisorPlan */
+    ApproveAdvisorPlan: {
+      /**
+       * Approved
+       * @constant
+       */
+      approved: true;
+      /** Expected Version */
+      expected_version: number;
+      /**
+       * Idempotency Key
+       * Format: uuid
+       */
+      idempotency_key: string;
+      /** Proposal Digest */
+      proposal_digest: string;
+      /** Reason */
+      reason: string;
+    };
+    /** AssignmentEdit */
+    AssignmentEdit: {
+      /** Question */
+      question: string;
+      role: components['schemas']['PlannedRole'];
     };
     /** AssumedValue */
     AssumedValue: {
@@ -1244,7 +1508,10 @@ export interface components {
       | 'outcome_observed'
       | 'outcome_review_read'
       | 'evaluation_written'
-      | 'evaluation_read';
+      | 'evaluation_read'
+      | 'advisor_plan_saved'
+      | 'advisor_plan_approved'
+      | 'advisor_plan_read';
     /** AuditEvent */
     AuditEvent: {
       action: components['schemas']['AuditAction'];
@@ -1647,6 +1914,14 @@ export interface components {
             [key: string]: unknown;
           }[];
     };
+    /** @enum {string} */
+    CaseField:
+      | 'question'
+      | 'goal'
+      | 'constraints'
+      | 'timing'
+      | 'assumptions'
+      | 'uncertainties';
     /** CaseInput */
     CaseInput: {
       /** @default internal */
@@ -2340,6 +2615,39 @@ export interface components {
        * Format: uuid
        */
       workspace_id: string;
+    };
+    /** ContextSelection */
+    ContextSelection: {
+      case: components['schemas']['EvidenceReference'];
+      /** Correction */
+      correction?: string | null;
+      /**
+       * Current Confirmed
+       * @constant
+       */
+      current_confirmed: true;
+      /** Fields */
+      fields: components['schemas']['CaseField'][];
+      /**
+       * Memory
+       * @default []
+       */
+      memory: components['schemas']['EvidenceReference'][];
+    };
+    /** ConversationTurn */
+    ConversationTurn: {
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: 'user_statement' | 'offline_prompt';
+      /**
+       * Speaker
+       * @enum {string}
+       */
+      speaker: 'user' | 'advisor';
+      /** Text */
+      text: string;
     };
     /** CouncilEvent */
     CouncilEvent: {
@@ -4193,6 +4501,77 @@ export interface components {
       /** Snapshot Hash */
       snapshot_hash?: string | null;
     };
+    /** PlannedPerspective */
+    PlannedPerspective: {
+      /** Domains */
+      domains: components['schemas']['ContextDomain'][];
+      /**
+       * Execution Allowed
+       * @default false
+       * @constant
+       */
+      execution_allowed: false;
+      /** Expected Contribution */
+      expected_contribution: string;
+      /** Name */
+      name: string;
+      /** Question */
+      question: string;
+      /** Reason */
+      reason: string;
+      /** Required */
+      required: boolean;
+      role: components['schemas']['PlannedRole'];
+      /**
+       * Tools Granted
+       * @default []
+       */
+      tools_granted: string[];
+    };
+    PlannedRole: components['schemas']['Specialist'] | 'conversation_advisor';
+    /** PlanningApproval */
+    PlanningApproval: {
+      /**
+       * Actor Id
+       * Format: uuid
+       */
+      actor_id: string;
+      /**
+       * Execution Allowed
+       * @default false
+       * @constant
+       */
+      execution_allowed: false;
+      /**
+       * Occurred At
+       * Format: date-time
+       */
+      occurred_at: string;
+      /** Proposal Digest */
+      proposal_digest: string;
+      /** Proposal Version */
+      proposal_version: number;
+      /** Reason */
+      reason: string;
+    };
+    /** PlanningEvidence */
+    PlanningEvidence: {
+      captured_source?: components['schemas']['CaseMemory'] | null;
+      /**
+       * Factual Support Eligible
+       * @default false
+       * @constant
+       */
+      factual_support_eligible: false;
+      /** Freshness */
+      freshness: string;
+      /**
+       * Notice
+       * @default Planning reference only; never factual support from this proposal
+       */
+      notice: string;
+      record: components['schemas']['CaseMemory'];
+    };
     /** PlanResource */
     PlanResource: {
       /** Currency */
@@ -4244,6 +4623,25 @@ export interface components {
       timing?: string | null;
       /** Uncertainty */
       uncertainty?: string | null;
+    };
+    /** Preferences */
+    Preferences: {
+      /**
+       * Breadth
+       * @default balanced
+       * @enum {string}
+       */
+      breadth: 'fewer' | 'balanced' | 'more';
+      /**
+       * Excluded
+       * @default []
+       */
+      excluded: components['schemas']['Specialist'][];
+      /**
+       * Requested
+       * @default []
+       */
+      requested: components['schemas']['Specialist'][];
     };
     /** ProposalInput */
     ProposalInput: {
@@ -5373,6 +5771,24 @@ export interface components {
        */
       token_units: number;
     };
+    /** SaveAdvisorPlan */
+    SaveAdvisorPlan: {
+      /**
+       * Expected Version
+       * @default 0
+       */
+      expected_version: number;
+      /**
+       * Idempotency Key
+       * Format: uuid
+       */
+      idempotency_key: string;
+      input: components['schemas']['AdvisorInput'];
+      /** Preview Digest */
+      preview_digest: string;
+      /** Reason */
+      reason: string;
+    };
     /** SavedMetric */
     SavedMetric: {
       /** Applicability */
@@ -5384,6 +5800,30 @@ export interface components {
       unit: string;
       /** Value */
       value: string;
+    };
+    /** SavedPlanningContext */
+    SavedPlanningContext: {
+      case: components['schemas']['EvidenceReference'];
+      /** Memory */
+      memory: components['schemas']['PlanningEvidence'][];
+      /** Selected Fields */
+      selected_fields: components['schemas']['CaseField'][];
+      /** Title */
+      title: string;
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+      /** User Correction */
+      user_correction: string | null;
+      /**
+       * User Currentness Confirmation
+       * @default true
+       * @constant
+       */
+      user_currentness_confirmation: true;
+      values: components['schemas']['Understanding'];
     };
     /** ScheduledPhase */
     ScheduledPhase: {
@@ -6143,6 +6583,30 @@ export interface components {
       /** Seed */
       seed: number;
     };
+    /** Understanding */
+    Understanding: {
+      /**
+       * Assumptions
+       * @default []
+       */
+      assumptions: string[];
+      /**
+       * Constraints
+       * @default []
+       */
+      constraints: string[];
+      /** Goal */
+      goal?: string | null;
+      /** Question */
+      question?: string | null;
+      /** Timing */
+      timing?: string | null;
+      /**
+       * Uncertainties
+       * @default []
+       */
+      uncertainties: string[];
+    };
     /** Units */
     Units: {
       /** Currency */
@@ -6313,6 +6777,195 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+  listing_api_advisor_plans_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdvisorPlanSummary'][];
+        };
+      };
+    };
+  };
+  create_api_advisor_plans_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SaveAdvisorPlan'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdvisorPlan'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  get_api_advisor_plans__plan_id__get: {
+    parameters: {
+      query?: {
+        version?: number | null;
+      };
+      header?: never;
+      path: {
+        plan_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdvisorPlan'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  revise_api_advisor_plans__plan_id__put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        plan_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SaveAdvisorPlan'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdvisorPlan'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  approve_api_advisor_plans__plan_id__approval_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        plan_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ApproveAdvisorPlan'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdvisorPlan'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
+  preview_api_advisor_preview_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AdvisorInput'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdvisorProposal'];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HTTPValidationError'];
+        };
+      };
+    };
+  };
   audit_api_audit_get: {
     parameters: {
       query?: never;

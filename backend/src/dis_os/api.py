@@ -18,6 +18,9 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from dis_os import __version__
+from dis_os.advisor_routes import register_advisor_routes
+from dis_os.advisor_service import AdvisorService
+from dis_os.advisor_store import AdvisorStore
 from dis_os.auth_config import AuthConfig
 from dis_os.auth_guard import current_actor
 from dis_os.auth_openapi import IdentityAPI
@@ -78,6 +81,7 @@ class Services:
     evaluations: EvaluationStore | None = None
     storage_mode: Literal["memory", "sqlite"] = "memory"
     auth: AuthService | None = None
+    advisor: AdvisorStore | None = None
 
 
 def create_app(services: Services | None = None) -> FastAPI:
@@ -136,6 +140,7 @@ def create_app(services: Services | None = None) -> FastAPI:
             evaluations=storage.evaluations,
             storage_mode="sqlite",
             auth=configured_auth,
+            advisor=storage.advisor,
         )
     if services is None and os.environ.get("DIS_OS_STORAGE", "memory") == "sqlite":
         path = Path(
@@ -156,6 +161,7 @@ def create_app(services: Services | None = None) -> FastAPI:
             reviews=storage.reviews,
             evaluations=storage.evaluations,
             storage_mode="sqlite",
+            advisor=storage.advisor,
         )
     elif services is None and os.environ.get("DIS_OS_STORAGE", "memory") != "memory":
         raise RuntimeError("DIS_OS_STORAGE must be memory or sqlite")
@@ -409,6 +415,11 @@ def create_app(services: Services | None = None) -> FastAPI:
     cases = dependencies.cases or InMemoryCases(dependencies.audit)
     case_service = CaseService(cases, dependencies.audit, dependencies.clock)
     register_case_routes(app, case_service, principal)
+    register_advisor_routes(
+        app,
+        AdvisorService(case_service, dependencies.advisor or AdvisorStore(dependencies.audit)),
+        principal,
+    )
     quant_store = dependencies.quantitative or InMemoryQuantitative(cases, dependencies.audit)
     quantitative = QuantitativeService(case_service, quant_store)
     register_quant_routes(app, quantitative, principal)

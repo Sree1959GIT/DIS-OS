@@ -1,3 +1,7 @@
+# Conversation-first planning amendment — 4 December 2026
+
+[ADR0023](../adr/0023-advisor-conversation-and-planning.md) and the [founder review guide](design/ADVISOR_CONVERSATION.md) add a deterministic text conversation before the first saved proposed team. `/?view=conversation` is the primary entry; earlier case workflows remain available. The server previews and retains a separately typed immutable, scoped advisor plan with exact context/approval history. It is not an executable Council TeamPlan and grants no tools or execution. Anonymous exploration has no remembered profile; authenticated context is explicitly selected and reauthorized. No provider, voice or later comparison/roadmap functionality is added. Schema/storage/security details are in the corresponding current contracts.
+
 # Local fictional authentication amendment — 1 December 2026
 
 ADR0019 implements the approved offline OIDC/code+PKCE and durable opaque-session foundation on the isolated feature branch. See [operations and actual boundaries](architecture/LOCAL_AUTHENTICATION.md). Demo and authenticated stores/actors remain separate; no external provider, production identity, founder-store migration or Sprint5 authorization is implied. Historical stage plans below remain evidence, not instructions to expand this task.

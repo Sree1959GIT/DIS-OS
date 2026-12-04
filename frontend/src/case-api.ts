@@ -34,9 +34,19 @@ export async function request<T>(
   body?: unknown,
   signal?: AbortSignal,
 ): Promise<T> {
+  return scopedRequest<T>(role, `/api/cases${path}`, method, body, signal);
+}
+
+export async function scopedRequest<T>(
+  role: Role,
+  path: string,
+  method = 'GET',
+  body?: unknown,
+  signal?: AbortSignal,
+): Promise<T> {
   let response: Response;
   try {
-    response = await connectedFetch(`/api/cases${path}`, {
+    response = await connectedFetch(path, {
       method,
       signal,
       headers: {

@@ -47,7 +47,9 @@ def register_case_routes(
     @app.exception_handler(RequestValidationError)
     async def input_denied(request: Request, error: RequestValidationError) -> JSONResponse:
         actor = getattr(request.state, "principal", None)
-        if request.url.path.startswith("/api/cases") and isinstance(actor, Principal):
+        if request.url.path.startswith(("/api/cases", "/api/advisor")) and isinstance(
+            actor, Principal
+        ):
             raw_case = request.path_params.get("case_id")
             try:
                 case_id = UUID(str(raw_case)) if raw_case else None

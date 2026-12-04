@@ -1,0 +1,311 @@
+
+> dis-os-shell@0.1.0 test
+> vitest run src/ConversationEntry.test.tsx src/advisor-dialogue.test.ts
+
+
+ RUN  v4.1.12 C:/DIS-OS/frontend
+
+ ❯ src/ConversationEntry.test.tsx (3 tests | 1 failed) 3180ms
+   × clearing a saved assumption remains explicit, and unrelated correction never adopts derived context 635ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/ConversationEntry.test.tsx > clearing a saved assumption remains explicit, and unrelated correction never adopts derived context
+TestingLibraryElementError: Unable to find an element with the text: Saved derived goal. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      class="advisor-entry conversation-entry"
+    >
+      <a
+        class="skip-link"
+        href="#conversation-main"
+      >
+        Skip to advisor conversation
+      </a>
+      <header
+        class="advisor-header"
+      >
+        <a
+          aria-label="DIS-OS advisor Home"
+          class="advisor-brand"
+          href="/?view=conversation"
+        >
+          <img
+            alt=""
+            aria-hidden="true"
+            class="brand-symbol"
+            height="36"
+            src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20352%20352'%20width='352'%20height='352'%3e%3ctitle%3eDIS-OS%20Connected%20Perspectives%20symbol%3c/title%3e%3cpath%20fill='%239b762b'%20d='M46%2020C23%2028%208%2050%208%2077V267C8%20284%2010%20296%2017%20308C26%20277%2055%20252%2096%20242L105%20135C108%20110%20126%2096%20159%2085C118%2053%2075%2020%2046%2020Z'%20/%3e%3cpath%20fill='%23194f40'%20d='M56%2014C69%208%2083%208%20100%208H166C268%208%20334%2059%20334%20153C326%20179%20299%20190%20255%20200C258%20170%20239%20151%20222%20135C166%2083%20106%2037%2056%2014Z'%20/%3e%3cpath%20fill='%232b6651'%20d='M24%20309C27%20278%2058%20255%20100%20244L249%20210C302%20199%20329%20182%20335%20157C336%20273%20276%20329%20178%20329H65C42%20329%2029%20322%2024%20309Z'%20/%3e%3c/svg%3e"
+            width="36"
+          />
+          DIS-OS
+        </a>
+        <a
+          href="/?view=cases"
+        >
+          Existing decisions
+        </a>
+      </header>
+      <main
+        id="conversation-main"
+        tabindex="-1"
+      >
+        <p
+          class="eyebrow"
+        >
+          ONE-TO-ONE ADVISOR → PROPOSED DISCUSSION ROOM
+        </p>
+        <h1>
+          What decision are you facing?
+        </h1>
+        <label>
+          Fictional workspace role
+          <select>
+            <option
+              value="analyst"
+            >
+              Analyst
+            </option>
+            <option
+              value="steward"
+            >
+              Steward
+            </option>
+            <option
+              value="viewer"
+            >
+              Viewer
+            </option>
+            <option
+              value="auditor"
+            >
+              Auditor
+            </option>
+          </select>
+        </label>
+        <p
+          class="case-notice"
+        >
+          Offline advisor · deterministic, answer-dependent rules, not a live conversational model. No specialist executes here. Fictional business decisions only.
+        </p>
+        <p>
+          Explicit fictional demo workspace access; this is not sign-in or a remembered anonymous profile.
+
+          Saved plans follow existing shared-workspace role access, not private-profile storage.
+        </p>
+        <p>
+          Scoped context panel
+        </p>
+        <button>
+          Review saved context fixture
+        </button>
+        <p>
+          Using only reviewed context from
+
+          00000000-0000-0000-0000-000000000123 v1
+          .
+
+          <button
+            class="secondary"
+          >
+            Exclude all saved context
+          </button>
+        </p>
+        <ol
+          aria-label="Advisor conversation"
+          class="conversation-transcript"
+        >
+          <li
+            class="advisor"
+          >
+            <strong>
+              Advisor · offline prompt
+            </strong>
+            <p>
+              What decision are you facing? You can start with a general question.
+            </p>
+          </li>
+          <li
+            class="user"
+          >
+            <strong>
+              You · user statement
+            </strong>
+            <p>
+              Should our fictional studio open an overseas office while protecting our budget and existing team?
+            </p>
+          </li>
+          <li
+            class="user"
+          >
+            <strong>
+              You · user statement
+            </strong>
+            <p>
+              Use only the selected saved fields after reviewing their currentness.
+            </p>
+          </li>
+          <li
+            class="advisor"
+          >
+            <strong>
+              Advisor · offline prompt
+            </strong>
+            <p>
+              How much is at stake? Is this a small, reversible choice, or does it involve costs, other people or lasting risks? You can also say you are not sure.
+            </p>
+          </li>
+          <li
+            class="user"
+          >
+            <strong>
+              You · user statement
+            </strong>
+            <p>
+              Costs, people or lasting consequences
+            </p>
+          </li>
+          <li
+            class="advisor"
+          >
+            <strong>
+              Advisor · offline prompt
+            </strong>
+            <p>
+              What is the most important thing you still need to learn? This helps decide whether an evidence or risk perspective would be useful.
+            </p>
+          </li>
+          <li
+            class="user"
+          >
+            <strong>
+              You · user statement
+            </strong>
+            <p>
+              Leave unknown
+            </p>
+          </li>
+          <li
+            class="advisor"
+          >
+            <strong>
+              Advisor · offline prompt
+            </strong>
+            <p>
+              Here is the decision as I currently understand it. Is this right, or would you like to correct it before we propose any work?
+            </p>
+          </li>
+          <li
+            class="user"
+          >
+            <strong>
+              You · user statement
+            </strong>
+            <p>
+              Yes, that captures my decision. Propose the team, but do not execute it.
+            </p>
+          </li>
+        </ol>
+        <section
+          aria-label="Current advisor question"
+        >
+          <p
+            aria-live="polite"
+          >
+            Here is the decision as I currently understand it. Is this right, or would you like to correct it before we propose any work?
+          </p>
+          <h2>
+            Does this capture your decision?
+          </h2>
+          <dl
+            class="advisor-summary"
+          >
+            <div>
+              <dt>
+                question
+              </dt>
+              <dd>
+                Should our fictional studio open an overseas office while protecting our budget and existing team?
+              </dd>
+            </div>
+            <div>
+              <dt>
+                goal
+              </dt>
+              <dd>
+                Unknown
+              </dd>
+            </div>
+            <div>
+              <dt>
+                constraints
+              </dt>
+              <dd>
+                Unknown
+              </dd>
+            </div>
+            <div>
+              <dt>
+                timing
+              </dt>
+              <dd>
+                Unknown
+              </dd>
+            </div>
+            <div>
+              <dt>
+                Explicit assumptions · not facts
+              </dt>
+              <dd>
+                Unknown
+              </dd>
+            </div>
+            <div>
+              <dt>
+                uncertainties
+              </dt>
+              <dd>
+                Unknown
+              </dd>
+            </div>
+          </dl>
+          <button>
+            Yes, that captures my decision
+          </button>
+          <button
+            class="secondary"
+          >
+            Correct the understanding
+          </button>
+        </section>
+        <p
+          class="hint"
+        >
+          Voice is not configured. No microphone access or audio transmission occurs. Type, review and correct your words throughout. A trustworthy transcription/provider path needs separate configuration and privacy approval.
+        </p>
+      </main>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/ConversationEntry.test.tsx:184:17
+    182|     screen.queryByText('Saved context assumption', { exact: true }),
+    183|   ).not.toBeInTheDocument();
+    184|   expect(screen.getByText('Saved derived goal', { exact: true })).toBe…
+       |                 ^
+    185|   await user.click(
+    186|     screen.getByRole('button', { name: 'Yes, that captures my decision…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 5 passed (6)
+   Start at  17:32:21
+   Duration  5.41s (transform 380ms, setup 574ms, import 712ms, tests 3.19s, environment 2.14s)

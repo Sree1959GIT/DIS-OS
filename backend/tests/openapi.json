@@ -287,6 +287,315 @@
         "title": "AdaptiveReview",
         "type": "object"
       },
+      "AdvisorInput": {
+        "additionalProperties": false,
+        "properties": {
+          "assignments": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/AssignmentEdit"
+            },
+            "maxItems": 10,
+            "title": "Assignments",
+            "type": "array"
+          },
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          },
+          "contexts": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ContextSelection"
+            },
+            "maxItems": 2,
+            "title": "Contexts",
+            "type": "array"
+          },
+          "impact": {
+            "enum": [
+              "simple",
+              "complex",
+              "uncertain"
+            ],
+            "title": "Impact",
+            "type": "string"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/Preferences",
+            "default": {
+              "breadth": "balanced",
+              "excluded": [],
+              "requested": []
+            }
+          },
+          "transcript": {
+            "items": {
+              "$ref": "#/components/schemas/ConversationTurn"
+            },
+            "maxItems": 40,
+            "minItems": 1,
+            "title": "Transcript",
+            "type": "array"
+          },
+          "understanding": {
+            "$ref": "#/components/schemas/Understanding"
+          },
+          "unknown_fields": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/CaseField"
+            },
+            "maxItems": 6,
+            "title": "Unknown Fields",
+            "type": "array"
+          }
+        },
+        "required": [
+          "understanding",
+          "impact",
+          "transcript",
+          "confirmed"
+        ],
+        "title": "AdvisorInput",
+        "type": "object"
+      },
+      "AdvisorPlan": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "allowed_roles": {
+            "items": {
+              "$ref": "#/components/schemas/Role"
+            },
+            "title": "Allowed Roles",
+            "type": "array"
+          },
+          "approval": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanningApproval"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "audit_event_id": {
+            "format": "uuid",
+            "title": "Audit Event Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "execution_allowed": {
+            "const": false,
+            "default": false,
+            "title": "Execution Allowed",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "input": {
+            "$ref": "#/components/schemas/AdvisorInput"
+          },
+          "owner_id": {
+            "format": "uuid",
+            "title": "Owner Id",
+            "type": "string"
+          },
+          "proposal": {
+            "$ref": "#/components/schemas/AdvisorProposal"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "tenant_id": {
+            "format": "uuid",
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          },
+          "workspace_id": {
+            "format": "uuid",
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "tenant_id",
+          "workspace_id",
+          "owner_id",
+          "actor_id",
+          "allowed_roles",
+          "created_at",
+          "reason",
+          "input",
+          "proposal",
+          "audit_event_id"
+        ],
+        "title": "AdvisorPlan",
+        "type": "object"
+      },
+      "AdvisorPlanSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "approved_for_planning": {
+            "title": "Approved For Planning",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "execution_allowed": {
+            "const": false,
+            "default": false,
+            "title": "Execution Allowed",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "question",
+          "approved_for_planning",
+          "created_at"
+        ],
+        "title": "AdvisorPlanSummary",
+        "type": "object"
+      },
+      "AdvisorProposal": {
+        "additionalProperties": false,
+        "properties": {
+          "contexts": {
+            "items": {
+              "$ref": "#/components/schemas/SavedPlanningContext"
+            },
+            "title": "Contexts",
+            "type": "array"
+          },
+          "digest": {
+            "title": "Digest",
+            "type": "string"
+          },
+          "execution_allowed": {
+            "const": false,
+            "default": false,
+            "title": "Execution Allowed",
+            "type": "boolean"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/RunLimits",
+            "default": {
+              "concurrency": 2,
+              "cost_microusd": 40000,
+              "duration_ms": 10000,
+              "token_units": 32768
+            }
+          },
+          "missing_information": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Information",
+            "type": "array"
+          },
+          "mode": {
+            "enum": [
+              "one_to_one",
+              "specialist_team"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "omissions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Omissions",
+            "type": "array"
+          },
+          "perspectives": {
+            "items": {
+              "$ref": "#/components/schemas/PlannedPerspective"
+            },
+            "title": "Perspectives",
+            "type": "array"
+          },
+          "policy_version": {
+            "const": "advisor-rules-1.0",
+            "default": "advisor-rules-1.0",
+            "title": "Policy Version",
+            "type": "string"
+          },
+          "provider_cost_estimate": {
+            "title": "Provider Cost Estimate",
+            "type": "null"
+          },
+          "provider_time_estimate_ms": {
+            "title": "Provider Time Estimate Ms",
+            "type": "null"
+          },
+          "schema_version": {
+            "const": "advisor-plan-1.0",
+            "default": "advisor-plan-1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/Understanding"
+          }
+        },
+        "required": [
+          "mode",
+          "explanation",
+          "summary",
+          "contexts",
+          "perspectives",
+          "missing_information",
+          "omissions",
+          "digest"
+        ],
+        "title": "AdvisorProposal",
+        "type": "object"
+      },
       "Approval": {
         "additionalProperties": false,
         "properties": {
@@ -313,6 +622,66 @@
           "policy_version"
         ],
         "title": "Approval",
+        "type": "object"
+      },
+      "ApproveAdvisorPlan": {
+        "additionalProperties": false,
+        "properties": {
+          "approved": {
+            "const": true,
+            "title": "Approved",
+            "type": "boolean"
+          },
+          "expected_version": {
+            "minimum": 1.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "proposal_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Proposal Digest",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_version",
+          "proposal_digest",
+          "approved",
+          "idempotency_key",
+          "reason"
+        ],
+        "title": "ApproveAdvisorPlan",
+        "type": "object"
+      },
+      "AssignmentEdit": {
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/PlannedRole"
+          }
+        },
+        "required": [
+          "role",
+          "question"
+        ],
+        "title": "AssignmentEdit",
         "type": "object"
       },
       "AssumedValue": {
@@ -392,7 +761,10 @@
           "outcome_observed",
           "outcome_review_read",
           "evaluation_written",
-          "evaluation_read"
+          "evaluation_read",
+          "advisor_plan_saved",
+          "advisor_plan_approved",
+          "advisor_plan_read"
         ],
         "type": "string"
       },
@@ -1290,6 +1662,17 @@
         ],
         "title": "CaseError",
         "type": "object"
+      },
+      "CaseField": {
+        "enum": [
+          "question",
+          "goal",
+          "constraints",
+          "timing",
+          "assumptions",
+          "uncertainties"
+        ],
+        "type": "string"
       },
       "CaseInput": {
         "additionalProperties": false,
@@ -2878,6 +3261,91 @@
           "retention_basis"
         ],
         "title": "ContextRecord",
+        "type": "object"
+      },
+      "ContextSelection": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "correction": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correction"
+          },
+          "current_confirmed": {
+            "const": true,
+            "title": "Current Confirmed",
+            "type": "boolean"
+          },
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/CaseField"
+            },
+            "maxItems": 6,
+            "minItems": 1,
+            "title": "Fields",
+            "type": "array"
+          },
+          "memory": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "maxItems": 6,
+            "title": "Memory",
+            "type": "array"
+          }
+        },
+        "required": [
+          "case",
+          "fields",
+          "current_confirmed"
+        ],
+        "title": "ContextSelection",
+        "type": "object"
+      },
+      "ConversationTurn": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "user_statement",
+              "offline_prompt"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "speaker": {
+            "enum": [
+              "user",
+              "advisor"
+            ],
+            "title": "Speaker",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "speaker",
+          "text",
+          "kind"
+        ],
+        "title": "ConversationTurn",
         "type": "object"
       },
       "CouncilEvent": {
@@ -7203,6 +7671,195 @@
         "title": "PlanRisk",
         "type": "object"
       },
+      "PlannedPerspective": {
+        "additionalProperties": false,
+        "properties": {
+          "domains": {
+            "items": {
+              "$ref": "#/components/schemas/ContextDomain"
+            },
+            "title": "Domains",
+            "type": "array"
+          },
+          "execution_allowed": {
+            "const": false,
+            "default": false,
+            "title": "Execution Allowed",
+            "type": "boolean"
+          },
+          "expected_contribution": {
+            "title": "Expected Contribution",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "question": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "required": {
+            "title": "Required",
+            "type": "boolean"
+          },
+          "role": {
+            "$ref": "#/components/schemas/PlannedRole"
+          },
+          "tools_granted": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Tools Granted",
+            "type": "array"
+          }
+        },
+        "required": [
+          "role",
+          "name",
+          "required",
+          "reason",
+          "question",
+          "domains",
+          "expected_contribution"
+        ],
+        "title": "PlannedPerspective",
+        "type": "object"
+      },
+      "PlannedRole": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Specialist"
+          },
+          {
+            "const": "conversation_advisor",
+            "type": "string"
+          }
+        ]
+      },
+      "PlanningApproval": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid",
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "execution_allowed": {
+            "const": false,
+            "default": false,
+            "title": "Execution Allowed",
+            "type": "boolean"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "title": "Occurred At",
+            "type": "string"
+          },
+          "proposal_digest": {
+            "title": "Proposal Digest",
+            "type": "string"
+          },
+          "proposal_version": {
+            "title": "Proposal Version",
+            "type": "integer"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "actor_id",
+          "proposal_version",
+          "proposal_digest",
+          "occurred_at",
+          "reason"
+        ],
+        "title": "PlanningApproval",
+        "type": "object"
+      },
+      "PlanningEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "captured_source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CaseMemory"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "factual_support_eligible": {
+            "const": false,
+            "default": false,
+            "title": "Factual Support Eligible",
+            "type": "boolean"
+          },
+          "freshness": {
+            "title": "Freshness",
+            "type": "string"
+          },
+          "notice": {
+            "default": "Planning reference only; never factual support from this proposal",
+            "title": "Notice",
+            "type": "string"
+          },
+          "record": {
+            "$ref": "#/components/schemas/CaseMemory"
+          }
+        },
+        "required": [
+          "record",
+          "freshness"
+        ],
+        "title": "PlanningEvidence",
+        "type": "object"
+      },
+      "Preferences": {
+        "additionalProperties": false,
+        "properties": {
+          "breadth": {
+            "default": "balanced",
+            "enum": [
+              "fewer",
+              "balanced",
+              "more"
+            ],
+            "title": "Breadth",
+            "type": "string"
+          },
+          "excluded": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Specialist"
+            },
+            "maxItems": 10,
+            "title": "Excluded",
+            "type": "array"
+          },
+          "requested": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Specialist"
+            },
+            "maxItems": 10,
+            "title": "Requested",
+            "type": "array"
+          }
+        },
+        "title": "Preferences",
+        "type": "object"
+      },
       "ProposalInput": {
         "additionalProperties": false,
         "properties": {
@@ -9700,6 +10357,44 @@
         "title": "RunLimits",
         "type": "object"
       },
+      "SaveAdvisorPlan": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Expected Version",
+            "type": "integer"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "input": {
+            "$ref": "#/components/schemas/AdvisorInput"
+          },
+          "preview_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Preview Digest",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "input",
+          "preview_digest",
+          "idempotency_key",
+          "reason"
+        ],
+        "title": "SaveAdvisorPlan",
+        "type": "object"
+      },
       "SavedMetric": {
         "additionalProperties": false,
         "properties": {
@@ -9738,6 +10433,68 @@
           "applicability"
         ],
         "title": "SavedMetric",
+        "type": "object"
+      },
+      "SavedPlanningContext": {
+        "additionalProperties": false,
+        "properties": {
+          "case": {
+            "$ref": "#/components/schemas/EvidenceReference"
+          },
+          "memory": {
+            "items": {
+              "$ref": "#/components/schemas/PlanningEvidence"
+            },
+            "title": "Memory",
+            "type": "array"
+          },
+          "selected_fields": {
+            "items": {
+              "$ref": "#/components/schemas/CaseField"
+            },
+            "title": "Selected Fields",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "user_correction": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Correction"
+          },
+          "user_currentness_confirmation": {
+            "const": true,
+            "default": true,
+            "title": "User Currentness Confirmation",
+            "type": "boolean"
+          },
+          "values": {
+            "$ref": "#/components/schemas/Understanding"
+          }
+        },
+        "required": [
+          "case",
+          "title",
+          "updated_at",
+          "selected_fields",
+          "values",
+          "memory",
+          "user_correction"
+        ],
+        "title": "SavedPlanningContext",
         "type": "object"
       },
       "ScheduledPhase": {
@@ -11553,6 +12310,85 @@
         "title": "UnblindData",
         "type": "object"
       },
+      "Understanding": {
+        "additionalProperties": false,
+        "properties": {
+          "assumptions": {
+            "default": [],
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Assumptions",
+            "type": "array"
+          },
+          "constraints": {
+            "default": [],
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Constraints",
+            "type": "array"
+          },
+          "goal": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal"
+          },
+          "question": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question"
+          },
+          "timing": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timing"
+          },
+          "uncertainties": {
+            "default": [],
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Uncertainties",
+            "type": "array"
+          }
+        },
+        "title": "Understanding",
+        "type": "object"
+      },
       "Units": {
         "additionalProperties": false,
         "properties": {
@@ -11928,6 +12764,305 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/advisor/plans": {
+      "get": {
+        "operationId": "listing_api_advisor_plans_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AdvisorPlanSummary"
+                  },
+                  "title": "Response Listing Api Advisor Plans Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Listing",
+        "tags": [
+          "Advisor planning only"
+        ]
+      },
+      "post": {
+        "operationId": "create_api_advisor_plans_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAdvisorPlan"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdvisorPlan"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create",
+        "tags": [
+          "Advisor planning only"
+        ]
+      }
+    },
+    "/api/advisor/plans/{plan_id}": {
+      "get": {
+        "operationId": "get_api_advisor_plans__plan_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "plan_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Plan Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "version",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Version"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdvisorPlan"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get",
+        "tags": [
+          "Advisor planning only"
+        ]
+      },
+      "put": {
+        "operationId": "revise_api_advisor_plans__plan_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "plan_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Plan Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAdvisorPlan"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdvisorPlan"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Revise",
+        "tags": [
+          "Advisor planning only"
+        ]
+      }
+    },
+    "/api/advisor/plans/{plan_id}/approval": {
+      "post": {
+        "operationId": "approve_api_advisor_plans__plan_id__approval_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "plan_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Plan Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveAdvisorPlan"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdvisorPlan"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Approve",
+        "tags": [
+          "Advisor planning only"
+        ]
+      }
+    },
+    "/api/advisor/preview": {
+      "post": {
+        "operationId": "preview_api_advisor_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdvisorInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdvisorProposal"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Preview",
+        "tags": [
+          "Advisor planning only"
+        ]
+      }
+    },
     "/api/audit": {
       "get": {
         "operationId": "audit_api_audit_get",

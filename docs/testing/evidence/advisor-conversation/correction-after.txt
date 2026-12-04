@@ -1,0 +1,12 @@
+
+> dis-os-shell@0.1.0 test
+> vitest run src/ConversationEntry.test.tsx src/advisor-dialogue.test.ts
+
+
+ RUN  v4.1.12 C:/DIS-OS/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  17:34:56
+   Duration  5.42s (transform 386ms, setup 577ms, import 707ms, tests 3.35s, environment 1.85s)

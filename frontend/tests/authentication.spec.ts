@@ -293,6 +293,178 @@ async function login(page: Page, origin: string, name: string) {
   ).toBeVisible();
 }
 
+test('Signed-in advisor context is explicitly selected, corrected, excluded and withheld on logout', async ({
+  playwright,
+}, info) => {
+  const fixture = new Fixture();
+  let browser:
+    Awaited<ReturnType<typeof playwright.chromium.launch>> | undefined;
+  let failure: unknown;
+  try {
+    await fixture.start();
+    const spki = (
+      await readFile(path.join(fixture.directory, 'spki.txt'), 'utf8')
+    ).trim();
+    browser = await playwright.chromium.launch({
+      args: [`--ignore-certificate-errors-spki-list=${spki}`],
+    });
+    const context = await browser.newContext({
+      ...info.project.use,
+      baseURL: fixture.origin,
+    });
+    const page = await context.newPage();
+    await login(page, fixture.origin, 'Fictional Steward');
+    const caseId = await page.evaluate(async () => {
+      const session = await (await fetch('/api/auth/session')).json();
+      const r = await fetch('/api/cases', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-DIS-OS-CSRF': session.csrf,
+        },
+        body: JSON.stringify({
+          title: 'Fictional studio saved capacity review',
+          question: 'Should the studio open an overseas office?',
+          options: ['Stay', 'Explore'],
+          constraints: ['Saved protected capacity'],
+          intent: {
+            desired_outcome: 'Retain fictional team capacity',
+            assumptions: ['Demand is unknown'],
+            uncertainties: ['Staffing unknown'],
+          },
+        }),
+      });
+      if (r.status !== 201) throw new Error(`Scoped setup failed: ${r.status}`);
+      return (await r.json()).id;
+    });
+    await page.goto(fixture.origin + '/?view=conversation');
+    await page
+      .getByRole('button', { name: 'Try a complex fictional decision' })
+      .click();
+    await page
+      .getByText('Your permitted saved context', { exact: true })
+      .click();
+    await page
+      .getByRole('button', {
+        name: 'Inspect saved decision: Fictional studio saved capacity review',
+      })
+      .click();
+    const review = page.getByRole('form', {
+      name: 'Review selected saved context',
+    });
+    await review.getByRole('checkbox', { name: /Use saved goal/ }).check();
+    await review
+      .getByRole('checkbox', { name: /Use saved constraints/ })
+      .check();
+    await review
+      .getByRole('checkbox', { name: /Use saved assumptions/ })
+      .check();
+    await review
+      .getByLabel('Your correction or qualification')
+      .fill('Capacity estimate requires a fresh review');
+    await review
+      .getByRole('checkbox', { name: /I reviewed these selected fields/ })
+      .check();
+    await review
+      .getByRole('button', { name: 'Use only this reviewed context' })
+      .click();
+    await page
+      .getByRole('button', { name: 'Costs, people or lasting risks' })
+      .click();
+    // Reviewed goal and constraints skip those follow-ups. Only uncertainty remains.
+    await expect(
+      page.getByText(/What is the most important thing/),
+    ).toBeVisible();
+    await page.getByRole('button', { name: 'Leave unknown' }).click();
+    await expect(
+      page.getByText('Retain fictional team capacity', { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(/Capacity estimate requires a fresh review/),
+    ).toBeVisible();
+    await page
+      .getByRole('button', { name: 'Yes, that captures my decision' })
+      .click();
+    await page
+      .getByRole('button', { name: 'Correct intent before planning' })
+      .click();
+    await page.getByLabel('Correct assumptions').clear();
+    await page
+      .getByRole('button', { name: 'Review corrected understanding' })
+      .click();
+    await page
+      .getByRole('button', { name: 'Yes, that captures my decision' })
+      .click();
+    await page.getByRole('button', { name: 'Update team proposal' }).click();
+    await expect(
+      page.getByRole('region', { name: 'Exact proposed saved context' }),
+    ).toContainText('exact decision v1');
+    await page
+      .getByLabel('Why save or revise this proposed team?')
+      .fill('Explicit authorized historical context');
+    const savedResponse = page.waitForResponse(
+      (r) =>
+        r.url().endsWith('/api/advisor/plans') &&
+        r.request().method() === 'POST',
+    );
+    await page
+      .getByRole('button', { name: 'Save proposed team', exact: true })
+      .click();
+    await expect(page.getByText(/Saved plan v1/)).toBeVisible();
+    const saved = await (await savedResponse).json();
+    expect(saved.input.unknown_fields).toContain('assumptions');
+    expect(saved.proposal.summary.assumptions).toEqual([]);
+    expect(saved.proposal.contexts[0].values.assumptions).toEqual([
+      'Demand is unknown',
+    ]);
+    expect(saved.input.understanding.goal).toBeNull();
+    await page.reload();
+    await expect(page.getByText(/Saved plan v1/)).toBeVisible();
+    await expect(
+      page.getByText('Retain fictional team capacity', { exact: true }),
+    ).toBeVisible();
+    await page.screenshot({
+      path: info.outputPath('signed-in-context.png'),
+      fullPage: true,
+    });
+    const reopenedPreview = page.waitForResponse((r) =>
+      r.url().endsWith('/api/advisor/preview'),
+    );
+    await page.getByRole('button', { name: 'Update team proposal' }).click();
+    expect((await (await reopenedPreview).json()).summary.assumptions).toEqual(
+      [],
+    );
+    await page
+      .getByRole('button', { name: 'Exclude all saved context' })
+      .click();
+    await expect(
+      page.getByText('Retain fictional team capacity', { exact: true }),
+    ).toHaveCount(0);
+    await page
+      .getByText('Account and workspace access', { exact: true })
+      .click();
+    await page
+      .getByRole('button', { name: 'Sign out locally', exact: true })
+      .click();
+    await expect(
+      page.getByRole('button', {
+        name: 'Inspect saved decision: Fictional studio saved capacity review',
+      }),
+    ).toHaveCount(0);
+    await expect(page.getByText(/Saved plan v1/)).toHaveCount(0);
+    const denied = await page.evaluate(
+      async (id) => (await fetch(`/api/cases/${id}`)).status,
+      caseId,
+    );
+    expect(denied).toBe(401);
+  } catch (error) {
+    failure = error;
+    throw error;
+  } finally {
+    await cleanupAll([() => browser?.close(), () => fixture.close()], failure);
+  }
+});
+
 test('Fictional OIDC session, case history, actual API restart and logout', async ({
   playwright,
 }, info) => {

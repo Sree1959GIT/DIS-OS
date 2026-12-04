@@ -1,0 +1,44 @@
+[
+  {
+    "file": "correction-before.txt",
+    "original_ignored_path": ".cache/advisor-conversation/correction-before.txt",
+    "raw_sha256": "cef33fc9bc0354b6644372dc67611e817a577dce4e2b263375ea8e65eec59241",
+    "tracked_lf_content_sha256": "51a88a0b79810504510c875085dcc8092c1c9f1716928e79604193deca00853b"
+  },
+  {
+    "file": "correction-intermediate.txt",
+    "original_ignored_path": ".cache/advisor-conversation/correction-intermediate.txt",
+    "raw_sha256": "5aa3e6985061ece08284ebfd4bc787b8d4866d172de849c5550d3ca649a95b4f",
+    "tracked_lf_content_sha256": "5167e6b48f343133370c2ee8af0d63c8b53dda8afe71335cffa1582449bfea2b"
+  },
+  {
+    "file": "correction-after.txt",
+    "original_ignored_path": ".cache/advisor-conversation/correction-after.txt",
+    "raw_sha256": "16eb77e83a805306a2ad37a665042625a8ffc37bdf8679e21fa469f45e534494",
+    "tracked_lf_content_sha256": "c9616beb0a32d0a0c2f2f7496f24b636af4ab0124517f52a4843791fc5db2a94"
+  },
+  {
+    "file": "correction-browser.txt",
+    "original_ignored_path": ".cache/advisor-conversation/correction-browser.txt",
+    "raw_sha256": "28b62d5c7732f675bfb1c2438759d907f6e654e40697a52431282f42d2df5b0d",
+    "tracked_lf_content_sha256": "d3a0ac78e743495002e650d96d15a93ef63f78df6e6c0e04b6575e0faa3c4cb9"
+  },
+  {
+    "file": "final-full-gate.txt",
+    "original_ignored_path": ".cache/advisor-conversation/full-gate-final.log",
+    "raw_sha256": "05b135334bd28f522d88340aeb752986b1513c26a020cf3ce7c4fad49d9111d2",
+    "tracked_lf_content_sha256": "487474473912b9e6e76eded78883df3d40b8d11e8acf505b9f8c9a807dee159d"
+  },
+  {
+    "file": "pre-correction-full-gate.txt",
+    "original_ignored_path": ".cache/advisor-conversation/full-gate-1.log",
+    "raw_sha256": "b4ba2da6ce9d51fa5f02c4f81f85dd183e011b8f45229a4b85c14ab826f49c2f",
+    "tracked_lf_content_sha256": "c47b85b0447804a6dcc32ea7fb823e87af0a412b2b32e1dc7c30336cb6713276"
+  },
+  {
+    "file": "supplemental-visual.txt",
+    "original_ignored_path": ".cache/advisor-conversation/supplemental-visual.txt",
+    "raw_sha256": "3e5a60932c93c28905b53b0edaa3ff7bcaf88f0faff46e04ff66a2975ddc78f1",
+    "tracked_lf_content_sha256": "48f3f847db8580d8a16201b4bacb4a5a4402a8b427a1a95f5e4462048be343b7"
+  }
+]

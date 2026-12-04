@@ -177,8 +177,12 @@ function ManagementControls() {
 
 export function AuthenticatedAccess({
   children,
+  publicContent,
+  compact = false,
 }: {
   children: (role: Role | undefined) => ReactNode;
+  publicContent?: ReactNode;
+  compact?: boolean;
 }) {
   const enabled =
     document
@@ -245,7 +249,7 @@ export function AuthenticatedAccess({
       setError(errorText(cause));
     }
   }
-  return (
+  const controls = (
     <>
       <section
         className="demo-notice auth-controls"
@@ -280,7 +284,7 @@ export function AuthenticatedAccess({
           {view?.status === 'anonymous' && (
             <>
               <p>
-                <a href="/?view=advisor">
+                <a href="/?view=conversation">
                   Explore a decision without signing in
                 </a>
               </p>
@@ -344,12 +348,26 @@ export function AuthenticatedAccess({
       {state.phase === 'ready' && view?.management && (
         <ManagementControls key={state.generation} />
       )}
-      {state.phase === 'ready' && view?.active_membership && (
+    </>
+  );
+  return (
+    <>
+      {compact ? (
+        <details className="advisor-account">
+          <summary>Account and workspace access</summary>
+          {controls}
+        </details>
+      ) : (
+        controls
+      )}
+      {state.phase === 'ready' && view?.active_membership ? (
         <div
           key={`${view.session_id}:${view.active_membership.version}:${state.generation}`}
         >
           {children(view.active_membership.role)}
         </div>
+      ) : (
+        publicContent
       )}
     </>
   );

@@ -1,0 +1,15 @@
+{
+  "native_zoom": 2,
+  "dimensions": {
+    "innerWidth": 640,
+    "innerHeight": 450,
+    "scrollWidth": 640,
+    "devicePixelRatio": 2
+  },
+  "english_on_device_site_availability": "downloadable",
+  "microphone_requested": false,
+  "recognition_started": false,
+  "install_or_download_requested": false,
+  "external_page_requests_blocked": 0,
+  "note": "A site-level availability result is not proof of global pack absence/presence, privacy, recognizer quality or another browser profile. No speech recognition, audio or installation was invoked."
+}
