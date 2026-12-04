@@ -156,6 +156,39 @@ function CaseFields({ value }: { value?: Case }) {
         required={false}
         max={10000}
       />
+      {value?.intent && (
+        <fieldset>
+          <legend>User-provided decision intent · not factual evidence</legend>
+          <Field
+            label="Desired outcome"
+            name="intent-outcome"
+            initial={value.intent.desired_outcome ?? ''}
+            required={false}
+          />
+          <Field
+            label="Decision timing"
+            name="intent-timing"
+            initial={value.intent.timing ?? ''}
+            required={false}
+          />
+          <Field
+            label="Intake uncertainties (one per line)"
+            name="intent-uncertainties"
+            initial={value.intent.uncertainties?.join('\n')}
+            multiline
+            required={false}
+            max={10000}
+          />
+          <Field
+            label="Intake assumptions (one per line)"
+            name="intent-assumptions"
+            initial={value.intent.assumptions?.join('\n')}
+            multiline
+            required={false}
+            max={10000}
+          />
+        </fieldset>
+      )}
     </>
   );
 }
@@ -470,7 +503,15 @@ function ClaimCard({
   );
 }
 
-function CaseSession({ role }: { role: Role }) {
+export function CaseEvidence({
+  current,
+  role,
+  refresh,
+}: {
+  current: Workspace;
+  role: Role;
+  refresh: () => Promise<void>;
+}) {
   const [defaultDates] = useState(() => {
     const now = Date.now();
     return {
@@ -478,6 +519,192 @@ function CaseSession({ role }: { role: Role }) {
       expires: new Date(now + 30 * 86400000).toISOString().slice(0, 16),
     };
   });
+  return (
+    <>
+      <section className="section" aria-label="Sources and evidence">
+        <h2>Sources & evidence</h2>
+        <p className="hint">
+          Manual entries only. References are recorded as text; no URLs are
+          fetched. Review actions never run automatically.
+        </p>
+        {current.can_edit && (
+          <details>
+            <summary>Add a manual source</summary>
+            <ActionForm
+              label="Add source"
+              submit="Save source"
+              onSave={async (data) => {
+                await casesApi.source(role, current.case.id, {
+                  title: text(data, 'title'),
+                  reference: text(data, 'reference'),
+                  kind:
+                    text(data, 'kind') === 'synthetic' ? 'synthetic' : 'human',
+                  consent_reference: text(data, 'consent'),
+                  review_at: new Date(text(data, 'review') + 'Z').toISOString(),
+                  expires_at: new Date(
+                    text(data, 'expires') + 'Z',
+                  ).toISOString(),
+                  access_class:
+                    text(data, 'access') === 'restricted'
+                      ? 'restricted'
+                      : 'internal',
+                });
+                await refresh();
+              }}
+            >
+              <Field label="Source title" name="title" />
+              <Field label="Source reference (not fetched)" name="reference" />
+              <label>
+                Source origin
+                <select name="kind">
+                  <option value="human">Manually supplied reference</option>
+                  <option value="synthetic">Synthetic example</option>
+                </select>
+              </label>
+              <Field label="Consent or permission reference" name="consent" />
+              <Field
+                label="Review by (UTC)"
+                name="review"
+                type="datetime-local"
+                initial={defaultDates.review}
+              />
+              <Field
+                label="Expires (UTC)"
+                name="expires"
+                type="datetime-local"
+                initial={defaultDates.expires}
+              />
+              <label>
+                Source access
+                <select name="access">
+                  <option value="internal">All permitted case roles</option>
+                  <option value="restricted">
+                    Analyst, steward and auditor only
+                  </option>
+                </select>
+              </label>
+            </ActionForm>
+          </details>
+        )}
+        {current.can_edit &&
+          current.memory.some((m) => m.record.record_type === 'source') && (
+            <details>
+              <summary>Capture an evidence excerpt</summary>
+              <ActionForm
+                label="Capture excerpt"
+                submit="Save excerpt"
+                onSave={async (data) => {
+                  const source = current.memory.find(
+                    (m) => m.record.id === text(data, 'source'),
+                  );
+                  if (!source) throw new Error('Select a source.');
+                  await casesApi.excerpt(role, current.case.id, {
+                    title: text(data, 'title'),
+                    source_record: {
+                      record_id: source.record.id,
+                      version: source.record.version,
+                    },
+                    excerpt: text(data, 'excerpt'),
+                    locator: text(data, 'locator'),
+                    access_class: source.record.access_class,
+                  });
+                  await refresh();
+                }}
+              >
+                <label>
+                  Source and version
+                  <select name="source" required>
+                    {current.memory
+                      .filter((m) => m.record.record_type === 'source')
+                      .map((m) => (
+                        <option value={m.record.id} key={m.record.id}>
+                          {m.record.title} · v{m.record.version}
+                        </option>
+                      ))}
+                  </select>
+                </label>
+                <Field label="Excerpt title" name="title" />
+                <Field
+                  label="Excerpt text"
+                  name="excerpt"
+                  multiline
+                  max={4000}
+                />
+                <Field label="Page, section or location" name="locator" />
+              </ActionForm>
+            </details>
+          )}
+        {current.memory.length ? (
+          current.memory.map((item) => (
+            <MemoryCard
+              key={item.record.id}
+              item={item}
+              workspace={current}
+              role={role}
+              refresh={refresh}
+            />
+          ))
+        ) : (
+          <p>No sources yet. Add a reference and its review dates.</p>
+        )}
+      </section>
+      <section className="section" aria-label="Claims and assumptions">
+        <h2>Claims & assumptions</h2>
+        <p className="case-notice">
+          This demo cannot establish real factual claims. Save uncertain
+          statements as explicit assumptions, even after a demo review.
+        </p>
+        {current.can_edit && (
+          <details>
+            <summary>Add a claim or assumption</summary>
+            <ActionForm
+              label="Add claim"
+              submit="Save claim"
+              onSave={async (data) => {
+                await casesApi.claim(role, current.case.id, {
+                  text: text(data, 'text'),
+                  kind:
+                    text(data, 'kind') === 'factual' ? 'factual' : 'assumption',
+                  evidence: readEvidenceSelection(data, current.memory),
+                });
+                await refresh();
+              }}
+            >
+              <Field label="Claim or assumption text" name="text" multiline />
+              <label>
+                Classification
+                <select name="kind">
+                  <option value="assumption">Explicit assumption</option>
+                  <option value="factual">
+                    Factual claim — requires eligible evidence
+                  </option>
+                </select>
+              </label>
+              <EvidencePicker memory={current.memory} />
+            </ActionForm>
+          </details>
+        )}
+        {current.claims.length ? (
+          current.claims.map((item) => (
+            <ClaimCard
+              key={`${item.claim.id}-${item.claim.version}`}
+              item={item}
+              workspace={current}
+              role={role}
+              refresh={refresh}
+            />
+          ))
+        ) : (
+          <p>
+            No statements recorded. Label assumptions before relying on them.
+          </p>
+        )}
+      </section>
+    </>
+  );
+}
+
+function CaseSession({ role }: { role: Role }) {
   const [cases, setCases] = useState<Case[]>([]);
   const [current, setCurrent] = useState<Workspace | null>(null);
   const [loading, setLoading] = useState(true);
@@ -682,6 +909,9 @@ function CaseSession({ role }: { role: Role }) {
                   {current.case.title}
                 </h2>
                 <p>{current.case.question}</p>
+                <a href={`/?view=advisor&case=${current.case.id}`}>
+                  Continue in the guided advisor
+                </a>
                 <button
                   className="secondary"
                   onClick={() => void open(current.case.id)}
@@ -749,6 +979,22 @@ function CaseSession({ role }: { role: Role }) {
                           access_class: current.case.access_class,
                           expected_version: current.case.version,
                           reason: text(data, 'reason'),
+                          ...(current.case.intent
+                            ? {
+                                intent: {
+                                  ...current.case.intent,
+                                  desired_outcome:
+                                    text(data, 'intent-outcome') || null,
+                                  timing: text(data, 'intent-timing') || null,
+                                  uncertainties: lines(
+                                    text(data, 'intent-uncertainties'),
+                                  ),
+                                  assumptions: lines(
+                                    text(data, 'intent-assumptions'),
+                                  ),
+                                },
+                              }
+                            : {}),
                         });
                         await refresh();
                       }}
@@ -763,222 +1009,7 @@ function CaseSession({ role }: { role: Role }) {
                 <DecisionWorkspace workspace={current} role={role} />
                 <ReviewWorkspace workspace={current} role={role} />
                 <EvaluationWorkspace workspace={current} role={role} />
-                <section className="section" aria-label="Sources and evidence">
-                  <h2>Sources & evidence</h2>
-                  <p className="hint">
-                    Manual entries only. References are recorded as text; no
-                    URLs are fetched. Review actions never run automatically.
-                  </p>
-                  {current.can_edit && (
-                    <details>
-                      <summary>Add a manual source</summary>
-                      <ActionForm
-                        label="Add source"
-                        submit="Save source"
-                        onSave={async (data) => {
-                          await casesApi.source(role, current.case.id, {
-                            title: text(data, 'title'),
-                            reference: text(data, 'reference'),
-                            kind:
-                              text(data, 'kind') === 'synthetic'
-                                ? 'synthetic'
-                                : 'human',
-                            consent_reference: text(data, 'consent'),
-                            review_at: new Date(
-                              text(data, 'review') + 'Z',
-                            ).toISOString(),
-                            expires_at: new Date(
-                              text(data, 'expires') + 'Z',
-                            ).toISOString(),
-                            access_class:
-                              text(data, 'access') === 'restricted'
-                                ? 'restricted'
-                                : 'internal',
-                          });
-                          await refresh();
-                        }}
-                      >
-                        <Field label="Source title" name="title" />
-                        <Field
-                          label="Source reference (not fetched)"
-                          name="reference"
-                        />
-                        <label>
-                          Source origin
-                          <select name="kind">
-                            <option value="human">
-                              Manually supplied reference
-                            </option>
-                            <option value="synthetic">Synthetic example</option>
-                          </select>
-                        </label>
-                        <Field
-                          label="Consent or permission reference"
-                          name="consent"
-                        />
-                        <Field
-                          label="Review by (UTC)"
-                          name="review"
-                          type="datetime-local"
-                          initial={defaultDates.review}
-                        />
-                        <Field
-                          label="Expires (UTC)"
-                          name="expires"
-                          type="datetime-local"
-                          initial={defaultDates.expires}
-                        />
-                        <label>
-                          Source access
-                          <select name="access">
-                            <option value="internal">
-                              All permitted case roles
-                            </option>
-                            <option value="restricted">
-                              Analyst, steward and auditor only
-                            </option>
-                          </select>
-                        </label>
-                      </ActionForm>
-                    </details>
-                  )}
-                  {current.can_edit &&
-                    current.memory.some(
-                      (m) => m.record.record_type === 'source',
-                    ) && (
-                      <details>
-                        <summary>Capture an evidence excerpt</summary>
-                        <ActionForm
-                          label="Capture excerpt"
-                          submit="Save excerpt"
-                          onSave={async (data) => {
-                            const source = current.memory.find(
-                              (m) => m.record.id === text(data, 'source'),
-                            );
-                            if (!source) throw new Error('Select a source.');
-                            await casesApi.excerpt(role, current.case.id, {
-                              title: text(data, 'title'),
-                              source_record: {
-                                record_id: source.record.id,
-                                version: source.record.version,
-                              },
-                              excerpt: text(data, 'excerpt'),
-                              locator: text(data, 'locator'),
-                              access_class: source.record.access_class,
-                            });
-                            await refresh();
-                          }}
-                        >
-                          <label>
-                            Source and version
-                            <select name="source" required>
-                              {current.memory
-                                .filter(
-                                  (m) => m.record.record_type === 'source',
-                                )
-                                .map((m) => (
-                                  <option value={m.record.id} key={m.record.id}>
-                                    {m.record.title} · v{m.record.version}
-                                  </option>
-                                ))}
-                            </select>
-                          </label>
-                          <Field label="Excerpt title" name="title" />
-                          <Field
-                            label="Excerpt text"
-                            name="excerpt"
-                            multiline
-                            max={4000}
-                          />
-                          <Field
-                            label="Page, section or location"
-                            name="locator"
-                          />
-                        </ActionForm>
-                      </details>
-                    )}
-                  {current.memory.length ? (
-                    current.memory.map((item) => (
-                      <MemoryCard
-                        key={item.record.id}
-                        item={item}
-                        workspace={current}
-                        role={role}
-                        refresh={refresh}
-                      />
-                    ))
-                  ) : (
-                    <p>No sources yet. Add a reference and its review dates.</p>
-                  )}
-                </section>
-                <section
-                  className="section"
-                  aria-label="Claims and assumptions"
-                >
-                  <h2>Claims & assumptions</h2>
-                  <p className="case-notice">
-                    This demo cannot establish real factual claims. Save
-                    uncertain statements as explicit assumptions, even after a
-                    demo review.
-                  </p>
-                  {current.can_edit && (
-                    <details>
-                      <summary>Add a claim or assumption</summary>
-                      <ActionForm
-                        label="Add claim"
-                        submit="Save claim"
-                        onSave={async (data) => {
-                          await casesApi.claim(role, current.case.id, {
-                            text: text(data, 'text'),
-                            kind:
-                              text(data, 'kind') === 'factual'
-                                ? 'factual'
-                                : 'assumption',
-                            evidence: readEvidenceSelection(
-                              data,
-                              current.memory,
-                            ),
-                          });
-                          await refresh();
-                        }}
-                      >
-                        <Field
-                          label="Claim or assumption text"
-                          name="text"
-                          multiline
-                        />
-                        <label>
-                          Classification
-                          <select name="kind">
-                            <option value="assumption">
-                              Explicit assumption
-                            </option>
-                            <option value="factual">
-                              Factual claim — requires eligible evidence
-                            </option>
-                          </select>
-                        </label>
-                        <EvidencePicker memory={current.memory} />
-                      </ActionForm>
-                    </details>
-                  )}
-                  {current.claims.length ? (
-                    current.claims.map((item) => (
-                      <ClaimCard
-                        key={`${item.claim.id}-${item.claim.version}`}
-                        item={item}
-                        workspace={current}
-                        role={role}
-                        refresh={refresh}
-                      />
-                    ))
-                  ) : (
-                    <p>
-                      No statements recorded. Label assumptions before relying
-                      on them.
-                    </p>
-                  )}
-                </section>
+                <CaseEvidence current={current} role={role} refresh={refresh} />
                 <section className="section" aria-label="Case audit history">
                   <h2>Case audit history</h2>
                   {current.can_audit ? (

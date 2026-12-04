@@ -15,6 +15,12 @@ function ExactHistory({ comparison }: { comparison: Comparison }) {
         {comparison.lineage.council_run.version}.
       </p>
       <p>Captured question: {comparison.snapshot.case.question}</p>
+      {comparison.snapshot.case.intent && (
+        <p>
+          Captured user intent (not factual evidence):{' '}
+          {JSON.stringify(comparison.snapshot.case.intent)}
+        </p>
+      )}
       <p>Captured options: {comparison.snapshot.case.options.join(' · ')}</p>
       <p>
         These are captured historical versions, not automatically current

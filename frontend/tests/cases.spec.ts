@@ -276,7 +276,26 @@ test('case controls support keyboard access and API failure retry', async ({
   await page.goto('/?view=cases');
   await expect(page.getByRole('alert')).toBeVisible();
   await page.unroute('**/api/cases');
+  // Parallel tests share the isolated API. Scope this keyboard fixture's list,
+  // retaining the real authorized GET, writes/details and the70-Tab bound.
+  await page.route('**/api/cases', async (route) => {
+    if (route.request().method() !== 'GET') return route.continue();
+    const response = await route.fetch();
+    if (!response.ok()) return route.fulfill({ response });
+    const records: { title: string }[] = await response.json();
+    await route.fulfill({
+      response,
+      json: records.filter(
+        (record) => record.title === `Keyboard ${test.info().project.name}`,
+      ),
+    });
+  });
   await page.getByRole('button', { name: 'Retry cases' }).click();
+  await expect(
+    page
+      .getByRole('region', { name: 'Case list', exact: true })
+      .getByRole('listitem'),
+  ).toHaveCount(0);
   const createSummary = page
     .locator('summary')
     .filter({ hasText: /^Create a decision case$/ });

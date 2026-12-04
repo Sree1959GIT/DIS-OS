@@ -149,6 +149,29 @@ function Snapshot({ plan }: { plan: Plan }) {
         Constraints:{' '}
         {plan.snapshot.case.constraints.join(' · ') || 'Missing constraints'}
       </p>
+      {plan.snapshot.case.intent && (
+        <div>
+          <p>
+            Captured user goal:{' '}
+            {plan.snapshot.case.intent.desired_outcome ?? 'Unknown'}.
+          </p>
+          <p>
+            Captured timing: {plan.snapshot.case.intent.timing ?? 'Unknown'}.
+          </p>
+          <p>
+            Intake assumptions (user context, not evidence):{' '}
+            {plan.snapshot.case.intent.assumptions?.join(' · ') ||
+              'None supplied'}
+            .
+          </p>
+          <p>
+            Uncertainties:{' '}
+            {plan.snapshot.case.intent.uncertainties?.join(' · ') ||
+              'Not assessed'}
+            .
+          </p>
+        </div>
+      )}
       <p>
         Captured {plan.snapshot.captured_at}. Later edits do not alter these
         inputs.

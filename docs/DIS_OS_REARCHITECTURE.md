@@ -140,7 +140,6 @@ Configuration4c-1.1 freezes existing run work limits with the versioned simulato
 
 Stage4C evaluation-1.1 corrects historical cutoff snapshots, report exclusion accounting, exact threshold decisions, scoped release recovery and precommit response/audit preparation. See ADR0014. Real default-path release remains blocked.
 
-
 ## Authenticated-access design gate —30 November2026
 
 Local-persistence engineering acceptance is recorded from accumulated independent review and final local verification, scoped to fictional local storage/history. [Acceptance record](testing/evidence/identity-design/README.md) distinguishes hosted/human/environment and historical reliability evidence. This does not accept real default-path release or all future production prerequisites.
@@ -148,3 +147,7 @@ Local-persistence engineering acceptance is recorded from accumulated independen
 [Proposed ADR0018](../adr/0018-authenticated-access-design.md) recommends external OIDC through the backend with opaque server-side sessions and application-owned memberships for the intended professional multi-user app. [Design](architecture/AUTHENTICATED_ACCESS.md), [proposed schema/demo transition](architecture/AUTHENTICATED_ACCESS_SCHEMA.md), [planned tests](testing/AUTHENTICATED_ACCESS_ACCEPTANCE.md) and [implementation goal/founder decisions](planning/AUTHENTICATED_ACCESS_GOAL.md) define a later substantial request. These are not implemented. Current runtime still uses selectable public demo identities and local-only composition. No provider, owner, registration, credential, paid service or new production mode is authorized by this amendment.
 
 Authentication must preserve server scope and all historical/current ACL, synthetic provenance, lifecycle/authority and transactional guarantees. It cannot reattribute old demo approvals, create membership from email/claims, or silently treat a demo file as an authenticated store. No UI redesign or Sprint5 work starts at this decision gate.
+
+# Intent-led advisor amendment —4 December2026
+
+[ADR0022](../adr/0022-intent-led-advisor.md) adds a public unsaved structured conversation and an authenticated/scoped guided case journey over existing functional modules. Optional typed `DecisionIntent` is user context versioned with its case and exact council/comparison snapshots, never authoritative evidence. Business remains the only enabled domain; broader consequential decisions require separately approved policies. Simulator approval, budgets, recursive filtering, verification, history, current eligibility and separate explicit selection remain unchanged. No live providers, research, voice or autonomous actions are added.

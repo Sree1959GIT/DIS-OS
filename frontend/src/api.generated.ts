@@ -1656,6 +1656,7 @@ export interface components {
        * @default []
        */
       constraints: string[];
+      intent?: components['schemas']['DecisionIntent'] | null;
       /**
        * Options
        * @description Up to30 labels; writes require uniqueness after NFKC, case folding and whitespace folding. Display labels are preserved.
@@ -1758,6 +1759,7 @@ export interface components {
       constraints: string[];
       /** Expected Version */
       expected_version: number;
+      intent?: components['schemas']['DecisionIntent'] | null;
       /**
        * Options
        * @description Up to30 labels; writes require uniqueness after NFKC, case folding and whitespace folding. Display labels are preserved.
@@ -2739,6 +2741,7 @@ export interface components {
        * Format: uuid
        */
       id: string;
+      intent?: components['schemas']['DecisionIntent'] | null;
       /**
        * Options
        * @description Up to30 labels; writes require uniqueness after NFKC, case folding and whitespace folding. Display labels are preserved.
@@ -2771,6 +2774,38 @@ export interface components {
        * Format: uuid
        */
       workspace_id: string;
+    };
+    /**
+     * DecisionIntent
+     * @description User-entered context, never factual evidence or inferred professional advice.
+     */
+    DecisionIntent: {
+      /**
+       * Assumptions
+       * @default []
+       */
+      assumptions: string[];
+      /**
+       * Decision Domain
+       * @default business
+       * @constant
+       */
+      decision_domain: 'business';
+      /** Desired Outcome */
+      desired_outcome?: string | null;
+      /**
+       * Schema Version
+       * @default intent-1.0
+       * @constant
+       */
+      schema_version: 'intent-1.0';
+      /** Timing */
+      timing?: string | null;
+      /**
+       * Uncertainties
+       * @default []
+       */
+      uncertainties: string[];
     };
     /** DecisionNode */
     'DecisionNode-Input': {

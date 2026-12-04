@@ -154,6 +154,7 @@ export function App({
         </a>
         <p className="sidebar-label">BUSINESS WORKSPACE</p>
         <nav aria-label="Main">
+          <a href="/?view=advisor">Start with your decision</a>
           <a
             href="/"
             className={!caseView ? 'nav-active' : undefined}

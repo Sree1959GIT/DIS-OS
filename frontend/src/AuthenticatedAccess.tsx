@@ -279,6 +279,11 @@ export function AuthenticatedAccess({
           </button>
           {view?.status === 'anonymous' && (
             <>
+              <p>
+                <a href="/?view=advisor">
+                  Explore a decision without signing in
+                </a>
+              </p>
               <p>Sign in through the fictional local issuer.</p>
               <button onClick={() => void act('login')}>
                 Sign in with fictional issuer

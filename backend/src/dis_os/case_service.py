@@ -189,6 +189,7 @@ class CaseService:
                 case.model_dump()
                 | data.model_dump(exclude={"expected_version", "reason"})
                 | {
+                    "intent": data.intent if "intent" in data.model_fields_set else case.intent,
                     "version": case.version + 1,
                     "updated_at": self.clock(),
                     "audit_event_ids": case.audit_event_ids + (event.id,),

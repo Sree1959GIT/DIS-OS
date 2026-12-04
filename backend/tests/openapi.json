@@ -1309,6 +1309,16 @@
             "title": "Constraints",
             "type": "array"
           },
+          "intent": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DecisionIntent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "options": {
             "default": [],
             "description": "Up to30 labels; writes require uniqueness after NFKC, case folding and whitespace folding. Display labels are preserved.",
@@ -1565,6 +1575,16 @@
             "minimum": 1.0,
             "title": "Expected Version",
             "type": "integer"
+          },
+          "intent": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DecisionIntent"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "options": {
             "default": [],
@@ -3575,6 +3595,16 @@
             "title": "Id",
             "type": "string"
           },
+          "intent": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DecisionIntent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "options": {
             "default": [],
             "description": "Up to30 labels; writes require uniqueness after NFKC, case folding and whitespace folding. Display labels are preserved.",
@@ -3639,6 +3669,74 @@
           "audit_event_ids"
         ],
         "title": "DecisionCase",
+        "type": "object"
+      },
+      "DecisionIntent": {
+        "additionalProperties": false,
+        "description": "User-entered context, never factual evidence or inferred professional advice.",
+        "properties": {
+          "assumptions": {
+            "default": [],
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Assumptions",
+            "type": "array"
+          },
+          "decision_domain": {
+            "const": "business",
+            "default": "business",
+            "title": "Decision Domain",
+            "type": "string"
+          },
+          "desired_outcome": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Desired Outcome"
+          },
+          "schema_version": {
+            "const": "intent-1.0",
+            "default": "intent-1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "timing": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timing"
+          },
+          "uncertainties": {
+            "default": [],
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Uncertainties",
+            "type": "array"
+          }
+        },
+        "title": "DecisionIntent",
         "type": "object"
       },
       "DecisionNode-Input": {

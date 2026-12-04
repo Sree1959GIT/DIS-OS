@@ -1,0 +1,67 @@
+{
+  "verdict": "PASS",
+  "simulated": true,
+  "provider_dispatches": 0,
+  "case": {
+    "id": "e7d2e440-a2fb-4420-b61f-bc9df81cbaff",
+    "version": 1,
+    "intent": {
+      "schema_version": "intent-1.0",
+      "decision_domain": "business",
+      "desired_outcome": "Learn whether we can serve a new market without overstretching our team.",
+      "timing": "Review a fictional three-month pilot before committing.",
+      "uncertainties": [
+        "Demand in the new market is unknown.",
+        "Staffing and operating costs are unknown."
+      ],
+      "assumptions": [
+        "A team member could lead a short pilot.",
+        "Clients may accept remote delivery."
+      ]
+    }
+  },
+  "approved_run": {
+    "id": "d0823963-50dd-4a9e-b7c8-52e00ab0ca3c",
+    "verification": "passed"
+  },
+  "selection": "cacbb2bc-8dce-4e85-b95b-b91dd67a8b5a",
+  "forecast": "c7385eb6-c4da-4edc-96a7-55133fba750b",
+  "recommendation": "Open a small office",
+  "user_choice": "Serve remotely",
+  "outcomes_scored": 0,
+  "outcome_state": "not_yet_due",
+  "phases": [
+    {
+      "stage": "owned sqlite API ready",
+      "elapsed_ms": 2030
+    },
+    {
+      "stage": "owned web ready",
+      "elapsed_ms": 2970
+    },
+    {
+      "stage": "office intent saved through browser",
+      "elapsed_ms": 4551
+    },
+    {
+      "stage": "explicit office assumption saved",
+      "elapsed_ms": 4879
+    },
+    {
+      "stage": "approved simulated council completed",
+      "elapsed_ms": 6308
+    },
+    {
+      "stage": "divergent choice and not-estimable forecast frozen",
+      "elapsed_ms": 7616
+    },
+    {
+      "stage": "same office choice roadmap separately confirmed and approved",
+      "elapsed_ms": 9939
+    },
+    {
+      "stage": "same office history reopened; no measured outcome invented",
+      "elapsed_ms": 11011
+    }
+  ]
+}

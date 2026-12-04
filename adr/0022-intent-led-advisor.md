@@ -1,0 +1,17 @@
+# ADR0022 — Intent-led advisor over governed workflows
+
+Accepted for implementation on the isolated feature branch, 4 December 2026. Founder product acceptance remains pending.
+
+People should start by describing a decision, rather than understanding DIS-OS's record types. Business is the first proving ground for a broader decision-support product. Other domains require separately approved evidence, safety and professional-review policies; this amendment enables none.
+
+Use a public, unsaved structured conversation at `/?view=advisor`, followed by an access-controlled case journey at `/?view=advisor&case=<id>`. No text, credentials or business context enters URLs. Exploration makes no API requests. Explicit saving enters the existing account/workspace boundary; no anonymous business API or demo fallback is added to authenticated mode. A separate-tab sign-in link lets the user retain the unsaved tab without browser draft storage.
+
+Add optional typed `DecisionIntent` (`intent-1.0`) to the existing case envelope: business domain, goal, timing, uncertainties and explicitly labelled intake assumptions. These are user context, never evidence, a probability model or professional advice. They inherit case identity, ownership, ACLs, versioning, audit, SQLite storage and exact council/comparison snapshots. Omitted intent in a legacy update preserves the stored value; an explicit null may remove it in a new case revision. Existing historical rows are not rewritten. No new database schema migration, provider or approval workflow is needed.
+
+Compose the existing evidence, quantitative, council, comparison/choice and roadmap/outcome modules. Share the evidence component with the full workspace instead of duplicating mutation logic. Keep the full workspace accessible for context corrections, lifecycle review, audit and administration. Stage links use ordinary history and non-sensitive identifiers. Mounted forms survive stage changes, but refresh/role/scope changes clear drafts; current access failure withholds the entire case. Request ownership prevents late reads restoring denied or different-scope content.
+
+The option discussion is an explicitly deterministic question guide quoting user context, not manufactured option expertise. Existing simulated roles retain exact approval, schedules, recursive context projection, mandatory verification, cancellation, work limits and historical/current-eligibility separation. No new ranking, inferred risk probability, automatic selection or external action exists. Calculations remain optional and require explicit valid model inputs. Unknowns remain unknown. Roadmap risk acknowledgement and approval remain separate, with missing required information blocking approval.
+
+Trade-offs: the conversation is structured, not free-form model interpretation; specialist explanations and the detailed existing forms are still technical in places. Intake assumptions are case context; users must explicitly save/select a governed assumption statement when a citation is needed. No automated conversion, model-quality claim, live research or additional domain pack is justified by this milestone. The separate branded prototype is unchanged.
+
+Verification and founder steps: [review guide](../docs/design/INTENT_LED_ADVISOR.md), [actual evidence](../docs/testing/evidence/intent-advisor/README.md). Historical startup/context-close uncertainty, human screen-reader/comprehension, real-provider and production gates remain separate.

@@ -28,6 +28,17 @@ ExcerptText = Annotated[
 Version = Annotated[int, Field(ge=1)]
 
 
+class DecisionIntent(Contract):
+    """User-entered context, never factual evidence or inferred professional advice."""
+
+    schema_version: Literal["intent-1.0"] = "intent-1.0"
+    decision_domain: Literal["business"] = "business"
+    desired_outcome: Text | None = None
+    timing: Text | None = None
+    uncertainties: tuple[Text, ...] = Field(default=(), max_length=10)
+    assumptions: tuple[Text, ...] = Field(default=(), max_length=10)
+
+
 class CaseFields(Contract):
     """Historical fields remain readable, including previously accepted invalid labels."""
 
@@ -43,6 +54,7 @@ class CaseFields(Contract):
     )
     constraints: tuple[Text, ...] = Field(default=(), max_length=30)
     access_class: AccessClass = AccessClass.INTERNAL
+    intent: DecisionIntent | None = None
 
 
 class CaseInput(CaseFields):

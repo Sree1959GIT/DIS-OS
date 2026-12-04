@@ -134,3 +134,7 @@ Native labelled inputs/selects/radios/textarea, buttons, links, details and dial
 - Keep private research ignored and existing application behavior isolated.
 - Treat browser/axe/zoom evidence separately from human screen-reader/comprehension and founder review.
 - Stop at multi-screen review; no full UI migration, infrastructure or Sprint5.
+
+# Functional intent-led advisor amendment —4 December2026
+
+The functional application now adds an unsaved conversation entry and a case-level guided journey. [Intent-led advisor review guide](docs/design/INTENT_LED_ADVISOR.md) records routes, retention, exact context, existing governed forms and limits. It selectively reuses the approved Connected Perspectives vector identity and Direction A character; the separate prototype and its theme/navigation contracts below remain unchanged. No live model, provider branch integration or broad UI migration is included.

@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-04",
+  "branch": "feature/intent-led-advisor-mvp",
+  "baseline": "7e19dcdd7297ae916a8df14535fe13517ff12b36",
+  "command": "scripts/check.ps1",
+  "offline": true,
+  "provider_dispatches": 0,
+  "environment": {
+    "python": "3.14.7",
+    "node": "24.22.3",
+    "powershell": "7.6.9",
+    "pytest": "9.2.0",
+    "vitest": "4.1.12",
+    "vite": "7.3.8"
+  },
+  "first_full_attempt": {
+    "outcome": "FAIL",
+    "backend_passed": 447,
+    "frontend_unit_passed": 95,
+    "harness_passed": 11,
+    "browser_passed": 167,
+    "browser_failed": 1,
+    "browser_elapsed": "8.3m",
+    "failure": "mobile cases.spec.ts:270; shared72-case list exceeds unchanged70-Tab traversal bound"
+  },
+  "change_before_final_attempt": "Scope only that keyboard test real authorized GET-list presentation to its own case; preserve errors, real writes/detail reads and all original assertions/bounds.",
+  "final_full_attempt": {
+    "outcome": "PASS",
+    "exit_code": 0,
+    "backend_passed": 447,
+    "backend_seconds": 316.37,
+    "frontend_unit_passed": 95,
+    "frontend_unit_seconds": 10.0,
+    "harness_passed": 11,
+    "contract_drift_probe_passed": 1,
+    "browser_passed": 168,
+    "browser_failed": 0,
+    "browser_elapsed": "8.2m",
+    "workers": 2,
+    "retries": 0,
+    "skipped": 0,
+    "format_lint_type_openapi_generated_contracts_build": "PASS",
+    "terminal_line": "PASS: all required DIS-OS gates completed."
+  },
+  "advisor_browser_results": [
+    "ok   6 [desktop] \u203a tests\\advisor.spec.ts:236:1 \u203a governed roadmap confirmation and approval stay separate inside the advisor (4.9s)",
+    "ok   5 [desktop] \u203a tests\\advisor.spec.ts:22:1 \u203a intent, exact proposal approval, simulated discussion, divergent choice and roadmap entry (8.0s)",
+    "ok   7 [desktop] \u203a tests\\advisor.spec.ts:332:1 \u203a anonymous exploration, withheld access, Viewer, narrow layout, keyboard and native zoom (8.3s)",
+    "ok  90 [mobile] \u203a tests\\advisor.spec.ts:236:1 \u203a governed roadmap confirmation and approval stay separate inside the advisor (21.9s)",
+    "ok  89 [mobile] \u203a tests\\advisor.spec.ts:22:1 \u203a intent, exact proposal approval, simulated discussion, divergent choice and roadmap entry (27.7s)",
+    "ok  91 [mobile] \u203a tests\\advisor.spec.ts:332:1 \u203a anonymous exploration, withheld access, Viewer, narrow layout, keyboard and native zoom (13.8s)"
+  ],
+  "hosted_ci": "Separate exact-SHA snapshot after commit/push; not established by local results.",
+  "limitations": [
+    "Structured simulated guidance, not semantic/professional judgment",
+    "No live provider/research/voice",
+    "Human screen-reader/comprehension/founder/environment acceptance outstanding",
+    "Historical startup/context-close/EBUSY causes remain unresolved; current non-reproduction is not a reliability guarantee",
+    "Founder database backup unverified"
+  ]
+}
